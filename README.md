@@ -33,8 +33,8 @@ In `npm run dev` and `npm run dev:trainer` the search box is off, so the server
 starts in about a second (building the search index renders every page first).
 To test the search, use `npm run dev:search`. The dev server also does
 not cache the rendered pages, so its memory does not grow with every save. Both
-settings are at the end of `site/.vitepress/config.mjs`; `npm run build` keeps
-the search and the cache.
+come from the course kit (0.6.1+, "The dev server" in its README); `npm run build`
+keeps the search and the cache.
 
 ## In class
 

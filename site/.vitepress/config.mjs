@@ -1,5 +1,5 @@
 import { posix } from 'node:path'
-import { defineCourse } from '@sciscend/course-kit/config'
+import { defineCourse, isDevServer } from '@sciscend/course-kit/config'
 import { withLocales } from '@sciscend/course-kit/i18n'
 import { pythonRun } from './pythonRun.mjs'
 import { dataLinks } from './dataLinks.mjs'
@@ -12,8 +12,7 @@ const footerMessage = 'Created for'
 
 // all lectures are listed in the side menu; in `npm run build` (the public site)
 // only the released ones are links, the others plain text - see released.mjs
-const isDev = process.argv.includes('dev')
-const showAll = process.env.TRAINER === '1' || isDev
+const showAll = process.env.TRAINER === '1' || isDevServer()
 const lectureNo = link => Number(link.match(/(?:^|\/)lectures\/(\d\d)-/)?.[1] || 0)
 const isReleased = link => showAll || lectureNo(link) <= releasedUpTo
 
@@ -114,18 +113,6 @@ dataLinks(course)
 
 // withLocales: adds the Bulgarian version (site/bg/, generated from i18n/bg/*.po)
 // and the EN / BG button - see i18n/README.md
-const config = await withLocales(course, { footerMessage })
-
-// dev server only (`vitepress build` is not changed by these two):
-// - no markdown cache: VitePress keeps the rendered page for every version of its
-//   source text (up to 1024), so each save of a long lecture kept a few MB more and
-//   a long editing day ended with "JavaScript heap out of memory";
-// - no local search: building its index renders every page (EN and BG) before the
-//   server starts (5 - 18 s instead of about 1 s). `npm run dev:search` keeps it.
-// withLocales sets the search, so this comes after it.
-if (isDev) {
-  config.markdown = { ...config.markdown, cache: false }
-  if (process.env.SEARCH !== '1') delete config.themeConfig.search
-}
-
-export default config
+// The dev server has no search box and no markdown cache: the course kit does that
+// (0.6.1+, "The dev server" in its README); `npm run dev:search` keeps the search.
+export default await withLocales(course, { footerMessage })
