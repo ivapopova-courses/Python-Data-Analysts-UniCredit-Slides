@@ -45,15 +45,13 @@ line each.
 
 ## 1. Introduction
 
-### What NumPy is
+### 1.1. What NumPy and pandas are {#what-numpy-and-pandas-are}
 
 [**NumPy**](https://numpy.org/) ("Numerical Python") is the base library for numbers
 in Python. Its main object is the **array**: many values of one type, stored side by
 side in memory - like one column of a table. An operation on an array works on all
 its values at once, in compiled C code, with no Python loop. Almost every data
 library in Python is built on NumPy or works with its arrays.
-
-### What pandas is
 
 [**pandas**](https://pandas.pydata.org/) is the library for **tables** in Python. It
 is built on NumPy and adds what an analyst needs every day:
@@ -69,7 +67,7 @@ in Python - so the tasks of this course are exactly what it was made for. Today 
 the standard tool for tables in Python: most books, courses, examples and answers on
 the internet use it.
 
-### Why they are fast
+### 1.2. Why they are fast {#why-they-are-fast}
 
 A loop handles one value at a time, in Python. A NumPy operation handles the whole
 column at once, in compiled C code - often 50 to 100 times faster:
@@ -101,7 +99,7 @@ type of text columns (`str` in 3, `object` in 2.2) and copies of a DataFrame (le
 14). Check your version: `pd.__version__`.
 :::
 
-### The alternatives to pandas
+### 1.3. The alternatives to pandas {#the-alternatives-to-pandas}
 
 pandas is not the only tool for data in Python. The ones you will meet most often:
 
@@ -123,7 +121,7 @@ pandas DataFrames, and the ideas - whole columns, `GROUP BY`, `JOIN` - are the s
 in all of them. After pandas, the others are easy to learn. For the data of a
 reporting team (up to a few million rows), pandas on a laptop is enough.
 
-### Work with pandas in a Jupyter notebook
+### 1.4. Tools: a Jupyter notebook and Ruff {#work-with-pandas-in-a-jupyter-notebook}
 
 For pandas work, a **Jupyter notebook** is usually better than a script. You load a
 file once, in the first cell, and then look at the data step by step: each cell
@@ -133,17 +131,20 @@ you do not read the file again for every new question. You met notebooks in
 in short:
 
 1. Open your folder in VS Code (with its `.venv`, as for the homework).
-2. `Ctrl+Shift+P` > **Create: New Jupyter Notebook**, then save it (`Ctrl+S`) with a
-   name like `loans-first-look.ipynb`. Or create a new file with the `.ipynb` ending.
+2. Create a new file with the `.ipynb` ending.
 3. **Select Kernel** (top right) > **Python Environments** > the `.venv` of the folder.
 4. In the first cell: `import pandas as pd` and `loans = pd.read_csv(...)`;
    `Shift+Enter` runs the cell and goes to the next one.
 
 Try the examples of this lecture there, one cell each. Before you trust a result,
-**Restart** the kernel and **Run All**. A job that runs every month without you is
-still a script ([session 1](./01-intro-syntax-types.md#_7-jupyter-notebooks)).
+**Restart** the kernel and **Run All**.
 
-### Keep the code clean: Ruff
+Use the notebook to explore the data and to build your analysis. When the code
+must run again every month, for example a regular report, move it into a .py
+script: a script always runs from top to bottom in the same way, and it is easy
+to schedule and to review.
+
+**Keep the code clean: Ruff.**
 
 Analysis code grows fast, so a **linter** and a **formatter** are worth having. The
 linter finds mistakes before you run the code (a typo in a name, an import you do not
@@ -154,43 +155,191 @@ extension **Ruff** by Astral. How to set it up and use it:
 
 ## 2. NumPy arrays
 
-### An array: one type, one shape
+### 2.1. What an array is {#what-an-array-is}
+
+An **array** is NumPy's version of a list: values in a row, each at a position
+(from 0, as in a list). You make one from a list with `np.array`.
+
+First, import NumPy - once, in the first cell of the notebook. It is always imported
+under the short name `np`:
+
+```python
+import numpy as np
+```
+
+The examples below do not repeat this line: in Jupyter, the import stays for the
+whole notebook.
 
 ```python run
-import numpy as np
-
 outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
-print(outstanding)
-print(outstanding.dtype, outstanding.shape, outstanding.ndim, len(outstanding))
-
-stages = np.array([1, 2, 2, 1, 1])
-print(stages.dtype)
+outstanding
 ```
 
-An array holds values of **one** type (`dtype`): `float64`, `int64`, `bool`, ... A
-list can mix anything; an array cannot - that is why it is fast.
-
-**Ranges and zeros.** Arrays without typing the values - ranges, zeros, a 2D table:
+Positions and slices work as in a list:
 
 ```python run
-import numpy as np
-
-print(np.arange(1, 13))                          # the months 1 ... 12 (like range)
-print(np.linspace(0, 1, 5))                      # 5 evenly spaced values from 0 to 1
-print(np.zeros(3), np.ones(3, dtype=int))
-
-monthly = np.arange(36).reshape(12, 3)           # 12 rows (months) x 3 columns (segments)
-print(monthly.shape)
-print(monthly[:2])                               # the first two months
+outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
+outstanding[0]
 ```
 
-### Operations on the whole array
+```python run
+outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
+outstanding[1:3]
+```
+
+::: tip In Jupyter
+A cell shows the value of its **last line**, so you do not need `print`. Put each
+example below in its own cell. To see several values from one cell, use `print`.
+:::
+
+### 2.2. `dtype`: one type for all values {#dtype-one-type-for-all-values}
+
+All values of an array have **the same type**, its `dtype` ("data type"). A list can
+mix anything; an array cannot - that is why it is fast. It is like a column of an SQL
+table (`DECIMAL`, `INTEGER`) or a SAS variable (numeric or character).
+
+```python run
+outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
+outstanding.dtype
+```
+
+`float64` is a number with decimals (`64` is its size in bits). Whole numbers give
+`int64`:
+
+```python run
+stages = np.array([1, 2, 2, 1, 1])
+stages.dtype
+```
+
+And `True` / `False` give `bool`:
+
+```python run
+defaulted = np.array([False, False, True, False])
+defaulted.dtype
+```
+
+If you mix types, NumPy converts **all** values to one type. Whole numbers and
+decimals become decimals:
+
+```python run
+np.array([1, 2.5, 3])
+```
+
+::: warning A text value turns everything into text
+One string in the list, and all numbers become strings - you can no longer calculate
+with them:
+
+```python run
+np.array([1200, 800, "n/a"])
+```
+
+`<U21` means "text of up to 21 characters". In pandas you will meet the same problem
+as a number column read as text (section 8).
+:::
+
+### 2.3. `shape`: how many values in each direction {#shape-how-many-values-in-each-direction}
+
+The `shape` says how many values the array has **in each direction**. Each direction
+is a **dimension** (NumPy also calls it an **axis**, numbered from 0). `ndim` is the
+number of dimensions:
+
+![NumPy array dimensions: a 0D scalar, a 1D vector, a 2D matrix and a 3D array, each with its shape and ndim](/diagrams/numpy-array-dimensions.svg){.diagram width=680 height=520}
+
+In this course you need only 1D and 2D arrays. An array made from a simple list has
+one dimension - like one column:
+
+```python run
+outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
+outstanding.shape
+```
+
+`(5,)` means "5 values, one dimension". The shape is always a tuple; the comma is
+there because it is a tuple with one element.
+
+An array made from a **list of lists** has two dimensions - a table with rows and
+columns. Its shape is `(rows, columns)`:
+
+```python run
+# 2 months (rows) x 3 segments (columns)
+monthly = np.array([[120.5, 80.2, 45.0],
+                    [122.1, 79.8, 46.3]])
+monthly
+```
+
+```python run
+monthly = np.array([[120.5, 80.2, 45.0],
+                    [122.1, 79.8, 46.3]])
+monthly.shape
+```
+
+`ndim` is the number of dimensions - the length of the shape:
+
+```python run
+monthly = np.array([[120.5, 80.2, 45.0],
+                    [122.1, 79.8, 46.3]])
+monthly.ndim
+```
+
+`len()` gives the size of the **first** dimension - the number of rows:
+
+```python run
+monthly = np.array([[120.5, 80.2, 45.0],
+                    [122.1, 79.8, 46.3]])
+len(monthly)
+```
+
+In this course you will use mostly one-dimensional arrays: a pandas column is one.
+A pandas table has two dimensions, and its `shape` is `(rows, columns)` too.
+
+### 2.4. Arrays without typing the values {#arrays-without-typing-the-values}
+
+[`np.arange`](https://numpy.org/doc/stable/reference/generated/numpy.arange.html) works
+like `range` - the end is not included:
+
+```python run
+np.arange(1, 13)          # the months 1 ... 12
+```
+
+[`np.linspace`](https://numpy.org/doc/stable/reference/generated/numpy.linspace.html)
+gives a number of evenly spaced values - here 5 values from 0 to 1, both included:
+
+```python run
+np.linspace(0, 1, 5)
+```
+
+[`np.zeros`](https://numpy.org/doc/stable/reference/generated/numpy.zeros.html) and
+[`np.ones`](https://numpy.org/doc/stable/reference/generated/numpy.ones.html) fill an
+array with 0 or 1. They give `float64`; `dtype=int` asks for whole numbers:
+
+```python run
+np.zeros(3)
+```
+
+```python run
+np.ones(3, dtype=int)
+```
+
+[`reshape`](https://numpy.org/doc/stable/reference/generated/numpy.reshape.html)
+puts the same values into a new shape. The number of values must stay the same
+(36 = 12 x 3):
+
+```python run
+monthly = np.arange(36).reshape(12, 3)   # 12 rows (months) x 3 columns (segments)
+monthly.shape
+```
+
+A slice of a two-dimensional array takes rows:
+
+```python run
+monthly = np.arange(36).reshape(12, 3)
+monthly[:2]                              # the first two months
+```
+
+### 2.5. Operations on the whole array {#operations-on-the-whole-array}
 
 Arithmetic works **element by element** - no loop:
 
 ```python run
-import numpy as np
-
 outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11])
 rates = np.array([8.83, 5.44, 4.79, 8.35])
 
@@ -203,14 +352,12 @@ print(np.round(outstanding / 1000, 1))
 Compare with [session 5](./05-lists-advanced.md#zip-several-lists-side-by-side): `[o * r / 100 for o, r in zip(outstanding, rates)]`. NumPy
 writes it as the formula itself.
 
-### Comparisons and masks: the `WHERE`
+### 2.6. Comparisons and masks: the `WHERE` {#comparisons-and-masks-the-where}
 
 A comparison gives an array of `True` / `False` - a **mask**. A mask in square
 brackets keeps the values where it is `True`:
 
 ```python run
-import numpy as np
-
 days = np.array([0, 35, 0, 120, 15, 95])
 outstanding = np.array([1000.0, 2500.0, 800.0, 4000.0, 1200.0, 300.0])
 
@@ -228,11 +375,9 @@ Without them, Python reads `days > (0 & days) <= 90` and gives an error or a wro
 result.
 :::
 
-### Aggregates
+### 2.7. Aggregates {#aggregates}
 
 ```python run
-import numpy as np
-
 outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
 
 print(outstanding.sum(), outstanding.mean(), outstanding.min(), outstanding.max())
@@ -245,21 +390,17 @@ print(np.median(outstanding))
 `ddof=1` matters: NumPy's default [`std()`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.std.html) is the **population** standard deviation,
 SAS and pandas use the sample one (`n - 1`).
 
-**[`cumsum`](https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html) and [`diff`](https://numpy.org/doc/stable/reference/generated/numpy.diff.html).** Running totals and differences - `RETAIN` and `LAG` of a SAS DATA step, for a whole array:
+**Cumulative sum**: [`cumsum`](https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html)
 
 ```python run
-import numpy as np
-
 monthly_outstanding = np.array([128.4, 129.1, 130.2, 129.6, 131.4])
 print(np.cumsum([1200, 800, 1500, 900]))          # a running total
-print(np.round(np.diff(monthly_outstanding), 1))  # the change from month to month
+
 ```
 
 **The top N.** Sort, and the positions of the largest - the top N of [session 5](./05-lists-advanced.md#the-top-n):
 
 ```python run
-import numpy as np
-
 outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
 ids = np.array(["L1", "L2", "L3", "L4", "L5"])
 
@@ -268,33 +409,20 @@ order = np.argsort(outstanding)[::-1]             # the positions, largest first
 print(ids[order[:3]], outstanding[order[:3]])
 ```
 
-**Keep inside limits.** [`np.clip`](https://numpy.org/doc/stable/reference/generated/numpy.clip.html) keeps values inside limits - a PD after a stress must stay between 0 and 1:
+
+### 2.8. `CASE WHEN`: `np.where` and `np.select` {#np-where-case-when-with-two-branches}
+
+**`np.where`: two branches.** [`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) - for every element:
 
 ```python run
-import numpy as np
-
-pd_stressed = np.array([0.004, 0.07, 0.35, 0.80]) * 2.5
-print(pd_stressed)
-print(np.clip(pd_stressed, 0, 1))
-```
-
-### `np.where`: `CASE WHEN` with two branches
-
-[`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) - for every element:
-
-```python run
-import numpy as np
-
 days = np.array([0, 35, 0, 120, 15])
 print(np.where(days > 30, "late", "ok"))
 print(np.where(days > 90, 1.0, 0.02))          # a PD: 1 for defaulted loans
 ```
 
-### `np.select`: `CASE WHEN` with many branches
+**`np.select`: many branches.**
 
 ```python run
-import numpy as np
-
 days = np.array([0, 35, 0, 120, 15, 60])
 
 conditions = [days == 0, days <= 30, days <= 90]
@@ -304,15 +432,13 @@ print(np.select(conditions, choices, default="90+"))
 
 The conditions are checked **in order** - the first true one wins, like SQL `CASE WHEN`.
 
-### Broadcasting: different shapes together
+### 2.9. Broadcasting: different shapes together {#broadcasting-different-shapes-together}
 
 A scalar is "stretched" to the shape of the array - that is why `outstanding / 1000`
 works. The same happens with a row and a table: a stress test with three scenarios
 for four loans, in one line:
 
 ```python run
-import numpy as np
-
 outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11])
 pd_base = np.array([0.004, 0.07, 0.02, 0.01])
 stress = np.array([[1.0], [1.5], [3.0]])          # 3 scenarios: a column
@@ -326,14 +452,12 @@ print(np.round(el.sum(axis=1), 2))                 # the EL of each scenario: su
 `axis=1` sums **across** a row (over the loans); `axis=0` sums **down** a column
 (over the scenarios).
 
-### Missing values in NumPy: `NaN`
+### 2.10. Missing values in NumPy: `NaN` {#missing-values-in-numpy-nan}
 
 A missing number is `np.nan` ("not a number", a float). It spreads: any calculation
 with `nan` gives `nan` - unless you use the `nan...` functions:
 
 ```python run
-import numpy as np
-
 values = np.array([100.0, np.nan, 250.0])
 print(values.sum(), np.nansum(values), np.nanmean(values))
 print(np.nan == np.nan, np.isnan(values))           # nan is not equal to itself!
@@ -351,12 +475,21 @@ is more than 30 days past due. Then the DPD bucket of each loan with [`np.select
 
 ## 3. `Series`
 
+pandas is imported once, like NumPy - in the first cell of the notebook, under the
+short name `pd`:
+
+```python
+import pandas as pd
+```
+
+The examples below do not repeat this line (nor `import numpy as np`).
+
+### 3.1. What a Series is {#what-a-series-is}
+
 A **Series** is one column: values (a NumPy array) and an **index** - a label for each
 row:
 
 ```python run
-import pandas as pd
-
 outstanding = pd.Series([1044231.30, 651927.30, 644.25], index=["L000001", "L000002", "L000003"],
                         name="outstanding")
 print(outstanding)
@@ -367,8 +500,6 @@ print((outstanding / 1000).round(1))
 **Keys become the index.** From a dictionary, the keys become the index:
 
 ```python run
-import pandas as pd
-
 by_segment = pd.Series({"corporate": 93087049.89, "retail": 6837600.42, "sme": 31446058.29})
 print(by_segment.sort_values(ascending=False))
 print(by_segment.sum(), by_segment.idxmax())
@@ -378,8 +509,6 @@ print((by_segment / by_segment.sum()).round(4))
 **A Series from a file.** A column of a file is a Series too - with the same methods:
 
 ```python run
-import pandas as pd
-
 outstanding = pd.read_csv("data/loans.csv")["outstanding"]
 print(type(outstanding), len(outstanding))
 print(outstanding.head(3))
@@ -387,14 +516,12 @@ print(outstanding.describe().round(2))
 print(outstanding[outstanding > 5_000_000].round(0))       # a mask, as in NumPy
 ```
 
-### A trap: operations match the labels
+### 3.2. A trap: operations match the labels {#a-trap-operations-match-the-labels}
 
 Two Series are combined by their **index**, not by their position. A label that is in
 only one of them gives `NaN`:
 
 ```python run
-import pandas as pd
-
 august = pd.Series({"retail": 6.9, "sme": 31.2, "corporate": 92.5})
 september = pd.Series({"sme": 31.4, "corporate": 93.1, "project": 5.0})
 
@@ -405,11 +532,9 @@ print(september.sub(august, fill_value=0))      # treat a missing one as 0
 This **alignment** is a feature - you never subtract the wrong rows - but a surprise if
 you expect positions.
 
-### Counting: `value_counts`
+### 3.3. Counting: `value_counts` {#counting-value-counts}
 
 ```python run
-import pandas as pd
-
 stages = pd.Series([1, 2, 2, 1, 3, 1, 1])
 print(stages.value_counts())                       # PROC FREQ
 print(stages.value_counts(normalize=True).round(3))
@@ -424,14 +549,12 @@ happens to stages 1 and 2?
 
 ## 4. `DataFrame`
 
-### A table of Series
+### 4.1. A table of Series {#a-table-of-series}
 
 A **DataFrame** is a table: several Series with **one** index, each column with its own
 type. Create one from a dictionary of columns:
 
 ```python run
-import pandas as pd
-
 loans = pd.DataFrame({
     "loan_id": ["L000001", "L000002", "L000003", "L000004"],
     "product": ["investment", "investment", "credit_card", "overdraft"],
@@ -445,21 +568,17 @@ print(loans.shape, list(loans.columns))
 **Rows as dictionaries.** From a list of dictionaries (the rows of [session 6](./06-dictionaries.md#a-row-as-a-dictionary)):
 
 ```python run
-import pandas as pd
-
 rows = [{"client_id": "C0001", "segment": "retail", "rating": 3},
         {"client_id": "C0002", "segment": "sme", "rating": 5}]
 pd.DataFrame(rows)
 ```
 
-### Columns
+### 4.2. Columns {#columns}
 
 `df["name"]` gives one column as a **Series**; `df[["a", "b"]]` (a list inside) gives a
 **DataFrame** with those columns - SQL `SELECT a, b`:
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 print(type(loans["outstanding"]), type(loans[["loan_id", "outstanding"]]))
 print(loans["outstanding"].sum().round(2))
@@ -470,8 +589,6 @@ loans[["loan_id", "product", "outstanding"]].head(3)
 at once:
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 loans["repaid_share"] = (1 - loans["outstanding"] / loans["amount"]).round(4)
 loans["yearly_interest"] = (loans["outstanding"] * loans["interest_rate"] / 100).round(2)
@@ -481,8 +598,6 @@ loans[["loan_id", "amount", "outstanding", "repaid_share", "yearly_interest"]].h
 **Fewer columns, new names.** Remove and rename columns - `DROP=` and `RENAME=` of a SAS DATA step:
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 small = loans.drop(columns=["start_date", "maturity_date", "amount"])
 small = small.rename(columns={"days_past_due": "dpd", "interest_rate": "rate"})
@@ -490,11 +605,9 @@ print(small.columns.tolist())
 print(loans.shape, small.shape)                       # loans itself is unchanged
 ```
 
-### Rows: `head`, `tail`, `sample`, a first sort
+### 4.3. Rows: `head`, `tail`, `sample`, a first sort {#rows-head-tail-sample-a-first-sort}
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 print(loans.tail(2))                                  # the last rows
 print(loans.sample(3, random_state=1)[["loan_id", "product"]])   # random rows, repeatable
@@ -504,14 +617,12 @@ loans.sort_values("outstanding", ascending=False).head(3)[["loan_id", "product",
 [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) is SAS `PROC SORT` / SQL `ORDER BY`; selection with conditions (SQL `WHERE`) and
 `loc` are [lecture 14](./14-pandas-select-aggregate-join.md#loc-rows-and-columns-by-label).
 
-### The index
+### 4.4. The index {#the-index}
 
 Every DataFrame has an index - by default the numbers `0, 1, 2, ...`. A column can
 become the index - then rows are found by it, like a dictionary:
 
 ```python run
-import pandas as pd
-
 clients = pd.read_csv("data/clients.csv").set_index("client_id")
 print(clients.loc["C0002"])                            # a row by its label (more in lecture 14)
 print(clients.index[:3].tolist())
@@ -525,7 +636,7 @@ text). Show the 3 oldest clients with [`sort_values`](https://pandas.pydata.org/
 
 ## 5. Reading CSV files
 
-### The defaults
+### 5.1. The defaults {#the-defaults}
 
 [`pd.read_csv(path)`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) guesses a lot: the header in the first line, the separator `,`,
 the decimal point `.`, numbers as numbers, everything else as text. For `loans.csv`
@@ -543,15 +654,13 @@ that is right. For files from other systems, the options tell pandas how to read
 | `usecols=[...]`, `nrows=100` | some columns, the first rows | `KEEP=`, `OBS=` |
 | `skiprows`, `header` | lines to skip; where the header is | `FIRSTOBS=` |
 
-### A real file: `loans_export.csv`
+### 5.2. A real file: `loans_export.csv` {#a-real-file-loans-export-csv}
 
 The same loans as an export of a local system (sample data page): `;`, decimal comma,
 `dd.mm.yyyy` dates, a BOM, column names with spaces, a SAS-style `.` for missing
 values. Read it with the defaults, and see what goes wrong:
 
 ```python run
-import pandas as pd
-
 raw = pd.read_csv("data/loans_export.csv")
 print(raw.shape)
 print(raw.columns[:3].tolist())
@@ -562,8 +671,6 @@ raw.head(2)
 options:
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv(
     "data/loans_export.csv",
     sep=";", decimal=",", encoding="utf-8-sig",
@@ -578,14 +685,12 @@ loans.head(3)
 Now `Outstanding` is a number (the `.` became `NaN`), the dates are dates, and the BOM
 is gone from the first column name.
 
-### Clean column names
+### 5.3. Clean column names {#clean-column-names}
 
 Names with spaces and capitals are awkward in code. Rename them to `snake_case` once,
 right after reading:
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 loans.columns = (loans.columns.str.strip().str.lower()
                  .str.replace("%", "pct").str.replace(" ", "_"))
@@ -601,7 +706,6 @@ print(loans.columns.tolist()[-3:])
 
 ```python run
 import io
-import pandas as pd
 
 text = """Portfolio report 30.09.2026
 generated by the core system
@@ -618,7 +722,6 @@ print(df["outstanding"].dtype, df["outstanding"].sum())
 
 ```python run
 import io
-import pandas as pd
 
 text = "loan_id,rating\nL1,5\nL2,.\nL3,n/a\nL4,\nL5,NR\n"
 df = pd.read_csv(io.StringIO(text), na_values=[".", "n/a", "NR"])
@@ -626,7 +729,7 @@ print(df)
 print(df["rating"].isna().sum(), "missing")
 ```
 
-### Ids are text
+### 5.4. Ids are text {#ids-are-text}
 
 An id that looks like a number - an EIK, an account, a branch code `0042` - must stay
 **text**: as a number, its leading zeros are lost and nobody should calculate with it.
@@ -634,7 +737,6 @@ An id that looks like a number - an EIK, an account, a branch code `0042` - must
 
 ```python run
 import io
-import pandas as pd
 
 text = "branch,eik,limit\n0042,131234567,1000\n0107,000123456,2500\n"
 print(pd.read_csv(io.StringIO(text)))                                  # 42, 123456: zeros lost
@@ -643,11 +745,9 @@ print(pd.read_csv(io.StringIO(text), dtype={"branch": str, "eik": str}))
 
 ([`io.StringIO`](https://docs.python.org/3/library/io.html#io.StringIO) makes a string behave like a file - handy for short examples.)
 
-### Some columns, some rows; another encoding
+### 5.5. Some columns, some rows; another encoding {#some-columns-some-rows-another-encoding}
 
 ```python run
-import pandas as pd
-
 first = pd.read_csv("data/loans.csv", usecols=["loan_id", "product", "outstanding"], nrows=5)
 print(first)
 
@@ -655,14 +755,12 @@ regions = pd.read_csv("data/regions_bg.csv", encoding="cp1251")     # lecture 7:
 print(regions)
 ```
 
-### Check the result against a trusted source
+### 5.6. Check the result against a trusted source {#check-the-result-against-a-trusted-source}
 
 The export and `loans.csv` should hold the same loans. A quick check of the totals -
 the habit of [lecture 7](./07-text-and-regex.md):
 
 ```python run
-import pandas as pd
-
 clean = pd.read_csv("data/loans.csv")
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 
@@ -680,13 +778,11 @@ with the right options. How many rows have no product?
 
 ## 6. Reading Excel (and SAS) files
 
-### `read_excel`
+### 6.1. `read_excel` {#read-excel}
 
 [`pd.read_excel`](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html) reads a sheet of an `.xlsx` file (with openpyxl underneath, [lecture 8, Self-study](./08-errors-and-files.md#excel-files-with-openpyxl)):
 
 ```python run
-import pandas as pd
-
 september = pd.read_excel("data/fx_rates.xlsx", sheet_name="2026-09")
 print(september.shape, september.dtypes.to_dict())
 september.head(3)
@@ -695,8 +791,6 @@ september.head(3)
 **All sheets.** `sheet_name=None` reads **all** sheets into a dictionary `name -> DataFrame`:
 
 ```python run
-import pandas as pd
-
 sheets = pd.read_excel("data/fx_rates.xlsx", sheet_name=None)
 print(list(sheets))
 for name, df in sheets.items():
@@ -706,8 +800,6 @@ for name, df in sheets.items():
 **All sheets in one table.** To put the sheets under each other in one table, [`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) ([lecture 14](./14-pandas-select-aggregate-join.md#concat-one-table-under-another) explains it):
 
 ```python run
-import pandas as pd
-
 sheets = pd.read_excel("data/fx_rates.xlsx", sheet_name=None)
 rates = pd.concat(sheets.values(), ignore_index=True)
 print(rates.shape)
@@ -717,14 +809,12 @@ rates.tail(3)
 Other useful options: `skiprows` (a title above the table), `usecols="A:C"`,
 `dtype`, `na_values` - the same as for CSV.
 
-### SAS datasets
+### 6.2. SAS datasets {#sas-datasets}
 
 pandas reads `.sas7bdat` and `.xpt` files directly - useful while SAS and Python live
 side by side:
 
 ```python
-import pandas as pd
-
 loans = pd.read_sas("loans.sas7bdat", encoding="latin-1")        # or "utf-8", "cp1251"
 loans = pd.read_sas("big.sas7bdat", chunksize=100_000)            # an iterator of pieces
 ```
@@ -753,11 +843,11 @@ procedures; in pandas, a few methods.
 | missing values? | `PROC MEANS NMISS` | [`df.isna().sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) |
 | duplicates? | `PROC SORT NODUPKEY` + the log | [`df.duplicated().sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html) |
 
-### `info()`: `PROC CONTENTS`
+### 7.1. `info()` and `describe()`: `PROC CONTENTS` and `PROC MEANS` {#info-proc-contents}
+
+**`info()`: `PROC CONTENTS`.**
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 loans.info()
 ```
@@ -765,11 +855,9 @@ loans.info()
 The columns, their non-missing counts, their types, and the memory. A column whose
 non-null count is lower than the number of rows has missing values.
 
-### `describe()`: `PROC MEANS`
+**`describe()`: `PROC MEANS`.**
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 loans.describe().round(2)
 ```
@@ -778,8 +866,6 @@ loans.describe().round(2)
 pandas 3 - or simply `include="all"` (works in both):
 
 ```python run
-import pandas as pd
-
 clients = pd.read_csv("data/clients.csv")
 clients.describe(include="all")
 ```
@@ -788,17 +874,13 @@ clients.describe(include="all")
 statistics for numbers. Other percentiles - the tails matter in risk:
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 loans["outstanding"].describe(percentiles=[0.01, 0.5, 0.99]).round(2)
 ```
 
-### `value_counts()`: `PROC FREQ`
+### 7.2. `value_counts()`: `PROC FREQ` {#value-counts-proc-freq}
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 print(loans["product"].value_counts())
 print(loans["stage"].value_counts(normalize=True).sort_index().round(3))
@@ -808,8 +890,6 @@ print(loans["currency"].value_counts(dropna=False))      # also count the missin
 **Counts by range.** A number in ranges - [`value_counts(bins=...)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) - a first histogram as a table:
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 loans["interest_rate"].value_counts(bins=[0, 4, 8, 12, 16]).sort_index()
 ```
@@ -817,17 +897,13 @@ loans["interest_rate"].value_counts(bins=[0, 4, 8, 12, 16]).sort_index()
 **A two-way table.** Two variables - `TABLES stage * currency` - is [`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) ([lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares)):
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 pd.crosstab(loans["stage"], loans["currency"], margins=True)
 ```
 
-### Distinct values, missing values, duplicates
+### 7.3. Distinct values, missing values, duplicates, dates {#distinct-values-missing-values-duplicates}
 
 ```python run
-import pandas as pd
-
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 
 print(export.nunique())                                 # distinct values per column
@@ -843,8 +919,6 @@ the masks of section 2, for a whole table.
 keeps the order of the rows (the first copy stays):
 
 ```python run
-import pandas as pd
-
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 unique_rows = export.drop_duplicates()
 print(len(export), "->", len(unique_rows), "rows")
@@ -854,11 +928,9 @@ print(unique_rows["Loan ID"].duplicated().sum(), "loan ids appear more than once
 [`drop_duplicates(subset=["Loan ID"])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) compares only that column (`NODUPKEY`). A new
 DataFrame comes back; the old one does not change.
 
-### Dates: the range
+**The range of the dates.**
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
 print(loans["start_date"].min(), loans["start_date"].max())
 print(loans["maturity_date"].dt.year.value_counts().sort_index().head())
@@ -866,13 +938,11 @@ print(loans["maturity_date"].dt.year.value_counts().sort_index().head())
 
 [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the date parts of a whole column ([lecture 15](./15-pandas-reports.md#_3-dates-and-month-ends) uses it a lot).
 
-### A profile function
+### 7.4. A profile function {#a-profile-function}
 
 The same questions for every new file - write them once, as a function ([session 4](./04-functions.md)):
 
 ```python run
-import pandas as pd
-
 def profile(df):
     """One row per column: type, missing, distinct, an example."""
     return pd.DataFrame({
@@ -893,7 +963,7 @@ and how many distinct cities does it see (compare with [lecture 7](./07-text-and
 
 ## 8. The types of the columns
 
-### The types you will meet
+### 8.1. The types you will meet {#the-types-you-will-meet}
 
 | pandas type | Holds | SAS |
 |---|---|---|
@@ -906,8 +976,6 @@ and how many distinct cities does it see (compare with [lecture 7](./07-text-and
 | `Int64` (capital I) | whole numbers **with** missing values | - |
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 print(loans.dtypes.value_counts())
 print(loans["loan_id"].dtype)          # str in pandas 3, object in pandas 2.2
@@ -917,18 +985,14 @@ print(loans["loan_id"].dtype)          # str in pandas 3, object in pandas 2.2
 [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html) gives the share:
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 late = loans["days_past_due"] > 30
 print(late.dtype, late.sum(), round(late.mean(), 4))
 ```
 
-### Change a type: `astype`
+### 8.2. Change a type: `astype` {#change-a-type-astype}
 
 ```python run
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 loans["stage"] = loans["stage"].astype(str)              # a code, not a number to add
 loans["product"] = loans["product"].astype("category")   # few distinct values
@@ -940,8 +1004,6 @@ print(loans["product"].cat.categories.tolist())
 alphabet:
 
 ```python run
-import pandas as pd
-
 buckets = pd.Series(["31-90", "current", "90+", "1-30", "current"])
 order = pd.CategoricalDtype(["current", "1-30", "31-90", "90+"], ordered=True)
 buckets = buckets.astype(order)
@@ -949,15 +1011,13 @@ print(buckets.sort_values().tolist())
 print((buckets > "1-30").tolist())
 ```
 
-### Text to numbers and dates: `to_numeric`, `to_datetime`
+### 8.3. Text to numbers and dates: `to_numeric`, `to_datetime` {#text-to-numbers-and-dates-to-numeric-to-datetime}
 
 [`astype(float)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html) stops at the first bad value. [`pd.to_numeric(..., errors="coerce")`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html)
 turns bad values into `NaN` - the `??` informat of SAS ([lecture 8](./08-errors-and-files.md)) - so you can count
 them:
 
 ```python run
-import pandas as pd
-
 raw = pd.Series(["125.50", "12O.50", "", "n/a", "7"])
 numbers = pd.to_numeric(raw, errors="coerce")
 print(numbers)
@@ -968,34 +1028,28 @@ print(numbers.isna().sum(), "could not be read:", raw[numbers.isna()].tolist())
 [`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) in a loop ([lecture 7](./07-text-and-regex.md#from-text-to-a-date)):
 
 ```python run
-import pandas as pd
-
 raw = pd.Series(["30.09.2026", "15.01.2026", "31.09.2026"])
 dates = pd.to_datetime(raw, format="%d.%m.%Y", errors="coerce")
 print(dates)
 print((pd.Timestamp("2026-09-30") - dates).dt.days)
 ```
 
-### Whole numbers with missing values: `Int64`
+### 8.4. Whole numbers with missing values: `Int64` {#whole-numbers-with-missing-values-int64}
 
 A `float` can be `NaN`, an `int64` cannot - so a column of whole numbers with one
 missing value becomes `float64`. The **nullable** type `Int64` keeps it whole:
 
 ```python run
-import pandas as pd
-
 stage = pd.Series([1, 2, None, 3])
 print(stage.dtype, stage.tolist())                 # float64: 1.0, 2.0, nan, 3.0
 print(stage.astype("Int64"))                       # 1, 2, <NA>, 3
 ```
 
-### Memory
+### 8.5. Memory {#memory}
 
 `category` and the right types save memory - it matters with millions of rows:
 
 ```python run
-import pandas as pd
-
 history = pd.read_csv("data/ratings_history.csv")
 before = history.memory_usage(deep=True).sum()
 history["client_id"] = history["client_id"].astype("category")
@@ -1074,9 +1128,6 @@ the **distribution** of the loss: how bad can a year be? A simple simulation:
 **All scenarios at once.** NumPy does all scenarios at once - a 10,000 x 400 array of random numbers:
 
 ```python run
-import numpy as np
-import pandas as pd
-
 loans = pd.read_csv("data/loans.csv")
 clients = pd.read_csv("data/clients.csv")
 scale = pd.read_csv("data/rating_scale.csv")
@@ -1106,8 +1157,6 @@ factor for the economy.)
 **The scenarios as a histogram.** A histogram (charts: [lecture 15](./15-pandas-reports.md#_7-charts)):
 
 ```python run
-import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
 
 loans = pd.read_csv("data/loans.csv")
@@ -1156,8 +1205,6 @@ plt.show()
   `meta.column_names_to_labels` maps the variable names to their labels.
 
 ```python
-import pandas as pd
-
 days = pd.Series([24379, 24745])                      # days since 1960-01-01 (a SAS date)
 print(pd.to_datetime(days, unit="D", origin="1960-01-01"))
 ```
@@ -1169,7 +1216,6 @@ print(pd.to_datetime(days, unit="D", origin="1960-01-01"))
 
 ::: details Answer
 ```python
-import pandas as pd
 print(pd.to_datetime(pd.Series([0, 366, 24379]), unit="D", origin="1960-01-01"))
 print((pd.Timestamp("2026-09-30") - pd.Timestamp("1960-01-01")).days)     # 24379
 ```

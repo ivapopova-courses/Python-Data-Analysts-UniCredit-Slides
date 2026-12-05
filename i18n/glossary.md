@@ -129,3 +129,7 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | mode (of `open`) | режим |
 | workbook, sheet (Excel) | работна книга (workbook), лист (sheet) at first use |
 | grade (of the rating scale) | оценка |
+| dimension, axis (NumPy) | измерение (dimension), ос (axis) at first use (lecture 13, 2026-12-05) |
+| mask (a `True` / `False` array) | маска |
+| alignment (pandas) | подравняване (alignment) at first use |
+| sheet (Excel), sample / population (statistics) | лист; извадка / генерална съвкупност |

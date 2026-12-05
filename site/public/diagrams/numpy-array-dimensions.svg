@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="520" viewBox="0 0 680 520" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>NumPy array dimensions</title>
+  <desc>A 0D scalar, a 1D vector with axis 0, a 2D matrix with axis 0 (rows) and axis 1 (columns), and a 3D array with axes 0, 1 and 2, each with its shape and ndim.</desc>
+  <defs>
+    <marker id="np-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .title { font-size: 15px; font-weight: 600; fill: #888780; }
+      .lbl { font-size: 12px; fill: #888780; }
+      .code { font-size: 12px; fill: #888780; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+      .panel { fill: none; stroke: #888780; stroke-opacity: 0.4; stroke-width: 1; }
+      .cell { fill: #9FE1CB; stroke: #0F6E56; stroke-width: 0.75; }
+      .back { fill: #CECBF6; stroke: #534AB7; stroke-width: 0.75; }
+      .val { font-size: 12px; fill: #04342C; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <rect class="panel" x="40" y="30" width="280" height="200" rx="8"/>
+  <rect class="panel" x="360" y="30" width="280" height="200" rx="8"/>
+  <rect class="panel" x="40" y="250" width="280" height="240" rx="8"/>
+  <rect class="panel" x="360" y="250" width="280" height="240" rx="8"/>
+
+  <text class="title" x="180" y="60" text-anchor="middle">0D: scalar</text>
+  <rect class="cell" x="165" y="100" width="30" height="30" rx="2"/>
+  <text class="val" x="180" y="115">5</text>
+  <text class="code" x="180" y="185" text-anchor="middle">np.array(5)</text>
+  <text class="code" x="180" y="205" text-anchor="middle">shape ()   ndim = 0</text>
+
+  <text class="title" x="500" y="60" text-anchor="middle">1D: vector</text>
+  <rect class="cell" x="440" y="100" width="30" height="30" rx="2"/>
+  <rect class="cell" x="470" y="100" width="30" height="30" rx="2"/>
+  <rect class="cell" x="500" y="100" width="30" height="30" rx="2"/>
+  <rect class="cell" x="530" y="100" width="30" height="30" rx="2"/>
+  <text class="val" x="455" y="115">1</text>
+  <text class="val" x="485" y="115">2</text>
+  <text class="val" x="515" y="115">3</text>
+  <text class="val" x="545" y="115">4</text>
+  <line x1="440" y1="145" x2="560" y2="145" stroke="#D85A30" stroke-width="1.5" marker-end="url(#np-arrow)"/>
+  <text class="lbl" x="500" y="164" text-anchor="middle">axis 0</text>
+  <text class="code" x="500" y="185" text-anchor="middle">np.array([1, 2, 3, 4])</text>
+  <text class="code" x="500" y="205" text-anchor="middle">shape (4,)   ndim = 1</text>
+
+  <text class="title" x="180" y="280" text-anchor="middle">2D: matrix</text>
+  <g>
+    <rect class="cell" x="110" y="310" width="30" height="30" rx="2"/><rect class="cell" x="140" y="310" width="30" height="30" rx="2"/><rect class="cell" x="170" y="310" width="30" height="30" rx="2"/><rect class="cell" x="200" y="310" width="30" height="30" rx="2"/>
+    <rect class="cell" x="110" y="340" width="30" height="30" rx="2"/><rect class="cell" x="140" y="340" width="30" height="30" rx="2"/><rect class="cell" x="170" y="340" width="30" height="30" rx="2"/><rect class="cell" x="200" y="340" width="30" height="30" rx="2"/>
+    <rect class="cell" x="110" y="370" width="30" height="30" rx="2"/><rect class="cell" x="140" y="370" width="30" height="30" rx="2"/><rect class="cell" x="170" y="370" width="30" height="30" rx="2"/><rect class="cell" x="200" y="370" width="30" height="30" rx="2"/>
+    <text class="val" x="125" y="325">0</text><text class="val" x="155" y="325">1</text><text class="val" x="185" y="325">2</text><text class="val" x="215" y="325">3</text>
+    <text class="val" x="125" y="355">4</text><text class="val" x="155" y="355">5</text><text class="val" x="185" y="355">6</text><text class="val" x="215" y="355">7</text>
+    <text class="val" x="125" y="385">8</text><text class="val" x="155" y="385">9</text><text class="val" x="185" y="385">10</text><text class="val" x="215" y="385">11</text>
+  </g>
+  <line x1="95" y1="310" x2="95" y2="400" stroke="#D85A30" stroke-width="1.5" marker-end="url(#np-arrow)"/>
+  <text class="lbl" x="88" y="350" text-anchor="end">axis 0</text>
+  <text class="lbl" x="88" y="366" text-anchor="end">rows</text>
+  <line x1="110" y1="415" x2="230" y2="415" stroke="#7F77DD" stroke-width="1.5" marker-end="url(#np-arrow)"/>
+  <text class="lbl" x="170" y="434" text-anchor="middle">axis 1 (columns)</text>
+  <text class="code" x="180" y="470" text-anchor="middle">shape (3, 4)   ndim = 2</text>
+
+  <text class="title" x="500" y="280" text-anchor="middle">3D: stack of matrices</text>
+  <g>
+    <rect class="back" x="470" y="300" width="30" height="30" rx="2"/><rect class="back" x="500" y="300" width="30" height="30" rx="2"/><rect class="back" x="530" y="300" width="30" height="30" rx="2"/><rect class="back" x="560" y="300" width="30" height="30" rx="2"/>
+    <rect class="back" x="470" y="330" width="30" height="30" rx="2"/><rect class="back" x="500" y="330" width="30" height="30" rx="2"/><rect class="back" x="530" y="330" width="30" height="30" rx="2"/><rect class="back" x="560" y="330" width="30" height="30" rx="2"/>
+    <rect class="back" x="470" y="360" width="30" height="30" rx="2"/><rect class="back" x="500" y="360" width="30" height="30" rx="2"/><rect class="back" x="530" y="360" width="30" height="30" rx="2"/><rect class="back" x="560" y="360" width="30" height="30" rx="2"/>
+  </g>
+  <g>
+    <rect class="cell" x="450" y="320" width="30" height="30" rx="2"/><rect class="cell" x="480" y="320" width="30" height="30" rx="2"/><rect class="cell" x="510" y="320" width="30" height="30" rx="2"/><rect class="cell" x="540" y="320" width="30" height="30" rx="2"/>
+    <rect class="cell" x="450" y="350" width="30" height="30" rx="2"/><rect class="cell" x="480" y="350" width="30" height="30" rx="2"/><rect class="cell" x="510" y="350" width="30" height="30" rx="2"/><rect class="cell" x="540" y="350" width="30" height="30" rx="2"/>
+    <rect class="cell" x="450" y="380" width="30" height="30" rx="2"/><rect class="cell" x="480" y="380" width="30" height="30" rx="2"/><rect class="cell" x="510" y="380" width="30" height="30" rx="2"/><rect class="cell" x="540" y="380" width="30" height="30" rx="2"/>
+  </g>
+  <line x1="442" y1="310" x2="462" y2="292" stroke="#BA7517" stroke-width="1.5" marker-end="url(#np-arrow)"/>
+  <text class="lbl" x="436" y="300" text-anchor="end">axis 0</text>
+  <line x1="435" y1="320" x2="435" y2="410" stroke="#D85A30" stroke-width="1.5" marker-end="url(#np-arrow)"/>
+  <text class="lbl" x="428" y="370" text-anchor="end">axis 1</text>
+  <line x1="450" y1="425" x2="570" y2="425" stroke="#7F77DD" stroke-width="1.5" marker-end="url(#np-arrow)"/>
+  <text class="lbl" x="510" y="444" text-anchor="middle">axis 2</text>
+  <text class="code" x="500" y="470" text-anchor="middle">shape (2, 3, 4)   ndim = 3</text>
+</svg>
