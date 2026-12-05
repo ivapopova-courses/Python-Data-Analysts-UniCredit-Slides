@@ -80,8 +80,8 @@ msgstr "1. Грешки и exceptions"
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:56
-msgid "Two kinds of errors"
-msgstr "Два вида грешки"
+msgid "1.1. Two kinds of errors"
+msgstr "1.1. Два вида грешки"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:58
@@ -95,8 +95,8 @@ msgstr "**Exception**: кодът е валиден, но нещо се обър
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:70
-msgid "Read the traceback from the bottom"
-msgstr "Четете traceback отдолу нагоре"
+msgid "1.2. Read the traceback from the bottom"
+msgstr "1.2. Четете traceback отдолу нагоре"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:72
@@ -125,8 +125,8 @@ msgstr "По-нагоре: кой е извикал тази функция и �
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:92
-msgid "The exceptions you will often meet"
-msgstr "Exceptions, които ще срещате често"
+msgid "1.3. The exceptions you will often meet"
+msgstr "1.3. Exceptions, които ще срещате често"
 
 #. table cell
 #: site/lectures/08-errors-and-files.md:94
@@ -215,8 +215,8 @@ msgstr "**Грешки от данните.** Една грешка може д�
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:127
-msgid "Catch an exception"
-msgstr "Хващане на exception"
+msgid "2.1. Catch an exception"
+msgstr "2.1. Хващане на exception"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:129
@@ -230,8 +230,8 @@ msgstr "Останалата част от блока `try` след грешк�
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:144
-msgid "`as error`: the message"
-msgstr "`as error`: съобщението"
+msgid "2.2. `as error`: the message"
+msgstr "2.2. `as error`: съобщението"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:146
@@ -240,8 +240,8 @@ msgstr "`except ValueError as error` дава име на обекта на exce
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:158
-msgid "Catch several kinds of errors"
-msgstr "Хващане на няколко вида грешки"
+msgid "2.3. Catch several kinds of errors"
+msgstr "2.3. Хващане на няколко вида грешки"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:160
@@ -260,18 +260,18 @@ msgstr "`to_float` е малка помощна функция, която мо�
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:193
-msgid "The traps: catching too much"
-msgstr "Капаните: хващане на твърде много"
+msgid "2.4. The traps: catching too much; the rules"
+msgstr "2.4. Капаните: хващане на твърде много; правилата"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:195
 msgid "A bare `except:` (or `except Exception:`) catches **everything** - also your own typos. The script then gives a wrong result without a word:"
 msgstr "Голият `except:` (или `except Exception:`) хваща **всичко** - също и вашите правописни грешки в кода. Тогава скриптът дава грешен резултат, без да каже нищо:"
 
-#. heading 3
+#. paragraph
 #: site/lectures/08-errors-and-files.md:211
-msgid "Rules"
-msgstr "Правила"
+msgid "**The rules.**"
+msgstr "**Правилата.**"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:213
@@ -330,8 +330,8 @@ msgstr "`finally` се изпълнява **преди** функцията да
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:287
-msgid "`raise`: stop with a clear message"
-msgstr "`raise`: спиране с ясно съобщение"
+msgid "4.1. `raise`: stop with a clear message"
+msgstr "4.1. `raise`: спиране с ясно съобщение"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:289
@@ -355,8 +355,8 @@ msgstr "Първо почистете стойността, после я про
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:327
-msgid "All problems of a row, not only the first"
-msgstr "Всички проблеми на един ред, не само първият"
+msgid "4.2. All problems of a row, not only the first"
+msgstr "4.2. Всички проблеми на един ред, не само първият"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:329
@@ -365,8 +365,8 @@ msgstr "Проверка, която предизвиква exception, като 
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:352
-msgid "When to stop, when to go on"
-msgstr "Кога да спрете, кога да продължите"
+msgid "4.3. When to stop, when to go on"
+msgstr "4.3. Кога да спрете, кога да продължите"
 
 #. table cell
 #: site/lectures/08-errors-and-files.md:354
@@ -425,8 +425,8 @@ msgstr "5. Пътища с `pathlib`"
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:363
-msgid "What is a path?"
-msgstr "Какво е път?"
+msgid "5.1. What is a path?"
+msgstr "5.1. Какво е път?"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:365
@@ -500,8 +500,8 @@ msgstr "Относителният път зависи от папката, **о
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:415
-msgid "A `Path` object"
-msgstr "Обект `Path`"
+msgid "5.2. A `Path` object"
+msgstr "5.2. Обект `Path`"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:417
@@ -535,8 +535,8 @@ msgstr "Пътят на Windows в обикновен string съдържа об
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:452
-msgid "The output folder"
-msgstr "Папката за резултатите"
+msgid "5.3. The output folder"
+msgstr "5.3. Папката за резултатите"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:454
@@ -545,8 +545,8 @@ msgstr "Скриптът за отчет записва резултатите �
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:469
-msgid "Say which file is missing"
-msgstr "Кажете кой файл липсва"
+msgid "5.4. Say which file is missing"
+msgstr "5.4. Кажете кой файл липсва"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:471
@@ -570,8 +570,8 @@ msgstr "6. Текстови файлове"
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:515
-msgid "Open, read, close: `with`"
-msgstr "Отваряне, четене, затваряне: `with`"
+msgid "6.1. Open, read, close: `with`"
+msgstr "6.1. Отваряне, четене, затваряне: `with`"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:517
@@ -655,8 +655,8 @@ msgstr "Файлът се изпразва, когато се **отвори** �
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:581
-msgid "Read a big file line by line"
-msgstr "Четене на голям файл ред по ред"
+msgid "6.2. Read a big file line by line"
+msgstr "6.2. Четене на голям файл ред по ред"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:583
@@ -675,8 +675,8 @@ msgstr "Tuples `(outstanding, loan_id)` се сортират по първия 
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:626
-msgid "Encodings: UTF-8, cp1251 and Cyrillic"
-msgstr "Кодировки: UTF-8, cp1251 и кирилица"
+msgid "6.3. Encodings: UTF-8, cp1251 and Cyrillic"
+msgstr "6.3. Кодировки: UTF-8, cp1251 и кирилица"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:628
@@ -720,8 +720,8 @@ msgstr "7. CSV файлове"
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:665
-msgid "Read: `csv.reader` and `csv.DictReader`"
-msgstr "Четене: `csv.reader` и `csv.DictReader`"
+msgid "7.1. Read: `csv.reader` and `csv.DictReader`"
+msgstr "7.1. Четене: `csv.reader` и `csv.DictReader`"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:667
@@ -789,8 +789,8 @@ msgstr "(`utf-8-sig` премахва BOM, който Excel записва в н
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:798
-msgid "A lookup table from a file: the rating scale"
-msgstr "Таблица за справки от файл: рейтинговата скала"
+msgid "7.2. A lookup table from a file: the rating scale"
+msgstr "7.2. Таблица за справки от файл: рейтинговата скала"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:800
@@ -814,8 +814,8 @@ msgstr "Ключът е колоната `grade`. Тя е текст във фа
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:853
-msgid "Write: `csv.writer` and `csv.DictWriter`"
-msgstr "Записване: `csv.writer` и `csv.DictWriter`"
+msgid "7.3. Write: `csv.writer` and `csv.DictWriter`"
+msgstr "7.3. Записване: `csv.writer` и `csv.DictWriter`"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:855
@@ -849,8 +849,8 @@ msgstr "8. JSON файлове"
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:933
-msgid "What is JSON?"
-msgstr "Какво е JSON?"
+msgid "8.1. What is JSON?"
+msgstr "8.1. Какво е JSON?"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:935
@@ -889,8 +889,8 @@ msgstr "В SAS четете такъв файл с JSON engine-а (`LIBNAME ... 
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:964
-msgid "JSON types and Python types"
-msgstr "Типовете в JSON и типовете в Python"
+msgid "8.2. JSON types and Python types"
+msgstr "8.2. Типовете в JSON и типовете в Python"
 
 #. table cell
 #: site/lectures/08-errors-and-files.md:966 site/lectures/08-errors-and-files.md:1101
@@ -944,8 +944,8 @@ msgstr "Текстът на съобщенията може да е различ
 
 #. heading 3
 #: site/lectures/08-errors-and-files.md:1007
-msgid "Read and write JSON files"
-msgstr "Четене и записване на JSON файлове"
+msgid "8.3. Read and write JSON files"
+msgstr "8.3. Четене и записване на JSON файлове"
 
 #. paragraph
 #: site/lectures/08-errors-and-files.md:1009
@@ -1276,6 +1276,78 @@ msgstr "Real Python: [Python exceptions: an introduction](https://realpython.com
 #: site/lectures/08-errors-and-files.md:1369
 msgid "**Next session:** modules, packages and Git - turn your functions into a module you can import, set up a project folder, and keep its history in Git."
 msgstr "**Следващото занятие:** модули, packages и Git - превърнете функциите си в модул, който можете да import-нете, подгответе папка за проект и пазете историята ѝ в Git."
+
+#~ msgid "Two kinds of errors"
+#~ msgstr "Два вида грешки"
+
+#~ msgid "Read the traceback from the bottom"
+#~ msgstr "Четете traceback отдолу нагоре"
+
+#~ msgid "The exceptions you will often meet"
+#~ msgstr "Exceptions, които ще срещате често"
+
+#~ msgid "Catch an exception"
+#~ msgstr "Хващане на exception"
+
+#~ msgid "`as error`: the message"
+#~ msgstr "`as error`: съобщението"
+
+#~ msgid "Catch several kinds of errors"
+#~ msgstr "Хващане на няколко вида грешки"
+
+#~ msgid "The traps: catching too much"
+#~ msgstr "Капаните: хващане на твърде много"
+
+#~ msgid "Rules"
+#~ msgstr "Правила"
+
+#~ msgid "`raise`: stop with a clear message"
+#~ msgstr "`raise`: спиране с ясно съобщение"
+
+#~ msgid "All problems of a row, not only the first"
+#~ msgstr "Всички проблеми на един ред, не само първият"
+
+#~ msgid "When to stop, when to go on"
+#~ msgstr "Кога да спрете, кога да продължите"
+
+#~ msgid "What is a path?"
+#~ msgstr "Какво е път?"
+
+#~ msgid "A `Path` object"
+#~ msgstr "Обект `Path`"
+
+#~ msgid "The output folder"
+#~ msgstr "Папката за резултатите"
+
+#~ msgid "Say which file is missing"
+#~ msgstr "Кажете кой файл липсва"
+
+#~ msgid "Open, read, close: `with`"
+#~ msgstr "Отваряне, четене, затваряне: `with`"
+
+#~ msgid "Read a big file line by line"
+#~ msgstr "Четене на голям файл ред по ред"
+
+#~ msgid "Encodings: UTF-8, cp1251 and Cyrillic"
+#~ msgstr "Кодировки: UTF-8, cp1251 и кирилица"
+
+#~ msgid "Read: `csv.reader` and `csv.DictReader`"
+#~ msgstr "Четене: `csv.reader` и `csv.DictReader`"
+
+#~ msgid "A lookup table from a file: the rating scale"
+#~ msgstr "Таблица за справки от файл: рейтинговата скала"
+
+#~ msgid "Write: `csv.writer` and `csv.DictWriter`"
+#~ msgstr "Записване: `csv.writer` и `csv.DictWriter`"
+
+#~ msgid "What is JSON?"
+#~ msgstr "Какво е JSON?"
+
+#~ msgid "JSON types and Python types"
+#~ msgstr "Типовете в JSON и типовете в Python"
+
+#~ msgid "Read and write JSON files"
+#~ msgstr "Четене и записване на JSON файлове"
 
 #~ msgid "<span>Session 8</span><span>practice: <code>08-errors-and-files/</code> in the homework repository</span>"
 #~ msgstr "<span>Занятие 8</span><span>упражнение: <code>08-errors-and-files/</code> в homework repository</span>"

@@ -52,7 +52,7 @@ print(product_names.get("investment", "Other"))     # OTHER = 'Other'
 
 ## 1. What is a dictionary?
 
-### A key and a value
+### 1.1. A key and a value {#a-key-and-a-value}
 
 A **dictionary** (type `dict`) keeps **pairs**: a **key** and its **value**. You
 find a value by its key - not by a position, as in a list:
@@ -78,7 +78,7 @@ primary key:
 | `"B"` | `0.0275` |
 
 
-### Create a dictionary
+### 1.2. Create a dictionary {#create-a-dictionary}
 
 ```python run
 empty = {}
@@ -108,7 +108,7 @@ pd_of_grade = dict(zip(grades, pds))
 print(pd_of_grade)
 ```
 
-### Read a value: `[]` and `get`
+### 1.3. Read a value: `[]`, `get` and `in` {#read-a-value-and-get}
 
 `d[key]` gives the value. A key that is not there is a `KeyError` - the program
 stops:
@@ -135,7 +135,7 @@ Which one to use? `d[key]` when a missing key is an **error** in the data and yo
 want to know at once. [`get`](https://docs.python.org/3/builtins/stdtypes.html#dict.get) when a missing key is **normal**, and you know what to
 use instead.
 
-### `in` checks the keys
+**`in` checks the keys.**
 
 ```python run
 pd_of_grade = {"AAA": 0.0003, "BBB": 0.0043}
@@ -145,7 +145,7 @@ print(0.0003 in pd_of_grade)                    # False: in looks at the keys
 print(0.0003 in pd_of_grade.values())           # True, looks at the values: .values()
 ```
 
-### Rules for keys and values
+### 1.4. Rules for keys and values {#rules-for-keys-and-values}
 
 - Keys are **unique**. The same key twice: the last value wins.
 - Keys must be **hashable**: values that cannot change - `str`, `int`, `float`,
@@ -196,7 +196,7 @@ first key stays, the last value wins.
 
 A dictionary is **mutable**: you can add, change and remove pairs.
 
-### Add and change: `d[key] = value`
+### 2.1. Add and change: `d[key] = value` {#add-and-change-d-key-value}
 
 The same statement does both: a new key is **added**, an existing key gets a **new
 value**:
@@ -209,7 +209,7 @@ product_names["mortgage"] = "Mortgage (housing)"      # UPDATE
 print(product_names)
 ```
 
-### Several at once: `update` and `|`
+### 2.2. Several at once: `update` and `|` {#several-at-once-update-and}
 
 ```python run
 names = {"mortgage": "Mortgage loan", "overdraft": "Overdraft"}
@@ -233,7 +233,7 @@ print(new_row)
 print(row)                               # unchanged
 ```
 
-### Remove: `del`, `pop`
+### 2.3. Remove: `del`, `pop` {#remove-del-pop}
 
 ```python run
 names = {"mortgage": "Mortgage loan", "overdraft": "Overdraft", "consumer": "Consumer loan"}
@@ -247,7 +247,7 @@ print(names.pop("leasing", None))          # a default: no KeyError
 
 ::: details Advanced: `setdefault`: add only if missing
 
-### `setdefault`: add only if missing
+### 2.4. `setdefault`: add only if missing {#setdefault-add-only-if-missing}
 
 [`d.setdefault(key, value)`](https://docs.python.org/3/builtins/stdtypes.html#dict.setdefault) returns the value of the key; if the key is missing, it
 first adds it with `value`:
@@ -261,7 +261,7 @@ print(limits)
 ```
 :::
 
-### A trap: changing a dictionary while looping over it
+### 2.5. A trap: changing a dictionary while looping over it {#a-trap-changing-a-dictionary-while-looping-over-it}
 
 Adding or removing keys while a loop goes over the same dictionary is an error:
 
@@ -288,7 +288,7 @@ Changing only the **values** of existing keys in a loop is fine.
 
 ::: details Advanced: compare two dictionaries
 
-### Compare two dictionaries
+### 2.6. Compare two dictionaries {#compare-two-dictionaries}
 
 `==` compares the pairs - the order does not matter.
 
@@ -314,7 +314,7 @@ and is `rates` changed after it?
 
 ## 3. Iterating over a dictionary
 
-### `keys()`, `values()`, and `items()`
+### 3.1. `keys()`, `values()`, `items()` and sorted keys {#keys-values-and-items}
 
 When you loop through a dictionary with a `for` loop, it iterates over the **keys** by default. To loop over values or pairs instead, use explicit dictionary methods:
 
@@ -337,9 +337,7 @@ for segment, amount in outstanding.items():     # pairs - unpack them
 
 [`items()`](https://docs.python.org/3/builtins/stdtypes.html#dict.items) is the most common: it gives the key and the value together.
 
-### Sort the keys
-
-[`sorted(d)`](https://docs.python.org/3/builtins/functions.html#sorted) returns a list of the keys in sorted order. It does not change `d`:
+**Sort the keys.** [`sorted(d)`](https://docs.python.org/3/builtins/functions.html#sorted) returns a list of the keys in sorted order. It does not change `d`:
 
 ```python run
 names = {"overdraft": "Overdraft", "mortgage": "Mortgage loan"}
@@ -349,7 +347,7 @@ for code in sorted(names):
 ```
 
 
-### Sorting and ranking by values
+### 3.2. Sorting and ranking by values {#sorting-and-ranking-by-values}
 
 The order of a dictionary is the order of insertion. To show it sorted, sort the
 [`items()`](https://docs.python.org/3/builtins/stdtypes.html#dict.items) - by the key, or by the value:
@@ -422,7 +420,7 @@ each segment and amount with [`items()`](https://docs.python.org/3/builtins/stdt
 
 ## 4. Dict comprehensions
 
-### `{key: value for ...}`
+### 4.1. `{key: value for ...}` {#key-value-for}
 
 Like a list comprehension ([session 5](./05-lists-advanced.md#_2-list-comprehensions)), with `key: value` and curly brackets:
 
@@ -459,7 +457,7 @@ rating_of_grade = {g: r for r, g in grade_of_rating.items()}
 print(rating_of_grade)
 ```
 
-### Inverting a dictionary - a trap
+### 4.2. Inverting a dictionary - a trap {#inverting-a-dictionary-a-trap}
 
 Value -> key: swap the pairs. But values are not unique; when two keys have the
 same value, one of them is lost:
@@ -484,7 +482,7 @@ with a PD below 0.002, with the PD in basis points. Predict how many grades you 
 This is the main use of dictionaries in data work: a **code -> description** or
 **key -> attributes** table, used for every row of a dataset.
 
-### A format with `OTHER=`
+### 5.1. A format with `OTHER=` {#a-format-with-other}
 
 ```python run
 product_names = {
@@ -502,7 +500,7 @@ print([product_names.get(code, "Other") for code in codes])
 **Grouping by hand:** [1. A lookup](../animations/groupingByHand.html#1){target="_blank"}
 :::
 
-### Codes in the data: a lookup in a function
+### 5.2. Codes in the data: a lookup in a function {#codes-in-the-data-a-lookup-in-a-function}
 
 When the same lookup is used in many places, put it in a function with the
 default in one place:
@@ -521,7 +519,7 @@ Keep the nomenclature (the dictionary) as a **constant** at the top of the scrip
 in capitals: one place to change it. [Lecture 11](./11-oop-nomenclatures.md) turns such a nomenclature into a
 class with its own checks.
 
-### A chain of lookups: loan -> client -> rating -> PD
+### 5.3. A chain of lookups: loan -> client -> rating -> PD {#a-chain-of-lookups-loan-client-rating-pd}
 
 A loan has no PD of its own. The loan has a client, the client has a rating, and
 the rating has a PD. So, to find the PD of a loan, look up two times, one after
@@ -565,7 +563,7 @@ you run it. What happens with a client that is not in `rating_of`, and how would
 [`get`](https://docs.python.org/3/builtins/stdtypes.html#dict.get) change that?
 :::
 
-### A use case: a dictionary on a pandas column
+### 5.4. A use case: a dictionary on a pandas column {#a-use-case-a-dictionary-on-a-pandas-column}
 
 The same dictionaries work in pandas. [`Series.map(dictionary)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) looks up every value
 of a column in the dictionary - a SAS format applied to a whole column. A value
@@ -585,7 +583,7 @@ pandas comes in [lecture 13](./13-numpy-pandas-intro.md); `map` is in
 
 ## 6. Nested dictionaries and records
 
-### A row as a dictionary
+### 6.1. A row as a dictionary {#a-row-as-a-dictionary}
 
 A row of a table can be a dictionary: a **record** with named fields. A list of
 them is a table where the columns have names:
@@ -650,7 +648,7 @@ for loan in by_product:
 
 :::
 
-### A dictionary of dictionaries: a table keyed by id
+### 6.2. A dictionary of dictionaries: a table keyed by id {#a-dictionary-of-dictionaries-a-table-keyed-by-id}
 
 The outer key is the client id; the value is the whole row:
 
@@ -670,7 +668,7 @@ print(clients["C0002"]["region"])            # two steps: the client, then the f
 Like a SAS dataset with an index on `client_id`, or a hash object with several data
 fields.
 
-### Safe nested access
+### 6.3. Safe nested access {#safe-nested-access}
 
 With nested dictionaries, a missing level is a `KeyError` (or a `TypeError` on
 `None`). Chain [`get`](https://docs.python.org/3/builtins/stdtypes.html#dict.get) with an empty dictionary as the default:
@@ -685,7 +683,7 @@ print(clients["C9999"]["region"])               # KeyError: 'C9999'
 
 ::: details Advanced: copies of nested dictionaries
 
-### Copies of nested dictionaries
+### 6.4. Copies of nested dictionaries {#copies-of-nested-dictionaries}
 
 The same rule as for the copies of lists ([session 3](./03-lists-tuples-sets.md#make-a-copy)): [`d.copy()`](https://docs.python.org/3/builtins/stdtypes.html#dict.copy) and [`dict(d)`](https://docs.python.org/3/builtins/stdtypes.html#dict) are
 **shallow** - the inner dictionaries are shared. [`copy.deepcopy`](https://docs.python.org/3/library/copy.html#copy.deepcopy) copies all levels:

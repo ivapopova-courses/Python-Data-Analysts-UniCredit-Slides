@@ -58,7 +58,7 @@ one.
 
 ## 1. Selecting rows and columns
 
-### Columns: `KEEP` and `DROP`
+### 1.1. Columns: `KEEP` and `DROP` {#columns-keep-and-drop}
 
 You know `df["col"]` (a Series) and `df[["a", "b"]]` (a DataFrame) from [lecture 13](./13-numpy-pandas-intro.md#columns).
 [`drop`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) removes columns - SAS `DROP=`:
@@ -82,7 +82,7 @@ short = loans.rename(columns={"outstanding": "balance", "days_past_due": "dpd"})
 print(short.columns.tolist())
 ```
 
-### Rows: a mask is the `WHERE`
+### 1.2. Rows: a mask is the `WHERE` {#rows-a-mask-is-the-where}
 
 A comparison on a column gives a Series of `True` / `False` (a mask, as in NumPy). The
 mask in square brackets keeps the rows where it is `True`:
@@ -125,7 +125,7 @@ print((~loans["currency"].isin(["EUR"])).sum())                        # NOT IN
 The mask does the same for a whole column at once, and keeps the table a table.
 :::
 
-### `loc`: rows and columns by label
+### 1.3. `loc`: rows and columns by label {#loc-rows-and-columns-by-label}
 
 `loc[rows, columns]` selects both at once. The rows can be a mask, the columns a list:
 
@@ -149,7 +149,7 @@ print(loans.loc[["L000001", "L000003"], ["product", "outstanding"]])
 print(loans.loc["L000001":"L000004", "stage"])                # a range of labels: BOTH ends included
 ```
 
-### `iloc`: by position
+### 1.4. `iloc`: by position {#iloc-by-position}
 
 `iloc` counts positions from 0, like a list - the end is **not** included:
 
@@ -168,7 +168,7 @@ print(loans.iloc[-1]["loan_id"])        # the last row
 itself matters (the first row, the last 5).
 :::
 
-### `query`: the `WHERE` as text
+### 1.5. `query`: the `WHERE` as text {#query-the-where-as-text}
 
 [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) takes the condition as a string - shorter, and close to SQL. `@name` uses a
 Python variable (like `&macro_var` in SAS):
@@ -185,7 +185,7 @@ loans.query("outstanding > @limit and product in ['investment', 'project_finance
 `and`, `or`, `not` and `in` are allowed inside [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html). Column names with spaces go
 in backticks: `` query("`Days past due` > 90") ``.
 
-### Change a filtered table: make a copy
+### 1.6. Change a filtered table: make a copy {#change-a-filtered-table-make-a-copy}
 
 A filtered DataFrame is a new table. If you want to change it, say so with [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html):
 
@@ -227,7 +227,7 @@ get the same number of rows? What is their total outstanding?
 
 ## 2. New columns
 
-### From other columns
+### 2.1. From other columns {#from-other-columns}
 
 A formula on columns works on all rows - the derived column of a SAS DATA step:
 
@@ -259,7 +259,7 @@ print(loans.columns.size, small.columns.size)
 `lambda d:` gets the DataFrame at that step of the chain ([session 4](./04-functions.md#_10-lambda): a small
 function without a name).
 
-### `CASE WHEN`: `np.where` and `np.select`
+### 2.2. `CASE WHEN`: `np.where` and `np.select` {#case-when-np-where-and-np-select}
 
 The tools of [lecture 13](./13-numpy-pandas-intro.md) work on columns too:
 
@@ -278,7 +278,7 @@ print(loans["is_default"].sum())
 loans["size"].value_counts()
 ```
 
-### Bands: `pd.cut`
+### 2.3. Bands: `pd.cut` {#bands-pd-cut}
 
 [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) puts numbers into intervals - the DPD buckets of homework 2, or a format
 with ranges (`PROC FORMAT; VALUE dpd 0='current' 1-30='1-30' ...`):
@@ -314,7 +314,7 @@ print(pd.cut(amounts, bins=[0, 100_000, 1_000_000, float("inf")], right=False,
 The result is a **category** column ([lecture 13](./13-numpy-pandas-intro.md)): the labels keep their order (not
 alphabetical), which is right for a report.
 
-### Codes and descriptions: `map`
+### 2.4. Codes and descriptions: `map` {#codes-and-descriptions-map}
 
 [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) with a dictionary replaces each value by its description - `PUT(code, $fmt.)`
 with a SAS format, or the dictionary lookup of [session 6](./06-dictionaries.md#_5-lookup-tables-and-nomenclatures):
@@ -343,7 +343,7 @@ clients["grade"] = clients["rating"].map(grade_of)
 clients[["client_id", "rating", "grade"]].head()
 ```
 
-### Text and dates in a column
+### 2.5. Text and dates in a column {#text-and-dates-in-a-column}
 
 The [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html) methods of [lecture 7](./07-text-and-regex.md) and the [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) date parts work on a whole column:
 
@@ -357,7 +357,7 @@ loans["years"] = ((loans["maturity_date"] - loans["start_date"]).dt.days / 365.2
 loans[["product_name", "start_year", "years"]].head()
 ```
 
-### `apply`: the last resort
+### 2.6. `apply`: the last resort {#apply-the-last-resort}
 
 [`apply(func, axis=1)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html) calls a Python function for every row - easy to write, but it
 is a hidden loop:
@@ -441,7 +441,7 @@ print(export.sort_values("Outstanding", na_position="first")[["Loan ID", "Outsta
 
 ## 4. `groupby`: GROUP BY and PROC MEANS
 
-### One key, one value
+### 4.1. One key, one value {#one-key-one-value}
 
 [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) splits the table into groups, applies a function to each, and combines the
 results - split, apply, combine:
@@ -471,7 +471,7 @@ print({k: round(v, 2) for k, v in sorted(totals.items())})
 print(by_pandas.round(2).to_dict())
 ```
 
-### Several statistics: `agg`
+### 4.2. Several statistics: `agg` {#several-statistics-agg}
 
 A list of functions - SAS `PROC MEANS N SUM MEAN MAX`:
 
@@ -507,7 +507,7 @@ loans = pd.read_csv("data/loans.csv")
 loans.groupby("stage")["interest_rate"].describe().round(2)
 ```
 
-### Several keys
+### 4.3. Several keys {#several-keys}
 
 ```python run
 import pandas as pd
@@ -546,7 +546,7 @@ table
 
 (The same table with the stages as columns is a **pivot** - [lecture 15](./15-pandas-reports.md#_1-pivot-tables).)
 
-### `size` and `count`
+### 4.4. `size`, `count` and `HAVING` {#size-and-count}
 
 [`size()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.size.html) counts the rows of each group (SQL `COUNT(*)`); [`count()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.count.html) counts the values
 that are not missing (SQL `COUNT(col)`):
@@ -559,7 +559,7 @@ print(clients.groupby("segment").size())
 print(clients.groupby("segment")["industry"].count())     # retail clients have no industry
 ```
 
-### `HAVING`: filter after the grouping
+**`HAVING`: filter after the grouping.**
 
 ```python run
 import pandas as pd
@@ -571,7 +571,7 @@ print(per_client[per_client["loans"] >= 6])                         # HAVING COU
 print(per_client.query("outstanding > 5_000_000").round(2))         # HAVING SUM(...) > 5m
 ```
 
-### `PROC FREQ` with two variables
+### 4.5. `PROC FREQ` with two variables {#proc-freq-with-two-variables}
 
 [`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) on several columns counts the combinations:
 
@@ -585,7 +585,7 @@ print(clients.groupby("segment")["region"].value_counts(normalize=True).round(3)
 
 ([`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) - the two-way table with rows and columns - is [lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares).)
 
-### The share inside a group: `transform`
+### 4.6. The share inside a group: `transform` {#the-share-inside-a-group-transform}
 
 The share of each loan in its client's total needs the group total **on every row**.
 In SQL that is a window function: `SUM(outstanding) OVER (PARTITION BY client_id)`.
@@ -614,7 +614,7 @@ loans.sort_values(["client_id", "rank_in_client"])[["client_id", "loan_id", "out
                                                     "loans_of_client", "rank_in_client"]].head(6)
 ```
 
-### Groups from bands
+### 4.7. Groups from bands {#groups-from-bands}
 
 Group by a column made with [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html). For category columns, `observed=True` shows
 only the bands that have rows (the default in pandas 3; pandas 2.2 warns if you do not
@@ -644,7 +644,7 @@ more than 20 loans.
 
 ## 5. `merge` and `concat`: JOIN and SET
 
-### The kinds of join
+### 5.1. The kinds of join {#the-kinds-of-join}
 
 A small example first - two tables, one key:
 
@@ -662,7 +662,7 @@ print(left.merge(right, on="client_id", how="outer"))     # FULL OUTER JOIN
 `how="right"` exists too. The rows without a partner get `NaN` - and an int column
 with `NaN` becomes float ([lecture 13](./13-numpy-pandas-intro.md#whole-numbers-with-missing-values-int64): `5.0`, `3.0`).
 
-### `IN=` of SAS: `indicator=True`
+### 5.2. `IN=` of SAS: `indicator=True` {#in-of-sas-indicator-true}
 
 In SAS, the DATA step `MERGE a(in=a) b(in=b); BY id;` tells where each row came from.
 `indicator=True` adds the column `_merge` with `both`, `left_only`, `right_only`:
@@ -682,7 +682,7 @@ print(no_loans.tolist())                                  # IF a AND NOT b
 The 7 clients without loans - the anti-join (in SQL: `WHERE l.client_id IS NULL`). Simpler,
 when you need only the ids: `~clients["client_id"].isin(loans["client_id"])`.
 
-### The portfolio join and the EL
+### 5.3. The portfolio join and the EL {#the-portfolio-join-and-the-el}
 
 Loans + clients + the rating scale - the join of homework 4 ([session 4](./04-functions.md), with loops;
 [session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), later in the course, in SQL). Now in pandas:
@@ -707,7 +707,7 @@ full.groupby("segment")["el"].sum().round(2)
 
 The same number as with loops, dicts and SQL: the tools agree.
 
-### Different key names, the same column names
+### 5.4. Different key names, the same column names {#different-key-names-the-same-column-names}
 
 `left_on` / `right_on` when the key has another name; `suffixes` when both tables have
 a column with the same name. The rating of each client in August and September from
@@ -754,7 +754,7 @@ print(monthly.shape, monthly["rating"].isna().sum(), "without a rating")
 monthly[monthly["loan_id"] == "L000002"].tail(3)
 ```
 
-### The trap: a duplicated key
+### 5.5. The trap: a duplicated key {#the-trap-a-duplicated-key}
 
 If the key is not unique on the "one" side, every match is a row: the table grows and
 the totals double - the many-to-many join. `validate` stops it with an error:
@@ -779,7 +779,7 @@ except Exception as error:
 Rule: on a lookup join, write `validate="many_to_one"` (or check
 `key.is_unique` first), and compare the row count before and after.
 
-### `concat`: one table under another
+### 5.6. `concat`: one table under another {#concat-one-table-under-another}
 
 [`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) puts tables under each other - SAS `SET a b;`, SQL `UNION ALL`. The
 columns are matched by name:
@@ -815,7 +815,7 @@ Join `loans.csv` with `client_register.csv` on `client_id` with `how="left"` and
 
 ## 6. Missing values
 
-### `NaN`, `None`, `pd.NA`
+### 6.1. `NaN`, `None`, `pd.NA` {#nan-none-pd-na}
 
 pandas marks a missing value with `NaN` in number columns, and with `NaN` or `None`
 in text columns (pandas 3: `NaN` in the `str` type). Nullable types (`Int64`,
@@ -831,7 +831,7 @@ print(s.isna().tolist(), s.notna().sum())
 print(s == np.nan)                         # all False: NaN is not equal to anything
 ```
 
-### Aggregates skip them
+### 6.2. Aggregates skip them {#aggregates-skip-them}
 
 Unlike NumPy ([lecture 13](./13-numpy-pandas-intro.md#missing-values-in-numpy-nan)), pandas skips `NaN` in [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html), [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html), [`min`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.min.html), [`max`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html) - like
 SQL and SAS `PROC MEANS`:
@@ -852,7 +852,7 @@ missing amount means 0, fill it first - that changes the mean. Decide what a mis
 value means before you aggregate.
 :::
 
-### Fill: `fillna`
+### 6.3. Fill: `fillna` {#fill-fillna}
 
 With one value, with a value per column, or from another column - SQL `COALESCE`:
 
@@ -878,7 +878,7 @@ df["rate"] = df["rate_new"].fillna(df["rate_old"]).fillna(0.0)    # COALESCE(rat
 df
 ```
 
-### Drop: `dropna`
+### 6.4. Drop: `dropna` {#drop-dropna}
 
 ```python run
 import pandas as pd
@@ -901,7 +901,7 @@ quality = pd.DataFrame({"missing": register.isna().sum(), "share": register.isna
 quality.sort_values("missing", ascending=False)
 ```
 
-### NaN in comparisons, groups and joins
+### 6.5. NaN in comparisons, groups and joins {#nan-in-comparisons-groups-and-joins}
 
 ```python run
 import pandas as pd
@@ -925,7 +925,7 @@ b = pd.DataFrame({"key": ["K1", None], "y": [10, 20]})
 print(a.merge(b, on="key"))            # the None rows are joined - drop them first if not wanted
 ```
 
-### Repair the export from a trusted source
+### 6.6. Repair the export from a trusted source {#repair-the-export-from-a-trusted-source}
 
 The 8 missing amounts of the export are in `loans.csv`. A left join brings the
 reference value next to each row, [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html) takes it where the export has none:
@@ -953,7 +953,7 @@ rates with the mean rate of the same product (hint:
 
 ## 7. From a database into a DataFrame
 
-### The result of a query as a DataFrame
+### 7.1. The result of a query as a DataFrame {#the-result-of-a-query-as-a-dataframe}
 
 In [lecture 12](./12-databases.md) the rows of a query came back as tuples.
 [`pd.read_sql(sql, connection)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) runs the query and returns a **DataFrame**, with the
@@ -1014,7 +1014,7 @@ print(df.to_dict("records"))
 ```
 :::
 
-### SQLAlchemy: one way to connect to every database
+### 7.2. SQLAlchemy: one way to connect to every database {#sqlalchemy-one-way-to-connect-to-every-database}
 
 **SQLAlchemy** (in `requirements.txt`) is a library on top of the drivers: one
 **engine** object, made from a URL, for any database. pandas works best with it - for
@@ -1093,7 +1093,7 @@ engine.dispose()
 ```
 :::
 
-### Write a DataFrame to a table: `to_sql`
+### 7.3. Write a DataFrame to a table: `to_sql` {#write-a-dataframe-to-a-table-to-sql}
 
 ```python run
 import sqlite3

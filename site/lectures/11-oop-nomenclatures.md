@@ -65,7 +65,7 @@ special kinds.
 
 ## 1. The use case
 
-### What a nomenclature is
+### 1.1. What a nomenclature is {#what-a-nomenclature-is}
 
 A **nomenclature** (a code list, a classifier, a reference table) gives each code of a
 dataset its meaning and its place:
@@ -78,7 +78,7 @@ dataset its meaning and its place:
 | DPD buckets | days past due | `current`, `1-30`, `31-90`, `90+` |
 | IFRS 9 stages | 1, 2, 3 | performing, under-performing, non-performing |
 
-### The problems without a class
+### 1.2. The problems without a class {#the-problems-without-a-class}
 
 In most teams, the same mapping lives in **many** programs: a SAS `PROC FORMAT` here,
 a SQL `CASE WHEN` there, a lookup table in a third place. Then:
@@ -124,7 +124,7 @@ with open("data/loans.csv", encoding="utf-8") as file:
 print(names)          # 68 credit cards are now "Other"
 ```
 
-### The plan
+### 1.3. The plan {#the-plan}
 
 The four parts of the sentence become the four parts of the class:
 
@@ -145,7 +145,7 @@ would their metadata be (who owns them, how often do they change)?
 
 ## 2. Data and metadata
 
-### The data and the metadata in one object
+### 2.1. The data and the metadata in one object {#the-data-and-the-metadata-in-one-object}
 
 A dataclass ([lecture 10](./10-oop-classes.md#_7-dataclasses)) with the codes and the facts about them:
 
@@ -231,7 +231,7 @@ class Nomenclature:
 # ValueError: mutable default <class 'dict'> for field codes is not allowed: use default_factory
 ```
 
-### Behave like a container: `len`, `in`, `for`
+### 2.2. Behave like a container: `len`, `in`, `for` {#behave-like-a-container-len-in-for}
 
 Three special methods ([lecture 10](./10-oop-classes.md#special-methods-objects-that-work-with-python-s-operators), Self-study) make the object work with [`len()`](https://docs.python.org/3/builtins/functions.html#len),
 `in` and `for` - like the dictionary inside it:
@@ -261,7 +261,7 @@ print([code for code in products])
 print(sorted(products))
 ```
 
-### A readable `__repr__`
+### 2.3. A readable `__repr__` {#a-readable-repr}
 
 The automatic [`repr`](https://docs.python.org/3/builtins/functions.html#repr) of a dataclass prints **all** the codes - too long for a list of
 200 products. A short one, with the metadata:
@@ -287,7 +287,7 @@ print(Nomenclature("product", {"mortgage": "Mortgage loan", "overdraft": "Overdr
 
 (A dataclass does not write [`__repr__`](https://docs.python.org/3/reference/datamodel.html#object.__repr__) if the class has its own.)
 
-### Protect the codes
+### 2.4. Protect the codes {#protect-the-codes}
 
 The dictionary of codes is **shared** with whoever passed it in - a change outside
 changes the nomenclature (references, [session 3](./03-lists-tuples-sets.md#_7-a-list-is-mutable-names-and-references)). Take a **copy** in [`__post_init__`](https://docs.python.org/3/library/dataclasses.html#dataclasses.__post_init__):
@@ -329,7 +329,7 @@ the owner `"Treasury"` and the version `"2026.2"`. Print it, and the label of `U
 
 ## 3. Validation rules
 
-### Rules when the nomenclature is created
+### 3.1. Rules when the nomenclature is created {#rules-when-the-nomenclature-is-created}
 
 A nomenclature with a duplicate code, an empty label or a malformed code must not
 exist at all. [`__post_init__`](https://docs.python.org/3/library/dataclasses.html#dataclasses.__post_init__) checks it, and raises a clear error ([lecture 8](./08-errors-and-files.md#raise-stop-with-a-clear-message)):
@@ -390,7 +390,7 @@ except ValueError as error:
     print(error)
 ```
 
-### Duplicate codes
+### 3.2. Duplicate codes {#duplicate-codes}
 
 A dictionary cannot **have** duplicate keys - the last one wins silently ([session 6](./06-dictionaries.md#rules-for-keys-and-values)).
 So the duplicates must be caught **before** the dictionary is built - when the codes
@@ -408,7 +408,7 @@ print("duplicates:", duplicates)
 
 Section 5 builds this check into the way a nomenclature is read from a file.
 
-### Rules for a dataset: `validate`
+### 3.3. Rules for a dataset: `validate` {#rules-for-a-dataset-validate}
 
 The second kind of rule checks a **dataset** against the nomenclature: which values
 are not codes, and how often?
@@ -493,7 +493,7 @@ print(Counter(v for v in values if int(v) not in stage_codes))                  
 ```
 :::
 
-### A check report
+### 3.4. A check report {#a-check-report}
 
 A method that returns a small report - the numbers a data owner wants to see:
 
@@ -533,7 +533,7 @@ example and run it again. Then validate the `Product` column of `loans_export.cs
 
 ## 4. Processing methods: apply to a dataset
 
-### `apply`: a new column for every row
+### 4.1. `apply`: a new column for every row {#apply-a-new-column-for-every-row}
 
 The main method: take rows (a list of dictionaries, [session 6](./06-dictionaries.md#a-row-as-a-dictionary)), and return **new** rows
 with one more column - the label of the code. Like `put(product, $product.)` in a SAS
@@ -620,7 +620,7 @@ print(result is rows)          # the "result" is the same list
 ```
 :::
 
-### The unmapped report
+### 4.2. The unmapped report {#the-unmapped-report}
 
 `apply` should also tell what it could not map. Return the new rows **and** a
 [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter) of the unknown values:
@@ -655,7 +655,7 @@ rows, unmapped = products.apply(loans, "product", "product_name", default="(unkn
 print(len(rows), "rows; unmapped:", dict(unmapped))
 ```
 
-### Strict or lenient?
+### 4.3. Strict or lenient? {#strict-or-lenient}
 
 For some reports, an unknown code is acceptable (show it as "unknown"); for others it
 must **stop** the process ([lecture 8](./08-errors-and-files.md#when-to-stop-when-to-go-on): when to stop, when to go on). One parameter
@@ -689,7 +689,7 @@ print(stages.apply(rows, "stage", "stage_name")[1])
 stages.apply(rows, "stage", "stage_name", strict=True)
 ```
 
-### The same nomenclature, another dataset
+### 4.4. The same nomenclature, another dataset {#the-same-nomenclature-another-dataset}
 
 `loans_export.csv` has the same products - but written by another system: some are
 empty, and the column is called `Product`. The **same** object maps both; only the
@@ -754,7 +754,7 @@ Apply the stage nomenclature to `loans_export.csv` (column `Stage`) and to
 
 ## 5. `classmethod` and `staticmethod`
 
-### `classmethod`: another way to create an object
+### 5.1. `classmethod`: another way to create an object {#classmethod-another-way-to-create-an-object}
 
 Nomenclatures live in files and databases. A **class method** is a method of the
 **class**, not of an object: its first parameter is the class itself (`cls`), and it is
@@ -898,7 +898,7 @@ Nomenclature.lookup("1")
 # - "1" was taken as self
 ```
 
-### `staticmethod`: a helper that needs no object
+### 5.2. `staticmethod`: a helper that needs no object {#staticmethod-a-helper-that-needs-no-object}
 
 A **static method** has neither `self` nor `cls` - it is a plain function that lives in
 the class because it belongs to its job. For example, the cleaning of a code before the
@@ -968,7 +968,7 @@ currencies = CurrencyList.from_pairs("currency", [("EUR", "Euro"), ("USD", "US d
 print(type(currencies).__name__, isinstance(currencies, Nomenclature))
 ```
 
-### The class so far, as a module
+### 5.3. The class so far, as a module {#the-class-so-far-as-a-module}
 
 All the pieces of sections 2 - 5 together, in a module `nomenclature.py` ([lecture 9](./09-modules-and-git.md#_2-your-own-module))
 that the next sections import. (On this page: run this example first.)
@@ -1082,7 +1082,7 @@ many clients have the description `"elevated risk"`?
 
 ## 6. Inheritance: banded and hierarchical nomenclatures
 
-### "A banded nomenclature is a nomenclature"
+### 6.1. "A banded nomenclature is a nomenclature" {#a-banded-nomenclature-is-a-nomenclature}
 
 Some nomenclatures do not map **codes** but **ranges**: days past due to a bucket, a PD
 to a grade, an amount to a size class. In SAS, a range format:
@@ -1240,7 +1240,7 @@ from collections import Counter
 print(Counter(r["bucket"] for r in rows), dict(unmapped))
 ```
 
-### The rating scale as bands of PD
+### 6.2. The rating scale as bands of PD {#the-rating-scale-as-bands-of-pd}
 
 `rating_scale.csv` is a banded nomenclature: each grade has a PD band. A class method of
 the subclass builds it from the file:
@@ -1331,7 +1331,7 @@ sizes = BandedNomenclature("size", {"small": "below 50k", "medium": "50k - 1m", 
 print(sizes)
 ```
 
-### A hierarchy: products and their groups
+### 6.3. A hierarchy: products and their groups {#a-hierarchy-products-and-their-groups}
 
 Another kind: each code has a **parent** - a product belongs to a group, a region to a
 country, an industry to a sector. A subclass adds the parents and two methods:
@@ -1420,7 +1420,7 @@ below 1,000,000, `large` from 1,000,000. Apply it to the outstanding amounts of
 
 ## 7. Composition: a registry, many datasets
 
-### A registry "has" nomenclatures
+### 7.1. A registry "has" nomenclatures {#a-registry-has-nomenclatures}
 
 A report uses many nomenclatures. A **registry** keeps them in one place, by name, and
 applies several at once. It does not inherit from `Nomenclature` - it **has**
@@ -1528,7 +1528,7 @@ currencies.codes["GBP"] = "Pound sterling"           # a new code, added once
 print(registry.get("currency").lookup("GBP"))
 ```
 
-### One registry, three datasets
+### 7.2. One registry, three datasets {#one-registry-three-datasets}
 
 The point of the client's sentence: the **same** nomenclatures applied in the **same**
 way to different datasets - loans, clients, and the rating history:

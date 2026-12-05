@@ -44,7 +44,7 @@ Lectures 13 and 14 gave you the data and the numbers. Today they become a report
 
 ## 1. Pivot tables
 
-### `pivot_table`: groups in rows and columns
+### 1.1. `pivot_table`: groups in rows and columns {#pivot-table-groups-in-rows-and-columns}
 
 [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) is a [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) with two keys, where the second key goes into the
 columns - SAS `PROC TABULATE`, or Excel's pivot table:
@@ -120,7 +120,7 @@ print(table)
 print(table.reindex(["retail", "sme", "corporate"]))                     # the order of the report
 ```
 
-### `unstack`: a pivot from a `groupby`
+### 1.2. `unstack`: a pivot from a `groupby` {#unstack-a-pivot-from-a-groupby}
 
 A [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) with two keys ([lecture 14](./14-pandas-select-aggregate-join.md#several-keys)) gives a long Series; [`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html) moves the last
 key into the columns - the same table:
@@ -135,7 +135,7 @@ wide = long.unstack(fill_value=0).round(2)
 wide
 ```
 
-### `pivot` without aggregation
+### 1.3. `pivot` without aggregation {#pivot-without-aggregation}
 
 [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) only reshapes: every (row, column) pair must appear **once**. It is the right
 tool for a monthly history - one row per client, one column per month (SAS `PROC
@@ -154,7 +154,7 @@ If a pair appears twice, [`pivot`](https://pandas.pydata.org/docs/reference/api/
 entries` - a good check. `pivot_table` would aggregate them silently (the mean, by
 default).
 
-### `pd.crosstab`: counts and shares
+### 1.4. `pd.crosstab`: counts and shares {#pd-crosstab-counts-and-shares}
 
 [`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) counts the combinations of two columns - SAS `PROC FREQ; TABLES a * b;`:
 
@@ -186,7 +186,7 @@ amounts = pd.crosstab(loans["product"], bucket, values=loans["outstanding"] / 10
 amounts
 ```
 
-### Percentages of the total
+### 1.5. Percentages of the total {#percentages-of-the-total}
 
 Divide a table by its row totals with [`div(..., axis=0)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.div.html):
 
@@ -273,7 +273,7 @@ print(q3.sort_values(["client_id", "month_end"]).head(4))
 
 ## 3. Dates and month ends
 
-### Text to dates
+### 3.1. Text to dates {#text-to-dates}
 
 [Lecture 7](./07-text-and-regex.md#from-text-to-a-date) parsed dates one by one with [`datetime.strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime). [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) does the
 whole column; `format=` says how, `errors="coerce"` turns a bad date into `NaT` (the
@@ -321,7 +321,7 @@ print(parsed.isna().sum(), "not parsed")
 print(pd.DataFrame({"raw": raw, "parsed": parsed}).drop_duplicates("raw").head(6))
 ```
 
-### Month ends: `INTNX`
+### 3.2. Month ends: `INTNX` {#month-ends-intnx}
 
 [`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) moves a date to a month end - SAS `INTNX('month', date, n, 'end')`:
 
@@ -381,7 +381,7 @@ due_soon = loans[loans["maturity_date"].between(report_date, report_date + pd.Da
 print(len(due_soon), "loans mature in the next 3 months")
 ```
 
-### Months between: `INTCK`
+### 3.3. Months between: `INTCK` {#months-between-intck}
 
 The number of month boundaries between two dates - `INTCK('month', a, b)`:
 
@@ -424,7 +424,7 @@ print(term.head(3))
 print((term.dt.days / 365.25).round(1).head(3).tolist())       # years
 ```
 
-### Periods: a month as a value
+### 3.4. Periods: a month as a value {#periods-a-month-as-a-value}
 
 [`to_period("M")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html) turns a date into its month - good for grouping and for labels
 (`2026-09`):
@@ -461,7 +461,7 @@ report date 30.09.2026. How many loans are younger than 6 months?
 `balances_monthly.csv` has the outstanding and the days past due of every loan at 12
 month ends - the kind of table a monthly risk report is built from.
 
-### The portfolio over time
+### 4.1. The portfolio over time {#the-portfolio-over-time}
 
 ```python run
 import pandas as pd
@@ -478,7 +478,7 @@ monthly[["loans", "outstanding_m", "change_m", "change_pct"]]
 [`diff()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html) is the value minus the previous row (`DIF`), [`pct_change()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pct_change.html) the relative
 change. The first month has no previous one: `NaN`.
 
-### LAG by loan
+### 4.2. LAG by loan {#lag-by-loan}
 
 For each loan, the value of the previous month: sort, then [`shift`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) inside the group -
 SAS `LAG` with `BY loan_id`, or SQL `LAG() OVER (PARTITION BY loan_id ORDER BY month_end)`:
@@ -526,7 +526,7 @@ first_month = balances.groupby("loan_id")["month_end"].min()       # the first a
 print(first_month.value_counts().sort_index().tail(4))
 ```
 
-### Running totals: `RETAIN`
+### 4.3. Running totals: `RETAIN` {#running-totals-retain}
 
 [`cumsum`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cumsum.html), [`cummax`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cummax.html), `cumcount` inside a group - a SAS `RETAIN` variable that restarts
 with each `BY` group:
@@ -566,7 +566,7 @@ bucket = pd.cut(balances["days_past_due"], bins=[-1, 0, 30, 90, float("inf")],
 pd.crosstab(balances["month_end"].dt.strftime("%Y-%m"), bucket).tail(6)
 ```
 
-### Moving averages and a date index
+### 4.4. Moving averages and a date index {#moving-averages-and-a-date-index}
 
 [`rolling(3)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html) looks at the last 3 rows - a 3-month average smooths the monthly
 noise:
@@ -699,7 +699,7 @@ stronger than for the whole year? Why would it be?
 
 ## 6. An Excel report with several sheets
 
-### `ExcelWriter`
+### 6.1. `ExcelWriter` {#excelwriter}
 
 One [`to_excel`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html) writes one sheet. For several sheets in one file, open a
 [`pd.ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html) and write each table with its `sheet_name` - `ODS EXCEL` with
@@ -732,7 +732,7 @@ check = pd.read_excel("out/portfolio_2026-09.xlsx", sheet_name=None)     # read 
 `index=False` leaves out the row numbers; keep the index when it holds the labels
 (the segments of the pivot).
 
-### A title above the table, widths and number formats
+### 6.2. A title above the table, widths and number formats {#a-title-above-the-table-widths-and-number-formats}
 
 `startrow` leaves room for a title; then `writer.sheets[...]` gives the sheet as an
 object of openpyxl - the library that pandas uses for Excel files (more: the

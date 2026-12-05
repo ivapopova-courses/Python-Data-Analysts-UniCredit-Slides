@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
 "Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
-"PO-Revision-Date: \n"
+"PO-Revision-Date: 2026-12-05\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -80,8 +80,8 @@ msgstr "1. Поредици"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:51
-msgid "What is a sequence?"
-msgstr "Какво е поредица (sequence)?"
+msgid "1.1. What is a sequence?"
+msgstr "1.1. Какво е поредица (sequence)?"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:53
@@ -130,8 +130,8 @@ msgstr "Първият символ на string: `SUBSTR(loan_id, 1, 1)` в SAS 
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:83
-msgid "What all sequences can do"
-msgstr "Какво могат всички поредици"
+msgid "1.2. What all sequences can do"
+msgstr "1.2. Какво могат всички поредици"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:85
@@ -245,8 +245,8 @@ msgstr "2. Lists"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:105
-msgid "What is a list?"
-msgstr "Какво е list?"
+msgid "2.1. What is a list?"
+msgstr "2.1. Какво е list?"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:107
@@ -275,8 +275,8 @@ msgstr "Lists са контейнерът за всичко в Python. List е �
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:116
-msgid "Create a list"
-msgstr "Създаване на list"
+msgid "2.2. Create a list"
+msgstr "2.2. Създаване на list"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:118
@@ -285,8 +285,8 @@ msgstr "List се пише в **квадратни скоби**, с елемен
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:134
-msgid "Read an item"
-msgstr "Четене на елемент"
+msgid "2.3. Read an item"
+msgstr "2.3. Четене на елемент"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:147
@@ -295,8 +295,8 @@ msgstr "Индекс, който не съществува, е грешка:"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:154
-msgid "Change an item"
-msgstr "Промяна на елемент"
+msgid "2.4. Change an item"
+msgstr "2.4. Промяна на елемент"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:168
@@ -305,8 +305,8 @@ msgstr "`del` премахва елемент по индекса му:"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:176
-msgid "Loop over a list"
-msgstr "Цикъл по list"
+msgid "2.5. Loop over a list"
+msgstr "2.5. Цикъл по list"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:178
@@ -355,8 +355,8 @@ msgstr "3. Индекси и slices"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:270
-msgid "Indexes from the start and from the end"
-msgstr "Индекси от началото и от края"
+msgid "3.1. Indexes from the start and from the end"
+msgstr "3.1. Индекси от началото и от края"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:272
@@ -385,8 +385,8 @@ msgstr "Отрицателните индекси са удобни за \"по�
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:287
-msgid "Slices: `[start:stop:step]`"
-msgstr "Slices: `[start:stop:step]`"
+msgid "3.2. Slices: `[start:stop:step]`"
+msgstr "3.2. Slices: `[start:stop:step]`"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:289
@@ -440,8 +440,8 @@ msgstr "Slice никога не дава `IndexError` - извън границ�
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:347
-msgid "Slices of strings: SAS / SQL `SUBSTR`"
-msgstr "Slices на strings: `SUBSTR` от SAS / SQL"
+msgid "3.3. Slices of strings: SAS / SQL `SUBSTR`"
+msgstr "3.3. Slices на strings: `SUBSTR` от SAS / SQL"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:349
@@ -480,8 +480,8 @@ msgstr "4. Още общи операции"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:390
-msgid "Concatenation `+` and repetition `*`"
-msgstr "Конкатенация `+` и повторение `*`"
+msgid "4.1. Concatenation `+` and repetition `*`"
+msgstr "4.1. Конкатенация `+` и повторение `*`"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:392
@@ -505,8 +505,8 @@ msgstr "(Раздел 12 показва `UNION` без повторенията.
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:424
-msgid "Membership: `in`, `not in`"
-msgstr "Принадлежност: `in`, `not in`"
+msgid "4.2. Membership: `in`, `not in`"
+msgstr "4.2. Принадлежност: `in`, `not in`"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:426
@@ -530,8 +530,8 @@ msgstr "5. Създаване на lists от други стойности"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:466
-msgid "`list()`: a list from any sequence"
-msgstr "`list()`: list от всяка поредица"
+msgid "5.1. `list()`: a list from any sequence"
+msgstr "5.1. `list()`: list от всяка поредица"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:468
@@ -540,8 +540,8 @@ msgstr "[`list()`](https://docs.python.org/3/builtins/stdtypes.html#list) пра
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:484
-msgid "From text: `split`"
-msgstr "От текст: `split`"
+msgid "5.2. From text: `split`"
+msgstr "5.2. От текст: `split`"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:486
@@ -550,8 +550,8 @@ msgstr "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) 
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:497
-msgid "Collect values in a loop: `append`"
-msgstr "Събиране на стойности в цикъл: `append`"
+msgid "5.3. Collect values in a loop: `append`"
+msgstr "5.3. Събиране на стойности в цикъл: `append`"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:499
@@ -565,8 +565,8 @@ msgstr "6. Методите на list"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:527
-msgid "Add, remove, reverse, sort"
-msgstr "Добавяне, премахване, обръщане, сортиране"
+msgid "6.1. Add, remove, reverse, sort"
+msgstr "6.1. Добавяне, премахване, обръщане, сортиране"
 
 #. table cell
 #: site/lectures/03-lists-tuples-sets.md:529 site/lectures/03-lists-tuples-sets.md:1249 site/lectures/03-lists-tuples-sets.md:1319
@@ -645,8 +645,8 @@ msgstr "Още: [More on lists](https://docs.python.org/3/tutorial/datastructure
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:578
-msgid "`append` or `extend`?"
-msgstr "`append` или `extend`?"
+msgid "6.2. `append` or `extend`?"
+msgstr "6.2. `append` или `extend`?"
 
 #. box title
 #: site/lectures/03-lists-tuples-sets.md:590
@@ -670,8 +670,8 @@ msgstr "([Занятие 5](./05-lists-advanced.md#from-a-loop-to-one-line) пр
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:616
-msgid "The methods change the list - and return `None`"
-msgstr "Методите променят list-а - и връщат `None`"
+msgid "6.3. The methods change the list - and return `None`"
+msgstr "6.3. Методите променят list-а - и връщат `None`"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:618
@@ -690,8 +690,8 @@ msgstr "[`numbers.sort()`](https://docs.python.org/3/builtins/stdtypes.html#list
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:633
-msgid "`sort()` or `sorted()`?"
-msgstr "`sort()` или `sorted()`?"
+msgid "6.4. `sort()` or `sorted()`?"
+msgstr "6.4. `sort()` или `sorted()`?"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:635
@@ -725,8 +725,8 @@ msgstr "7. List е mutable: имена и референции"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:676
-msgid "Two names, one list"
-msgstr "Две имена, един list"
+msgid "7.1. Two names, one list"
+msgstr "7.1. Две имена, един list"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:678
@@ -750,8 +750,8 @@ msgstr "**Lists и референции:** [1. List се променя на м�
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:704
-msgid "Make a copy"
-msgstr "Направете копие"
+msgid "7.2. Make a copy"
+msgstr "7.2. Направете копие"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:706
@@ -775,8 +775,8 @@ msgstr "8. Tuples"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:732
-msgid "What is a tuple?"
-msgstr "Какво е tuple?"
+msgid "8.1. What is a tuple?"
+msgstr "8.1. Какво е tuple?"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:734
@@ -800,8 +800,8 @@ msgstr "Tuples могат всичко, което може една поред�
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:742
-msgid "Create a tuple"
-msgstr "Създаване на tuple"
+msgid "8.2. Create a tuple"
+msgstr "8.2. Създаване на tuple"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:744
@@ -815,13 +815,13 @@ msgstr "**Запетаята** прави tuple, а не скобите. Зат�
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:766
-msgid "Read the items"
-msgstr "Четене на елементите"
+msgid "8.3. Read the items"
+msgstr "8.3. Четене на елементите"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:778
-msgid "A tuple cannot change"
-msgstr "Tuple не може да се променя"
+msgid "8.4. A tuple cannot change"
+msgstr "8.4. Tuple не може да се променя"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:785
@@ -855,8 +855,8 @@ msgstr "Анимация: [6. List вътре в tuple](../animations/listsAndRe
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:834
-msgid "Unpacking"
-msgstr "Разопаковане (unpacking)"
+msgid "8.5. Unpacking"
+msgstr "8.5. Разопаковане (unpacking)"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:836
@@ -885,8 +885,8 @@ msgstr "Име със звездичка `*` взема \"останалото\"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:883
-msgid "Tuples as records"
-msgstr "Tuples като записи"
+msgid "8.6. Tuples as records"
+msgstr "8.6. Tuples като записи"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:885
@@ -905,8 +905,8 @@ msgstr "Tuples се използват и за **няколко върнати �
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:923
-msgid "Sort records: tuples compare item by item"
-msgstr "Сортиране на записи: tuples се сравняват елемент по елемент"
+msgid "8.7. Sort records: tuples compare item by item"
+msgstr "8.7. Сортиране на записи: tuples се сравняват елемент по елемент"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:925
@@ -1020,8 +1020,8 @@ msgstr "Практическо правило: **list** за много стой
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1008
-msgid "Convert between them"
-msgstr "Преобразуване между тях"
+msgid "9.1. Convert between them"
+msgstr "9.1. Преобразуване между тях"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1010
@@ -1030,8 +1030,8 @@ msgstr "[`list()`](https://docs.python.org/3/builtins/stdtypes.html#list) и [`t
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1026
-msgid "Syntax"
-msgstr "Синтаксис"
+msgid "10.1. Syntax"
+msgstr "10.1. Синтаксис"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1028
@@ -1070,8 +1070,8 @@ msgstr "Циклите `DO` на SAS и техните [`range`](https://docs.py
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1055
-msgid "A range does not keep its numbers"
-msgstr "Range не пази числата си"
+msgid "10.2. A range does not keep its numbers"
+msgstr "10.2. Range не пази числата си"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1057
@@ -1100,8 +1100,8 @@ msgstr "11. Sets"
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1091
-msgid "What is a set?"
-msgstr "Какво е set?"
+msgid "11.1. What is a set?"
+msgstr "11.1. Какво е set?"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1093
@@ -1135,8 +1135,8 @@ msgstr "Sets се използват за проверка на принадле
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1104
-msgid "Create a set"
-msgstr "Създаване на set"
+msgid "11.2. Create a set"
+msgstr "11.2. Създаване на set"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1106
@@ -1155,8 +1155,8 @@ msgstr "`{}` е празен **dictionary** ([занятие 6](./06-dictionarie
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1130
-msgid "Unique values: SQL `SELECT DISTINCT`"
-msgstr "Уникални стойности: `SELECT DISTINCT` от SQL"
+msgid "11.3. Unique values: SQL `SELECT DISTINCT`"
+msgstr "11.3. Уникални стойности: `SELECT DISTINCT` от SQL"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1132
@@ -1185,8 +1185,8 @@ msgstr "Set не помни реда, в който са дошли стойно
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1176
-msgid "Add and remove"
-msgstr "Добавяне и премахване"
+msgid "11.4. Add and remove"
+msgstr "11.4. Добавяне и премахване"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1188
@@ -1205,8 +1205,8 @@ msgstr "[`remove(x)`](https://docs.python.org/3/builtins/stdtypes.html#list.remo
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1203
-msgid "Sets are fast for `in`"
-msgstr "Sets са бързи за `in`"
+msgid "11.5. Sets are fast for `in`"
+msgstr "11.5. Sets са бързи за `in`"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1205
@@ -1240,8 +1240,8 @@ msgstr "12. Операции със sets: `UNION`, `INTERSECT`, `EXCEPT` от SQ
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1245
-msgid "The four operations"
-msgstr "Четирите операции"
+msgid "12.1. The four operations"
+msgstr "12.1. Четирите операции"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1247
@@ -1330,8 +1330,8 @@ msgstr "Методите приемат всяка поредица, опера�
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1285
-msgid "Example: the clients of two months"
-msgstr "Пример: клиентите от два месеца"
+msgid "12.2. Examples: the clients of two months, a credit file"
+msgstr "12.2. Примери: клиентите от два месеца, кредитно досие"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1287
@@ -1343,10 +1343,10 @@ msgstr "Номерата на клиентите с кредит в края н�
 msgid "Add `\"C0001\"` to `september` and predict the five lines before you run the block."
 msgstr "Добавете `\"C0001\"` към `september` и предскажете петте реда, преди да изпълните блока."
 
-#. heading 3
+#. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1304
-msgid "Example: what is missing from a credit file"
-msgstr "Пример: какво липсва в кредитно досие"
+msgid "**What is missing from a credit file.**"
+msgstr "**Какво липсва в кредитно досие.**"
 
 #. paragraph
 #: site/lectures/03-lists-tuples-sets.md:1315
@@ -1355,8 +1355,8 @@ msgstr "`\", \".join(...)` прави един string от елементите,
 
 #. heading 3
 #: site/lectures/03-lists-tuples-sets.md:1317
-msgid "Subsets and checks of the data"
-msgstr "Подмножества и проверки на данните"
+msgid "12.3. Subsets and checks of the data"
+msgstr "12.3. Подмножества и проверки на данните"
 
 #. table cell
 #: site/lectures/03-lists-tuples-sets.md:1319
@@ -1712,6 +1712,126 @@ msgstr "Real Python: [Lists and tuples](https://realpython.com/python-lists-tupl
 #: site/lectures/03-lists-tuples-sets.md:1507
 msgid "**Next session:** functions - your own `def`, parameters and return values, and why a function is the Python version of a SAS macro."
 msgstr "**Следващото занятие:** функции - собствен `def`, параметри и върнати стойности и защо функцията е версията на SAS macro в Python."
+
+#~ msgid "What is a sequence?"
+#~ msgstr "Какво е поредица (sequence)?"
+
+#~ msgid "What all sequences can do"
+#~ msgstr "Какво могат всички поредици"
+
+#~ msgid "What is a list?"
+#~ msgstr "Какво е list?"
+
+#~ msgid "Create a list"
+#~ msgstr "Създаване на list"
+
+#~ msgid "Read an item"
+#~ msgstr "Четене на елемент"
+
+#~ msgid "Change an item"
+#~ msgstr "Промяна на елемент"
+
+#~ msgid "Loop over a list"
+#~ msgstr "Цикъл по list"
+
+#~ msgid "Indexes from the start and from the end"
+#~ msgstr "Индекси от началото и от края"
+
+#~ msgid "Slices: `[start:stop:step]`"
+#~ msgstr "Slices: `[start:stop:step]`"
+
+#~ msgid "Slices of strings: SAS / SQL `SUBSTR`"
+#~ msgstr "Slices на strings: `SUBSTR` от SAS / SQL"
+
+#~ msgid "Concatenation `+` and repetition `*`"
+#~ msgstr "Конкатенация `+` и повторение `*`"
+
+#~ msgid "Membership: `in`, `not in`"
+#~ msgstr "Принадлежност: `in`, `not in`"
+
+#~ msgid "`list()`: a list from any sequence"
+#~ msgstr "`list()`: list от всяка поредица"
+
+#~ msgid "From text: `split`"
+#~ msgstr "От текст: `split`"
+
+#~ msgid "Collect values in a loop: `append`"
+#~ msgstr "Събиране на стойности в цикъл: `append`"
+
+#~ msgid "Add, remove, reverse, sort"
+#~ msgstr "Добавяне, премахване, обръщане, сортиране"
+
+#~ msgid "`append` or `extend`?"
+#~ msgstr "`append` или `extend`?"
+
+#~ msgid "The methods change the list - and return `None`"
+#~ msgstr "Методите променят list-а - и връщат `None`"
+
+#~ msgid "`sort()` or `sorted()`?"
+#~ msgstr "`sort()` или `sorted()`?"
+
+#~ msgid "Two names, one list"
+#~ msgstr "Две имена, един list"
+
+#~ msgid "Make a copy"
+#~ msgstr "Направете копие"
+
+#~ msgid "What is a tuple?"
+#~ msgstr "Какво е tuple?"
+
+#~ msgid "Create a tuple"
+#~ msgstr "Създаване на tuple"
+
+#~ msgid "Read the items"
+#~ msgstr "Четене на елементите"
+
+#~ msgid "A tuple cannot change"
+#~ msgstr "Tuple не може да се променя"
+
+#~ msgid "Unpacking"
+#~ msgstr "Разопаковане (unpacking)"
+
+#~ msgid "Tuples as records"
+#~ msgstr "Tuples като записи"
+
+#~ msgid "Sort records: tuples compare item by item"
+#~ msgstr "Сортиране на записи: tuples се сравняват елемент по елемент"
+
+#~ msgid "Convert between them"
+#~ msgstr "Преобразуване между тях"
+
+#~ msgid "Syntax"
+#~ msgstr "Синтаксис"
+
+#~ msgid "A range does not keep its numbers"
+#~ msgstr "Range не пази числата си"
+
+#~ msgid "What is a set?"
+#~ msgstr "Какво е set?"
+
+#~ msgid "Create a set"
+#~ msgstr "Създаване на set"
+
+#~ msgid "Unique values: SQL `SELECT DISTINCT`"
+#~ msgstr "Уникални стойности: `SELECT DISTINCT` от SQL"
+
+#~ msgid "Add and remove"
+#~ msgstr "Добавяне и премахване"
+
+#~ msgid "Sets are fast for `in`"
+#~ msgstr "Sets са бързи за `in`"
+
+#~ msgid "The four operations"
+#~ msgstr "Четирите операции"
+
+#~ msgid "Example: the clients of two months"
+#~ msgstr "Пример: клиентите от два месеца"
+
+#~ msgid "Example: what is missing from a credit file"
+#~ msgstr "Пример: какво липсва в кредитно досие"
+
+#~ msgid "Subsets and checks of the data"
+#~ msgstr "Подмножества и проверки на данните"
 
 #~ msgid "**Reading a file** (task 6, the homework): as in [session 2](./02-conditions-and-loops.md#the-rows-of-a-file) - `file.readline()` skips the header, then `fields = line.strip().split(\",\")` in the loop. The columns are in the order of the header line (task 6 lists them; the [sample data](../sample-data) page too): `fields[0]` is the first one."
 #~ msgstr "**Четене на файл** (задача 6, домашното): както в [занятие 2](./02-conditions-and-loops.md#the-rows-of-a-file) - `file.readline()` прескача заглавния ред, после `fields = line.strip().split(\",\")` в цикъла. Колоните са в реда на заглавния ред (задача 6 ги изброява; страницата [примерни данни](../sample-data) също): `fields[0]` е първата."

@@ -53,7 +53,7 @@ Two lines do the work: a comprehension is the `SELECT ... WHERE`, and [`sort`](h
 list methods. In class we used [`append`](https://docs.python.org/3/builtins/stdtypes.html#list.append) and [`extend`](https://docs.python.org/3/builtins/stdtypes.html#list.extend). Here are the others you need
 most: remove items, find an item, sort.
 
-### Remove items: `remove`, `pop`, `del`
+### 1.1. Remove items: `remove`, `pop`, `del` {#remove-items-remove-pop-del}
 
 ```python run
 ids = ["L000001", "L000002", "L000003", "L000004", "L000005"]
@@ -80,7 +80,7 @@ print(ids)
 These change the list **in place** - there is no new list. In SQL it is a `DELETE`
 on the table itself; in SAS you would write a new data set without the rows.
 
-### `remove`: only the first one, and an error if it is not there
+### 1.2. `remove`: only the first one, and an error if it is not there {#remove-only-the-first-one-and-an-error-if-it-is-not-there}
 
 [`remove`](https://docs.python.org/3/builtins/stdtypes.html#list.remove) removes **one** item - the first one equal to the value. When the value is
 not in the list, it stops with a `ValueError`. Test with `in` first
@@ -102,7 +102,7 @@ products.remove("leasing")   # ValueError: list.remove(x): x not in list
 To remove **all** items with one value, build a new list without them - the list
 comprehension of [section 2](#_2-list-comprehensions).
 
-### `clear`: empty the list
+### 1.3. `clear`: empty the list {#clear-empty-the-list}
 
 ```python run
 batch = ["L000001", "L000002", "L000003"]
@@ -115,7 +115,7 @@ print(batch, len(batch))
 A common use: collect items in a loop, process them in groups, and empty the list
 after each group.
 
-### `index`: the position of an item
+### 1.4. `index`: the position of an item {#index-the-position-of-an-item}
 
 [`lst.index(value)`](https://docs.python.org/3/builtins/stdtypes.html#list.index) gives the index of the **first** item equal to the value - and,
 like [`remove`](https://docs.python.org/3/builtins/stdtypes.html#list.remove), a `ValueError` when there is none:
@@ -143,7 +143,7 @@ at the end of `months` (and a value at the end of `outstanding`): which Septembe
 does [`index`](https://docs.python.org/3/builtins/stdtypes.html#list.index) find?
 :::
 
-### Sort a list: `sort()` and `sorted()`
+### 1.5. Sort a list: `sort()` and `sorted()` {#sort-a-list-sort-and-sorted}
 
 - [`lst.sort()`](https://docs.python.org/3/builtins/stdtypes.html#list.sort) sorts **this** list, in place. Only lists have it.
 - [`sorted(x)`](https://docs.python.org/3/builtins/functions.html#sorted) returns a **new**, sorted list and does not change `x`. It works on any
@@ -185,7 +185,7 @@ print(amounts)
 sorted(amounts)`.
 :::
 
-### Sort by a key
+### 1.6. Sort by a key {#sort-by-a-key}
 
 [Session 4](./04-functions.md#sorting-by-a-key) showed `key=`: a function that says
 **what** to compare. With records - tuples or lists - the key picks the column:
@@ -220,7 +220,7 @@ print(max(loans, key=lambda loan: loan[2]))      # the largest loan
 print(min(loans, key=lambda loan: loan[2]))      # the smallest loan
 ```
 
-### The top N
+### 1.7. The top N {#the-top-n}
 
 Sort from the largest, then take a slice ([session 3](./03-lists-tuples-sets.md#slices-start-stop-step)):
 `sorted(...)[:n]` is SQL `ORDER BY ... DESC FETCH FIRST n ROWS ONLY`, or in SAS
@@ -281,7 +281,7 @@ print(result, stages)
 
 ## 2. List comprehensions
 
-### From a loop to one line
+### 2.1. From a loop to one line {#from-a-loop-to-one-line}
 
 In sessions 2 and 3 you built lists with a loop and [`append`](https://docs.python.org/3/builtins/stdtypes.html#list.append):
 
@@ -326,7 +326,7 @@ run;
 
 The original list does not change: a comprehension always makes a **new** list.
 
-### Any expression
+### 2.2. Any expression {#any-expression}
 
 The expression can be anything that gives a value: a calculation, a method call, a
 function call, a tuple.
@@ -358,7 +358,7 @@ days = [0, 35, 0, 120, 15]
 print([dpd_bucket(d) for d in days])
 ```
 
-### Filter with `if`: the `WHERE`
+### 2.3. Filter with `if`: the `WHERE` {#filter-with-if-the-where}
 
 Add `if condition` at the end, and only the items that pass go into the new list:
 
@@ -396,7 +396,7 @@ amounts = [a for a in amounts if a != 0]
 print(amounts)
 ```
 
-### On the portfolio
+### 2.4. On the portfolio {#on-the-portfolio}
 
 Read `loans.csv` into a list of rows - one comprehension - and select from it.
 Each row is a list of strings, in the order of the header. The ids of the stage 3
@@ -422,7 +422,7 @@ The columns are still **text** - `row[10] == "3"`, not `== 3`. Convert where you
 a number ([`float(row[7])`](https://docs.python.org/3/builtins/functions.html#float)), as in [session 2](./02-conditions-and-loops.md#the-rows-of-a-file).
 The position of a column is [`header.index("stage")`](https://docs.python.org/3/builtins/stdtypes.html#list.index) (section 1).
 
-### `CASE WHEN` inside: `a if condition else b`
+### 2.5. `CASE WHEN` inside: `a if condition else b` {#case-when-inside-a-if-condition-else-b}
 
 A conditional expression ([session 2](./02-conditions-and-loops.md#_7-conditional-expressions)) can be the expression of a comprehension. Then
 every item goes into the list, with one of two values:
@@ -456,7 +456,7 @@ With curly brackets instead of square ones, you get a **set** - the distinct val
 ([session 3](./03-lists-tuples-sets.md#unique-values-sql-select-distinct)):
 `{row[2] for row in rows}` is `SELECT DISTINCT product`.
 
-### When not to use a comprehension
+### 2.6. When not to use a comprehension {#when-not-to-use-a-comprehension}
 
 A comprehension is for **building a new list**. Use a normal loop when:
 
@@ -527,7 +527,7 @@ Then change the second line to keep only the values between 10 and 100.
 
 ## 3. Generator expressions: no list in memory
 
-### `sum(... for ...)`: SUM and COUNT with a condition
+### 3.1. `sum(... for ...)`: SUM and COUNT with a condition {#sum-for-sum-and-count-with-a-condition}
 
 When you only need the **total**, you do not need the list. Write the comprehension
 without the square brackets, inside the call:
@@ -551,7 +551,7 @@ print(f"{total:,.2f}  {stage3_total:,.2f}  {late_count}")
 This is a **generator expression**. It works inside any function that takes many
 values: [`sum`](https://docs.python.org/3/builtins/functions.html#sum), [`min`](https://docs.python.org/3/builtins/functions.html#min), [`max`](https://docs.python.org/3/builtins/functions.html#max), [`sorted`](https://docs.python.org/3/builtins/functions.html#sorted), `list`, `", ".join(...)`.
 
-### Why: a generator does not keep the values
+### 3.2. Why: a generator does not keep the values {#why-a-generator-does-not-keep-the-values}
 
 A list comprehension builds the **whole list** first, and keeps all its values in
 memory. A generator expression keeps **none** of them: it makes the next value only
@@ -578,7 +578,7 @@ way too: it reads one observation, processes it, and goes to the next.
 (The round brackets make a generator on its own line. Inside a call - `sum(x for x
 in ...)` - the brackets of the call are enough.)
 
-### A file, one line at a time
+### 3.3. A file, one line at a time {#a-file-one-line-at-a-time}
 
 A file works the same way: `for line in file` reads **one line at a time**. A
 generator over the file gives the total of a file of any size, and only one line is
@@ -610,7 +610,7 @@ print(f"{total:,.2f}")
 ```
 :::
 
-### A trap: a generator is used once
+### 3.4. A trap: a generator is used once {#a-trap-a-generator-is-used-once}
 
 A generator gives its values **once**. After that it is empty - there is nothing
 kept to give again:
@@ -641,7 +641,7 @@ print(list(g), list(g))
 
 ## 4. `zip` and `enumerate`
 
-### `zip`: several lists side by side
+### 4.1. `zip`: several lists side by side {#zip-several-lists-side-by-side}
 
 [`zip`](https://docs.python.org/3/builtins/functions.html#zip) takes several lists and gives **tuples**: the first items together, then the
 second items, and so on:
@@ -688,7 +688,7 @@ print(interest)
 Two lists - the keys and the values - become a dictionary with `dict(zip(keys,
 values))` in [session 6](./06-dictionaries.md).
 
-### A trap: the shortest list wins
+### 4.2. A trap: the shortest list wins {#a-trap-the-shortest-list-wins}
 
 [`zip`](https://docs.python.org/3/builtins/functions.html#zip) stops at the end of the **shortest** list - without an error. A missing value
 in one list silently drops the last row:
@@ -703,7 +703,7 @@ print(list(zip(loan_ids, amounts)))                # L000003 is gone
 Check the lengths first when the lists come from different places:
 [`len(loan_ids) == len(amounts)`](https://docs.python.org/3/builtins/functions.html#len).
 
-### `enumerate`: the number of each item
+### 4.3. `enumerate`: the number of each item {#enumerate-the-number-of-each-item}
 
 Sometimes you need the **position** of each item, not only the item.
 [`enumerate(items, start=0)`](https://docs.python.org/3/builtins/functions.html#enumerate)

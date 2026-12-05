@@ -53,7 +53,7 @@ when to go on and when to stop.
 
 ## 1. Errors and exceptions
 
-### Two kinds of errors
+### 1.1. Two kinds of errors {#two-kinds-of-errors}
 
 - A **syntax error**: the code is not valid Python. Nothing runs - Python checks the
   whole file first ([session 1](./01-intro-syntax-types.md#_3-how-python-runs-your-code)).
@@ -67,7 +67,7 @@ amount = float("12O.50")          # the letter O, not a zero
 print("after")                    # never runs
 ```
 
-### Read the traceback from the bottom
+### 1.2. Read the traceback from the bottom {#read-the-traceback-from-the-bottom}
 
 When an exception is not caught, Python prints a **traceback**: the way the program
 went to the error, the last call at the bottom.
@@ -89,7 +89,7 @@ Read it **from the bottom up**:
 2. Above it: the line of **your** code where it happened, and the function.
 3. Higher: who called that function, and so on, up to the first call.
 
-### The exceptions you will often meet
+### 1.3. The exceptions you will often meet {#the-exceptions-you-will-often-meet}
 
 | Exception | When | A data example |
 |---|---|---|
@@ -124,7 +124,7 @@ print(city.strip())               # AttributeError: 'NoneType' object has no att
 
 ## 2. `try` / `except`
 
-### Catch an exception
+### 2.1. Catch an exception {#catch-an-exception}
 
 Put the code that can fail in a `try` block. If an exception happens there, Python
 jumps to the `except` block that matches its type - and the script goes on:
@@ -141,7 +141,7 @@ print("the script goes on")
 
 The rest of the `try` block after the error does **not** run.
 
-### `as error`: the message
+### 2.2. `as error`: the message {#as-error-the-message}
 
 `except ValueError as error` gives the exception object a name. [`str(error)`](https://docs.python.org/3/builtins/stdtypes.html#str) is the
 message - write it into your report:
@@ -155,7 +155,7 @@ except ValueError as error:
     print("bad date:", error)
 ```
 
-### Catch several kinds of errors
+### 2.3. Catch several kinds of errors {#catch-several-kinds-of-errors}
 
 You can have several `except` blocks for different types:
 
@@ -190,7 +190,7 @@ print([to_float(v) for v in ["12.5", "", None, "n/a", " 7 "]])
 like an informat with the `??` modifier in SAS, which reads a bad value as missing
 without a note.
 
-### The traps: catching too much
+### 2.4. The traps: catching too much; the rules {#the-traps-catching-too-much}
 
 A bare `except:` (or `except Exception:`) catches **everything** - also your own typos.
 The script then gives a wrong result without a word:
@@ -208,7 +208,7 @@ def safe_total(values):
 print(safe_total(["10", "20", "30"]))  # 0 - and no error
 ```
 
-### Rules
+**The rules.**
 
 - Catch the **specific** exception you expect (`ValueError`, `KeyError`), not all.
 - Keep the `try` block **small**: only the line that can fail.
@@ -284,7 +284,7 @@ returns `"zero"`, and `finally` still runs.
 
 ## 4. `raise`
 
-### `raise`: stop with a clear message
+### 4.1. `raise`: stop with a clear message {#raise-stop-with-a-clear-message}
 
 Your own checks can **raise** an exception, with a message that says what is wrong
 and where. In SAS: `PUTLOG "ERROR: ..."` and `ABORT`.
@@ -324,7 +324,7 @@ Clean the value first, then check it. The message shows the original value with
 `!r`, so the spaces and the case of the input are visible too.
 :::
 
-### All problems of a row, not only the first
+### 4.2. All problems of a row, not only the first {#all-problems-of-a-row-not-only-the-first}
 
 A check that raises, like `check_stage` above, stops at the **first** broken rule of a row. For a data
 quality report you may want **every** problem - collect the messages in a list
@@ -349,7 +349,7 @@ print(problems_of({"loan_id": "L000001", "amount": "100", "currency": "EUR"}))
 print(problems_of({"loan_id": "X1", "amount": "n/a", "currency": "BGN"}))
 ```
 
-### When to stop, when to go on
+### 4.3. When to stop, when to go on {#when-to-stop-when-to-go-on}
 
 | Situation | What to do |
 |---|---|
@@ -360,7 +360,7 @@ print(problems_of({"loan_id": "X1", "amount": "n/a", "currency": "BGN"}))
 
 ## 5. Paths with `pathlib`
 
-### What is a path?
+### 5.1. What is a path? {#what-is-a-path}
 
 A **path** tells Python where to find a file or a folder - for example, the CSV file
 with the loans.
@@ -412,7 +412,7 @@ there is no such file. Run the scripts from the repository folder, as the first 
 of each task file says.
 :::
 
-### A `Path` object
+### 5.2. A `Path` object {#a-path-object}
 
 The module [`pathlib`](https://docs.python.org/3/library/pathlib.html) gives a **`Path` object**. The operator `/` joins the parts of a
 path (here it is not a division), with the right separator for Windows (`\`) or
@@ -449,7 +449,7 @@ Path("C:/Users/maria/reports/new_loans.csv")      # forward slashes
 ```
 :::
 
-### The output folder
+### 5.3. The output folder {#the-output-folder}
 
 A report script writes its results into a folder, for example `out`. [`mkdir`](https://docs.python.org/3/library/pathlib.html#pathlib.Path.mkdir) creates
 it; `exist_ok=True` means "no error if it is already there", so the script can run
@@ -466,7 +466,7 @@ note.write_text("Created by the monthly report.\n", encoding="utf-8")
 print(note.read_text(encoding="utf-8"))
 ```
 
-### Say which file is missing
+### 5.4. Say which file is missing {#say-which-file-is-missing}
 
 If a file is not there, `open` raises a `FileNotFoundError` (section 1). In a monthly
 job this often means "the input is not delivered yet". Say **which** file is missing:
@@ -512,7 +512,7 @@ created.
 
 ## 6. Text files
 
-### Open, read, close: `with`
+### 6.1. Open, read, close: `with` {#open-read-close-with}
 
 To work with a file, a program **opens** it, **reads** or **writes**, and **closes**
 it. In Python, `with open(...)` does all three:
@@ -578,7 +578,7 @@ print(Path("out/history.txt").read_text(encoding="utf-8"))     # August is gone
 ```
 :::
 
-### Read a big file line by line
+### 6.2. Read a big file line by line {#read-a-big-file-line-by-line}
 
 For big files, loop over the file object: only one line is in memory at a time.
 
@@ -623,7 +623,7 @@ print(count, "lines")
 The tuples `(outstanding, loan_id)` sort by their first item, the outstanding.
 :::
 
-### Encodings: UTF-8, cp1251 and Cyrillic
+### 6.3. Encodings: UTF-8, cp1251 and Cyrillic {#encodings-utf-8-cp1251-and-cyrillic}
 
 A file on disk is **bytes**, not text. An **encoding** is the rule that turns text
 into bytes and back. Two encodings you will meet:
@@ -662,7 +662,7 @@ with open("data/loans_export.csv", encoding="utf-8-sig") as file:
 
 ## 7. CSV files
 
-### Read: `csv.reader` and `csv.DictReader`
+### 7.1. Read: `csv.reader` and `csv.DictReader` {#read-csv-reader-and-csv-dictreader}
 
 In [section 6](#read-a-big-file-line-by-line) you split each line with
 `line.split(",")`. That works for `loans.csv`, but not for every CSV file. When a
@@ -795,7 +795,7 @@ print(first)
 
 (`utf-8-sig` removes the BOM that Excel writes at the start - [section 6](#encodings-utf-8-cp1251-and-cyrillic).)
 
-### A lookup table from a file: the rating scale
+### 7.2. A lookup table from a file: the rating scale {#a-lookup-table-from-a-file-the-rating-scale}
 
 A nomenclature often lives in a file: `rating_scale.csv` has one row per rating.
 Read it **once** into a dictionary **rating -> (grade, PD_mid)** and use it
@@ -850,7 +850,7 @@ The key is the column `grade`. It is text in the file and text in the lookup, so
 `int` is needed here.
 :::
 
-### Write: `csv.writer` and `csv.DictWriter`
+### 7.3. Write: `csv.writer` and `csv.DictWriter` {#write-csv-writer-and-csv-dictwriter}
 
 Open the file with `newline=""` - the `csv` module writes the line ends itself. Without
 it, on Windows every second line of the file is empty:
@@ -930,7 +930,7 @@ again.
 
 ## 8. JSON files
 
-### What is JSON?
+### 8.1. What is JSON? {#what-is-json}
 
 **JSON** (JavaScript Object Notation) is a text format for data, like CSV. A CSV file
 is one table: rows, and the same columns in every row. JSON can hold data **inside
@@ -961,7 +961,7 @@ into tables. In SQL, many databases keep JSON in a text column and read it with
 functions like `JSON_VALUE`. In Python, the module [`json`](https://docs.python.org/3/library/json.html)
 turns it into dictionaries and lists - the types you already know.
 
-### JSON types and Python types
+### 8.2. JSON types and Python types {#json-types-and-python-types}
 
 | JSON | Example | Python |
 |---|---|---|
@@ -1004,7 +1004,7 @@ for text in ['{"stage": 3}', "{'stage': 3}", '{"checked": True}', '[1, 2, 3,]']:
 The wording of the messages can be different in another Python version; the line
 and the column are always there.
 
-### Read and write JSON files
+### 8.3. Read and write JSON files {#read-and-write-json-files}
 
 [`json.load`](https://docs.python.org/3/library/json.html#json.load) (without the
 `s`) reads a file into dictionaries and lists; [`json.dump`](https://docs.python.org/3/library/json.html#json.dump) writes one:

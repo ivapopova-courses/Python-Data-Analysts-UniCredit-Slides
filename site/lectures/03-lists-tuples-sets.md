@@ -48,7 +48,7 @@ print(sorted(without_loans))
 
 ## 1. Sequences
 
-### What is a sequence?
+### 1.1. What is a sequence? {#what-is-a-sequence}
 
 [Session 2](./02-conditions-and-loops.md#_12-the-for-loop) used `for` on strings, lists and ranges. They are all **sequences**:
 containers that keep an **ordered** collection of values. The main sequence types:
@@ -80,7 +80,7 @@ it is `items[0]`. This is the most common mistake in the first weeks - count wit
 care.
 :::
 
-### What all sequences can do
+### 1.2. What all sequences can do {#what-all-sequences-can-do}
 
 All sequences support the same **common operations** - you learn them once:
 
@@ -102,7 +102,7 @@ can be made upper case. Reference:
 
 ## 2. Lists
 
-### What is a list?
+### 2.1. What is a list? {#what-is-a-list}
 
 A **list** is a **mutable** (changeable) sequence of values:
 
@@ -113,7 +113,7 @@ A **list** is a **mutable** (changeable) sequence of values:
 Lists are the general-purpose container of Python. A list is close to a column of a
 table, or to a SAS array - but it can grow, and it lives in memory.
 
-### Create a list
+### 2.2. Create a list {#create-a-list}
 
 A list is written in **square brackets**, with the items separated by **commas**:
 
@@ -131,7 +131,7 @@ print(loan)
 print(len(products), len(empty), len(matrix))
 ```
 
-### Read an item
+### 2.3. Read an item {#read-an-item}
 
 ```text
 item = list_name[index]
@@ -151,7 +151,7 @@ fruits = ["apple", "banana", "strawberry"]
 print(fruits[3])        # 3 items: the indexes are 0, 1, 2
 ```
 
-### Change an item
+### 2.4. Change an item {#change-an-item}
 
 ```text
 list_name[index] = value
@@ -173,7 +173,7 @@ del fruits[1]
 print(fruits)
 ```
 
-### Loop over a list
+### 2.5. Loop over a list {#loop-over-a-list}
 
 A list is the natural thing to loop over: `for` takes its items one by one, in
 order. Everything of [session 2](./02-conditions-and-loops.md#_12-the-for-loop) works here - accumulators, `break` with a flag, and
@@ -267,7 +267,7 @@ for product in products:
 
 ## 3. Indexes and slices
 
-### Indexes from the start and from the end
+### 3.1. Indexes from the start and from the end {#indexes-from-the-start-and-from-the-end}
 
 - The first item has the index **0**; each next one is 1 more.
 - The last item has the index **-1**; counting back, each one is 1 less.
@@ -284,7 +284,7 @@ print(numbers[-1], numbers[-2], numbers[-3], numbers[-4], numbers[-5])
 Negative indexes are handy for "the last ones": the last month of a list of monthly
 values is `values[-1]`, whatever the length of the list.
 
-### Slices: `[start:stop:step]`
+### 3.2. Slices: `[start:stop:step]` {#slices-start-stop-step}
 
 A **slice** takes a part of a sequence:
 
@@ -344,7 +344,7 @@ print(numbers[1:100])
 print(numbers[5:10])
 ```
 
-### Slices of strings: SAS / SQL `SUBSTR`
+### 3.3. Slices of strings: SAS / SQL `SUBSTR` {#slices-of-strings-sas-sql-substr}
 
 A string is a sequence of characters, so the same indexes and slices work - this is
 the Python version of `SUBSTR` in SAS and SQL:
@@ -387,7 +387,7 @@ print(loans["start_date"].str[:4].head(3))    # SUBSTR(start_date, 1, 4) for eve
 
 ## 4. More common operations
 
-### Concatenation `+` and repetition `*`
+### 4.1. Concatenation `+` and repetition `*` {#concatenation-and-repetition}
 
 `+` joins two sequences of the **same type** into a new one; `*` repeats a sequence. The
 multiplier must be a whole number.
@@ -421,7 +421,7 @@ print(len(late_both))
 
 (Section 12 shows `UNION` without the duplicates.)
 
-### Membership: `in`, `not in`
+### 4.2. Membership: `in`, `not in` {#membership-in-not-in}
 
 `x in sequence` is `True` when `x` is one of the items - like `IN (...)` in SQL and SAS:
 
@@ -443,7 +443,7 @@ if product in ["mortgage", "consumer", "credit_card", "overdraft"]:
 
 For strings, `in` looks for a part of the string: `"USD" in "EUR,USD"` is `True`.
 
-### `len`, `min`, `max`, `sum`, `count`, `index`
+### 4.3. `len`, `min`, `max`, `sum`, `count`, `index` {#len-min-max-sum-count-index}
 
 ```python run
 outstanding = [1044231.30, 651927.30, 644.25, 5875.11]
@@ -463,7 +463,7 @@ numbers. [`index`](https://docs.python.org/3/builtins/stdtypes.html#list.index) 
 
 ## 5. Create lists from other values
 
-### `list()`: a list from any sequence
+### 5.1. `list()`: a list from any sequence {#list-a-list-from-any-sequence}
 
 [`list()`](https://docs.python.org/3/builtins/stdtypes.html#list) makes a new list from the items of any sequence (any *iterable*):
 
@@ -481,7 +481,7 @@ user_name = "ada byron"
 print(list(user_name))           # from a string: one item per character
 ```
 
-### From text: `split`
+### 5.2. From text: `split` {#from-text-split}
 
 [`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) ([session 1](./01-intro-syntax-types.md#a-first-look-at-string-methods)) cuts a string into a list of strings:
 
@@ -494,7 +494,7 @@ text = "some words delimited by spaces"
 print(text.split())              # without an argument: by spaces
 ```
 
-### Collect values in a loop: `append`
+### 5.3. Collect values in a loop: `append` {#collect-values-in-a-loop-append}
 
 Start with an empty list and **append** a value in each iteration. It is the Python
 version of the SAS `OUTPUT` statement: in SAS, `OUTPUT` writes a row of the DATA step
@@ -524,7 +524,7 @@ run;
 
 ## 6. The methods of a list
 
-### Add, remove, reverse, sort
+### 6.1. Add, remove, reverse, sort {#add-remove-reverse-sort}
 
 | Method | What it does |
 |---|---|
@@ -575,7 +575,7 @@ print(numbers)
 More: [More on lists](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)
 in the tutorial.
 
-### `append` or `extend`?
+### 6.2. `append` or `extend`? {#append-or-extend}
 
 ```python run
 a = [1, 2]
@@ -613,7 +613,7 @@ print(non_zero)
 ([Session 5](./05-lists-advanced.md#from-a-loop-to-one-line) does the same in one line, with a list comprehension.)
 :::
 
-### The methods change the list - and return `None`
+### 6.3. The methods change the list - and return `None` {#the-methods-change-the-list-and-return-none}
 
 [`append`](https://docs.python.org/3/builtins/stdtypes.html#list.append), [`sort`](https://docs.python.org/3/builtins/stdtypes.html#list.sort), [`reverse`](https://docs.python.org/3/builtins/stdtypes.html#list.reverse) and the others change the list **in place**. They return
 `None`, not the list. A classic bug:
@@ -630,7 +630,7 @@ name to that `None` - the sorted list is lost. Write only [`numbers.sort()`](htt
 [`sorted()`](https://docs.python.org/3/builtins/functions.html#sorted) (next).
 :::
 
-### `sort()` or `sorted()`?
+### 6.4. `sort()` or `sorted()`? {#sort-or-sorted}
 
 - [`lst.sort()`](https://docs.python.org/3/builtins/stdtypes.html#list.sort) sorts **this** list. Only lists have it.
 - [`sorted(x)`](https://docs.python.org/3/builtins/functions.html#sorted) returns a **new**, sorted list, and does not change `x`. It works on any
@@ -673,7 +673,7 @@ print(by_size["loan_id"].head(3).tolist())    # a new, sorted table
 
 ## 7. A list is mutable: names and references
 
-### Two names, one list
+### 7.1. Two names, one list {#two-names-one-list}
 
 [Session 1](./01-intro-syntax-types.md#names-not-boxes) showed that a variable is a **name** bound to an **object**. With numbers
 and strings this hardly matters, because they cannot change. A list **can** change -
@@ -701,7 +701,7 @@ object** in memory, so a change through one name is seen through the other. `is`
 [4. `sort()` and `sorted()`](../animations/listsAndReferences.html#4){target="_blank"}
 :::
 
-### Make a copy
+### 7.2. Make a copy {#make-a-copy}
 
 When you need an independent list, make a **copy**. Three ways give the same:
 
@@ -729,7 +729,7 @@ show now, then run it.
 
 ## 8. Tuples
 
-### What is a tuple?
+### 8.1. What is a tuple? {#what-is-a-tuple}
 
 A **tuple** is an **immutable** sequence: once created, it cannot change - no item can
 be added, removed or replaced.
@@ -739,7 +739,7 @@ be added, removed or replaced.
 - Tuples can do everything a sequence can (section 1), but have only two methods:
   [`count`](https://docs.python.org/3/builtins/stdtypes.html#list.count) and [`index`](https://docs.python.org/3/builtins/stdtypes.html#list.index).
 
-### Create a tuple
+### 8.2. Create a tuple {#create-a-tuple}
 
 A tuple is written in **round brackets**, with the items separated by **commas**:
 
@@ -763,7 +763,7 @@ print(point3d)
 It is the **comma** that makes a tuple, not the brackets. That is why `x, y = 1, 2`
 ([session 1](./01-intro-syntax-types.md#assignment-in-more-forms)) works: the right side is a tuple.
 
-### Read the items
+### 8.3. Read the items {#read-the-items}
 
 ```python run
 address = ("Bulgaria", "Sofia", "Nezabravka str", 14)
@@ -775,7 +775,7 @@ ada_birth_date = (10, "December", 1815)
 print(f"Ada was born on {ada_birth_date[1]} {ada_birth_date[0]}, {ada_birth_date[2]}")
 ```
 
-### A tuple cannot change
+### 8.4. A tuple cannot change {#a-tuple-cannot-change}
 
 ```python run
 address = ("Bulgaria", "Sofia", "Nezabravka str", 14)
@@ -831,7 +831,7 @@ Animation:
 [6. A list inside a tuple](../animations/listsAndReferences.html#6){target="_blank"}.
 :::
 
-### Unpacking
+### 8.5. Unpacking {#unpacking}
 
 A tuple (or a list) can be **unpacked** into several names at once - the number of
 names must be the number of items:
@@ -880,7 +880,7 @@ print(loan_id)
 ```
 :::
 
-### Tuples as records
+### 8.6. Tuples as records {#tuples-as-records}
 
 A list of tuples is a small **table**: each tuple is a row, each position a column.
 `for` with unpacking ([session 2](./02-conditions-and-loops.md#two-names-at-once)) reads it row by row:
@@ -920,7 +920,7 @@ print(amounts)
 Tuples are also used for **several return values of a function** ([session 4](./04-functions.md#several-values-a-tuple)) and as
 **keys of a dictionary** ([session 6](./06-dictionaries.md#rules-for-keys-and-values)), where a list is not allowed.
 
-### Sort records: tuples compare item by item
+### 8.7. Sort records: tuples compare item by item {#sort-records-tuples-compare-item-by-item}
 
 Tuples are compared like words, item by item: the **first** items first; only when
 they are equal, the second items, and so on. So [`sorted`](https://docs.python.org/3/builtins/functions.html#sorted) on a list of tuples sorts
@@ -1005,7 +1005,7 @@ print(sys.getsizeof(as_tuple), "bytes for the tuple")
 Rule of thumb: a **list** for many values of the **same kind** (all loan ids), a
 **tuple** for a few values of **different kinds** that belong together (one loan).
 
-### Convert between them
+### 9.1. Convert between them {#convert-between-them}
 
 [`list()`](https://docs.python.org/3/builtins/stdtypes.html#list) and [`tuple()`](https://docs.python.org/3/builtins/stdtypes.html#tuple) convert in both directions:
 
@@ -1023,7 +1023,7 @@ print(tuple("ada byron"))
 
 ## 10. `range`
 
-### Syntax
+### 10.1. Syntax {#syntax}
 
 [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) gives an **immutable sequence of whole numbers**:
 
@@ -1052,7 +1052,7 @@ print(list(range(9, -1, 1)))     # empty: you cannot go from 9 up to -1
 The SAS `DO` loops and their [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) are in the table of [session 2, section 10](./02-conditions-and-loops.md#_10-loops).
 New today: a backwards range, `do i = 10 to 1 by -1;` is [`range(10, 0, -1)`](https://docs.python.org/3/builtins/stdtypes.html#range).
 
-### A range does not keep its numbers
+### 10.2. A range does not keep its numbers {#a-range-does-not-keep-its-numbers}
 
 A range keeps only `start`, `stop` and `step`, and calculates each number when it is
 needed. When you print a range, you see only the "formula". To see the numbers, make a list or
@@ -1088,7 +1088,7 @@ print(range(10)[:3])
 
 ## 11. Sets
 
-### What is a set?
+### 11.1. What is a set? {#what-is-a-set}
 
 A **set** is an **unordered** collection of **unique** values - the sets of
 mathematics.
@@ -1101,7 +1101,7 @@ mathematics.
 Sets are used to test membership, to remove duplicates, and to compare groups:
 union, intersection, difference (section 12).
 
-### Create a set
+### 11.2. Create a set {#create-a-set}
 
 A set is written in **curly brackets**:
 
@@ -1127,7 +1127,7 @@ print(type({}), type(set()))
 ```
 :::
 
-### Unique values: SQL `SELECT DISTINCT`
+### 11.3. Unique values: SQL `SELECT DISTINCT` {#unique-values-sql-select-distinct}
 
 In SQL, `SELECT DISTINCT` gives each value of a column once. In SAS, you write the
 same in `PROC SQL`, or use `PROC SORT` with `NODUPKEY`:
@@ -1173,7 +1173,7 @@ in a report, in a test - use [`sorted(the_set)`](https://docs.python.org/3/built
 first order: [`list(dict.fromkeys(items))`](https://docs.python.org/3/builtins/stdtypes.html#list), [session 6](./06-dictionaries.md).)
 :::
 
-### Add and remove
+### 11.4. Add and remove {#add-and-remove}
 
 ```python run
 my_set = {1, 2, 3}
@@ -1200,7 +1200,7 @@ my_set.remove(5)            # KeyError: 5 is not there
 ```
 :::
 
-### Sets are fast for `in`
+### 11.5. Sets are fast for `in` {#sets-are-fast-for-in}
 
 A set is a **hash table** inside: Python calculates from the value where it must be,
 and looks only there. A list is searched item by item, from the start. For `in` on a
@@ -1242,7 +1242,7 @@ print(frozenset({"USD", "EUR"}) in pairs)      # the order does not matter
 
 ## 12. Set operations: SQL `UNION`, `INTERSECT`, `EXCEPT`
 
-### The four operations
+### 12.1. The four operations {#the-four-operations}
 
 ![Four Venn diagrams of two sets a and b: union, intersection, difference and symmetric difference, with the Python operator, the method and the SQL keyword of each](/diagrams/set-operations.svg){.diagram width=920 height=330}
 
@@ -1282,7 +1282,7 @@ print(regions | ["Ruse", "Sofia"])          # TypeError
 ```
 :::
 
-### Example: the clients of two months
+### 12.2. Examples: the clients of two months, a credit file {#example-the-clients-of-two-months}
 
 The client ids with a loan at the end of August and at the end of September:
 
@@ -1301,7 +1301,7 @@ print("changed: ", sorted(august ^ september))      # new or closed
 Add `"C0001"` to `september` and predict the five lines before you run the block.
 :::
 
-### Example: what is missing from a credit file
+**What is missing from a credit file.**
 
 ```python run
 required = {"id_card", "income_statement", "collateral_valuation", "insurance"}
@@ -1314,7 +1314,7 @@ print("Extra:   ", ", ".join(sorted(submitted - required)))
 
 `", ".join(...)` makes one string of the items, with `", "` between them ([lecture 7](./07-text-and-regex.md#join-fields-into-a-line)).
 
-### Subsets and checks of the data
+### 12.3. Subsets and checks of the data {#subsets-and-checks-of-the-data}
 
 | Test | Operator | Method |
 |---|---|---|

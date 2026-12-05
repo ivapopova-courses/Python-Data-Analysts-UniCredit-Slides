@@ -92,7 +92,7 @@ The most common mistake beginners make: they call a method but do not save the
 result with `=`, so the variable stays the same. To see the spaces, print with
 [`repr()`](https://docs.python.org/3/builtins/functions.html#repr) (or `!r` in an f-string): it shows the quotes around the string.
 
-### The data of today
+### 1.1. The data of today {#the-data-of-today}
 
 Today we clean real-looking text data. The file `client_register.csv` holds the 150
 clients of the sample data, as many people typed them over many years. First, let us
@@ -126,7 +126,7 @@ fixes them one by one.
 
 ## 2. Case and spaces
 
-### Upper, lower, title
+### 2.1. Upper, lower, title {#upper-lower-title}
 
 ```python run
 name = "blue Wines eood"
@@ -164,7 +164,7 @@ print("2nd floor".title())            # '2Nd Floor'
 Fix the known words after [`title()`](https://docs.python.org/3/builtins/stdtypes.html#str.title) (section 5).
 :::
 
-### Remove spaces: `strip`
+### 2.2. Remove spaces: `strip` {#remove-spaces-strip}
 
 [`strip()`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) removes spaces (and tabs and new lines) at **both ends**; [`lstrip()`](https://docs.python.org/3/builtins/stdtypes.html#str.lstrip) only
 at the start, [`rstrip()`](https://docs.python.org/3/builtins/stdtypes.html#str.rstrip) only at the end:
@@ -187,7 +187,7 @@ print("0001200".lstrip("0"))
 print("www.example.com".strip("w.com"))      # careful: characters, not a word!
 ```
 
-### Spaces inside: `COMPBL` in SAS {#spaces-inside-compbl}
+### 2.3. Spaces inside: `COMPBL` in SAS {#spaces-inside-compbl}
 
 In SAS, `COMPBL` ("compress blanks") replaces every group of spaces inside a text
 with one space. [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) does not touch the spaces **inside** a text.
@@ -221,7 +221,7 @@ puts one space between the words, and [`title()`](https://docs.python.org/3/buil
 
 ## 3. Find and test
 
-### Is it in there?
+### 3.1. Is it in there? {#is-it-in-there}
 
 ```python run
 comment = "Payment of 1 250,00 EUR received on 15.09.2026."
@@ -244,7 +244,7 @@ files = ["loans.csv", "clients.CSV", "report.xlsx"]
 print([f for f in files if f.lower().endswith((".csv", ".xlsx"))])
 ```
 
-### Where is it? `find` and `count`
+### 3.2. Where is it? `find` and `count` {#where-is-it-find-and-count}
 
 [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) gives the position of the first match, or **-1** if there is none. [`count`](https://docs.python.org/3/builtins/stdtypes.html#str.count)
 says how many times a text occurs:
@@ -262,7 +262,7 @@ found. Python counts from 0 and gives -1.
 A classic bug: `if s.find("x"):` is true for -1, and false when `"x"` is at position 0. 
 Use `in` for "is it there?".
 
-### What kind of characters?
+### 3.3. What kind of characters? {#what-kind-of-characters}
 
 | Method | `True` when all characters are | SAS |
 |---|---|---|
@@ -317,7 +317,7 @@ Check the length first: for an empty string, `s[0]` is an `IndexError`, but
 
 ## 4. Split, join and replace
 
-### `split`: a line into fields
+### 4.1. `split`: a line into fields {#split-a-line-into-fields}
 
 ```python run
 line = "L000002,C0132,investment,EUR,2019-04-16"
@@ -339,7 +339,7 @@ print("a  b".split())              # ['a', 'b']
 print("  Iron   Retail ".split())
 ```
 
-### `join`: fields into a line
+### 4.2. `join`: fields into a line {#join-fields-into-a-line}
 
 [`separator.join(list_of_strings)`](https://docs.python.org/3/builtins/stdtypes.html#str.join) - the separator comes **first**, the list goes in
 the brackets:
@@ -370,7 +370,7 @@ A field can contain a comma, inside quotes: `C0026,"Silver Textiles, Plovdiv",AD
 files with [`csv.DictReader`](https://docs.python.org/3/library/csv.html#csv.DictReader) (see the box at the start of this lecture). [Lecture 8](./08-errors-and-files.md#_7-csv-files) covers the `csv` module.
 :::
 
-### `replace`
+### 4.3. `replace` {#replace}
 
 [`replace(old, new)`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) replaces **every** occurrence. A third argument limits the
 number:
@@ -391,7 +391,7 @@ print(amount.replace(".", ""))                        # step 1: no thousands poi
 print(amount.replace(".", "").replace(",", "."))      # step 2: a decimal point
 ```
 
-### `removeprefix` and `removesuffix`
+### 4.4. `removeprefix` and `removesuffix` {#removeprefix-and-removesuffix}
 
 They remove a text at the start or at the end - only if it is there:
 
@@ -410,7 +410,7 @@ print("gr. ruse".strip("gr. "))         # 'use'  - the r of ruse is gone too
 print("gr. ruse".removeprefix("gr. "))  # 'ruse'
 ```
 
-### `zfill`: zeros in front
+### 4.5. `zfill`: zeros in front {#zfill-zeros-in-front}
 
 [`zfill`](https://docs.python.org/3/builtins/stdtypes.html#str.zfill) adds zeros on the left until the text has the given length - the SAS format
 `Z`:
@@ -467,7 +467,7 @@ Now the real file. One **function per column**: it takes the raw text and return
 the clean value - or `None` when the value cannot be fixed. Small functions are easy
 to test, and the same function cleans the next file too.
 
-### Client ids
+### 5.1. Client ids {#client-ids}
 
 `c0014`, `C 0009`, `C-0026`, `C17`, `" C0011"` -> `C0014`, `C0009`, `C0026`, `C0017`,
 `C0011`:
@@ -514,7 +514,7 @@ print("unique: ", len(set(clean_ids)) == len(clean_ids))
 last one: cleaning can turn two different spellings into the same id.
 :::
 
-### Clean company and person names
+### 5.2. Clean company and person names {#clean-company-and-person-names}
 
 Spaces, case, quotes, and the legal form at the end:
 
@@ -576,7 +576,7 @@ The comma is removed only from the word **right before** a legal form. A simple
 `raw.replace(",", "")` would also remove the comma in `"Silver Textiles, Plovdiv"`.
 :::
 
-### EIK and IBAN
+### 5.3. EIK and IBAN {#eik-and-iban}
 
 The EIK (the company id of the Bulgarian register) has 9 digits, or 13 for a branch.
 With `BG` in front it is a VAT number. Keep the digits only, then check the length:
@@ -612,7 +612,7 @@ Both checks are only the **shape**. A real EIK and a real IBAN also have **check
 digits**, computed from the other digits, that catch most typing errors. A shape check
 cannot find such an error.
 
-### Counting with `Counter`
+### 5.4. Counting with `Counter` {#counting-with-counter}
 
 Is the cleaning done? Count the values: how many different spellings, how many rows
 each. In SQL this is `SELECT city, COUNT(*) ... GROUP BY city`; in SAS it is
@@ -728,7 +728,7 @@ Stage 1 is the largest: 323 of the 400 loans. The keys are the text `"1"`, `"2"`
 `"3"`, not numbers: a CSV file gives every value as text.
 :::
 
-### Cities: a mapping of variants
+### 5.5. Cities: a mapping of variants {#cities-a-mapping-of-variants}
 
 Some variants differ only by case and spaces; some have a prefix; some are in
 Cyrillic. Clean what string methods can clean. Then a **dictionary**
@@ -780,7 +780,7 @@ than any amount of looking at the data.
 
 ## 6. Numbers and dates from text
 
-### Numbers
+### 6.1. Numbers {#numbers}
 
 [`float()`](https://docs.python.org/3/builtins/functions.html#float) understands only one format: a point for the decimals, and no separators
 between the thousands. Text from Excel, from reports and from people has other
@@ -813,7 +813,7 @@ format a source uses and write one function for it. Do not guess value by value.
 [Numbers in any format](#numbers-in-any-format) in the Self-study part.)
 :::
 
-### `date`: a day
+### 6.2. `date`: a day {#date-a-day}
 
 The module `datetime` has the types for dates and times. [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) is a day: a year, a
 month and a day.
@@ -838,7 +838,7 @@ print(date(2026, 9, 15) < report_date, date(2026, 10, 5) < report_date)
 print(max(date(2019, 4, 16), date(2026, 1, 2), date(2014, 6, 8)))     # the latest
 ```
 
-### From text to a date
+### 6.3. From text to a date {#from-text-to-a-date}
 
 The ISO format `YYYY-MM-DD` is the format of the sample data, of databases and of
 JSON. It has its own method, [`date.fromisoformat`](https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat):
@@ -912,7 +912,7 @@ file uses - and only for that one row.
 
 ## 7. Regular expressions: a pattern for many strings
 
-### What a regular expression is
+### 7.1. What a regular expression is {#what-a-regular-expression-is}
 
 A **regular expression** (*regex* for short) is a **pattern** for strings. You
 test a string against the pattern: the string matches it, or it does not.
@@ -957,7 +957,7 @@ site for testing a pattern before you put it in your code:
 Use it for every pattern in this lecture. Paste only made-up text there, never
 real data of the bank: the site is outside the bank.
 
-### Writing a regex in Python
+### 7.2. Writing a regex in Python {#writing-a-regex-in-python}
 
 The module [`re`](https://docs.python.org/3/library/re.html) comes with Python: `import re`, and no installation. A pattern
 is a normal Python string. The function [`re.search(pattern, text)`](https://docs.python.org/3/library/re.html#re.search) looks for the
@@ -980,7 +980,7 @@ pattern with `\b` looks for a backspace and silently finds nothing. For `"\d"`,
 Python 3.12 and newer print a `SyntaxWarning: invalid escape sequence` - the sign
 that an `r` is missing.
 
-### `re.search` and the match object
+### 7.3. `re.search` and the match object {#re-search-and-the-match-object}
 
 [`re.search`](https://docs.python.org/3/library/re.html#re.search) looks for the **first** place where the pattern fits. It returns a
 **match object** - or `None` if the pattern fits nowhere. A pattern of letters only
@@ -1082,7 +1082,7 @@ This section is about the pattern only. Every example uses [`re.search`](https:/
 **one pattern on a few strings**: what fits, and what does not. Section 9 brings
 the other functions of `re`.
 
-### One character
+### 8.1. One character {#one-character}
 
 Letters and digits in a pattern mean themselves. Next patterns mean **one character**
 of a kind:
@@ -1129,7 +1129,7 @@ for text in ["L000123", "000123"]:
 
 In next section we'll see how to write '[A-Z][A-Z][A-Z]' in a more elegant way.
 
-### Special characters
+### 8.2. Special characters {#special-characters}
 
 The characters with a special meaning are `. ^ $ * + ? { } [ ] \ | ( )`. Put a `\` in
 front when you mean the character itself: `\.`, `\(`, `\+`.
@@ -1170,7 +1170,7 @@ In `10+15` the match is `0+1`: `\d` is **one** digit. Without the backslashes,
 group, later in this section) and they do not match the characters `(` and `)`.
 :::
 
-### How many times
+### 8.3. How many times {#how-many-times}
 
 A **quantifier** after a character says how many times it repeats:
 
@@ -1232,7 +1232,7 @@ double = [name for name in names if re.search(r"\s{2,}", name)]
 print(len(double), "names with extra spaces, e.g.", double[:3])
 ```
 
-### Where: `^`, `$`, `\b`
+### 8.4. Where: `^`, `$`, `\b` {#where-\b}
 
 These parts fit a **position**, not a character:
 
@@ -1268,7 +1268,7 @@ for text in ["loan L000391;", "LL000391", "L0003915"]:
 
 `L0003915` has 7 digits: `L\d{6}` still finds the first 6, `\bL\d{6}\b` does not.
 
-### Groups: `( )`
+### 8.5. Groups: `( )` {#groups}
 
 Round brackets make a **group**: a part of the pattern that you can take out of the
 match. After a match, [`group(1)`](https://docs.python.org/3/library/re.html#re.Match.group), [`group(2)`](https://docs.python.org/3/library/re.html#re.Match.group), ... give the text of each group, and
@@ -1310,7 +1310,7 @@ print(year, month, day)
 The `60` does not fit: the pattern needs four digits and a `-` first.
 :::
 
-### Alternatives: `|`
+### 8.6. Alternatives: `|` {#alternatives}
 
 `a|b` fits `a` or `b`. Put the options in brackets when they are only one part of
 the pattern:
@@ -1343,7 +1343,7 @@ print(m.groups())                 # ('EUR',): now the currency is group 1
 
 `(?:\.\d+)?` reads: "a point and digits, 0 or 1 time" - an optional decimal part.
 
-### SQL `LIKE` and regex
+### 8.7. SQL `LIKE` and regex {#sql-like-and-regex}
 
 | SQL `LIKE` | Regex | |
 |---|---|---|
@@ -1383,7 +1383,7 @@ too. `usd` does not fit, because `[A-Z]` is only the capital letters.
 You can write patterns now. This section shows what else Python can do with them:
 check the whole text, find all the matches, and replace them.
 
-### `search`, `match`, `fullmatch`: where must the pattern fit?
+### 9.1. `search`, `match`, `fullmatch`: where must the pattern fit? {#search-match-fullmatch-where-must-the-pattern-fit}
 
 | Function | Where the pattern must fit | SAS / SQL |
 |---|---|---|
@@ -1407,7 +1407,7 @@ To **validate** a value, use [`fullmatch`](https://docs.python.org/3/library/re.
 (section 8), but shorter and harder to forget. [`search`](https://docs.python.org/3/library/re.html#re.search) says yes when the pattern
 is **somewhere** in the text, also with other characters around it.
 
-### `findall`: all matches
+### 9.2. `findall`: all matches {#findall-all-matches}
 
 [`search`](https://docs.python.org/3/library/re.html#re.search) stops at the first match. [`findall`](https://docs.python.org/3/library/re.html#re.findall) returns a **list of strings** - all the
 places where the pattern fits:
@@ -1475,7 +1475,7 @@ print(len(dates), "dates, e.g.", dates[:3])
 print(Counter(d[3:] for d in dates).most_common(3))     # month.year
 ```
 
-### `sub`: replace
+### 9.3. `sub`: replace {#sub-replace}
 
 [`re.sub(pattern, replacement, text)`](https://docs.python.org/3/library/re.html#re.sub) replaces **every** match - `PRXCHANGE` in SAS,
 `REGEXP_REPLACE` in SQL:
@@ -1505,7 +1505,7 @@ for old, new in changed[:3]:
     print(f"{old!r:<32} -> {new!r}")
 ```
 
-### Ignore the case: `re.IGNORECASE`
+### 9.4. Ignore the case: `re.IGNORECASE` {#ignore-the-case-re-ignorecase}
 
 A **flag** changes how a pattern works. The most useful one ignores the case:
 
@@ -1545,7 +1545,7 @@ is worth it when the text has a shape (digits, a date, whole words with `\b`).
 We did not cover this section in class - read it at home. Practice tasks 8 and 9 use it.
 :::
 
-### Validate: the patterns of our ids
+### 10.1. Validate: the patterns of our ids {#validate-the-patterns-of-our-ids}
 
 Each pattern describes the **shape** of a valid value. With [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), the whole
 text must fit:
@@ -1603,7 +1603,7 @@ of September. So: first the shape with a regex, then the real check - for a date
 [`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) (section 6).
 :::
 
-### Extract: values from free text
+### 10.2. Extract: values from free text {#extract-values-from-free-text}
 
 The comments of the credit officers are free text. A payment comment looks like
 `Payment of 2 069,77 EUR received on 26.04.2026.` One pattern with groups takes the

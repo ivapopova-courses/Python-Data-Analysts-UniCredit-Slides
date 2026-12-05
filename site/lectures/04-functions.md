@@ -83,7 +83,7 @@ clean_data()
 make_report()
 ```
 
-### Functions and SAS macros
+### 1.1. Functions and SAS macros {#functions-and-sas-macros}
 
 | | SAS macro | SAS `PROC FCMP` function | Python function |
 |---|---|---|---|
@@ -103,7 +103,7 @@ rare. In Python, functions are everywhere.
 
 ## 2. Defining a function
 
-### Syntax
+### 2.1. Syntax {#syntax}
 
 ```text
 def function_name(parameters):
@@ -148,7 +148,7 @@ def calculate_sum(number1, number2):
 print(calculate_sum(2, 3))
 ```
 
-### A definition does not run the body
+### 2.2. A definition does not run the body {#a-definition-does-not-run-the-body}
 
 ```python run
 def greet():
@@ -193,7 +193,7 @@ in the file - the body runs only later, when all `def`s are done.)
 
 ## 4. Parameters and arguments
 
-### Why parameters
+### 4.1. Why parameters {#why-parameters}
 
 A function that always works with the same values is not very useful:
 
@@ -226,7 +226,7 @@ add(16, 10)
 **Function calls step by step:** [1. A call and a return](../animations/functionCalls.html#1){target="_blank"}
 :::
 
-### Positional arguments
+### 4.2. Positional arguments {#positional-arguments}
 
 By default, arguments are given **by position**: the first argument to the first
 parameter, the second to the second, and so on. The number must match, or it is a
@@ -242,7 +242,7 @@ sub(3, 99)        # the order matters
 sub(99)           # TypeError: missing 1 required positional argument: 'y'
 ```
 
-### Default values
+### 4.3. Default values {#default-values}
 
 A parameter can have a **default value**, used when the call gives no argument for it:
 
@@ -286,7 +286,7 @@ greet("Maria")
 greet("Maria", "Good morning")
 ```
 
-### Keyword arguments
+### 4.4. Keyword arguments {#keyword-arguments}
 
 In the call, you can name the parameter: `name=value`. Then the order does not
 matter - and the call says what each value means:
@@ -322,7 +322,7 @@ print(annuity_payment(amount=20000, yearly_rate=6, years=10))     # clear
 You know this from SAS macros with keyword parameters: `%report(data=loans, limit=90)`,
 and from [`print(..., sep=";", end="")`](https://docs.python.org/3/builtins/functions.html#print).
 
-### A trap: a list as a default value
+### 4.5. A trap: a list as a default value {#a-trap-a-list-as-a-default-value}
 
 The default value is created **once**, when the `def` runs - not at every call. If it is
 a list, all calls share **the same list**:
@@ -354,7 +354,7 @@ print(add_loan("L000002"))
 **Function calls step by step:** [6. A list as a default value (advanced)](../animations/functionCalls.html#6){target="_blank"}
 :::
 
-### Any number of positional arguments: `*args`
+### 4.6. Any number of positional arguments: `*args` {#any-number-of-positional-arguments-args}
 
 A parameter with a star `*` collects **all the extra positional arguments** into a
 **tuple**. By custom it is called `*args`, but the name can be any:
@@ -465,7 +465,7 @@ menu_print(**data)              # the same as menu_print(fruit="apple", price=2.
 ```
 :::
 
-### Unpacking in a call: `*`
+### 4.7. Unpacking in a call: `*` {#unpacking-in-a-call}
 
 The star works the other way round in a **call**: `*` unpacks a list or a tuple into
 positional arguments:
@@ -509,7 +509,7 @@ it in the help of many built-in functions, like [`len(obj, /)`](https://docs.pyt
 
 ## 5. Return values
 
-### `return`
+### 5.1. `return` {#return}
 
 `return` ends the function and gives a value back to the caller. The call itself is
 then an **expression** with that value: you can print it, give it a name, use it in a
@@ -534,7 +534,7 @@ def add(x, y):
 print(add(2, 4))
 ```
 
-### Without `return`: `None`
+### 5.2. Without `return`: `None` {#without-return-none}
 
 A function without `return` (or with a bare `return`) returns `None`. In Python every
 function returns something:
@@ -551,7 +551,7 @@ print(foo())
 print(bar())
 ```
 
-### `print` is not `return`
+### 5.3. `print` is not `return` {#print-is-not-return}
 
 The most common mistake with functions: [`print`](https://docs.python.org/3/builtins/functions.html#print) **shows** a value on the screen, but
 the caller gets nothing. `return` **gives** the value to the caller - and shows nothing.
@@ -574,7 +574,7 @@ Rule: a function that **calculates** returns its result. Printing is the job of 
 code that called it - or of a separate function that only prints. That way the same
 function can be used in a report, in a file, in a test.
 
-### Several values: a tuple
+### 5.4. Several values: a tuple {#several-values-a-tuple}
 
 `return a, b` returns a **tuple** ([session 3](./03-lists-tuples-sets.md#_8-tuples)) - and the caller can unpack it:
 
@@ -598,7 +598,7 @@ low, high, average = min_max_average(5.44, 8.83, 4.79, 8.35)
 print(low, high, round(average, 2))
 ```
 
-### Return early
+### 5.5. Return early {#return-early}
 
 A function can have several `return` statements - the first one that runs ends the
 function. Returning early for the special cases keeps the main logic flat:
@@ -648,7 +648,7 @@ foo()
 `__name__`.)
 :::
 
-### Local names
+### 6.1. Local names {#local-names}
 
 Names created **inside a function** - its parameters, and every name assigned in its
 body - are **local**: they exist only during the call, and only inside the function.
@@ -662,7 +662,7 @@ f1()
 print(f"y = {y} outside f1")        # NameError: y is not defined here
 ```
 
-### Global names
+### 6.2. Global names {#global-names}
 
 A name defined **outside any function**, at the top level of a file, is **global** to
 the file: every function of the file can read it.
@@ -677,7 +677,7 @@ foo()
 print(f"x = {x} outside foo()")
 ```
 
-### An assignment makes a local name
+### 6.3. An assignment makes a local name {#an-assignment-makes-a-local-name}
 
 When a name is **assigned** inside a function, it is local - even if a global name
 with the same name exists. They are two different variables:
@@ -758,7 +758,7 @@ loop variable, `import`, `def`.
 **Function calls step by step:** [3. `UnboundLocalError`](../animations/functionCalls.html#3){target="_blank"}
 :::
 
-### A function calls a function
+### 6.4. A function calls a function {#a-function-calls-a-function}
 
 A function can call other functions. Each call gets its own local names: below there
 are two names `rate`, one in `payment` and one in `monthly`, and they do not mix.
@@ -779,7 +779,7 @@ print(payment(1200, 6))
 **Function calls step by step:** [4. A function calls a function](../animations/functionCalls.html#4){target="_blank"}
 :::
 
-### `global`: change a global name - rarely
+### 6.5. `global`: change a global name - rarely {#global-change-a-global-name-rarely}
 
 `global name` says: "in this function, `name` means the **global** name" - an
 assignment then changes the global variable:
@@ -865,7 +865,7 @@ print(f"x = {x} in global")
 
 :::
 
-### How Python finds a name: LEGB
+### 6.6. How Python finds a name: LEGB {#how-python-finds-a-name-legb}
 
 When a name is used, Python looks for it in four places, **in this order**, and takes
 the first one it finds:
@@ -935,7 +935,7 @@ print(fees, new_fees)
 
 ## 8. Docstrings and type hints
 
-### Docstrings
+### 8.1. Docstrings {#docstrings}
 
 A **docstring** is a string right after the `def` line, in triple quotes. It says what
 the function does, what it takes and what it returns - for the people who will use it
@@ -959,7 +959,7 @@ print(expected_loss.__doc__.splitlines()[0])
 The conventions ([PEP 257](https://peps.python.org/pep-0257/)): the first line is a
 short sentence that says what the function does; then an empty line and the details.
 
-### Type hints
+### 8.2. Type hints {#type-hints}
 
 **Type hints** document the types of the parameters and of the result:
 
@@ -1025,7 +1025,7 @@ course - the hints above work in 3.12 and in every newer version.
 
 ## 9. Functions are values
 
-### First-class functions
+### 9.1. First-class functions {#first-class-functions}
 
 In Python a function is an **object**, like a number or a list. So a function can be:
 
@@ -1043,7 +1043,7 @@ foo("Maria")         # the same function, another name
 print(foo is greet)
 ```
 
-### A function as an argument
+### 9.2. A function as an argument {#a-function-as-an-argument}
 
 ```python run
 def apply_function(func, value):
@@ -1115,7 +1115,7 @@ A dictionary of functions replaces a long `if` / `elif` chain: the key chooses t
 function (a *dispatch table*).
 :::
 
-### Pure functions
+### 9.3. Pure functions {#pure-functions}
 
 Ideas from **functional programming** that make code easier to trust:
 
@@ -1132,7 +1132,7 @@ to run again on new data - exactly what a monthly report needs.
 
 ## 10. `lambda`
 
-### Small functions without a name
+### 10.1. Small functions without a name {#small-functions-without-a-name}
 
 A **lambda expression** creates a small function without a name, in one line:
 
@@ -1166,7 +1166,7 @@ is for, and `def` gives the function a real name in error messages
 ([PEP 8](https://peps.python.org/pep-0008/#programming-recommendations)). A lambda is
 for a function you need **once, right here** - most often as the `key` of a sort.
 
-### Sorting by a key
+### 10.2. Sorting by a key {#sorting-by-a-key}
 
 [`sorted()`](https://docs.python.org/3/builtins/functions.html#sorted) and [`list.sort()`](https://docs.python.org/3/builtins/stdtypes.html#list.sort) take a `key`: a function that is called for each item,
 and the items are sorted by its result. This is SQL `ORDER BY` with any expression:

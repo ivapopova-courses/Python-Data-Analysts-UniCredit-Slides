@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
 "Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
-"PO-Revision-Date: \n"
+"PO-Revision-Date: 2026-12-05\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -115,8 +115,8 @@ msgstr "Програма, съставена от функции, изглежд
 
 #. heading 3
 #: site/lectures/04-functions.md:86
-msgid "Functions and SAS macros"
-msgstr "Функции и SAS macros"
+msgid "1.1. Functions and SAS macros"
+msgstr "1.1. Функции и SAS macros"
 
 #. table cell
 #: site/lectures/04-functions.md:88
@@ -230,8 +230,8 @@ msgstr "2. Дефиниране на функция"
 
 #. heading 3
 #: site/lectures/04-functions.md:106
-msgid "Syntax"
-msgstr "Синтаксис"
+msgid "2.1. Syntax"
+msgstr "2.1. Синтаксис"
 
 #. paragraph
 #: site/lectures/04-functions.md:115
@@ -275,8 +275,8 @@ msgstr "`pass` ([занятие 2](./02-conditions-and-loops.md#pass-a-block-tha
 
 #. heading 3
 #: site/lectures/04-functions.md:151
-msgid "A definition does not run the body"
-msgstr "Дефиницията не изпълнява тялото"
+msgid "2.2. A definition does not run the body"
+msgstr "2.2. Дефиницията не изпълнява тялото"
 
 #. paragraph
 #: site/lectures/04-functions.md:159
@@ -310,8 +310,8 @@ msgstr "4. Параметри и аргументи"
 
 #. heading 3
 #: site/lectures/04-functions.md:196
-msgid "Why parameters"
-msgstr "Защо параметри"
+msgid "4.1. Why parameters"
+msgstr "4.1. Защо параметри"
 
 #. paragraph
 #: site/lectures/04-functions.md:198
@@ -345,8 +345,8 @@ msgstr "**Извиквания на функции стъпка по стъпк�
 
 #. heading 3
 #: site/lectures/04-functions.md:229
-msgid "Positional arguments"
-msgstr "Позиционни аргументи"
+msgid "4.2. Positional arguments"
+msgstr "4.2. Позиционни аргументи"
 
 #. paragraph
 #: site/lectures/04-functions.md:231
@@ -355,8 +355,8 @@ msgstr "По подразбиране аргументите се дават **�
 
 #. heading 3
 #: site/lectures/04-functions.md:245
-msgid "Default values"
-msgstr "Стойности по подразбиране"
+msgid "4.3. Default values"
+msgstr "4.3. Стойности по подразбиране"
 
 #. paragraph
 #: site/lectures/04-functions.md:247
@@ -380,8 +380,8 @@ msgstr "Правилният начин:"
 
 #. heading 3
 #: site/lectures/04-functions.md:289
-msgid "Keyword arguments"
-msgstr "Именувани аргументи (keyword arguments)"
+msgid "4.4. Keyword arguments"
+msgstr "4.4. Именувани аргументи (keyword arguments)"
 
 #. paragraph
 #: site/lectures/04-functions.md:291
@@ -405,8 +405,8 @@ msgstr "Познавате това от SAS macros с keyword параметр�
 
 #. heading 3
 #: site/lectures/04-functions.md:325
-msgid "A trap: a list as a default value"
-msgstr "Капан: list като стойност по подразбиране"
+msgid "4.5. A trap: a list as a default value"
+msgstr "4.5. Капан: list като стойност по подразбиране"
 
 #. paragraph
 #: site/lectures/04-functions.md:327
@@ -425,8 +425,8 @@ msgstr "**Извиквания на функции стъпка по стъпк�
 
 #. heading 3
 #: site/lectures/04-functions.md:357
-msgid "Any number of positional arguments: `*args`"
-msgstr "Произволен брой позиционни аргументи: `*args`"
+msgid "4.6. Any number of positional arguments: `*args`"
+msgstr "4.6. Произволен брой позиционни аргументи: `*args`"
 
 #. paragraph
 #: site/lectures/04-functions.md:359
@@ -470,8 +470,8 @@ msgstr "При **извикване** `**` разопакова dictionary в и
 
 #. heading 3
 #: site/lectures/04-functions.md:468
-msgid "Unpacking in a call: `*`"
-msgstr "Разопаковане при извикване: `*`"
+msgid "4.7. Unpacking in a call: `*`"
+msgstr "4.7. Разопаковане при извикване: `*`"
 
 #. paragraph
 #: site/lectures/04-functions.md:470
@@ -515,8 +515,8 @@ msgstr "`return` **приключва** функцията - кодът след
 
 #. heading 3
 #: site/lectures/04-functions.md:537
-msgid "Without `return`: `None`"
-msgstr "Без `return`: `None`"
+msgid "5.2. Without `return`: `None`"
+msgstr "5.2. Без `return`: `None`"
 
 #. paragraph
 #: site/lectures/04-functions.md:539
@@ -525,8 +525,8 @@ msgstr "Функция без `return` (или с празен `return`) връ�
 
 #. heading 3
 #: site/lectures/04-functions.md:554
-msgid "`print` is not `return`"
-msgstr "`print` не е `return`"
+msgid "5.3. `print` is not `return`"
+msgstr "5.3. `print` не е `return`"
 
 #. paragraph
 #: site/lectures/04-functions.md:556
@@ -540,8 +540,8 @@ msgstr "Правило: функция, която **изчислява**, вр�
 
 #. heading 3
 #: site/lectures/04-functions.md:577
-msgid "Several values: a tuple"
-msgstr "Няколко стойности: tuple"
+msgid "5.4. Several values: a tuple"
+msgstr "5.4. Няколко стойности: tuple"
 
 #. paragraph
 #: site/lectures/04-functions.md:579
@@ -550,8 +550,8 @@ msgstr "`return a, b` връща **tuple** ([занятие 3](./03-lists-tuples
 
 #. heading 3
 #: site/lectures/04-functions.md:601
-msgid "Return early"
-msgstr "Ранно връщане"
+msgid "5.5. Return early"
+msgstr "5.5. Ранно връщане"
 
 #. paragraph
 #: site/lectures/04-functions.md:603
@@ -595,8 +595,8 @@ msgstr "([`globals()`](https://docs.python.org/3/builtins/functions.html#globals
 
 #. heading 3
 #: site/lectures/04-functions.md:651
-msgid "Local names"
-msgstr "Локални имена"
+msgid "6.1. Local names"
+msgstr "6.1. Локални имена"
 
 #. paragraph
 #: site/lectures/04-functions.md:653
@@ -605,8 +605,8 @@ msgstr "Имената, създадени **вътре във функция** 
 
 #. heading 3
 #: site/lectures/04-functions.md:665
-msgid "Global names"
-msgstr "Глобални имена"
+msgid "6.2. Global names"
+msgstr "6.2. Глобални имена"
 
 #. paragraph
 #: site/lectures/04-functions.md:667
@@ -615,8 +615,8 @@ msgstr "Име, дефинирано **извън всяка функция**, �
 
 #. heading 3
 #: site/lectures/04-functions.md:680
-msgid "An assignment makes a local name"
-msgstr "Присвояването създава локално име"
+msgid "6.3. An assignment makes a local name"
+msgstr "6.3. Присвояването създава локално име"
 
 #. paragraph
 #: site/lectures/04-functions.md:682
@@ -675,8 +675,8 @@ msgstr "**Извиквания на функции стъпка по стъпк�
 
 #. heading 3
 #: site/lectures/04-functions.md:761
-msgid "A function calls a function"
-msgstr "Функция извиква функция"
+msgid "6.4. A function calls a function"
+msgstr "6.4. Функция извиква функция"
 
 #. paragraph
 #: site/lectures/04-functions.md:763
@@ -690,8 +690,8 @@ msgstr "**Извиквания на функции стъпка по стъпк�
 
 #. heading 3
 #: site/lectures/04-functions.md:782
-msgid "`global`: change a global name - rarely"
-msgstr "`global`: промяна на глобално име - рядко"
+msgid "6.5. `global`: change a global name - rarely"
+msgstr "6.5. `global`: промяна на глобално име - рядко"
 
 #. paragraph
 #: site/lectures/04-functions.md:784
@@ -725,8 +725,8 @@ msgstr "`nonlocal name` означава името на **най-близкат
 
 #. heading 3
 #: site/lectures/04-functions.md:868
-msgid "How Python finds a name: LEGB"
-msgstr "Как Python намира едно име: LEGB"
+msgid "6.6. How Python finds a name: LEGB"
+msgstr "6.6. Как Python намира едно име: LEGB"
 
 #. paragraph
 #: site/lectures/04-functions.md:870
@@ -830,8 +830,8 @@ msgstr "8. Docstrings и type hints"
 
 #. heading 3
 #: site/lectures/04-functions.md:938
-msgid "Docstrings"
-msgstr "Docstrings"
+msgid "8.1. Docstrings"
+msgstr "8.1. Docstrings"
 
 #. paragraph
 #: site/lectures/04-functions.md:940
@@ -845,8 +845,8 @@ msgstr "Конвенциите ([PEP 257](https://peps.python.org/pep-0257/)): �
 
 #. heading 3
 #: site/lectures/04-functions.md:962
-msgid "Type hints"
-msgstr "Type hints"
+msgid "8.2. Type hints"
+msgstr "8.2. Type hints"
 
 #. paragraph
 #: site/lectures/04-functions.md:964
@@ -920,8 +920,8 @@ msgstr "9. Функциите са стойности"
 
 #. heading 3
 #: site/lectures/04-functions.md:1028
-msgid "First-class functions"
-msgstr "Функции от първи клас (first-class functions)"
+msgid "9.1. First-class functions"
+msgstr "9.1. Функции от първи клас (first-class functions)"
 
 #. paragraph
 #: site/lectures/04-functions.md:1030
@@ -945,8 +945,8 @@ msgstr "върната като стойност от друга функция.
 
 #. heading 3
 #: site/lectures/04-functions.md:1046
-msgid "A function as an argument"
-msgstr "Функция като аргумент"
+msgid "9.2. A function as an argument"
+msgstr "9.2. Функция като аргумент"
 
 #. paragraph
 #: site/lectures/04-functions.md:1063
@@ -975,8 +975,8 @@ msgstr "Dictionary от функции заменя дълга верига `if`
 
 #. heading 3
 #: site/lectures/04-functions.md:1118
-msgid "Pure functions"
-msgstr "Чисти функции"
+msgid "9.3. Pure functions"
+msgstr "9.3. Чисти функции"
 
 #. paragraph
 #: site/lectures/04-functions.md:1120
@@ -1005,8 +1005,8 @@ msgstr "Чистите функции се тестват лесно (извик
 
 #. heading 3
 #: site/lectures/04-functions.md:1135
-msgid "Small functions without a name"
-msgstr "Малки функции без име"
+msgid "10.1. Small functions without a name"
+msgstr "10.1. Малки функции без име"
 
 #. paragraph
 #: site/lectures/04-functions.md:1137
@@ -1025,8 +1025,8 @@ msgstr "Не давайте име на lambda в истински код (`doub
 
 #. heading 3
 #: site/lectures/04-functions.md:1169
-msgid "Sorting by a key"
-msgstr "Сортиране по ключ"
+msgid "10.2. Sorting by a key"
+msgstr "10.2. Сортиране по ключ"
 
 #. paragraph
 #: site/lectures/04-functions.md:1171
@@ -1472,6 +1472,87 @@ msgstr "Видеа: [Python tutorial for beginners 8: functions](https://www.you
 #: site/lectures/04-functions.md:1542
 msgid "**Next session:** lists, advanced - more list methods (remove, find, sort), list comprehensions, generator expressions, [`zip`](https://docs.python.org/3/builtins/functions.html#zip) and [`enumerate`](https://docs.python.org/3/builtins/functions.html#enumerate)."
 msgstr "**Следващото занятие:** lists за напреднали - още методи на list (премахване, търсене, сортиране), list comprehensions, generator expressions, [`zip`](https://docs.python.org/3/builtins/functions.html#zip) и [`enumerate`](https://docs.python.org/3/builtins/functions.html#enumerate)."
+
+#~ msgid "Functions and SAS macros"
+#~ msgstr "Функции и SAS macros"
+
+#~ msgid "Syntax"
+#~ msgstr "Синтаксис"
+
+#~ msgid "A definition does not run the body"
+#~ msgstr "Дефиницията не изпълнява тялото"
+
+#~ msgid "Why parameters"
+#~ msgstr "Защо параметри"
+
+#~ msgid "Positional arguments"
+#~ msgstr "Позиционни аргументи"
+
+#~ msgid "Default values"
+#~ msgstr "Стойности по подразбиране"
+
+#~ msgid "Keyword arguments"
+#~ msgstr "Именувани аргументи (keyword arguments)"
+
+#~ msgid "A trap: a list as a default value"
+#~ msgstr "Капан: list като стойност по подразбиране"
+
+#~ msgid "Any number of positional arguments: `*args`"
+#~ msgstr "Произволен брой позиционни аргументи: `*args`"
+
+#~ msgid "Unpacking in a call: `*`"
+#~ msgstr "Разопаковане при извикване: `*`"
+
+#~ msgid "Without `return`: `None`"
+#~ msgstr "Без `return`: `None`"
+
+#~ msgid "`print` is not `return`"
+#~ msgstr "`print` не е `return`"
+
+#~ msgid "Several values: a tuple"
+#~ msgstr "Няколко стойности: tuple"
+
+#~ msgid "Return early"
+#~ msgstr "Ранно връщане"
+
+#~ msgid "Local names"
+#~ msgstr "Локални имена"
+
+#~ msgid "Global names"
+#~ msgstr "Глобални имена"
+
+#~ msgid "An assignment makes a local name"
+#~ msgstr "Присвояването създава локално име"
+
+#~ msgid "A function calls a function"
+#~ msgstr "Функция извиква функция"
+
+#~ msgid "`global`: change a global name - rarely"
+#~ msgstr "`global`: промяна на глобално име - рядко"
+
+#~ msgid "How Python finds a name: LEGB"
+#~ msgstr "Как Python намира едно име: LEGB"
+
+#~ msgid "Docstrings"
+#~ msgstr "Docstrings"
+
+#~ msgid "Type hints"
+#~ msgstr "Type hints"
+
+#~ msgid "First-class functions"
+#~ msgstr "Функции от първи клас (first-class functions)"
+
+#~ msgid "A function as an argument"
+#~ msgstr "Функция като аргумент"
+
+#~ msgid "Pure functions"
+#~ msgstr "Чисти функции"
+
+#~ msgid "Small functions without a name"
+#~ msgstr "Малки функции без име"
+
+#~ msgid "Sorting by a key"
+#~ msgstr "Сортиране по ключ"
 
 #~ msgid "Sorting is covered in depth in [session 5](./05-lists-advanced.md#_4-sorting-and-the-top-n). Reference: [Sorting techniques](https://docs.python.org/3/howto/sorting.html)."
 #~ msgstr "Сортирането е разгледано в дълбочина в [занятие 5](./05-lists-advanced.md#_4-sorting-and-the-top-n). Reference: [Sorting techniques](https://docs.python.org/3/howto/sorting.html)."

@@ -49,7 +49,7 @@ is exactly what a class is. Today: the building blocks. [Lecture 11](./11-oop-no
 
 ## 1. Why classes; everything is an object
 
-### You use objects every day
+### 1.1. You use objects every day {#you-use-objects-every-day}
 
 Every value in Python is an **object** ([session 1](./01-intro-syntax-types.md#everything-is-an-object)): it has a **type**, **data**, and
 **methods** - functions that belong to it:
@@ -106,7 +106,7 @@ for value in [100, 99.5, "100", True]:
 print(True + True, isinstance(True, int))      # bool is a kind of int
 ```
 
-### When a class helps an analyst
+### 1.2. When a class helps an analyst {#when-a-class-helps-an-analyst}
 
 | Use | When |
 |---|---|
@@ -125,7 +125,7 @@ m.startswith("_")]`. What does `type(dict)` print?
 
 ## 2. The first class: `__init__`, `self`, attributes
 
-### Define a class, create objects
+### 2.1. Define a class, create objects {#define-a-class-create-objects}
 
 ```python run
 class Loan:
@@ -157,7 +157,7 @@ print(type(first), isinstance(first, Loan))
 
 ![A class Loan as a blueprint, and two objects made from it, each with its own loan_id, product, amount and outstanding](/diagrams/class-objects.svg){.diagram width=920 height=330}
 
-### Read and change attributes
+### 2.2. Read and change attributes {#read-and-change-attributes}
 
 ```python run
 class Loan:
@@ -199,7 +199,7 @@ print(a.outstanding)
 [`vars(obj)`](https://docs.python.org/3/builtins/functions.html#vars) shows that an object keeps its attributes in a dictionary - the same
 structure as the rows of [session 6](./06-dictionaries.md#a-row-as-a-dictionary), with a name and rules around it.
 
-### Objects from a file
+### 2.3. Objects from a file {#objects-from-a-file}
 
 The rows of `loans.csv` as `Loan` objects - one object per row:
 
@@ -228,7 +228,7 @@ print(largest.loan_id, largest.product)
 `l.outstanding` instead of `row[7]` or `row["outstanding"]` - and it is already a
 number.
 
-### A trap: the wrong number of arguments
+### 2.4. A trap: the wrong number of arguments {#a-trap-the-wrong-number-of-arguments}
 
 The arguments of `Loan(...)` go to [`__init__`](https://docs.python.org/3/reference/datamodel.html#object.__init__): the same rules as for a function
 ([session 4](./04-functions.md#positional-arguments)). The error message names [`__init__`](https://docs.python.org/3/reference/datamodel.html#object.__init__):
@@ -246,7 +246,7 @@ loan = Loan("L000001", "investment", 1156900.0)
 # TypeError: Loan.__init__() missing 1 required positional argument: 'outstanding'
 ```
 
-### A trap: the forgotten `self`
+### 2.5. A trap: the forgotten `self` {#a-trap-the-forgotten-self}
 
 ```python run
 class Loan:
@@ -271,7 +271,7 @@ currency of both.
 
 ## 3. Methods
 
-### A method is a function of the class
+### 3.1. A method is a function of the class {#a-method-is-a-function-of-the-class}
 
 A **method** is a function written inside the class. Its first parameter is `self` -
 the object it is called on:
@@ -380,7 +380,7 @@ print(loan.repaid_share)                     # <bound method ...> - not a number
 print(loan.repaid_share())
 ```
 
-### A method that changes the object
+### 3.2. A method that changes the object {#a-method-that-changes-the-object}
 
 ```python run
 class Loan:
@@ -401,7 +401,7 @@ loan.pay(875.11)
 print(loan.outstanding, loan.payments)
 ```
 
-### A method that uses other methods
+### 3.3. A method that uses other methods {#a-method-that-uses-other-methods}
 
 ```python run
 class Loan:
@@ -432,7 +432,7 @@ print(Loan("L999", 1000.0, 120, 5).expected_loss(0.02))
 
 Inside a method, call another one with `self.stage()`.
 
-### Change the object, or return a new one?
+### 3.4. Change the object, or return a new one? {#change-the-object-or-return-a-new-one}
 
 A method can **change** the object (`pay` above), or **return a new object** and leave
 the old one as it is - safer when the old values are still needed (the scenario of a
@@ -462,7 +462,7 @@ stressed = base.with_rate(base.rate + 2.0)          # +200 basis points
 print(base.yearly_interest(), stressed.yearly_interest(), base.rate)
 ```
 
-### The EL of homework 4, with objects
+### 3.5. The EL of homework 4, with objects {#the-el-of-homework-4-with-objects}
 
 Each `Loan` knows its client's rating; the PD comes from the rating scale ([lecture 8](./08-errors-and-files.md#a-lookup-table-from-a-file-the-rating-scale)) -
 the same 1,140,106.56:
@@ -612,7 +612,7 @@ Write [`__str__`](https://docs.python.org/3/reference/datamodel.html#object.__st
 
 ## 5. Class attributes
 
-### Shared by all objects
+### 5.1. Shared by all objects {#shared-by-all-objects}
 
 An attribute assigned **in the class body** (not on `self`) belongs to the **class**,
 and all objects share it - a constant of the class:
@@ -686,7 +686,7 @@ class Loan:
 print([Loan("L1", s).stage_name() for s in (1, 3, 5)])
 ```
 
-### An assignment on the object hides it
+### 5.2. An assignment on the object hides it {#an-assignment-on-the-object-hides-it}
 
 ```python run
 class Loan:
@@ -703,7 +703,7 @@ print(a.LGD, b.LGD, Loan.LGD)
 print(vars(a), vars(b))
 ```
 
-### A counter of objects
+### 5.3. A counter of objects {#a-counter-of-objects}
 
 ```python run
 class Loan:
@@ -752,7 +752,7 @@ method again.
 
 ## 6. Validation and `property`
 
-### Check the data when the object is created
+### 6.1. Check the data when the object is created {#check-the-data-when-the-object-is-created}
 
 An object that holds wrong data is worse than no object: every report made from it
 is wrong. Check in [`__init__`](https://docs.python.org/3/reference/datamodel.html#object.__init__), and raise a clear error ([lecture 8](./08-errors-and-files.md#raise-stop-with-a-clear-message)):
@@ -810,7 +810,7 @@ for row in rows:
 print(len(loans), "loans;", rejected)
 ```
 
-### `property`: a computed attribute
+### 6.2. `property`: a computed attribute {#property-a-computed-attribute}
 
 First, the problem. A value computed **once** in [`__init__`](https://docs.python.org/3/reference/datamodel.html#object.__init__) is a copy - it does not
 follow a later change of the attributes it came from:
@@ -918,7 +918,7 @@ print({c: getattr(loan, c, None) for c in columns})
 print(hasattr(loan, "rating"))
 ```
 
-### A setter that validates
+### 6.3. A setter that validates {#a-setter-that-validates}
 
 A property can also have a **setter**: code that runs when the attribute is assigned.
 The value itself is kept in an attribute with a leading underscore - by convention,
@@ -957,7 +957,7 @@ Take the `Loan` of "Attributes by name" above (with `days_past_due` and
 
 ## 7. Dataclasses
 
-### A class in a few lines
+### 7.1. A class in a few lines {#a-class-in-a-few-lines}
 
 Most classes for data start with an [`__init__`](https://docs.python.org/3/reference/datamodel.html#object.__init__) that only copies the parameters into
 attributes, and a [`__repr__`](https://docs.python.org/3/reference/datamodel.html#object.__repr__). The module `dataclasses` writes them for you, from the
@@ -1016,7 +1016,7 @@ print(scale[0])
 print(type(scale[0].pd_min))            # still text - a dataclass does not convert
 ```
 
-### Lists as fields: `field(default_factory=list)`
+### 7.2. Lists as fields: `field(default_factory=list)` {#lists-as-fields-field-default-factory-list}
 
 A default list would be shared (section 5) - so a dataclass refuses `= []`. Use
 [`field(default_factory=list)`](https://docs.python.org/3/library/dataclasses.html#dataclasses.field): a new list for each object:
@@ -1037,7 +1037,7 @@ a.loan_ids.append("L000123")
 print(a, b, sep="\n")
 ```
 
-### Validation: `__post_init__`
+### 7.3. Validation: `__post_init__` {#validation-post-init}
 
 `__post_init__` runs right after the written [`__init__`](https://docs.python.org/3/reference/datamodel.html#object.__init__) - the place for checks and
 for computed fields:
@@ -1064,7 +1064,7 @@ except ValueError as error:
     print("rejected:", error)
 ```
 
-### Records that cannot change: `frozen=True`
+### 7.4. Records that cannot change: `frozen=True` {#records-that-cannot-change-frozen-true}
 
 A **frozen** dataclass cannot be changed after it is created - like a tuple (session
 3), but with names. Good for reference data: a grade of the rating scale must not be
@@ -1110,7 +1110,7 @@ print(bbb.pd_max, recalibrated.pd_max)
 print({bbb: "moderate risk"}[bbb])                # usable as a dictionary key
 ```
 
-### Sorting: `order=True`
+### 7.5. Sorting: `order=True` {#sorting-order-true}
 
 `order=True` adds `<`, `>` and friends - the fields are compared in order, like
 tuples:
@@ -1128,7 +1128,7 @@ print(sorted(grades))
 print(max(grades).grade)
 ```
 
-### Rows of a file as dataclasses
+### 7.6. Rows of a file as dataclasses {#rows-of-a-file-as-dataclasses}
 
 ```python run
 import csv

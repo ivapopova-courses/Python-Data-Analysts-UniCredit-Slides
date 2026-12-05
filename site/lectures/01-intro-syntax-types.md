@@ -40,13 +40,11 @@ pieces it is made of: values, types, variables and operators.
 
 ## 1. About the course
 
-### The trainer
+### 1.1. The trainer and the goal {#the-trainer}
 
 **Iva Popova** - [LinkedIn](https://www.linkedin.com/in/ivapopova/),
 e-mail [iva.popova@sciscend.com](mailto:iva.popova@sciscend.com). Her teaching and
 professional experience: [The trainer](/trainer) (also in the side menu).
-
-### The goal
 
 **A smooth move to Python as the main tool for the same daily work** that you now
 do in SQL and SAS: reporting, modelling and ad-hoc analysis. You already know how
@@ -55,7 +53,7 @@ same things in a new language, and what Python adds on top: automation of files 
 reports, a huge choice of free libraries, and notebooks that mix code, tables,
 charts and text.
 
-### The sessions
+### 1.2. The sessions {#the-sessions}
 
 16 sessions of 4 academic hours. The full plan is on the [Agenda](/agenda) page:
 
@@ -68,7 +66,7 @@ charts and text.
 | 13 | Databases: SQL from Python |
 | 14 - 16 | NumPy and pandas: the Python version of your SQL and SAS work; the final project |
 
-### How we work
+### 1.3. How we work {#how-we-work}
 
 - **Theory with many examples.** Every lecture page has runnable examples: press
   **Run** under an example, change it with **Edit**, run it again (see
@@ -85,7 +83,7 @@ charts and text.
   something is not clear. Feedback is welcome at any time too: what helps, what
   does not, what is hard.
 
-### The materials
+### 1.4. The materials {#the-materials}
 
 | What | Where |
 |---|---|
@@ -97,7 +95,7 @@ charts and text.
 
 ## 2. Python next to SQL and SAS
 
-### What Python is
+### 2.1. What Python is {#what-python-is}
 
 Python is a **general-purpose programming language**: free, open source, and one of
 the most used languages in the world. It is used for:
@@ -112,7 +110,7 @@ For an analyst, the main reason is the **libraries**: pandas and NumPy for table
 and numbers, matplotlib for charts, statsmodels and scikit-learn for models,
 openpyxl for Excel, SQLAlchemy for databases. They are all free.
 
-### SQL, SAS and Python - what each is for
+### 2.2. SQL, SAS and Python - what each is for {#sql-sas-and-python-what-each-is-for}
 
 | | SQL | SAS | Python |
 |---|---|---|---|
@@ -141,7 +139,7 @@ How SAS ideas map to Python (most of them come in the later sessions):
 | the SAS log | the output in the terminal; error messages (*tracebacks*) |
 | an Enterprise Guide project | a Jupyter notebook - section 7 |
 
-### "Batteries included"
+### 2.3. "Batteries included" {#batteries-included}
 
 Python comes with a large **standard library**: modules for files, CSV, JSON, dates,
 exact decimal numbers, regular expressions, SQLite databases, statistics, and much
@@ -157,7 +155,7 @@ print(statistics.mean(rates))
 print(statistics.median(rates))
 ```
 
-### The Zen of Python
+### 2.4. The Zen of Python {#the-zen-of-python}
 
 The design rules of the language, written by Tim Peters. Run `import this` to see
 all 19:
@@ -175,7 +173,7 @@ The ones you will feel most in this course:
   message, instead of a wrong number in the report.
 - *There should be one - and preferably only one - obvious way to do it.*
 
-### A short history
+### 2.5. A short history {#a-short-history}
 
 - **1991:** the first version, by **Guido van Rossum** in the Netherlands. The name
   comes from the comedy show *Monty Python's Flying Circus*, not from the snake.
@@ -187,7 +185,7 @@ The ones you will feel most in this course:
   this course you use **3.12 or newer**: any version from 3.12 up to the newest
   works.
 
-### Implementations
+### 2.6. Implementations {#implementations}
 
 Python is a language; a program that runs Python code is an *implementation*:
 
@@ -204,7 +202,7 @@ Older names you may still meet: Jython (Python on Java) and IronPython (Python o
 
 ## 3. How Python runs your code
 
-### Machine code, compilers and interpreters
+### 3.1. Machine code, compilers and interpreters {#machine-code-compilers-and-interpreters}
 
 The processor understands only **machine code**: very simple instructions in binary.
 A program in a "human" language must be translated first. There are two classic
@@ -259,7 +257,7 @@ You installed the tools before the course - see
 [Set up Python on your computer](/how-to#setup). This section explains what each
 step does, so you can do it again for a new project.
 
-### Python
+### 4.1. Python {#python}
 
 - **Windows:** the installer from
   [python.org/downloads](https://www.python.org/downloads/windows/). On the first
@@ -290,7 +288,7 @@ not found at all, Python is not in `PATH`:
 [How to add Python to PATH](https://realpython.com/add-python-to-path/).
 :::
 
-### Several Python versions
+### 4.2. Several Python versions {#several-python-versions}
 
 You can have several versions side by side. On Windows the **Python launcher**
 `py` chooses one:
@@ -308,7 +306,7 @@ version and `py list` shows the installed ones. The classic installer of each
 version (with **Add python.exe to PATH**) is still on the
 [Windows downloads page](https://www.python.org/downloads/windows/).
 
-### Packages and pip
+### 4.3. Packages and pip {#packages-and-pip}
 
 A **package** (or *library*) is code someone wrote for others to use: pandas,
 NumPy, matplotlib. **pip** installs packages from PyPI:
@@ -330,7 +328,7 @@ NumPy, matplotlib. **pip** installs packages from PyPI:
 the `pip` of **this** `python`. Use it when you are not sure which Python is active.
 :::
 
-### Virtual environments
+### 4.4. Virtual environments {#virtual-environments}
 
 **Why.** Each project needs its own packages, often in a given version: last year's
 report needs pandas 2.2, a new model needs pandas 3. If all projects install into
@@ -392,7 +390,7 @@ Or use the **Command Prompt** (cmd): in VS Code, the **v** next to the **+** of 
 terminal panel opens a new terminal of another type.
 :::
 
-### `requirements.txt`: the list of packages
+### 4.5. `requirements.txt`: the list of packages {#requirements-txt-the-list-of-packages}
 
 A project lists its packages in `requirements.txt`, so anyone can rebuild the same
 environment. The Homework repository has one:
@@ -437,7 +435,7 @@ What the packages of this course are for:
 [seaborn](https://seaborn.pydata.org/) (nicer statistical charts, built on matplotlib)
 is not in the list - install it with `pip` if you want to try it.
 
-### Without a virtual environment: an example
+### 4.6. Without a virtual environment: an example {#without-a-virtual-environment-an-example}
 
 A script that needs a package which is not installed stops at the `import`:
 
@@ -452,7 +450,7 @@ ModuleNotFoundError: No module named 'matplotlib'
 The fix is not `pip install` into the system Python, but: activate the project's
 venv (or create it), `pip install matplotlib` there, and run the script again.
 
-### Other tools
+### 4.7. Other tools {#other-tools}
 
 | Tool | What it is |
 |---|---|
@@ -468,7 +466,7 @@ python.org Python with `venv` and `pip`, which is free for everyone.
 
 ## 5. VS Code
 
-### Editors and IDEs
+### 5.1. Editors and IDEs {#editors-and-ides}
 
 - [Visual Studio Code](https://code.visualstudio.com/) - free, open source
   ([on GitHub](https://github.com/microsoft/vscode)), by Microsoft, for every
@@ -479,7 +477,7 @@ python.org Python with `venv` and `pip`, which is free for everyone.
 - [Sublime Text](https://www.sublimetext.com/) - a fast, light editor.
 - JupyterLab - notebooks in the browser (section 7).
 
-### The parts of the window
+### 5.2. The parts of the window {#the-parts-of-the-window}
 
 | Part | Where | What for |
 |---|---|---|
@@ -491,7 +489,7 @@ python.org Python with `venv` and `pip`, which is free for everyone.
 
 Read more: [User interface](https://code.visualstudio.com/docs/editing/getting-started/userinterface).
 
-### Extensions and themes
+### 5.3. Extensions and themes {#extensions-and-themes}
 
 Install these from the **Extensions** view (`Ctrl+Shift+X`); both are from
 Microsoft:
@@ -521,7 +519,7 @@ folder. How, and how to use the same list in your own projects:
 A colour theme: `Ctrl+K Ctrl+T`
 ([Themes](https://code.visualstudio.com/docs/configure/themes)).
 
-### A folder is a workspace
+### 5.4. A folder is a workspace {#a-folder-is-a-workspace}
 
 Always open the **folder** of a project, not single files: **File > Open Folder**,
 or right-click the folder in Windows Explorer > **Open with Code**. The folder is
@@ -538,12 +536,10 @@ course/
     Python-Data-Analysts-UniCredit-Labs/       the code from the lessons (only git pull)
 ```
 
-### Choose the Python of the project
-
-`Ctrl+Shift+P` > **Python: Select Interpreter** > the one in `.venv`. VS Code then
+**Choose the Python of the project.** `Ctrl+Shift+P` > **Python: Select Interpreter** > the one in `.venv`. VS Code then
 runs your files with it, and new terminals activate the venv by themselves.
 
-### Create and run a Python file
+### 5.5. Create and run a Python file {#create-and-run-a-python-file}
 
 1. In the Explorer, right-click the folder > **New File**, name it `hello.py`.
 2. Write:
@@ -560,7 +556,7 @@ runs your files with it, and new terminals activate the venv by themselves.
 
 The output appears in the **Terminal** panel.
 
-### Shortcuts worth learning
+### 5.6. Shortcuts and Git {#shortcuts-worth-learning}
 
 | Keys | Action |
 |---|---|
@@ -580,16 +576,14 @@ The output appears in the **Terminal** panel.
 In the terminal, `cls` (cmd) or `clear` clears the screen. All shortcuts:
 [keyboard reference sheets](https://code.visualstudio.com/docs/editing/getting-started/tips-and-tricks#_keyboard-reference-sheets).
 
-### Git in VS Code
-
-The **Source Control** view (`Ctrl+Shift+G`) shows the changed files; type a message,
+**Git in VS Code.** The **Source Control** view (`Ctrl+Shift+G`) shows the changed files; type a message,
 **Commit**, then **Sync** (push). The commands for the Homework repository are in
 [How to use these pages](/how-to#practice-and-homework); Git itself is the topic of
 [lecture 9](./09-modules-and-git.md#_6-git-versions-of-your-code).
 
 ## 6. The terminal and the REPL
 
-### Run a script
+### 6.1. Run a script {#run-a-script}
 
 A **script** is a `.py` file. Run it from a terminal, in the folder of the project:
 
@@ -600,7 +594,7 @@ python -c "print(2 ** 10)"                         # one line of code
 python -m pip --version                            # run a module
 ```
 
-### The REPL
+### 6.2. The REPL {#the-repl}
 
 `python` (or `py`) **without a file** starts the interactive Python - the **REPL**
 (read, evaluate, print, loop). Type a line, press `Enter`, see the result. The prompt
@@ -640,7 +634,7 @@ In the picture (JupyterLab in the browser):
 - **top right** - the kernel, `Python 3 (ipykernel)`, the Python that runs the code;
   `Idle` in the status bar means that it waits for work.
 
-### What is Jupyter?
+### 7.1. What is Jupyter? {#what-is-jupyter}
 
 [Project Jupyter](https://jupyter.org/) is the free, open-source project behind
 notebooks. The name comes from three languages: **Ju**lia, **Pyt**hon and **R** -
@@ -658,7 +652,7 @@ An `.ipynb` file is text (JSON) that holds the code, the text **and the last
 outputs**. So a notebook keeps its tables and charts when you close it, and GitHub
 shows it as a page, with the results, without running it.
 
-### What notebooks are used for
+### 7.2. What notebooks are used for {#what-notebooks-are-used-for}
 
 - **Exploring new data** - load a file, look at it, filter, count, step by step:
   like running SQL queries one after another in a worksheet.
@@ -679,7 +673,7 @@ or for code that many reports share - for that you write a script or a module
 nothing to install. Use it only with made-up data, never with the bank's data.
 :::
 
-### Cells
+### 7.3. Cells and the kernel {#cells}
 
 | Cell type | What it holds |
 |---|---|
@@ -687,9 +681,7 @@ nothing to install. Use it only with made-up data, never with the bank's data.
 | Markdown | text with headings, lists, tables, links ([Markdown syntax](https://www.markdownguide.org/basic-syntax/)); HTML works too |
 | Raw | text that is not run or formatted |
 
-### The kernel
-
-The **kernel** is the Python process behind the notebook. It keeps the variables
+**The kernel.** The **kernel** is the Python process behind the notebook. It keeps the variables
 **between cells**: a cell can use a variable from a cell above. (On this site, every
 example runs on its own - in a notebook they do not.)
 
@@ -697,7 +689,7 @@ example runs on its own - in a notebook they do not.)
 - If you run cells out of order, or delete a cell, the kernel still remembers its
   variables. Before you trust a result: **Restart** the kernel and **Run All**.
 
-### Install Jupyter
+### 7.4. Install Jupyter {#install-jupyter}
 
 A notebook needs two packages in the project's venv: `ipykernel` (runs the
 notebook with the venv's Python) and `jupyterlab` (notebooks in the browser). Both
@@ -716,7 +708,7 @@ VS Code shows this when the selected kernel has no `ipykernel` - usually the sys
 Python instead of the `.venv`. Select the `.venv` kernel, or click **Install**.
 :::
 
-### Notebooks in VS Code
+### 7.5. Notebooks in VS Code {#notebooks-in-vs-code}
 
 1. `Ctrl+Shift+P` > **Create: New Jupyter Notebook** (or a new file `analysis.ipynb`).
 2. **Select Kernel** (top right) > **Python Environments** > the `.venv` of the project.
@@ -738,7 +730,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Keyboard shortcuts
+### 7.6. Keyboard shortcuts {#keyboard-shortcuts}
 
 A cell is in **edit mode** (you type in it) or in **command mode** (you work with
 whole cells). `Esc` goes to command mode, `Enter` to edit mode.
@@ -760,7 +752,7 @@ whole cells). `Esc` goes to command mode, `Enter` to edit mode.
 All commands: the Command Palette - `Ctrl+Shift+P` in VS Code, `Ctrl+Shift+C` in
 JupyterLab. All shortcuts: **Help > Show Keyboard Shortcuts** (JupyterLab).
 
-### Magic commands
+### 7.7. Magic commands {#magic-commands}
 
 Lines that start with `%` (one line) or `%%` (the whole cell) are commands of the
 notebook, not Python ([IPython magics](https://ipython.readthedocs.io/en/stable/interactive/magics.html)):
@@ -773,7 +765,7 @@ notebook, not Python ([IPython magics](https://ipython.readthedocs.io/en/stable/
 | `%%html` | the cell is HTML (for example an embedded video) |
 | `!dir` (Windows), `!ls` | runs a command of the system |
 
-### Script or notebook?
+### 7.8. Script or notebook? {#script-or-notebook}
 
 | Notebook | Script (`.py`) |
 |---|---|
@@ -785,7 +777,7 @@ Often both: explore in a notebook, then move the finished code into a script.
 
 ## 8. The structure of a program
 
-### Statements, one per line
+### 8.1. Statements, one per line {#statements-one-per-line}
 
 A program is a list of **statements**, run **from top to bottom**. In Python:
 
@@ -805,7 +797,7 @@ yearly_interest = (outstanding
 print(yearly_interest)
 ```
 
-### Indentation makes the blocks
+### 8.2. Indentation makes the blocks {#indentation-makes-the-blocks}
 
 SAS has `do; ... end;`, SQL has `BEGIN ... END`. In Python a **block** - the lines
 that belong to an `if`, a loop or a function - is the lines **indented** under a line
@@ -877,7 +869,7 @@ print("Performing")
 runs always, also for a loan 120 days past due. It needs 4 spaces in front.
 :::
 
-### Comments
+### 8.3. Comments {#comments}
 
 Everything after `#` up to the end of the line is a **comment**: Python ignores it.
 
@@ -900,7 +892,7 @@ SAS has `/* ... */` and `* ... ;`, SQL has `--` and `/* ... */`. Python has only
 (a text in triple quotes is sometimes used for longer notes - more in [session 4](./04-functions.md#docstrings)).
 Style: [PEP 8 - Comments](https://peps.python.org/pep-0008/#comments).
 
-### `print()`: show values
+### 8.4. `print()`: show values {#print-show-values}
 
 [`print()`](https://docs.python.org/3/builtins/functions.html#print) writes values to
 the screen, separated by spaces, and ends with a new line. Two options change that:
@@ -918,7 +910,7 @@ print()            # an empty line
 print("end")
 ```
 
-### `input()`: ask the user
+### 8.5. `input()`: ask the user {#input-ask-the-user}
 
 [`input()`](https://docs.python.org/3/builtins/functions.html#input) shows a message,
 waits for the user to type a line and press `Enter`, and returns what was typed - always
@@ -936,7 +928,7 @@ print("Amount with 10% fee:", amount * 1.1)
 notebook. In analysis work you seldom need it: the data comes from files and
 databases.
 
-### Escape sequences
+### 8.6. Escape sequences {#escape-sequences}
 
 Inside a string, a backslash `\` starts an **escape sequence** - a character you
 cannot type directly:
@@ -1001,7 +993,7 @@ for value in [42, 8.83, "EUR", True, None]:
     print(repr(value), type(value).__name__)
 ```
 
-### Everything is an object
+### 9.1. Everything is an object {#everything-is-an-object}
 
 In Python every value - a number, a text, `True`, even a function - is an
 **object**: a piece of memory that knows its **type** and its **value**. That is
@@ -1016,7 +1008,7 @@ print((8.83).is_integer())
 print("eur".upper())
 ```
 
-### `int` - whole numbers
+### 9.2. `int` - whole numbers {#int-whole-numbers}
 
 ```python run
 print(42, +42, -42)
@@ -1027,7 +1019,7 @@ print(2 ** 100)                  # no limit on the size
 A Python `int` has no maximum: it grows as needed. (SQL `INTEGER` stops at about 2.1
 billion, `BIGINT` at 9.2 * 10**18.)
 
-### `float` - numbers with a fraction
+### 9.3. `float` - numbers with a fraction {#float-numbers-with-a-fraction}
 
 ```python run
 print(3.1234, -0.255)
@@ -1045,7 +1037,7 @@ money.
 Python also has `complex` numbers (`3 + 4j`), for engineering and science; you will
 not need them in this course.
 
-### `str` - text
+### 9.4. `str` - text {#str-text}
 
 A string is a **sequence of characters** (Unicode - Cyrillic works too), in single or
 double quotes - there is no difference. Triple quotes `"""..."""` or `'''...'''` allow
@@ -1068,7 +1060,7 @@ note = 'The loan was restructured
 in March 2026.'
 ```
 
-### `bool` - `True` and `False`
+### 9.5. `bool` - `True` and `False` {#bool-true-and-false}
 
 The result of a comparison is a `bool`. Note the capital letters: `True`, `False`.
 
@@ -1088,7 +1080,7 @@ print(True + True + False)
 print(sum([120 > 90, 35 > 90, 200 > 90]))   # how many are over 90
 ```
 
-### `None` - no value
+### 9.6. `None` - no value {#none-no-value}
 
 `None` means "no value (yet)" - like `NULL` in SQL and a missing value in SAS.
 
@@ -1108,7 +1100,7 @@ Python, `None == None` is `True`, and `None < 0` is an error. Test with
 
 ## 10. Variables
 
-### A name for a value
+### 10.1. A name for a value {#a-name-for-a-value}
 
 A **variable** is a **name** for a value. The **assignment** `=` evaluates the
 expression on the right and gives the result a name:
@@ -1131,7 +1123,7 @@ outstanding = 1044231.30
 print(outstandng)
 ```
 
-### Names, not boxes
+### 10.2. Names, not boxes {#names-not-boxes}
 
 In many languages a variable is a box that holds a value. In Python it is more
 exact to say: the value is an **object** in memory, and the variable is a **name**
@@ -1159,7 +1151,7 @@ collector** - you never free memory yourself.
 [3. Two names, one object](../animations/namesAndObjects.html#3){target="_blank"}
 :::
 
-### Dynamic typing
+### 10.3. Dynamic typing {#dynamic-typing}
 
 The **type belongs to the object**, not to the name. The same name can be bound to
 an `int` now and to a `str` later:
@@ -1181,7 +1173,7 @@ type - [session 4](./04-functions.md#type-hints).)
 **Names and objects:** [5. Types belong to objects](../animations/namesAndObjects.html#5){target="_blank"}
 :::
 
-### Rules for names
+### 10.4. Rules for names {#rules-for-names}
 
 Otherwise: `SyntaxError`.
 
@@ -1206,7 +1198,7 @@ print(first_Name)          # NameError: a different name
 sur-name = "Byron"         # SyntaxError: "-" is minus
 ```
 
-### Naming conventions (PEP 8)
+### 10.5. Naming conventions (PEP 8) {#naming-conventions-pep-8}
 
 [PEP 8](https://peps.python.org/pep-0008/#naming-conventions) is the style guide of
 Python. For names:
@@ -1228,7 +1220,7 @@ PEP 8 has rules for the layout of the code too: spaces, empty lines, long lines.
 Ruff, a linter and formatter for VS Code, checks and fixes them for you:
 [How to use these pages](/how-to#ruff).
 
-### Assignment, in more forms
+### 10.6. Assignment, in more forms {#assignment-in-more-forms}
 
 ```python run
 # several names at once
@@ -1280,7 +1272,7 @@ print(temp)       # NameError
 
 ## 11. Numbers and operators
 
-### Arithmetic operators
+### 11.1. Arithmetic operators {#arithmetic-operators}
 
 | Operator | Meaning | Example | Result |
 |---|---|---|---|
@@ -1326,7 +1318,7 @@ print(-7 // 2, -7 % 2, int(-7 / 2))
 ```
 :::
 
-### Order of operations
+### 11.2. Order of operations {#order-of-operations}
 
 As in mathematics and in SQL:
 
@@ -1361,7 +1353,7 @@ print(2 ** 3 ** 2)              # 512: 3 ** 2 first
 [4. `//` and `%`](../animations/expressionEvaluation.html#4){target="_blank"}
 :::
 
-### Comparison operators
+### 11.3. Comparison operators {#comparison-operators}
 
 | Python | SQL | SAS | Meaning |
 |---|---|---|---|
@@ -1381,7 +1373,7 @@ print(30 < days_past_due <= 90)      # the same as 30 < dpd and dpd <= 90
 print("EUR" == "eur")                # texts: case matters
 ```
 
-### Logical operators
+### 11.4. Logical operators {#logical-operators}
 
 `and`, `or` and `not` combine conditions - in small letters, as words:
 
@@ -1407,7 +1399,7 @@ values, write `and`, `or`, `not`.
 [6. `and` / `or`](../animations/expressionEvaluation.html#6){target="_blank"}
 :::
 
-### Operators on strings
+### 11.5. Operators on strings {#operators-on-strings}
 
 `+` joins two strings (like `||` in SQL and SAS), and `*` repeats a string:
 
@@ -1435,7 +1427,7 @@ The fix is an explicit conversion, `"Stage " + str(3)` (section 12), or an f-str
 **How an expression is evaluated:** [7. Mixed types](../animations/expressionEvaluation.html#7){target="_blank"}
 :::
 
-### A first look at string methods
+### 11.6. A first look at string methods {#a-first-look-at-string-methods}
 
 Strings have many **methods** - functions you call with a dot after the value.
 A few, for a first look ([lecture 7](./07-text-and-regex.md) has them all):
@@ -1452,7 +1444,7 @@ print("  EUR ".strip())
 
 Reference: [String methods](https://docs.python.org/3/builtins/stdtypes.html#string-methods).
 
-### Built-in functions for numbers
+### 11.7. Built-in functions for numbers {#built-in-functions-for-numbers}
 
 Ready to use, without `import`:
 
@@ -1467,7 +1459,7 @@ print(pow(2, 10))
 
 [`round()`](https://docs.python.org/3/builtins/functions.html#round) has a surprise for people from SAS and SQL - see section 14.
 
-### The `math` module
+### 11.8. The `math` module {#the-math-module}
 
 More functions are in the [`math`](https://docs.python.org/3/library/math.html) module.
 Import it once, at the top of the file:
@@ -1485,7 +1477,7 @@ print(math.log(100, 10), math.exp(1))
 
 ## 12. Converting between types
 
-### The functions
+### 12.1. The functions {#the-functions}
 
 The name of a type is also a function that **converts** a value to it:
 
@@ -1496,7 +1488,7 @@ The name of a type is also a function that **converts** a value to it:
 | [`str(x)`](https://docs.python.org/3/builtins/stdtypes.html#str) | a `str` | [`str(1044231.3)`](https://docs.python.org/3/builtins/stdtypes.html#str) -> `"1044231.3"` |
 | [`bool(x)`](https://docs.python.org/3/builtins/functions.html#bool) | a `bool` | [`bool(0)`](https://docs.python.org/3/builtins/functions.html#bool) -> `False`, [`bool("no")`](https://docs.python.org/3/builtins/functions.html#bool) -> `True` |
 
-### Text to numbers
+### 12.2. Text to numbers {#text-to-numbers}
 
 Data from files, [`input()`](https://docs.python.org/3/builtins/functions.html#input), Excel exports and the web often comes as **text**. A
 row of `loans.csv`, before any conversion, is only a string:
@@ -1551,7 +1543,7 @@ converts text to numbers by itself: `"5" + 5` is a `TypeError`. That is "explici
 better than implicit" - you will not get a silent wrong number.
 :::
 
-### Between numbers
+### 12.3. Between numbers, and numbers to text {#between-numbers}
 
 ```python run
 print(float(5))          # 5.0
@@ -1564,7 +1556,7 @@ print(2 + 3.5)           # int + float: the int becomes a float by itself
 Python converts automatically only where nothing is lost: `int` to `float` in an
 expression with a `float`, and `bool` to `int` (`True + 1` is `2`).
 
-### Numbers to text
+**Numbers to text.**
 
 ```python run
 outstanding = 1044231.30
@@ -1573,7 +1565,7 @@ print("Outstanding: " + str(outstanding))
 print(f"Outstanding: {outstanding:.2f}")   # better: an f-string, section 13
 ```
 
-### To `bool`: truthy and falsy
+### 12.4. To `bool`: truthy and falsy {#to-bool-truthy-and-falsy}
 
 [`bool()`](https://docs.python.org/3/builtins/functions.html#bool) gives `False` for "empty" values and `True` for everything else:
 
@@ -1600,7 +1592,7 @@ print(restructured, type(restructured))
 
 ## 13. Strings and f-strings
 
-### Joining is hard to read
+### 13.1. From joining to f-strings {#joining-is-hard-to-read}
 
 ```python run
 client_id = "C0080"
@@ -1610,9 +1602,7 @@ outstanding = 1044231.30
 print("Client " + client_id + ", product " + product + ", outstanding " + str(outstanding) + " EUR")
 ```
 
-### f-strings
-
-An **f-string** has an `f` before the quotes. Inside it, `{ }` hold any Python
+**f-strings.** An **f-string** has an `f` before the quotes. Inside it, `{ }` hold any Python
 expression; its value is put into the text:
 
 ```python run
@@ -1636,7 +1626,7 @@ Stage: {stage}
 Late:  {stage > 1}""")
 ```
 
-### Formatting the values
+### 13.2. Formatting the values {#formatting-the-values}
 
 After a `:` inside the `{ }` comes a **format specification** - like a SAS format:
 
@@ -1685,7 +1675,7 @@ text = f"{outstanding:,.2f}"
 print(text.replace(",", " ").replace(".", ","))
 ```
 
-### A small report
+### 13.3. A small report {#a-small-report}
 
 Fixed widths make columns:
 
@@ -1707,7 +1697,7 @@ print(f"{'L000002':<10}{'investment':<13}{651927.30:>15,.2f}{0.0544:>8.2%}")
 print(f"{'L000003':<10}{'credit_card':<13}{644.25:>15,.2f}{0.0479:>8.2%}")
 ```
 
-### Older ways you will meet
+### 13.4. Older ways you will meet {#older-ways-you-will-meet}
 
 Code written before f-strings (Python 3.6, 2016) uses [`str.format()`](https://docs.python.org/3/builtins/stdtypes.html#str.format) or `%`. Read
 them; write f-strings.
@@ -1725,7 +1715,7 @@ print("%.2f" % 3.14159)
 
 ## 14. Floats, rounding and `Decimal`
 
-### Why `0.1 + 0.2` is not `0.3`
+### 14.1. Why `0.1 + 0.2` is not `0.3` {#why-0-1-0-2-is-not-0-3}
 
 ```python run
 print(0.1 + 0.2)
@@ -1751,7 +1741,7 @@ print(math.isclose(0.1 + 0.2, 0.3))
 print(abs((0.1 + 0.2) - 0.3) < 1e-9)
 ```
 
-### `round()` rounds half to even
+### 14.2. `round()` rounds half to even {#round-rounds-half-to-even}
 
 ```python run
 print(round(0.5), round(1.5), round(2.5), round(3.5))
@@ -1767,7 +1757,7 @@ print(round(2.675, 2))
 For results that must match SAS, SQL or the accounting system to the cent, use
 [`Decimal`](https://docs.python.org/3/library/decimal.html#decimal.Decimal).
 
-### `Decimal`: exact decimal numbers
+### 14.3. `Decimal`: exact decimal numbers {#decimal-exact-decimal-numbers}
 
 The [`decimal`](https://docs.python.org/3/library/decimal.html) module of the
 standard library calculates in **decimal**, like a person on paper - the same as
@@ -1791,7 +1781,7 @@ print(Decimal("0.1"))
 print(Decimal(0.1))
 ```
 
-### Rounding money with `quantize`
+### 14.4. Rounding money with `quantize` {#rounding-money-with-quantize}
 
 [`quantize()`](https://docs.python.org/3/library/decimal.html#decimal.Decimal.quantize) rounds to the places of the given value; `rounding` says how.
 `ROUND_HALF_UP` is the rounding of SAS, SQL and the schoolbook:

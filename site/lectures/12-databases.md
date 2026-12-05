@@ -51,7 +51,7 @@ the sample data: `clients`, `loans`, `rating_scale` and `ratings_history`.
 
 ## 1. Databases from Python
 
-### The picture
+### 1.1. The picture {#the-picture}
 
 ```text
  your code      driver (a Python package)     the database
@@ -77,7 +77,7 @@ the sample data: `clients`, `loans`, `rating_scale` and `ratings_history`.
 | `PROC SQL; CONNECT TO ORACLE (...);` (pass-through) | [`con.execute("... SQL of the database ...")`](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.execute) |
 | a libref `db.loans` | a table name in the SQL text |
 
-### What is in the database?
+### 1.2. What is in the database? {#what-is-in-the-database}
 
 SQLite keeps its catalogue in the table `sqlite_master` (other databases have
 `information_schema` or `ALL_TABLES`):
@@ -164,7 +164,7 @@ form its primary key?
 
 ## 2. Connect and query
 
-### A connection, a cursor, the rows
+### 2.1. A connection, a cursor, the rows {#a-connection-a-cursor-the-rows}
 
 ```python run
 import sqlite3
@@ -186,7 +186,7 @@ con.close()                                        # close it at the end
 [`con.execute(...)`](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.execute) is a shortcut of SQLite: it creates the cursor for you and returns
 it. With other drivers, use [`con.cursor()`](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.cursor) first.
 
-### Loop over the rows
+### 2.2. Loop over the rows {#loop-over-the-rows}
 
 A cursor is iterable - loop over it like over a file ([session 2](./02-conditions-and-loops.md#the-rows-of-a-file)): one row at a time,
 little memory:
@@ -260,7 +260,7 @@ print(sum(l.outstanding for l in loans if l.stage == 3))
 ```
 :::
 
-### The column names
+### 2.3. The column names {#the-column-names}
 
 `cursor.description` describes the columns of the last query; its first item per
 column is the name:
@@ -291,7 +291,7 @@ print(dict(row))
 con.close()
 ```
 
-### Close the connection - always
+### 2.4. Close the connection - always {#close-the-connection-always}
 
 A connection holds resources on the database server (and a lock on an SQLite file).
 Close it also when the query fails: `try` / `finally` ([lecture 8](./08-errors-and-files.md#_3-try-except-else-and-finally)), or
@@ -313,7 +313,7 @@ write `with sqlite3.connect(...) as con:` to save a line: the connection is clos
 when the example ends. In a script that runs for a long time, close it yourself.
 :::
 
-### Types in SQLite
+### 2.5. Types in SQLite {#types-in-sqlite}
 
 SQLite has few types: `INTEGER`, `REAL`, `TEXT`, `BLOB` and `NULL`. **Dates are text**
 (ISO, `2026-09-30`) - they sort and compare correctly as text ([session 2](./02-conditions-and-loops.md#strings-are-compared-letter-by-letter)), and you
@@ -349,7 +349,7 @@ them with `row_factory = sqlite3.Row` as `C0030: 5 loans`.
 
 ## 3. Parameterised queries
 
-### `?` - the value goes separately
+### 3.1. `?` - the value goes separately {#the-value-goes-separately}
 
 A query with a value from your program - a stage, a region, a report date. Write a `?`
 in the SQL, and pass the values as a **tuple**, separately:
@@ -437,7 +437,7 @@ with sqlite3.connect("data/portfolio.db") as con:
 ```
 :::
 
-### Why never an f-string: SQL injection
+### 3.2. Why never an f-string: SQL injection {#why-never-an-f-string-sql-injection}
 
 It is tempting to build the SQL text with an f-string. Do not - with values from
 outside (a file, a form, a parameter of a script), the text can **change the query**:
@@ -484,7 +484,7 @@ with sqlite3.connect("data/portfolio.db") as con:
 ```
 :::
 
-### `IN` lists
+### 3.3. `IN` lists {#in-lists}
 
 `WHERE x IN (?)` with a list does not work - one `?` is one value. Make one `?` per
 item:
@@ -505,7 +505,7 @@ The f-string builds only the **placeholders** - the values still go as parameter
 (For thousands of values, [`itertools.batched`](https://docs.python.org/3/library/itertools.html#itertools.batched) of [lecture 9](./09-modules-and-git.md) cuts the list into
 pieces.)
 
-### The same query, many values: `executemany`
+### 3.4. The same query, many values: `executemany` {#the-same-query-many-values-executemany}
 
 ```python run
 import sqlite3
@@ -527,7 +527,7 @@ sorted, with a parameter. Call it with `"C0030"` and with `"C0001' OR '1'='1"`.
 
 ## 4. Writing and transactions
 
-### Work on a copy
+### 4.1. Work on a copy {#work-on-a-copy}
 
 Never practise writes on a real database - and not on `data/portfolio.db` either. Make
 a copy: [`con.backup`](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup) copies a whole SQLite database, even into memory:
@@ -544,7 +544,7 @@ print(work.execute("SELECT COUNT(*) FROM loans").fetchone())
 work.close()
 ```
 
-### Create a table, insert rows, commit
+### 4.2. Create a table, insert rows, commit {#create-a-table-insert-rows-commit}
 
 ```python run
 import sqlite3
@@ -566,7 +566,7 @@ print(con.execute("SELECT COUNT(*), MAX(days_past_due) FROM late_loans").fetchon
 con.close()
 ```
 
-### Transactions: all or nothing
+### 4.3. Transactions: all or nothing {#transactions-all-or-nothing}
 
 A **transaction** groups changes: either **all** of them are saved ([`commit`](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.commit)) or
 **none** ([`rollback`](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.rollback)). The DB-API starts a transaction by itself before the first
@@ -587,7 +587,7 @@ print("after rollback: ", con.execute("SELECT * FROM balances").fetchall())
 con.close()
 ```
 
-### `with con:` - commit or roll back by itself
+### 4.4. `with con:` - commit or roll back by itself {#with-con-commit-or-roll-back-by-itself}
 
 For `sqlite3`, a connection used in `with` **commits** at the end of the block - or
 **rolls back** if an exception happens inside. A payment run that must not be half
@@ -622,7 +622,7 @@ updated completely, or not at all.
 | a failed `PROC APPEND` leaves the table as it was | `with con:` + an exception |
 | a constraint violation | `sqlite3.IntegrityError` (other drivers: their own `IntegrityError`) |
 
-### `UPDATE` and `DELETE` with parameters
+### 4.5. `UPDATE` and `DELETE` with parameters {#update-and-delete-with-parameters}
 
 ```python run
 import sqlite3
@@ -665,7 +665,7 @@ in [lecture 14](./14-pandas-select-aggregate-join.md#_7-from-a-database-into-a-d
 
 ## 5. Your database: drivers and passwords
 
-### The drivers
+### 5.1. The drivers {#the-drivers}
 
 On this page everything is SQLite. At work, the same code runs against your database -
 with its driver and its connection string. The common ones:
@@ -708,7 +708,7 @@ print(cur.fetchone())
 con.close()
 ```
 
-### Never a password in the code
+### 5.2. Never a password in the code {#never-a-password-in-the-code}
 
 A password in a script, a notebook or a config file ends up in Git, in e-mails and in
 backups ([lecture 9](./09-modules-and-git.md#_6-git-versions-of-your-code)). Ways to keep it out:

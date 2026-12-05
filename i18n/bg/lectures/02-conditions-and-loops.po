@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
 "Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
-"PO-Revision-Date: \n"
+"PO-Revision-Date: 2026-12-05\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -85,8 +85,8 @@ msgstr "1. True и False"
 
 #. heading 3
 #: site/lectures/02-conditions-and-loops.md:61
-msgid "The type `bool`"
-msgstr "Типът `bool`"
+msgid "1.1. The type `bool`"
+msgstr "1.1. Типът `bool`"
 
 #. paragraph
 #: site/lectures/02-conditions-and-loops.md:63
@@ -100,8 +100,8 @@ msgstr "Булевите стойности са резултатът от ср�
 
 #. heading 3
 #: site/lectures/02-conditions-and-loops.md:76
-msgid "What is true and what is false"
-msgstr "Кое е вярно и кое невярно"
+msgid "1.2. What is true and what is false"
+msgstr "1.2. Кое е вярно и кое невярно"
 
 #. paragraph
 #: site/lectures/02-conditions-and-loops.md:78
@@ -114,12 +114,12 @@ msgid "Type"
 msgstr "Тип"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:81 site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:254 site/lectures/02-conditions-and-loops.md:254 site/lectures/02-conditions-and-loops.md:255 site/lectures/02-conditions-and-loops.md:256 site/lectures/02-conditions-and-loops.md:256
+#: site/lectures/02-conditions-and-loops.md:81 site/lectures/02-conditions-and-loops.md:251 site/lectures/02-conditions-and-loops.md:252 site/lectures/02-conditions-and-loops.md:252 site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:254 site/lectures/02-conditions-and-loops.md:254
 msgid "False"
 msgstr "False"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:81 site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:254 site/lectures/02-conditions-and-loops.md:255 site/lectures/02-conditions-and-loops.md:255 site/lectures/02-conditions-and-loops.md:256
+#: site/lectures/02-conditions-and-loops.md:81 site/lectures/02-conditions-and-loops.md:251 site/lectures/02-conditions-and-loops.md:251 site/lectures/02-conditions-and-loops.md:252 site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:254
 msgid "True"
 msgstr "True"
 
@@ -195,8 +195,8 @@ msgstr "2. Сравнения"
 
 #. heading 3
 #: site/lectures/02-conditions-and-loops.md:116
-msgid "The operators"
-msgstr "Операторите"
+msgid "2.1. The operators"
+msgstr "2.1. Операторите"
 
 #. paragraph
 #: site/lectures/02-conditions-and-loops.md:118
@@ -214,12 +214,12 @@ msgid "Meaning"
 msgstr "Значение"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:120 site/lectures/02-conditions-and-loops.md:660
+#: site/lectures/02-conditions-and-loops.md:120 site/lectures/02-conditions-and-loops.md:656
 msgid "SQL"
 msgstr "SQL"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:120 site/lectures/02-conditions-and-loops.md:660 site/lectures/02-conditions-and-loops.md:870
+#: site/lectures/02-conditions-and-loops.md:120 site/lectures/02-conditions-and-loops.md:656 site/lectures/02-conditions-and-loops.md:866
 msgid "SAS"
 msgstr "SAS"
 
@@ -275,8 +275,8 @@ msgstr "`is` сравнява **обекти**, а не стойности ([з�
 
 #. heading 3
 #: site/lectures/02-conditions-and-loops.md:145
-msgid "Different types"
-msgstr "Различни типове"
+msgid "2.2. Different types"
+msgstr "2.2. Различни типове"
 
 #. paragraph
 #: site/lectures/02-conditions-and-loops.md:147
@@ -315,8 +315,8 @@ msgstr "Python 2 можеше да сравнява стойности от ра
 
 #. heading 3
 #: site/lectures/02-conditions-and-loops.md:183
-msgid "Strings are compared letter by letter"
-msgstr "Strings се сравняват буква по буква"
+msgid "2.3. Strings are compared letter by letter"
+msgstr "2.3. Strings се сравняват буква по буква"
 
 #. paragraph
 #: site/lectures/02-conditions-and-loops.md:185
@@ -340,1188 +340,1307 @@ msgstr "Истинските дати (`datetime`) идват в [лекция 7
 
 #. heading 3
 #: site/lectures/02-conditions-and-loops.md:211
-msgid "Chained comparisons"
-msgstr "Верижни сравнения"
+msgid "2.4. Chained comparisons and floats"
+msgstr "2.4. Верижни сравнения и floats"
 
 #. paragraph
 #: site/lectures/02-conditions-and-loops.md:213
 msgid "Comparisons can be chained, like `BETWEEN` in SQL ([session 1](./01-intro-syntax-types.md#comparison-operators)):"
 msgstr "Сравненията могат да се свързват във верига, като `BETWEEN` в SQL ([занятие 1](./01-intro-syntax-types.md#comparison-operators)):"
 
-#. heading 3
-#: site/lectures/02-conditions-and-loops.md:222
-msgid "Floats"
-msgstr "Floats"
-
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:224
-msgid "Two floats that \"should\" be equal may not be ([session 1, section 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal)). Compare them with a tolerance:"
-msgstr "Два float, които \"би трябвало\" да са равни, може да не са ([занятие 1, раздел 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal)). Сравнявайте ги с толеранс:"
+#: site/lectures/02-conditions-and-loops.md:222
+msgid "**Floats.** Two floats that \"should\" be equal may not be ([session 1, section 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal)). Compare them with a tolerance:"
+msgstr "**Floats.** Два float, които \"би трябвало\" да са равни, може да не са ([занятие 1, раздел 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal)). Сравнявайте ги с толеранс:"
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:235
+#: site/lectures/02-conditions-and-loops.md:233
 msgid "3. Logical operators"
 msgstr "3. Логически оператори"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:239
+#: site/lectures/02-conditions-and-loops.md:237
 msgid "Logical operators combine simple conditions into bigger ones - \"the loan is more than 90 days late **or** the client is in default\":"
 msgstr "Логическите оператори комбинират прости условия в по-големи - \"кредитът е просрочен с повече от 90 дни **или** клиентът е в default\":"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:242
+#: site/lectures/02-conditions-and-loops.md:240
 msgid "Operation"
 msgstr "Операция"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:242
+#: site/lectures/02-conditions-and-loops.md:240
 msgid "Result"
 msgstr "Резултат"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:244
+#: site/lectures/02-conditions-and-loops.md:242
 msgid "if `x` is false, then `y`, else `x`"
 msgstr "ако `x` е falsy, тогава `y`, иначе `x`"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:245
+#: site/lectures/02-conditions-and-loops.md:243
 msgid "if `x` is false, then `x`, else `y`"
 msgstr "ако `x` е falsy, тогава `x`, иначе `y`"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:246
+#: site/lectures/02-conditions-and-loops.md:244
 msgid "if `x` is false, then `True`, else `False`"
 msgstr "ако `x` е falsy, тогава `True`, иначе `False`"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:248
+#: site/lectures/02-conditions-and-loops.md:246
 msgid "The truth table ([Truth table](https://en.wikipedia.org/wiki/Truth_table)) - which operand is the result is in brackets:"
 msgstr "Таблицата на истинност ([Truth table](https://en.wikipedia.org/wiki/Truth_table)) - кой операнд е резултатът, е в скоби:"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:255
+#: site/lectures/02-conditions-and-loops.md:251 site/lectures/02-conditions-and-loops.md:253
 msgid "True (`y`)"
 msgstr "True (`y`)"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:254
+#: site/lectures/02-conditions-and-loops.md:251 site/lectures/02-conditions-and-loops.md:252
 msgid "True (`x`)"
 msgstr "True (`x`)"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:254 site/lectures/02-conditions-and-loops.md:256
+#: site/lectures/02-conditions-and-loops.md:252 site/lectures/02-conditions-and-loops.md:254
 msgid "False (`y`)"
 msgstr "False (`y`)"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:255 site/lectures/02-conditions-and-loops.md:256
+#: site/lectures/02-conditions-and-loops.md:253 site/lectures/02-conditions-and-loops.md:254
 msgid "False (`x`)"
 msgstr "False (`x`)"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:268
-msgid "Python stops as soon as it knows"
-msgstr "Python спира, щом знае отговора"
+#: site/lectures/02-conditions-and-loops.md:266
+msgid "3.2. Python stops as soon as it knows"
+msgstr "3.2. Python спира, щом знае отговора"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:270
+#: site/lectures/02-conditions-and-loops.md:268
 msgid "`and` and `or` evaluate the right side **only if needed** (*short-circuit evaluation*). When `x` is false, `x and y` is false whatever `y` is - so `y` is not even calculated. This protects you from errors:"
 msgstr "`and` и `or` изчисляват дясната страна **само ако е нужно** (*short-circuit evaluation*). Когато `x` е falsy, `x and y` е falsy, каквото и да е `y` - затова `y` изобщо не се изчислява. Това ви пази от грешки:"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:282
-msgid "`and` and `or` return one of their operands"
-msgstr "`and` и `or` връщат един от операндите си"
+#: site/lectures/02-conditions-and-loops.md:280
+msgid "3.3. `and` and `or` return one of their operands"
+msgstr "3.3. `and` и `or` връщат един от операндите си"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:284
+#: site/lectures/02-conditions-and-loops.md:282
 msgid "`and` and `or` do not always return `True` or `False`: they return **one of the two values**. `not` always returns a `bool`."
 msgstr "`and` и `or` не винаги връщат `True` или `False`: те връщат **една от двете стойности**. `not` винаги връща `bool`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:298
+#: site/lectures/02-conditions-and-loops.md:296
 msgid "`x or default` is a short way to give a default value - like `COALESCE(x, default)` in SQL. But be careful: it replaces **every** falsy value, also `0`:"
 msgstr "`x or default` е кратък начин да дадете стойност по подразбиране - като `COALESCE(x, default)` в SQL. Но внимавайте: той заменя **всяка** falsy стойност, също и `0`:"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:307
-msgid "Order: `not`, then `and`, then `or`"
-msgstr "Ред: `not`, после `and`, после `or`"
+#: site/lectures/02-conditions-and-loops.md:305
+msgid "3.4. Order: `not`, then `and`, then `or`"
+msgstr "3.4. Ред: `not`, после `and`, после `or`"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:309
+#: site/lectures/02-conditions-and-loops.md:307
 msgid "Like `*` before `+`: `not` is applied first, then `and`, then `or` (the full table is in [session 1, section 11](./01-intro-syntax-types.md#_11-numbers-and-operators)). Use brackets when you mix `and` and `or`:"
 msgstr "Като `*` преди `+`: първо се прилага `not`, после `and`, после `or` (пълната таблица е в [занятие 1, раздел 11](./01-intro-syntax-types.md#_11-numbers-and-operators)). Използвайте скоби, когато смесвате `and` и `or`:"
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:319
+#: site/lectures/02-conditions-and-loops.md:317
 msgid "SQL `NULL` and SAS missing values"
 msgstr "`NULL` в SQL и липсващите стойности в SAS"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:320
+#: site/lectures/02-conditions-and-loops.md:318
 msgid "In SQL, `NULL AND TRUE` is `NULL` (unknown), and a `WHERE` drops the row. In SAS, a missing value in a condition counts as false. In Python, `None` is simply falsy: `None and True` is `None`, and `if None:` does not run its block."
 msgstr "В SQL `NULL AND TRUE` е `NULL` (неизвестно) и `WHERE` изпуска реда. В SAS липсваща стойност в условие се брои за невярно. В Python `None` е просто falsy: `None and True` е `None`, а `if None:` не изпълнява блока си."
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:325 site/lectures/02-conditions-and-loops.md:520 site/lectures/02-conditions-and-loops.md:961 site/lectures/02-conditions-and-loops.md:1064 site/lectures/02-conditions-and-loops.md:1209 site/lectures/02-conditions-and-loops.md:1373
+#: site/lectures/02-conditions-and-loops.md:323 site/lectures/02-conditions-and-loops.md:516 site/lectures/02-conditions-and-loops.md:957 site/lectures/02-conditions-and-loops.md:1060 site/lectures/02-conditions-and-loops.md:1205 site/lectures/02-conditions-and-loops.md:1369
 msgid "Animation"
 msgstr "Анимация"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:326
+#: site/lectures/02-conditions-and-loops.md:324
 msgid "**How an expression is evaluated** ([session 1](./01-intro-syntax-types.md#order-of-operations)): [5. Chained comparisons](../animations/expressionEvaluation.html#5){target=\"_blank\"}, [6. `and` / `or`](../animations/expressionEvaluation.html#6){target=\"_blank\"}"
 msgstr "**Как се изчислява един израз** ([занятие 1](./01-intro-syntax-types.md#order-of-operations)): [5. Верижни сравнения](../animations/expressionEvaluation.html#5){target=\"_blank\"}, [6. `and` / `or`](../animations/expressionEvaluation.html#6){target=\"_blank\"}"
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:331
+#: site/lectures/02-conditions-and-loops.md:329
 msgid "4. The `if` statement"
 msgstr "4. Конструкцията `if`"
 
-#. heading 3
-#: site/lectures/02-conditions-and-loops.md:333
-msgid "Control flow"
-msgstr "Поток на управление (control flow)"
-
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:335
+#: site/lectures/02-conditions-and-loops.md:331
 msgid "Normally a program runs one statement after the other, from top to bottom. The **control flow statements** change that: they run a block only when a **condition** is true (`if`), or run it again and again (`while`, `for`)."
 msgstr "Обикновено програмата изпълнява един statement след друг, отгоре надолу. **Конструкциите за управление** (control flow statements) променят това: изпълняват блок само когато **условие** е вярно (`if`) или го изпълняват отново и отново (`while`, `for`)."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:339 site/lectures/02-conditions-and-loops.md:445 site/lectures/02-conditions-and-loops.md:883 site/lectures/02-conditions-and-loops.md:981
-msgid "Syntax"
-msgstr "Синтаксис"
+#: site/lectures/02-conditions-and-loops.md:335
+msgid "4.1. Syntax"
+msgstr "4.1. Синтаксис"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:346
+#: site/lectures/02-conditions-and-loops.md:342
 msgid "After `if` comes the condition, then a colon `:`."
 msgstr "След `if` идва условието, после двоеточие `:`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:347
+#: site/lectures/02-conditions-and-loops.md:343
 msgid "The **block** is the lines indented under it (4 spaces). It runs only if the condition is true (truthy). There are no braces and no `end` - the indentation says where the block ends ([session 1, section 8](./01-intro-syntax-types.md#_8-the-structure-of-a-program))."
 msgstr "**Блокът** са редовете, отместени навътре под него (4 интервала). Той се изпълнява само ако условието е вярно (truthy). Няма къдрави скоби и няма `end` - отстъпът казва къде свършва блокът ([занятие 1, раздел 8](./01-intro-syntax-types.md#_8-the-structure-of-a-program))."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:350
+#: site/lectures/02-conditions-and-loops.md:346
 msgid "The condition can be any expression: Python takes its truth value (section 1)."
 msgstr "Условието може да бъде всеки израз: Python взема неговата истинностна стойност (раздел 1)."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:361
+#: site/lectures/02-conditions-and-loops.md:357
 msgid "The same in SAS and SQL:"
 msgstr "Същото в SAS и SQL:"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:374
-msgid "The indentation decides"
-msgstr "Отстъпът решава"
+#: site/lectures/02-conditions-and-loops.md:370
+msgid "4.2. The indentation decides"
+msgstr "4.2. Отстъпът решава"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:383
+#: site/lectures/02-conditions-and-loops.md:379
 msgid "[`print(\"1\")`](https://docs.python.org/3/builtins/functions.html#print) and [`print(\"2\")`](https://docs.python.org/3/builtins/functions.html#print) form the block: they run **only if the condition is true**. [`print(\"3\")`](https://docs.python.org/3/builtins/functions.html#print) is not in the block - it always runs."
 msgstr "[`print(\"1\")`](https://docs.python.org/3/builtins/functions.html#print) и [`print(\"2\")`](https://docs.python.org/3/builtins/functions.html#print) образуват блока: те се изпълняват **само ако условието е вярно**. [`print(\"3\")`](https://docs.python.org/3/builtins/functions.html#print) не е в блока - той се изпълнява винаги."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:386
-msgid "`pass`: a block that does nothing"
-msgstr "`pass`: блок, който не прави нищо"
+#: site/lectures/02-conditions-and-loops.md:382
+msgid "4.3. `pass`: a block that does nothing"
+msgstr "4.3. `pass`: блок, който не прави нищо"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:388
+#: site/lectures/02-conditions-and-loops.md:384
 msgid "Python does not allow an empty block. When you need one - for now, or on purpose - write `pass`:"
 msgstr "Python не позволява празен блок. Когато ви трябва такъв - засега или нарочно - напишете `pass`:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:399
+#: site/lectures/02-conditions-and-loops.md:395
 msgid "`pass` works in every block: `if`, `for`, `while`, functions ([session 4](./04-functions.md#_2-defining-a-function))."
 msgstr "`pass` работи във всеки блок: `if`, `for`, `while`, функции ([занятие 4](./04-functions.md#_2-defining-a-function))."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:410
+#: site/lectures/02-conditions-and-loops.md:406
 msgid "Exactly one of the two blocks runs: block 1 when the condition is true, block 2 when it is false."
 msgstr "Изпълнява се точно един от двата блока: блок 1, когато условието е вярно, блок 2, когато е невярно."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:431
+#: site/lectures/02-conditions-and-loops.md:427
 msgid "On the portfolio:"
 msgstr "Върху портфейла:"
 
+#. heading 3
+#: site/lectures/02-conditions-and-loops.md:441
+msgid "6.1. Syntax"
+msgstr "6.1. Синтаксис"
+
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:458
+#: site/lectures/02-conditions-and-loops.md:454
 msgid "`elif` means \"else if\". There can be as many `elif` parts as you need, and the `else` at the end is optional. Python tests the conditions **from top to bottom** and runs **only the first block** whose condition is true; the rest are skipped. This is exactly how `CASE WHEN` works in SQL."
 msgstr "`elif` означава \"else if\" (иначе ако). Частите `elif` може да са колкото ви трябват, а `else` накрая не е задължителен. Python проверява условията **отгоре надолу** и изпълнява **само първия блок**, чието условие е вярно; останалите се прескачат. Точно така работи `CASE WHEN` в SQL."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:463
+#: site/lectures/02-conditions-and-loops.md:459
 msgid "![The flow of if / elif / else: the conditions are tested in order, the first true one runs its block, and the program continues after the whole statement](/diagrams/if-elif-else.svg){.diagram width=920 height=420}"
 msgstr "![Потокът на if / elif / else: условията се проверяват по ред, първото вярно изпълнява своя блок, а програмата продължава след цялата конструкция](/diagrams/if-elif-else.svg){.diagram width=920 height=420}"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:479
-msgid "`CASE WHEN` in Python"
-msgstr "`CASE WHEN` в Python"
+#: site/lectures/02-conditions-and-loops.md:475
+msgid "6.2. `CASE WHEN` in Python"
+msgstr "6.2. `CASE WHEN` в Python"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:481
+#: site/lectures/02-conditions-and-loops.md:477
 msgid "The buckets of days past due:"
 msgstr "Групите по дни просрочие:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:517
+#: site/lectures/02-conditions-and-loops.md:513
 msgid "The second condition does not need `days_past_due > 0 and ...`: if we got there, the first one was already false."
 msgstr "Второто условие няма нужда от `days_past_due > 0 and ...`: щом сме стигнали дотам, първото вече е било невярно."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:521
+#: site/lectures/02-conditions-and-loops.md:517
 msgid "**Loops step by step:** [2. Decisions in a loop](../animations/loopTrace.html#2){target=\"_blank\"}"
 msgstr "**Циклите стъпка по стъпка:** [2. Решения в цикъл](../animations/loopTrace.html#2){target=\"_blank\"}"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:524
-msgid "The order matters"
-msgstr "Редът има значение"
+#: site/lectures/02-conditions-and-loops.md:520
+msgid "6.3. The order matters"
+msgstr "6.3. Редът има значение"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:526
+#: site/lectures/02-conditions-and-loops.md:522
 msgid "Because the first true condition wins, the order of the conditions is part of the logic. Find the bug:"
 msgstr "Понеже печели първото вярно условие, редът на условията е част от логиката. Намерете бъга:"
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:542 site/lectures/02-conditions-and-loops.md:922 site/lectures/02-conditions-and-loops.md:1395
+#: site/lectures/02-conditions-and-loops.md:538 site/lectures/02-conditions-and-loops.md:918 site/lectures/02-conditions-and-loops.md:1391
 msgid "Answer"
 msgstr "Отговор"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:543
+#: site/lectures/02-conditions-and-loops.md:539
 msgid "120 is more than 0, so the first block runs and Python never tests `> 90`: the loan is only \"late\". Put the **strictest** condition first: `> 90`, then `> 0`."
 msgstr "120 е повече от 0, така че се изпълнява първият блок и Python никога не проверява `> 90`: кредитът е само \"late\". Сложете **най-строгото** условие първо: `> 90`, после `> 0`."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:547
-msgid "No gaps between the ranges"
-msgstr "Без дупки между интервалите"
+#: site/lectures/02-conditions-and-loops.md:543
+msgid "6.4. No gaps between the ranges"
+msgstr "6.4. Без дупки между интервалите"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:549
+#: site/lectures/02-conditions-and-loops.md:545
 msgid "The rating scale of the sample data gives a grade for each band of the probability of default (PD). A first try, with both ends of each band:"
 msgstr "Рейтинговата скала на примерните данни дава клас за всеки интервал на вероятността от неизпълнение (PD). Първи опит, с двата края на всеки интервал:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:567
+#: site/lectures/02-conditions-and-loops.md:563
 msgid "0.00055 falls into the **gap** between two bands, and the loan gets \"not rated\". With decimal numbers there is always something between two values you write. The safe way: test only the **upper** bound, in order - every value lands in exactly one band:"
 msgstr "0.00055 попада в **дупката** между два интервала и кредитът получава \"not rated\". С десетични числа винаги има нещо между две стойности, които пишете. Сигурният начин: проверявайте само **горната** граница, по ред - всяка стойност попада в точно един интервал:"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:589
-msgid "Nested `if` or `and`?"
-msgstr "Вложен `if` или `and`?"
+#: site/lectures/02-conditions-and-loops.md:585
+msgid "6.5. Nested `if` or `and`?"
+msgstr "6.5. Вложен `if` или `and`?"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:591
+#: site/lectures/02-conditions-and-loops.md:587
 msgid "An `if` can be inside another `if`. Often `and` says the same in a flatter way - \"Flat is better than nested\" (the Zen of Python):"
 msgstr "Един `if` може да е вътре в друг `if`. Често `and` казва същото по-плоско - \"Flat is better than nested\" (Zen of Python):"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:608
-msgid "Example: the IFRS 9 stage"
-msgstr "Пример: етапът по IFRS 9"
+#: site/lectures/02-conditions-and-loops.md:604
+msgid "6.6. Example: the IFRS 9 stage"
+msgstr "6.6. Пример: етапът по IFRS 9"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:610
+#: site/lectures/02-conditions-and-loops.md:606
 msgid "The rule of the sample data: stage 3 when the loan is more than 90 days past due **or** the client is in default (rating 10); stage 2 when it is more than 30 days past due **or** the rating is 7 or worse; otherwise stage 1."
 msgstr "Правилото на примерните данни: етап 3, когато кредитът е просрочен с повече от 90 дни **или** клиентът е в default (рейтинг 10); етап 2, когато е просрочен с повече от 30 дни **или** рейтингът е 7 или по-лош; иначе етап 1."
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:628
+#: site/lectures/02-conditions-and-loops.md:624
 msgid "7. Conditional expressions"
 msgstr "7. Условни изрази"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:632
+#: site/lectures/02-conditions-and-loops.md:628
 msgid "When an `if` - `else` only chooses between two values, a **conditional expression** (in other languages: the *ternary operator*) says it in one line:"
 msgstr "Когато един `if` - `else` само избира между две стойности, **условният израз** (в други езици: *тернарният оператор*) го казва на един ред:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:639
+#: site/lectures/02-conditions-and-loops.md:635
 msgid "Python evaluates the condition; if it is true, the result is `x`, otherwise `y`."
 msgstr "Python изчислява условието; ако е вярно, резултатът е `x`, иначе `y`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:650
+#: site/lectures/02-conditions-and-loops.md:646
 msgid "The same as:"
 msgstr "Същото като:"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:660 site/lectures/02-conditions-and-loops.md:870
+#: site/lectures/02-conditions-and-loops.md:656 site/lectures/02-conditions-and-loops.md:866
 msgid "Python"
 msgstr "Python"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:665
+#: site/lectures/02-conditions-and-loops.md:661
 msgid "Conditional expressions can be nested, but two of them in one line are already hard to read - use `if` / `elif` / `else` instead."
 msgstr "Условните изрази могат да се влагат, но два от тях на един ред вече се четат трудно - използвайте `if` / `elif` / `else`."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:668
-msgid "Statement or expression?"
-msgstr "Statement или израз?"
+#: site/lectures/02-conditions-and-loops.md:664
+msgid "7.2. Statement or expression?"
+msgstr "7.2. Statement или израз?"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:670
+#: site/lectures/02-conditions-and-loops.md:666
 msgid "An **expression** gives a **value**: `2 + 3`, `rate * 2`, `\"late\" if dpd > 0 else \"current\"`, a function call. You can print it, or give it a name."
 msgstr "**Изразът** дава **стойност**: `2 + 3`, `rate * 2`, `\"late\" if dpd > 0 else \"current\"`, извикване на функция. Можете да го отпечатате или да му дадете име."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:672
+#: site/lectures/02-conditions-and-loops.md:668
 msgid "A **statement** **does** something: `x = 5`, `if`, `for`, `while`, `import`. It has no value."
 msgstr "**Statement-ът** **прави** нещо: `x = 5`, `if`, `for`, `while`, `import`. Той няма стойност."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:675
+#: site/lectures/02-conditions-and-loops.md:671
 msgid "Expressions are parts of statements: in `x = 5 + 3`, `5 + 3` is an expression and the whole line is a statement. That is why a conditional **expression** can stand on the right of `=`, but an `if` **statement** cannot:"
 msgstr "Изразите са части от statements: в `x = 5 + 3` `5 + 3` е израз, а целият ред е statement. Затова условен **израз** може да стои вдясно от `=`, а `if` **statement** - не може:"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:686
-msgid "One value, many cases"
-msgstr "Една стойност, много случаи"
+#: site/lectures/02-conditions-and-loops.md:682
+msgid "8.1. One value, many cases"
+msgstr "8.1. Една стойност, много случаи"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:688
+#: site/lectures/02-conditions-and-loops.md:684
 msgid "`match` (since Python 3.10) compares one value with a list of **patterns**, given in `case` blocks, and runs the first one that fits. It is like `SELECT` / `WHEN` in a SAS DATA step, or `switch` in C and Java:"
 msgstr "`match` (от Python 3.10) сравнява една стойност със списък от **patterns**, дадени в блокове `case`, и изпълнява първия, който пасва. Прилича на `SELECT` / `WHEN` в SAS DATA step или на `switch` в C и Java:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:714
+#: site/lectures/02-conditions-and-loops.md:710
 msgid "`|` means \"or\": the case fits any of the values."
 msgstr "`|` означава \"или\": случаят пасва на всяка от стойностите."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:715
+#: site/lectures/02-conditions-and-loops.md:711
 msgid "`case _:` fits everything - the default, like `otherwise` and `ELSE`. Write it last."
 msgstr "`case _:` пасва на всичко - случаят по подразбиране, като `otherwise` и `ELSE`. Пишете го последен."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:716
+#: site/lectures/02-conditions-and-loops.md:712
 msgid "Only one case runs; there is no \"fall through\" to the next case as in C."
 msgstr "Изпълнява се само един случай; няма \"пропадане\" (fall through) към следващия случай като в C."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:718
+#: site/lectures/02-conditions-and-loops.md:714
 msgid "`match` is best for **fixed values**: codes, products, menu choices. For ranges of numbers, use `if` / `elif`."
 msgstr "`match` е най-добър за **фиксирани стойности**: кодове, продукти, избори от меню. За интервали от числа използвайте `if` / `elif`."
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:721
+#: site/lectures/02-conditions-and-loops.md:717
 msgid "Advanced: conditions in a case (guards), and a trap with names"
 msgstr "За напреднали: условия в case (guards) и капан с имената"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:722
+#: site/lectures/02-conditions-and-loops.md:718
 msgid "After a pattern, `if` adds a condition (a *guard*). `case dpd if dpd > 90:` means \"take the value, call it `dpd`, and fit only if `dpd > 90`\":"
 msgstr "След pattern `if` добавя условие (*guard*). `case dpd if dpd > 90:` означава \"вземи стойността, наречи я `dpd` и пасвай само ако `dpd > 90`\":"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:741
+#: site/lectures/02-conditions-and-loops.md:737
 msgid "For ranges of numbers, `if` / `elif` is clearer."
 msgstr "За интервали от числа `if` / `elif` е по-ясно."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:743
+#: site/lectures/02-conditions-and-loops.md:739
 msgid "**A name in a case catches everything.** In a `case`, a plain name is not compared - it **captures** the value. This case fits every segment:"
 msgstr "**Име в case хваща всичко.** В `case` обикновеното име не се сравнява - то **хваща** (captures) стойността. Този случай пасва на всеки сегмент:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:757
+#: site/lectures/02-conditions-and-loops.md:753
 msgid "With a `case _:` after it, Python even refuses to run the code: `SyntaxError: name capture 'RETAIL' makes remaining patterns unreachable`. Write the values themselves (`case \"retail\":`), or dotted names (`case Segment.RETAIL:`, [lecture 10](./10-oop-classes.md#enum-named-codes))."
 msgstr "С `case _:` след него Python дори отказва да изпълни кода: `SyntaxError: name capture 'RETAIL' makes remaining patterns unreachable`. Пишете самите стойности (`case \"retail\":`) или имена с точка (`case Segment.RETAIL:`, [лекция 10](./10-oop-classes.md#enum-named-codes))."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:762
-msgid "Before Python 3.10: `if` - `elif` chains"
-msgstr "Преди Python 3.10: вериги `if` - `elif`"
+#: site/lectures/02-conditions-and-loops.md:758
+msgid "8.2. Before Python 3.10: `if` - `elif` chains"
+msgstr "8.2. Преди Python 3.10: вериги `if` - `elif`"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:764
+#: site/lectures/02-conditions-and-loops.md:760
 msgid "Older code (and older courses) write the same with `if` / `elif`. A typical program menu (this one needs [`input()`](https://docs.python.org/3/builtins/functions.html#input), so try it in VS Code):"
 msgstr "По-старият код (и по-старите курсове) пише същото с `if` / `elif`. Типично меню на програма (то иска [`input()`](https://docs.python.org/3/builtins/functions.html#input), затова го пробвайте във VS Code):"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:784
+#: site/lectures/02-conditions-and-loops.md:780
 msgid "The same with `match`:"
 msgstr "Същото с `match`:"
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:798
+#: site/lectures/02-conditions-and-loops.md:794
 msgid "Advanced: patterns with several values"
 msgstr "За напреднали: patterns с няколко стойности"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:799
+#: site/lectures/02-conditions-and-loops.md:795
 msgid "A pattern can also take a tuple apart (tuples: [session 3](./03-lists-tuples-sets.md#_8-tuples)). Each name in the pattern gets its part of the value:"
 msgstr "Pattern може и да разглоби tuple (tuples: [занятие 3](./03-lists-tuples-sets.md#_8-tuples)). Всяко име в pattern получава своята част от стойността:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:814
+#: site/lectures/02-conditions-and-loops.md:810
 msgid "More: [match statements](https://docs.python.org/3/tutorial/controlflow.html#match-statements) in the tutorial, and the [pattern matching tutorial (PEP 636)](https://peps.python.org/pep-0636/)."
 msgstr "Още: [match statements](https://docs.python.org/3/tutorial/controlflow.html#match-statements) в tutorial-а и [ръководството за pattern matching (PEP 636)](https://peps.python.org/pep-0636/)."
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:818
+#: site/lectures/02-conditions-and-loops.md:814
 msgid "9. Operator precedence"
 msgstr "9. Приоритет на операторите"
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:820 site/lectures/02-conditions-and-loops.md:1445
+#: site/lectures/02-conditions-and-loops.md:816 site/lectures/02-conditions-and-loops.md:1441
 msgid "Optional"
 msgstr "По желание"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:821 site/lectures/02-conditions-and-loops.md:1446
+#: site/lectures/02-conditions-and-loops.md:817 site/lectures/02-conditions-and-loops.md:1442
 msgid "Not needed for the tasks, the homework or the next sessions - read it when you have time."
 msgstr "Не е нужно за задачите, домашното или следващите занятия - прочетете го, когато имате време."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:824
+#: site/lectures/02-conditions-and-loops.md:820
 msgid "A recap of [session 1, section 11](./01-intro-syntax-types.md#_11-numbers-and-operators), for conditions."
 msgstr "Преговор на [занятие 1, раздел 11](./01-intro-syntax-types.md#_11-numbers-and-operators), за условията."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:826
+#: site/lectures/02-conditions-and-loops.md:822
 msgid "The order in which the parts of an expression are calculated decides the result. Wrong assumptions about it lead to bugs:"
 msgstr "Редът, в който се изчисляват частите на един израз, решава резултата. Грешните предположения за него водят до бъгове:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:834
+#: site/lectures/02-conditions-and-loops.md:830
 msgid "The short version of the table (the full one in [session 1, section 11](./01-intro-syntax-types.md#_11-numbers-and-operators), and in the [Python reference](https://docs.python.org/3/reference/expressions.html#operator-precedence)): arithmetic, then comparisons (`<`, `==`, `in`, `is`, ...), then `not`, then `and`, then `or`, and the conditional expression `... if ... else ...` last of all."
 msgstr "Кратката версия на таблицата (пълната е в [занятие 1, раздел 11](./01-intro-syntax-types.md#_11-numbers-and-operators), и в [Python reference](https://docs.python.org/3/reference/expressions.html#operator-precedence)): аритметика, после сравнения (`<`, `==`, `in`, `is`, ...), после `not`, после `and`, после `or`, а условният израз `... if ... else ...` - най-накрая."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:839
+#: site/lectures/02-conditions-and-loops.md:835
 msgid "**Use brackets for clarity.** Even when you know the rules, brackets make the expression easier to read for others."
 msgstr "**Използвайте скоби за яснота.** Дори когато знаете правилата, скобите правят израза по-лесен за четене от другите."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:841
+#: site/lectures/02-conditions-and-loops.md:837
 msgid "**Avoid complicated expressions.** If an expression grows too long, split it: give the parts names."
 msgstr "**Избягвайте сложни изрази.** Ако един израз стане твърде дълъг, разделете го: дайте имена на частите."
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:856
+#: site/lectures/02-conditions-and-loops.md:852
 msgid "10. Loops"
 msgstr "10. Цикли"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:858
+#: site/lectures/02-conditions-and-loops.md:854
 msgid "A **loop** runs a block of code **many times**. Each run of the block is an **iteration**. Python has two loops:"
 msgstr "**Цикълът** (loop) изпълнява блок от код **много пъти**. Всяко изпълнение на блока е **итерация**. Python има два цикъла:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:861
+#: site/lectures/02-conditions-and-loops.md:857
 msgid "`while` repeats **while a condition is true** - when you do not know in advance how many times (section 11);"
 msgstr "`while` повтаря, **докато условие е вярно** - когато не знаете предварително колко пъти (раздел 11);"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:863
+#: site/lectures/02-conditions-and-loops.md:859
 msgid "`for` repeats **for each item** of a sequence - the rows of a file, the items of a list, the numbers of a [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) (section 12)."
 msgstr "`for` повтаря **за всеки елемент** на поредица - редовете на файл, елементите на list, числата на [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) (раздел 12)."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:866
+#: site/lectures/02-conditions-and-loops.md:862
 msgid "You already use loops in SAS: the **DATA step is a loop** - it runs once for each row of the input data set, without you writing it. In Python you write the loop yourself (and in pandas, again, you do not - [lecture 13](./13-numpy-pandas-intro.md#operations-on-the-whole-array))."
 msgstr "В SAS вече използвате цикли: **DATA step-ът е цикъл** - той се изпълнява веднъж за всеки ред на входния набор от данни, без да го пишете. В Python пишете цикъла сами (а в pandas - пак не, [лекция 13](./13-numpy-pandas-intro.md#operations-on-the-whole-array))."
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:872
+#: site/lectures/02-conditions-and-loops.md:868
 msgid "the implicit loop of the DATA step over `SET`"
 msgstr "неявният цикъл на DATA step по `SET`"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:873
+#: site/lectures/02-conditions-and-loops.md:869
 msgid "`for i in range(1, 13):` - note the **13**"
 msgstr "`for i in range(1, 13):` - обърнете внимание на **13**"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:876
+#: site/lectures/02-conditions-and-loops.md:872
 msgid "`while True:` ... `if balance <= 0: break` (section 13)"
 msgstr "`while True:` ... `if balance <= 0: break` (раздел 13)"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:879
+#: site/lectures/02-conditions-and-loops.md:875
 msgid "`total + amount;` (the sum statement, with `RETAIN`)"
 msgstr "`total + amount;` (sum statement, с `RETAIN`)"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:879
+#: site/lectures/02-conditions-and-loops.md:875
 msgid "`total += amount`, with `total = 0` before the loop"
 msgstr "`total += amount`, с `total = 0` преди цикъла"
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:881
+#: site/lectures/02-conditions-and-loops.md:877
 msgid "11. The `while` loop"
 msgstr "11. Цикълът `while`"
 
+#. heading 3
+#: site/lectures/02-conditions-and-loops.md:879
+msgid "11.1. Syntax"
+msgstr "11.1. Синтаксис"
+
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:890
+#: site/lectures/02-conditions-and-loops.md:886
 msgid "The block runs again and again **while the condition is true**. Before each iteration Python tests the condition; when it is false, the loop ends and the program continues after the block."
 msgstr "Блокът се изпълнява отново и отново, **докато условието е вярно**. Преди всяка итерация Python проверява условието; когато е невярно, цикълът свършва и програмата продължава след блока."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:894
+#: site/lectures/02-conditions-and-loops.md:890
 msgid "Inside the block, something must change the condition - otherwise the loop never ends. (Or a `break` stops it, section 13.)"
 msgstr "Вътре в блока нещо трябва да променя условието - иначе цикълът никога не свършва. (Или `break` го спира, раздел 13.)"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:897
+#: site/lectures/02-conditions-and-loops.md:893
 msgid "![The flow of a while loop and a for loop: the test comes before each iteration; while it is true the block runs, then the test again; when it is false, the program continues after the loop](/diagrams/loop-simple.svg){.diagram width=920 height=330}"
 msgstr "![Как протичат цикълът while и цикълът for: проверката е преди всяка итерация; докато е вярна, блокът се изпълнява и проверката се прави отново; когато е невярна, програмата продължава след цикъла](/diagrams/loop-simple.svg){.diagram width=920 height=330}"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:906
+#: site/lectures/02-conditions-and-loops.md:902
 msgid "This is just a simple example. For a fixed number of iterations, a `for` loop with [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) is better (section 12)."
 msgstr "Това е само прост пример. За фиксиран брой итерации цикъл `for` с [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) е по-добър (раздел 12)."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:909
-msgid "An endless loop - find the problem"
-msgstr "Безкраен цикъл - намерете проблема"
+#: site/lectures/02-conditions-and-loops.md:905
+msgid "11.2. An endless loop - find the problem"
+msgstr "11.2. Безкраен цикъл - намерете проблема"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:911
+#: site/lectures/02-conditions-and-loops.md:907
 msgid "This loop never ends (do not run it here - in VS Code, `Ctrl+C` in the terminal stops a running program):"
 msgstr "Този цикъл никога не свършва (не го пускайте тук - във VS Code `Ctrl+C` в терминала спира работеща програма):"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:923
+#: site/lectures/02-conditions-and-loops.md:919
 msgid "`i = 1` sets `i` to 1 in every iteration, and `1 >= 1` is always true. It should be `i -= 1` (`i = i - 1`)."
 msgstr "`i = 1` задава на `i` стойност 1 във всяка итерация, а `1 >= 1` винаги е вярно. Трябва да е `i -= 1` (`i = i - 1`)."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:927
-msgid "When `while` is the right loop"
-msgstr "Кога `while` е правилният цикъл"
+#: site/lectures/02-conditions-and-loops.md:923
+msgid "11.3. When `while` is the right loop"
+msgstr "11.3. Кога `while` е правилният цикъл"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:929
+#: site/lectures/02-conditions-and-loops.md:925
 msgid "Use `while` when you **do not know in advance** how many iterations are needed. How many months does it take to repay 20 000 EUR at 6% a year, with 450 EUR a month?"
 msgstr "Използвайте `while`, когато **не знаете предварително** колко итерации трябват. За колко месеца се погасяват 20 000 EUR при 6% годишно, с 450 EUR на месец?"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:948
+#: site/lectures/02-conditions-and-loops.md:944
 msgid "The SAS way is the same loop:"
 msgstr "Начинът в SAS е същият цикъл:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:962
+#: site/lectures/02-conditions-and-loops.md:958
 msgid "**Loops step by step:** [3. `while`: repay a loan](../animations/loopTrace.html#3){target=\"_blank\"}"
 msgstr "**Циклите стъпка по стъпка:** [3. `while`: погасяване на кредит](../animations/loopTrace.html#3){target=\"_blank\"}"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:965
+#: site/lectures/02-conditions-and-loops.md:961
 msgid "Another typical case is checking what a user types - the program asks again until the answer is right. With [`input()`](https://docs.python.org/3/builtins/functions.html#input), so try it in VS Code:"
 msgstr "Друг типичен случай е проверката на това, което въвежда потребителят - програмата пита отново, докато отговорът не е правилен. С [`input()`](https://docs.python.org/3/builtins/functions.html#input), затова го пробвайте във VS Code:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:976
+#: site/lectures/02-conditions-and-loops.md:972
 msgid "The [`input()`](https://docs.python.org/3/builtins/functions.html#input) line is written twice - section 13 shows a cleaner way with `while True` and `break`."
 msgstr "Редът с [`input()`](https://docs.python.org/3/builtins/functions.html#input) е написан два пъти - раздел 13 показва по-чист начин с `while True` и `break`."
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:979
+#: site/lectures/02-conditions-and-loops.md:975
 msgid "12. The `for` loop"
 msgstr "12. Цикълът `for`"
 
+#. heading 3
+#: site/lectures/02-conditions-and-loops.md:977
+msgid "12.1. Syntax"
+msgstr "12.1. Синтаксис"
+
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:988
+#: site/lectures/02-conditions-and-loops.md:984
 msgid "`for` takes the items of a sequence **one by one**; in each iteration the name points to the next item, and the block runs. The loop ends after the last item. You do not count, and the loop cannot run forever."
 msgstr "`for` взема елементите на поредица **един по един**; във всяка итерация името сочи следващия елемент и блокът се изпълнява. Цикълът свършва след последния елемент. Не броите, и цикълът не може да продължи вечно."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:997
-msgid "What `for` can loop over"
-msgstr "Какво може да обхожда `for`"
+#: site/lectures/02-conditions-and-loops.md:993
+msgid "12.2. What `for` can loop over"
+msgstr "12.2. Какво може да обхожда `for`"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:999
+#: site/lectures/02-conditions-and-loops.md:995
 msgid "Anything that gives items one by one - an *iterable*. Today: a string (its characters), a [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) of numbers, a few values in square brackets, and the lines of a file. The square brackets make a **list** - [session 3](./03-lists-tuples-sets.md#_2-lists) is all about lists; for now, read `[0, 35, 120]` simply as \"these values, one by one\". Tuples ([session 3](./03-lists-tuples-sets.md#_8-tuples)) and dictionaries ([session 6](./06-dictionaries.md)) come later."
 msgstr "Всичко, което дава елементи един по един - *iterable*. Днес: string (символите му), [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) от числа, няколко стойности в квадратни скоби и редовете на файл. Квадратните скоби правят **list** - [занятие 3](./03-lists-tuples-sets.md#_2-lists) е изцяло за lists; засега четете `[0, 35, 120]` просто като \"тези стойности, една по една\". Tuples ([занятие 3](./03-lists-tuples-sets.md#_8-tuples)) и dictionaries ([занятие 6](./06-dictionaries.md)) идват по-късно."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1016
-msgid "`range`: a sequence of numbers"
-msgstr "`range`: поредица от числа"
+#: site/lectures/02-conditions-and-loops.md:1012
+msgid "12.3. `range`: a sequence of numbers"
+msgstr "12.3. `range`: поредица от числа"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1018
+#: site/lectures/02-conditions-and-loops.md:1014
 msgid "[`range(stop)`](https://docs.python.org/3/builtins/stdtypes.html#range), [`range(start, stop)`](https://docs.python.org/3/builtins/stdtypes.html#range) and [`range(start, stop, step)`](https://docs.python.org/3/builtins/stdtypes.html#range) give whole numbers from `start` (0 if not given) up to **`stop - 1`** - the stop itself is **not** included. [Session 3](./03-lists-tuples-sets.md#_10-range) has the details."
 msgstr "[`range(stop)`](https://docs.python.org/3/builtins/stdtypes.html#range), [`range(start, stop)`](https://docs.python.org/3/builtins/stdtypes.html#range) и [`range(start, stop, step)`](https://docs.python.org/3/builtins/stdtypes.html#range) дават цели числа от `start` (0, ако не е даден) до **`stop - 1`** - самият stop **не** е включен. Подробностите са в [занятие 3](./03-lists-tuples-sets.md#_10-range)."
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:1030
+#: site/lectures/02-conditions-and-loops.md:1026
 msgid "SAS counts to the end, `range` stops before it"
 msgstr "SAS брои до края, `range` спира преди него"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1031
+#: site/lectures/02-conditions-and-loops.md:1027
 msgid "`do month = 1 to 12;` runs 12 times, for 1 ... 12. In Python, [`range(1, 12)`](https://docs.python.org/3/builtins/stdtypes.html#range) stops at 11: write [`range(1, 13)`](https://docs.python.org/3/builtins/stdtypes.html#range). [`range(12)`](https://docs.python.org/3/builtins/stdtypes.html#range) also runs 12 times, but for 0 ... 11."
 msgstr "`do month = 1 to 12;` се изпълнява 12 пъти, за 1 ... 12. В Python [`range(1, 12)`](https://docs.python.org/3/builtins/stdtypes.html#range) спира на 11: пишете [`range(1, 13)`](https://docs.python.org/3/builtins/stdtypes.html#range). [`range(12)`](https://docs.python.org/3/builtins/stdtypes.html#range) също се изпълнява 12 пъти, но за 0 ... 11."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1035
-msgid "Accumulators: sum, count, maximum"
-msgstr "Акумулатори: сума, брой, максимум"
+#: site/lectures/02-conditions-and-loops.md:1031
+msgid "12.4. Accumulators: sum, count, maximum"
+msgstr "12.4. Акумулатори: сума, брой, максимум"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1037
+#: site/lectures/02-conditions-and-loops.md:1033
 msgid "A loop often **accumulates** a result: a variable gets a start value **before** the loop and changes in each iteration. In SAS this is the sum statement or `RETAIN`."
 msgstr "Цикълът често **натрупва** резултат: променлива получава начална стойност **преди** цикъла и се променя във всяка итерация. В SAS това е sum statement или `RETAIN`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1048
+#: site/lectures/02-conditions-and-loops.md:1044
 msgid "A sum, a count and a maximum in one loop:"
 msgstr "Сума, брой и максимум в един цикъл:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1065
+#: site/lectures/02-conditions-and-loops.md:1061
 msgid "**Loops step by step:** [1. `for` with an accumulator](../animations/loopTrace.html#1){target=\"_blank\"}"
 msgstr "**Циклите стъпка по стъпка:** [1. `for` с акумулатор](../animations/loopTrace.html#1){target=\"_blank\"}"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1068
-msgid "Two names at once"
-msgstr "Две имена наведнъж"
+#: site/lectures/02-conditions-and-loops.md:1064
+msgid "12.5. Two names at once"
+msgstr "12.5. Две имена наведнъж"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1070
+#: site/lectures/02-conditions-and-loops.md:1066
 msgid "When each item is a **pair** of values in round brackets - `(1, \"one\")`, a *tuple* ([session 3](./03-lists-tuples-sets.md#unpacking)) - the `for` can give each part its own name:"
 msgstr "Когато всеки елемент е **двойка** стойности в кръгли скоби - `(1, \"one\")`, *tuple* ([занятие 3](./03-lists-tuples-sets.md#unpacking)) - `for` може да даде на всяка част собствено име:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1079
+#: site/lectures/02-conditions-and-loops.md:1075
 msgid "That is all you need today. [Session 3](./03-lists-tuples-sets.md#tuples-as-records) shows lists of records like this one, and [session 6](./06-dictionaries.md#keys-values-and-items) loops over a dictionary the same way."
 msgstr "Днес ви трябва само това. [Занятие 3](./03-lists-tuples-sets.md#tuples-as-records) показва lists от записи като този, а [занятие 6](./06-dictionaries.md#keys-values-and-items) обхожда dictionary по същия начин."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1082
-msgid "Nested loops"
-msgstr "Вложени цикли"
+#: site/lectures/02-conditions-and-loops.md:1078
+msgid "12.6. Nested loops"
+msgstr "12.6. Вложени цикли"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1084
+#: site/lectures/02-conditions-and-loops.md:1080
 msgid "A loop can be inside another loop. The inner loop runs completely in **each** iteration of the outer one:"
 msgstr "Един цикъл може да е вътре в друг цикъл. Вътрешният цикъл се изпълнява изцяло във **всяка** итерация на външния:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1094
+#: site/lectures/02-conditions-and-loops.md:1090
 msgid "The quarters of two years (in SAS: two nested `do` loops):"
 msgstr "Тримесечията на две години (в SAS: два вложени цикъла `do`):"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1103
+#: site/lectures/02-conditions-and-loops.md:1099
 msgid "On the portfolio - the monthly payment for several amounts and terms, a grid like the one SAS `PROC TABULATE` would print:"
 msgstr "Върху портфейла - месечната вноска за няколко суми и срока, мрежа като тази, която би отпечатал `PROC TABULATE` в SAS:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1124
+#: site/lectures/02-conditions-and-loops.md:1120
 msgid "Tables kept in memory come with pandas, in [lecture 13](./13-numpy-pandas-intro.md)."
 msgstr "Таблиците в паметта идват с pandas, в [лекция 13](./13-numpy-pandas-intro.md)."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1127
-msgid "The rows of a file"
-msgstr "Редовете на файл"
+#: site/lectures/02-conditions-and-loops.md:1123
+msgid "12.7. The rows of a file"
+msgstr "12.7. Редовете на файл"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1129
+#: site/lectures/02-conditions-and-loops.md:1125
 msgid "A text file is a sequence of **lines**, so `for` can read it line by line - like a SAS DATA step with `INFILE` or `SET`. The pattern (the details of `with open` come in [lecture 8](./08-errors-and-files.md#open-read-close-with)):"
 msgstr "Текстовият файл е поредица от **редове**, затова `for` може да го чете ред по ред - като DATA step в SAS с `INFILE` или `SET`. Шаблонът (подробностите за `with open` идват в [лекция 8](./08-errors-and-files.md#open-read-close-with)):"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1143
+#: site/lectures/02-conditions-and-loops.md:1139
 msgid "[`split(\",\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) cuts the line at the commas and gives the fields as strings, in square brackets: a list ([session 3](./03-lists-tuples-sets.md#from-text-split)). The names on the left of `=` take them in order (as in \"several names at once\", [session 1](./01-intro-syntax-types.md#assignment-in-more-forms)) - then convert the ones you need:"
 msgstr "[`split(\",\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) разрязва реда при запетаите и дава полетата като strings, в квадратни скоби: list ([занятие 3](./03-lists-tuples-sets.md#from-text-split)). Имената вляво от `=` ги вземат по ред (както при \"няколко имена наведнъж\", [занятие 1](./01-intro-syntax-types.md#assignment-in-more-forms)) - после преобразувайте тези, които ви трябват:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1170
+#: site/lectures/02-conditions-and-loops.md:1166
 msgid "(For simplicity the example adds EUR and USD amounts together - a real report converts them first.)"
 msgstr "(За простота примерът събира суми в EUR и USD заедно - истинският отчет първо ги преобразува.)"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1175
-msgid "Leave the loop now"
-msgstr "Излезте от цикъла веднага"
+#: site/lectures/02-conditions-and-loops.md:1171
+msgid "13.1. Leave the loop now"
+msgstr "13.1. Излезте от цикъла веднага"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1177
+#: site/lectures/02-conditions-and-loops.md:1173
 msgid "`break` stops the **innermost** `for` or `while` loop at once; the program continues after the loop. It is almost always inside an `if`:"
 msgstr "`break` спира **най-вътрешния** цикъл `for` или `while` веднага; програмата продължава след цикъла. Почти винаги е вътре в `if`:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1188
+#: site/lectures/02-conditions-and-loops.md:1184
 msgid "When the break condition is true, block 2 is skipped and the loop ends."
 msgstr "Когато условието за break е вярно, блок 2 се прескача и цикълът свършва."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1197
+#: site/lectures/02-conditions-and-loops.md:1193
 msgid "Finding something - stop as soon as it is found:"
 msgstr "Търсене - спрете веднага щом намерите:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1210
+#: site/lectures/02-conditions-and-loops.md:1206
 msgid "**Loops step by step:** [4. `break`: stop at the first](../animations/loopTrace.html#4){target=\"_blank\"}"
 msgstr "**Циклите стъпка по стъпка:** [4. `break`: спрете при първия](../animations/loopTrace.html#4){target=\"_blank\"}"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1213
-msgid "`break` in nested loops"
-msgstr "`break` във вложени цикли"
+#: site/lectures/02-conditions-and-loops.md:1209
+msgid "13.2. `break` in nested loops"
+msgstr "13.2. `break` във вложени цикли"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1215
+#: site/lectures/02-conditions-and-loops.md:1211
 msgid "`break` leaves only the loop it is in - the outer loop goes on:"
 msgstr "`break` излиза само от цикъла, в който е - външният цикъл продължава:"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1227
-msgid "`do until`: a loop that runs at least once"
-msgstr "`do until`: цикъл, който се изпълнява поне веднъж"
+#: site/lectures/02-conditions-and-loops.md:1223
+msgid "13.3. `do until`: a loop that runs at least once"
+msgstr "13.3. `do until`: цикъл, който се изпълнява поне веднъж"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1229
+#: site/lectures/02-conditions-and-loops.md:1225
 msgid "Python has no `do ... while` loop (C, Java) and no `do until` (SAS) - \"there should be one obvious way to do it\". They are useful when the block must run **at least once** and the test comes at the end. The Python way is `while True` with a `break`:"
 msgstr "Python няма цикъл `do ... while` (C, Java) и няма `do until` (SAS) - \"there should be one obvious way to do it\". Те са полезни, когато блокът трябва да се изпълни **поне веднъж** и проверката е накрая. Начинът на Python е `while True` с `break`:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1240
+#: site/lectures/02-conditions-and-loops.md:1236
 msgid "The name check of section 11, without writing [`input()`](https://docs.python.org/3/builtins/functions.html#input) twice:"
 msgstr "Проверката на името от раздел 11, без да пишете [`input()`](https://docs.python.org/3/builtins/functions.html#input) два пъти:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1250
+#: site/lectures/02-conditions-and-loops.md:1246
 msgid "On the portfolio - repay a balance until it is 0. In SAS this is `do until`:"
 msgstr "Върху портфейла - изплащаме остатък, докато стане 0. В SAS това е `do until`:"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1272
-msgid "\"Not found\": a flag"
-msgstr "\"Не е намерено\": флаг"
+#: site/lectures/02-conditions-and-loops.md:1268
+msgid "13.4. \"Not found\": a flag"
+msgstr "13.4. \"Не е намерено\": флаг"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1274
+#: site/lectures/02-conditions-and-loops.md:1270
 msgid "After a search with `break`, how do you know if something was found? Set a **flag** before the loop - like `found = 0;` in a SAS DATA step:"
 msgstr "След търсене с `break` как разбирате дали нещо е намерено? Задайте **флаг** преди цикъла - като `found = 0;` в DATA step в SAS:"
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:1291
+#: site/lectures/02-conditions-and-loops.md:1287
 msgid "Advanced: `else` on a loop"
 msgstr "За напреднали: `else` на цикъл"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1292
+#: site/lectures/02-conditions-and-loops.md:1288
 msgid "A `for` or `while` loop can have an `else` block. It runs when the loop ends **normally** - and not when a `break` stopped it. It replaces the flag:"
 msgstr "Цикъл `for` или `while` може да има блок `else`. Той се изпълнява, когато цикълът свърши **нормално** - а не когато `break` го е спрял. Той замества флага:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1306
+#: site/lectures/02-conditions-and-loops.md:1302
 msgid "Read the `else` of a loop as \"no break\". It is rare and surprises many readers - the flag is clearer."
 msgstr "Четете `else` на цикъл като \"no break\" (без break). Рядко се използва и изненадва много читатели - флагът е по-ясен."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1309
+#: site/lectures/02-conditions-and-loops.md:1305
 msgid "**Loops step by step:** [6. `for` - `else` (advanced)](../animations/loopTrace.html#6){target=\"_blank\"}"
 msgstr "**Циклите стъпка по стъпка:** [6. `for` - `else` (за напреднали)](../animations/loopTrace.html#6){target=\"_blank\"}"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1314
+#: site/lectures/02-conditions-and-loops.md:1310
 msgid "`continue` stops the **current iteration** and goes to the next one: the rest of the block is skipped, and the loop goes on (for `while`: with the test of the condition). It is almost always inside an `if`:"
 msgstr "`continue` спира **текущата итерация** и минава към следващата: останалата част от блока се прескача, а цикълът продължава (при `while`: с проверката на условието). Почти винаги е вътре в `if`:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1326
+#: site/lectures/02-conditions-and-loops.md:1322
 msgid "Print the numbers 1 to 5, but skip 3:"
 msgstr "Отпечатайте числата от 1 до 5, но прескочете 3:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1335
+#: site/lectures/02-conditions-and-loops.md:1331
 msgid "Print a word without the vowels:"
 msgstr "Отпечатайте дума без гласните:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1346
+#: site/lectures/02-conditions-and-loops.md:1342
 msgid "In data work, `continue` skips the records you do not want - like `WHERE` in SQL, or a subsetting `IF` or `DELETE` in a SAS DATA step. Count only the USD loans, and skip empty lines. Here the line is kept as one list, `fields`, and `fields[3]` is its 4th field: the positions are counted from 0 ([session 3](./03-lists-tuples-sets.md#indexes-from-the-start-and-from-the-end) explains it)."
 msgstr "В работата с данни `continue` прескача записите, които не искате - като `WHERE` в SQL или subsetting `IF` или `DELETE` в DATA step в SAS. Пребройте само кредитите в USD и прескочете празните редове. Тук редът е запазен като един list, `fields`, и `fields[3]` е четвъртото му поле: позициите се броят от 0 ([занятие 3](./03-lists-tuples-sets.md#indexes-from-the-start-and-from-the-end) обяснява защо)."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1369
+#: site/lectures/02-conditions-and-loops.md:1365
 msgid "`continue` keeps the main code at the left, without one more level of indentation. An `if` with the opposite condition does the same - choose the one that reads better."
 msgstr "`continue` държи основния код вляво, без още едно ниво отстъп. `if` с обратното условие прави същото - изберете това, което се чете по-добре."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1374
+#: site/lectures/02-conditions-and-loops.md:1370
 msgid "**Loops step by step:** [5. `continue`: skip a record](../animations/loopTrace.html#5){target=\"_blank\"}"
 msgstr "**Циклите стъпка по стъпка:** [5. `continue`: прескачане на запис](../animations/loopTrace.html#5){target=\"_blank\"}"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1377
-msgid "The whole picture"
-msgstr "Цялата картина"
+#: site/lectures/02-conditions-and-loops.md:1373
+msgid "14.1. The whole picture"
+msgstr "14.1. Цялата картина"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1379
+#: site/lectures/02-conditions-and-loops.md:1375
 msgid "`break` and `continue` in one flow (the `else` in the picture is the Advanced box of section 13):"
 msgstr "`break` и `continue` в една схема (`else` на картинката е от карето \"За напреднали\" в раздел 13):"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1382
+#: site/lectures/02-conditions-and-loops.md:1378
 msgid "![The flow of a loop: the condition is tested before each iteration; break leaves the loop, continue goes back to the test](/diagrams/loop-flow.svg){.diagram width=920 height=480}"
 msgstr "![Потокът на цикъл: условието се проверява преди всяка итерация; break излиза от цикъла, continue се връща към проверката](/diagrams/loop-flow.svg){.diagram width=920 height=480}"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1384
+#: site/lectures/02-conditions-and-loops.md:1380
 msgid "Follow the flow without running the code: what does this loop print?"
 msgstr "Проследете схемата, без да изпълнявате кода: какво отпечатва този цикъл?"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1396
+#: site/lectures/02-conditions-and-loops.md:1392
 msgid "`1` and `3`. At 2, `continue` goes back to the test, so 2 is not printed. At 4, `break` leaves the loop: 4 and 5 are never printed."
 msgstr "`1` и `3`. При 2 `continue` се връща към проверката, затова 2 не се отпечатва. При 4 `break` излиза от цикъла: 4 и 5 никога не се отпечатват."
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:1400
+#: site/lectures/02-conditions-and-loops.md:1396
 msgid "15. Putting it together"
 msgstr "15. Всичко заедно"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1402
-msgid "A repayment schedule"
-msgstr "Погасителен план"
+#: site/lectures/02-conditions-and-loops.md:1398
+msgid "15.1. A repayment schedule"
+msgstr "15.1. Погасителен план"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1404
+#: site/lectures/02-conditions-and-loops.md:1400
 msgid "An annuity loan ([session 1](./01-intro-syntax-types.md)): the same payment every month. Each month, the interest is calculated on the balance, and the rest of the payment repays the principal."
 msgstr "Анюитетен кредит ([занятие 1](./01-intro-syntax-types.md)): една и съща вноска всеки месец. Всеки месец лихвата се изчислява върху остатъка, а останалата част от вноската погасява главницата."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1440
+#: site/lectures/02-conditions-and-loops.md:1436
 msgid "(The last balance can show `-0.00`: a float rounding error of a fraction of a cent, [session 1, section 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal).)"
 msgstr "(Последният остатък може да показва `-0.00`: грешка от закръгляне на float от част от цента, [занятие 1, раздел 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal).)"
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1443
-msgid "Find the rate: higher or lower?"
-msgstr "Намерете лихвата: по-висока или по-ниска?"
+#: site/lectures/02-conditions-and-loops.md:1439
+msgid "15.2. Find the rate: higher or lower?"
+msgstr "15.2. Намерете лихвата: по-висока или по-ниска?"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1449
+#: site/lectures/02-conditions-and-loops.md:1445
 msgid "The classic \"guess the number\" game - \"too high\", \"too low\", until it is right - is also a real method for finding a number that you cannot calculate directly. Which yearly rate gives a payment of exactly 400 EUR on 20 000 EUR for 5 years? The payment grows with the rate, so: try the middle of the interval, and keep the half where the answer must be (*bisection*):"
 msgstr "Класическата игра \"познай числото\" - \"твърде високо\", \"твърде ниско\", докато не е вярно - е и истински метод за намиране на число, което не можете да изчислите пряко. Коя годишна лихва дава вноска от точно 400 EUR за 20 000 EUR за 5 години? Вноската расте с лихвата, затова: пробвайте средата на интервала и запазете половината, в която трябва да е отговорът (*бисекция*, bisection):"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1476
+#: site/lectures/02-conditions-and-loops.md:1472
 msgid "Each try halves the interval, so after 22 tries it is smaller than 0.00001%. The same idea finds the effective interest rate (the APR) of a loan with fees, or the internal rate of return (IRR) of a cash flow."
 msgstr "Всеки опит разполовява интервала, така че след 22 опита той е по-малък от 0.00001%. Същата идея намира ефективния лихвен процент (ГПР, APR) на кредит с такси или вътрешната норма на възвръщаемост (IRR) на паричен поток."
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:1480
+#: site/lectures/02-conditions-and-loops.md:1476
 msgid "16. Summary"
 msgstr "16. Обобщение"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1481
+#: site/lectures/02-conditions-and-loops.md:1477
 msgid "Topic"
 msgstr "Тема"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1481
+#: site/lectures/02-conditions-and-loops.md:1477
 msgid "Remember"
 msgstr "Запомнете"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1483
+#: site/lectures/02-conditions-and-loops.md:1479
 msgid "Truth"
 msgstr "Истинност"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1483
+#: site/lectures/02-conditions-and-loops.md:1479
 msgid "`0`, `0.0`, `\"\"`, `None`, empty collections are false; everything else is true"
 msgstr "`0`, `0.0`, `\"\"`, `None`, празните колекции са falsy; всичко останало е truthy"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1484
+#: site/lectures/02-conditions-and-loops.md:1480
 msgid "Comparisons"
 msgstr "Сравнения"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1484
+#: site/lectures/02-conditions-and-loops.md:1480
 msgid "`< <= > >= == !=`, `in`, `is None`; never compare a `str` with a number - `\"3\" == 3` is `False`; strings compare letter by letter"
 msgstr "`< <= > >= == !=`, `in`, `is None`; никога не сравнявайте `str` с число - `\"3\" == 3` е `False`; strings се сравняват буква по буква"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1485
+#: site/lectures/02-conditions-and-loops.md:1481
 msgid "Logic"
 msgstr "Логика"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1485
+#: site/lectures/02-conditions-and-loops.md:1481
 msgid "`and`, `or`, `not`; Python stops as soon as it knows; `x or default` replaces also `0`"
 msgstr "`and`, `or`, `not`; Python спира, щом знае отговора; `x or default` заменя и `0`"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1486
+#: site/lectures/02-conditions-and-loops.md:1482
 msgid "`if` / `elif` / `else`: the first true condition wins - like `CASE WHEN`; test only one bound of each range"
 msgstr "`if` / `elif` / `else`: печели първото вярно условие - като `CASE WHEN`; проверявайте само едната граница на всеки интервал"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1487
+#: site/lectures/02-conditions-and-loops.md:1483
 msgid "Expressions"
 msgstr "Изрази"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1487
+#: site/lectures/02-conditions-and-loops.md:1483
 msgid "`a if condition else b`; statements do, expressions give a value"
 msgstr "`a if condition else b`; statements правят, изразите дават стойност"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1488
+#: site/lectures/02-conditions-and-loops.md:1484
 msgid "one value against fixed cases; `\\|` for \"or\", `case _:` for the rest; guards with `if`"
 msgstr "една стойност срещу фиксирани случаи; `\\|` за \"или\", `case _:` за останалото; guards с `if`"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1489
+#: site/lectures/02-conditions-and-loops.md:1485
 msgid "while a condition is true; something in the block must change it"
 msgstr "докато условие е вярно; нещо в блока трябва да го промени"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1490
+#: site/lectures/02-conditions-and-loops.md:1486
 msgid "each item of a sequence: a string, a list, [`range`](https://docs.python.org/3/builtins/stdtypes.html#range), the lines of a file; [`range(1, 13)`](https://docs.python.org/3/builtins/stdtypes.html#range) is 1 ... 12"
 msgstr "всеки елемент на поредица: string, list, [`range`](https://docs.python.org/3/builtins/stdtypes.html#range), редовете на файл; [`range(1, 13)`](https://docs.python.org/3/builtins/stdtypes.html#range) е 1 ... 12"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1491
+#: site/lectures/02-conditions-and-loops.md:1487
 msgid "leave the loop / go to the next iteration; `while True` + `break` = `do until`; a flag for \"not found\""
 msgstr "излиза от цикъла / минава към следващата итерация; `while True` + `break` = `do until`; флаг за \"не е намерено\""
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:1493
+#: site/lectures/02-conditions-and-loops.md:1489
 msgid "Practice"
 msgstr "Упражнения"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1494
+#: site/lectures/02-conditions-and-loops.md:1490
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the terminal, in the repository root:"
 msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)) и пускайте задачите от терминала, в главната папка на repository-то:"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1502
+#: site/lectures/02-conditions-and-loops.md:1498
 msgid "Task"
 msgstr "Задача"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1502
+#: site/lectures/02-conditions-and-loops.md:1498
 msgid "File"
 msgstr "Файл"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1502
+#: site/lectures/02-conditions-and-loops.md:1498
 msgid "What you do"
 msgstr "Какво правите"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1504
+#: site/lectures/02-conditions-and-loops.md:1500
 msgid "Predict the result of 14 comparisons and logical expressions, then check"
 msgstr "Предвидете резултата на 14 сравнения и логически израза, после проверете"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1505
+#: site/lectures/02-conditions-and-loops.md:1501
 msgid "The days-past-due bucket and the sign of a change, with `if` / `elif` / `else`"
 msgstr "Групата по дни просрочие и знакът на промяна, с `if` / `elif` / `else`"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1506
+#: site/lectures/02-conditions-and-loops.md:1502
 msgid "The IFRS 9 stage with `and` / `or`; leap years"
 msgstr "Етапът по IFRS 9 с `and` / `or`; високосни години"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1507
+#: site/lectures/02-conditions-and-loops.md:1503
 msgid "Product groups and a currency converter with `match`"
 msgstr "Продуктови групи и валутен конвертор с `match`"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1508
+#: site/lectures/02-conditions-and-loops.md:1504
 msgid "Loop over `loans.csv`: counts, sums, the largest loan, the first stage 3 loan"
 msgstr "Цикъл по `loans.csv`: бройки, суми, най-големият кредит, първият кредит в етап 3"
 
 #. table cell
-#: site/lectures/02-conditions-and-loops.md:1509
+#: site/lectures/02-conditions-and-loops.md:1505
 msgid "Months to repay a loan with `while`; a text bar chart with `for`"
 msgstr "Месеци до погасяване на кредит с `while`; текстова стълбовидна диаграма с `for`"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1511
+#: site/lectures/02-conditions-and-loops.md:1507
 msgid "In `task1-predict-logic.py`, replace each `\"?\"` with your prediction **before** you run the file."
 msgstr "В `task1-predict-logic.py` заменете всеки `\"?\"` с вашето предвиждане, **преди** да пуснете файла."
 
 #. box title
-#: site/lectures/02-conditions-and-loops.md:1514
+#: site/lectures/02-conditions-and-loops.md:1510
 msgid "Help: what the tasks use from later sessions"
 msgstr "Помощ: какво ползват задачите от следващите занятия"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1515
+#: site/lectures/02-conditions-and-loops.md:1511
 msgid "**A part you skip** prints `TODO`, not `FAIL` - and so does a `\"?\"` that you leave in a predict task. The parts marked *optional* below show details of Python that you will not need for your work with data."
 msgstr "**Част, която пропуснете,** показва `TODO`, а не `FAIL` - също и `\"?\"`, който оставите в задача за предсказване. Частите, отбелязани по-долу като *по желание*, показват детайли на Python, които няма да ви трябват в работата с данни."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1518
+#: site/lectures/02-conditions-and-loops.md:1514
 msgid "**Task 1:** four predictions show how `and` and `or` work inside (section 3, \"`and` and `or` return one of their operands\"): `0 or \"n/a\"`, `\"\" or None`, `5 and 0` and `True or 1 / 0`. They are *optional* - in pandas you combine conditions with `&` and `|` instead (lectures 13 - 14). And `\"3\" == 3` is `False`: `==` between a string and a number is allowed, and different types are never equal; only `<`, `>`, `<=`, `>=` stop with a `TypeError`."
 msgstr "**Задача 1:** четири от предсказванията показват как работят `and` и `or` отвътре (раздел 3, \"`and` и `or` връщат един от операндите си\"): `0 or \"n/a\"`, `\"\" or None`, `5 and 0` и `True or 1 / 0`. Те са *по желание* - в pandas условията се съчетават с `&` и `|` (лекции 13 - 14). А `\"3\" == 3` е `False`: `==` между string и число е позволено и различните типове никога не са равни; само `<`, `>`, `<=`, `>=` спират с `TypeError`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1524
+#: site/lectures/02-conditions-and-loops.md:1520
 msgid "**Task 3, part 2** (leap years) is *optional* - a classic exercise. Build the condition from three tests: `year % 4 == 0`, `year % 100 != 0` and `year % 400 == 0` - \"divides by 4 and not by 100, or divides by 400\". Put brackets around the `and` part."
 msgstr "**Задача 3, част 2** (високосни години) е *по желание* - класическо упражнение. Сглобете условието от три проверки: `year % 4 == 0`, `year % 100 != 0` и `year % 400 == 0` - \"дели се на 4 и не се дели на 100, или се дели на 400\". Сложете скоби около частта с `and`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1528
+#: site/lectures/02-conditions-and-loops.md:1524
 msgid "**Task 5, part 1 (`largest_loan_id`) and the homework, part 3:** section 12, \"Accumulators\", keeps only the largest **value**. Here you need its loan id too: before the loop, two names - `largest_outstanding = 0.0` and `largest_loan_id = None`; in the loop, when a loan is larger, change **both** (in the homework also the third one, the days past due)."
 msgstr "**Задача 5, част 1 (`largest_loan_id`) и домашното, част 3:** в раздел 12, \"Акумулатори\", се пази само най-голямата **стойност**. Тук ви трябва и номерът на кредита: преди цикъла - две имена, `largest_outstanding = 0.0` и `largest_loan_id = None`; в цикъла, когато кредитът е по-голям, сменете **и двете** (в домашното и третото - дните просрочие)."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1533
+#: site/lectures/02-conditions-and-loops.md:1529
 msgid "**Task 6, part 1:** the loop is the one of section 11 (\"How many months does it take to repay...\"). After the loop `balance` is negative - the last payment was only `payment + balance`. So all the payments together are `payment * months + balance`, and the interest is that minus `amount`."
 msgstr "**Задача 6, част 1:** цикълът е като в раздел 11 (\"За колко месеца се погасяват...\"). След цикъла `balance` е отрицателен - последната вноска е била само `payment + balance`. Значи всички вноски заедно са `payment * months + balance`, а лихвата е това минус `amount`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1537
+#: site/lectures/02-conditions-and-loops.md:1533
 msgid "**Tasks 2 - 4** give you ready loops like `for days_past_due in [0, 1, 30, ...]:` or `for old, new in [(1000.0, 1200.0), ...]:` (section 12, \"Two names at once\"). They only try your code on a few values - write your code inside, do not change the loop."
 msgstr "**Задачи 2 - 4** ви дават готови цикли като `for days_past_due in [0, 1, 30, ...]:` или `for old, new in [(1000.0, 1200.0), ...]:` (раздел 12, \"Две имена наведнъж\"). Те само пробват кода ви с няколко стойности - пишете кода си вътре, не променяйте цикъла."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1541
+#: site/lectures/02-conditions-and-loops.md:1537
 msgid "**Task 5, part 2:** copy the loop of part 1 - it gives each field a name - and stop with `break` at the first `stage == \"3\"`. Or keep the line as one list, `fields = line.strip().split(\",\")`: then `fields[0]` is the loan id and `fields[10]` the stage (the positions are counted from 0, [session 3](./03-lists-tuples-sets.md#indexes-from-the-start-and-from-the-end))."
 msgstr "**Задача 5, част 2:** копирайте цикъла от част 1 - той дава име на всяко поле - и спрете с `break` при първото `stage == \"3\"`. Или запазете реда като един list, `fields = line.strip().split(\",\")`: тогава `fields[0]` е id на кредита, а `fields[10]` - stage (позициите се броят от 0, [занятие 3](./03-lists-tuples-sets.md#indexes-from-the-start-and-from-the-end))."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1545
+#: site/lectures/02-conditions-and-loops.md:1541
 msgid "**Task 6, part 3:** `stage_counts` holds pairs; loop over it with two names, `for stage, count in stage_counts:`, and add one line to `chart` in each iteration (`chart += ...`). `\"#\" * 5` is `\"#####\"` ([session 1](./01-intro-syntax-types.md#operators-on-strings))."
 msgstr "**Задача 6, част 3:** `stage_counts` съдържа двойки; обходете го с две имена, `for stage, count in stage_counts:`, и добавяйте по един ред към `chart` във всяка итерация (`chart += ...`). `\"#\" * 5` е `\"#####\"` ([занятие 1](./01-intro-syntax-types.md#operators-on-strings))."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1548
+#: site/lectures/02-conditions-and-loops.md:1544
 msgid "**Homework, part 4:** build `report` with `+=` and f-strings with widths, as in section 15: `f\"{'current':<8}{current_count:>6}\"`, `:>18,.2f`, and `:>8.1%` for a percent ([session 1, section 13](./01-intro-syntax-types.md#_13-strings-and-f-strings))."
 msgstr "**Домашно, част 4:** изградете `report` с `+=` и f-strings с ширини, както в раздел 15: `f\"{'current':<8}{current_count:>6}\"`, `:>18,.2f` и `:>8.1%` за процент ([занятие 1, раздел 13](./01-intro-syntax-types.md#_13-strings-and-f-strings))."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1551
+#: site/lectures/02-conditions-and-loops.md:1547
 msgid "**Homework, part 4 - a `FAIL`:** the check compares the whole text, so one space more or less is a `FAIL`. [`print(report)`](https://docs.python.org/3/builtins/functions.html#print), then compare the `got:` and `expected:` lines under the `FAIL` character by character - one line of the report at a time."
 msgstr "**Домашно, част 4 - `FAIL`:** проверката сравнява целия текст, затова един интервал повече или по-малко дава `FAIL`. Направете [`print(report)`](https://docs.python.org/3/builtins/functions.html#print), после сравнете редовете `got:` и `expected:` под `FAIL` знак по знак - по един ред от отчета."
 
 #. heading 3
-#: site/lectures/02-conditions-and-loops.md:1556
+#: site/lectures/02-conditions-and-loops.md:1552
 msgid "Notes on the tasks"
 msgstr "Бележки към задачите"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1558
+#: site/lectures/02-conditions-and-loops.md:1554
 msgid "**Reading a file.** How [`open`](https://docs.python.org/3/builtins/functions.html#open) and `with` work comes in [lecture 8](./08-errors-and-files.md#open-read-close-with). Until then, copy this code. It reads `loans.csv` line by line and gives each field of the line a name:"
 msgstr "**Четене на файл.** Как работят [`open`](https://docs.python.org/3/builtins/functions.html#open) и `with` ще видим в [лекция 8](./08-errors-and-files.md#open-read-close-with). Дотогава копирайте този код. Той чете `loans.csv` ред по ред и дава име на всяко поле на реда:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1571
+#: site/lectures/02-conditions-and-loops.md:1567
 msgid "All the fields are text. Convert the ones you need: [`float(outstanding)`](https://docs.python.org/3/builtins/functions.html#float), [`int(days_past_due)`](https://docs.python.org/3/builtins/functions.html#int). Compare `stage` with `\"3\"` (text), or convert it first."
 msgstr "Всички полета са текст. Преобразувайте тези, които ви трябват: [`float(outstanding)`](https://docs.python.org/3/builtins/functions.html#float), [`int(days_past_due)`](https://docs.python.org/3/builtins/functions.html#int). Сравнявайте `stage` с `\"3\"` (текст) или първо го преобразувайте."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1573
+#: site/lectures/02-conditions-and-loops.md:1569
 msgid "`DATA / \"loans.csv\"` is the path of the file in the tasks: `DATA` is the `data/` folder of the repository (the tasks import it from `check.py`). The examples on this page use `\"data/loans.csv\"` - the same file."
 msgstr "`DATA / \"loans.csv\"` е пътят до файла в задачите: `DATA` е папката `data/` на repository-то (задачите го импортират от `check.py`). Примерите на тази страница използват `\"data/loans.csv\"` - същия файл."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1576
+#: site/lectures/02-conditions-and-loops.md:1572
 msgid "Your code goes inside the loop, under the `(loan_id, ...) = ...` line, indented like it."
 msgstr "Вашият код е вътре в цикъла, под реда `(loan_id, ...) = ...`, със същия отстъп."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1579
+#: site/lectures/02-conditions-and-loops.md:1575
 msgid "Where you need it:"
 msgstr "Къде ви трябва:"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1581
+#: site/lectures/02-conditions-and-loops.md:1577
 msgid "**Task 5, part 2:** the starter code has no loop here. Copy the code above, and stop with `break` at the first loan with `stage == \"3\"`."
 msgstr "**Задача 5, част 2:** тук началният код няма цикъл. Копирайте кода отгоре и спрете с `break` при първия кредит със `stage == \"3\"`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1583
+#: site/lectures/02-conditions-and-loops.md:1579
 msgid "**Homework, part 1:** copy the code above into the \"your code\" block, after the lines that set the counts and totals to 0. In the loop, add the loan to its bucket."
 msgstr "**Домашно, част 1:** копирайте кода отгоре в блока \"your code\", след редовете, които задават 0 на броевете и сумите. В цикъла добавете кредита към неговата група."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1585
+#: site/lectures/02-conditions-and-loops.md:1581
 msgid "**Homework, part 3:** copy the code again: one more loop over the file."
 msgstr "**Домашно, част 3:** копирайте кода отново: още един цикъл по файла."
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:1587
+#: site/lectures/02-conditions-and-loops.md:1583
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1589
+#: site/lectures/02-conditions-and-loops.md:1585
 msgid "`02-conditions-and-loops/homework.py` (in the homework repository): a **report of days past due** from `loans.csv` - the number of loans and the outstanding amount in each bucket, the shares, and the largest late loan. Every check must print `OK`."
 msgstr "`02-conditions-and-loops/homework.py` (в homework repository): **отчет за дните просрочие** от `loans.csv` - броят кредити и непогасената сума във всяка група, дяловете и най-големият просрочен кредит. Всяка проверка трябва да отпечата `OK`."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1593
+#: site/lectures/02-conditions-and-loops.md:1589
 msgid "The practice tasks you did not finish in class."
 msgstr "Задачите за упражнение, които не сте довършили в клас."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1594
+#: site/lectures/02-conditions-and-loops.md:1590
 msgid "Optional: a **loan calculator** in the terminal - `calculator.py` asks for the amount, the yearly rate and the years with [`input()`](https://docs.python.org/3/builtins/functions.html#input), asks **again** while a value is not valid (the amount must be more than 0, the rate between 0 and 50, the years between 1 and 30), and prints the repayment schedule of section 15. Add a menu with `match`: 1 - the schedule, 2 - only the total interest, 3 - quit; repeat until the user chooses 3."
 msgstr "По желание: **кредитен калкулатор** в терминала - `calculator.py` пита за сумата, годишната лихва и годините с [`input()`](https://docs.python.org/3/builtins/functions.html#input), пита **отново**, докато стойността не е валидна (сумата трябва да е повече от 0, лихвата - между 0 и 50, годините - между 1 и 30), и отпечатва погасителния план от раздел 15. Добавете меню с `match`: 1 - планът, 2 - само общата лихва, 3 - изход; повтаряйте, докато потребителят не избере 3."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1600
+#: site/lectures/02-conditions-and-loops.md:1596
 msgid "Optional: change the bisection example of section 15 so that it also prints each guess and \"too high\" / \"too low\", and stops after at most 30 tries."
 msgstr "По желание: променете примера с бисекцията от раздел 15 така, че да отпечатва и всяко предположение и \"too high\" / \"too low\", и да спира след най-много 30 опита."
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1602
+#: site/lectures/02-conditions-and-loops.md:1598
 msgid "Optional: `02-conditions-and-loops/notebook.ipynb` - short extra tasks on the topics of today in a Jupyter notebook, each with a check cell. Open it in VS Code and select the `.venv` kernel."
 msgstr "По желание: `02-conditions-and-loops/notebook.ipynb` - кратки допълнителни задачи по днешните теми в Jupyter notebook, всяка с клетка за проверка. Отворете го във VS Code и изберете kernel-а `.venv`."
 
 #. heading 2
-#: site/lectures/02-conditions-and-loops.md:1606
+#: site/lectures/02-conditions-and-loops.md:1602
 msgid "Read more"
 msgstr "Още за четене"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1608
+#: site/lectures/02-conditions-and-loops.md:1604
 msgid "Python tutorial: [More control flow tools](https://docs.python.org/3/tutorial/controlflow.html) (`if`, `for`, [`range`](https://docs.python.org/3/builtins/stdtypes.html#range), `break`, `continue`, `else` on loops, `pass`, `match`)"
 msgstr "Python tutorial: [More control flow tools](https://docs.python.org/3/tutorial/controlflow.html) (`if`, `for`, [`range`](https://docs.python.org/3/builtins/stdtypes.html#range), `break`, `continue`, `else` на цикли, `pass`, `match`)"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1610
+#: site/lectures/02-conditions-and-loops.md:1606
 msgid "Reference: [Boolean operations](https://docs.python.org/3/reference/expressions.html#boolean-operations), [Comparisons](https://docs.python.org/3/reference/expressions.html#comparisons), [Truth value testing](https://docs.python.org/3/builtins/stdtypes.html#truth-value-testing), [Operator precedence](https://docs.python.org/3/reference/expressions.html#operator-precedence)"
 msgstr "Reference: [Boolean operations](https://docs.python.org/3/reference/expressions.html#boolean-operations), [Comparisons](https://docs.python.org/3/reference/expressions.html#comparisons), [Truth value testing](https://docs.python.org/3/builtins/stdtypes.html#truth-value-testing), [Operator precedence](https://docs.python.org/3/reference/expressions.html#operator-precedence)"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1614
+#: site/lectures/02-conditions-and-loops.md:1610
 msgid "`match`: [PEP 636 - the pattern matching tutorial](https://peps.python.org/pep-0636/)"
 msgstr "`match`: [PEP 636 - ръководството за pattern matching](https://peps.python.org/pep-0636/)"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1615
+#: site/lectures/02-conditions-and-loops.md:1611
 msgid "Real Python: [Conditional statements](https://realpython.com/python-conditional-statements/), [`for` loops](https://realpython.com/python-for-loop/), [`while` loops](https://realpython.com/python-while-loop/)"
 msgstr "Real Python: [Conditional statements](https://realpython.com/python-conditional-statements/), [`for` loops](https://realpython.com/python-for-loop/), [`while` loops](https://realpython.com/python-while-loop/)"
 
 #. paragraph
-#: site/lectures/02-conditions-and-loops.md:1619
+#: site/lectures/02-conditions-and-loops.md:1615
 msgid "**Next session:** lists, tuples and sets - indexing from 0, slices, the methods of `list`, tuples as records, and the SQL `UNION` / `INTERSECT` / `EXCEPT` with sets."
 msgstr "**Следващото занятие:** lists, tuples и sets - индексиране от 0, slices, методите на `list`, tuples като записи и `UNION` / `INTERSECT` / `EXCEPT` от SQL със sets."
+
+#~ msgid "The type `bool`"
+#~ msgstr "Типът `bool`"
+
+#~ msgid "What is true and what is false"
+#~ msgstr "Кое е вярно и кое невярно"
+
+#~ msgid "The operators"
+#~ msgstr "Операторите"
+
+#~ msgid "Different types"
+#~ msgstr "Различни типове"
+
+#~ msgid "Strings are compared letter by letter"
+#~ msgstr "Strings се сравняват буква по буква"
+
+#~ msgid "Chained comparisons"
+#~ msgstr "Верижни сравнения"
+
+#~ msgid "Floats"
+#~ msgstr "Floats"
+
+#~ msgid "Two floats that \"should\" be equal may not be ([session 1, section 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal)). Compare them with a tolerance:"
+#~ msgstr "Два float, които \"би трябвало\" да са равни, може да не са ([занятие 1, раздел 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal)). Сравнявайте ги с толеранс:"
+
+#~ msgid "Python stops as soon as it knows"
+#~ msgstr "Python спира, щом знае отговора"
+
+#~ msgid "`and` and `or` return one of their operands"
+#~ msgstr "`and` и `or` връщат един от операндите си"
+
+#~ msgid "Order: `not`, then `and`, then `or`"
+#~ msgstr "Ред: `not`, после `and`, после `or`"
+
+#~ msgid "Control flow"
+#~ msgstr "Поток на управление (control flow)"
+
+#~ msgid "Syntax"
+#~ msgstr "Синтаксис"
+
+#~ msgid "The indentation decides"
+#~ msgstr "Отстъпът решава"
+
+#~ msgid "`pass`: a block that does nothing"
+#~ msgstr "`pass`: блок, който не прави нищо"
+
+#~ msgid "`CASE WHEN` in Python"
+#~ msgstr "`CASE WHEN` в Python"
+
+#~ msgid "The order matters"
+#~ msgstr "Редът има значение"
+
+#~ msgid "No gaps between the ranges"
+#~ msgstr "Без дупки между интервалите"
+
+#~ msgid "Nested `if` or `and`?"
+#~ msgstr "Вложен `if` или `and`?"
+
+#~ msgid "Example: the IFRS 9 stage"
+#~ msgstr "Пример: етапът по IFRS 9"
+
+#~ msgid "Statement or expression?"
+#~ msgstr "Statement или израз?"
+
+#~ msgid "One value, many cases"
+#~ msgstr "Една стойност, много случаи"
+
+#~ msgid "Before Python 3.10: `if` - `elif` chains"
+#~ msgstr "Преди Python 3.10: вериги `if` - `elif`"
+
+#~ msgid "An endless loop - find the problem"
+#~ msgstr "Безкраен цикъл - намерете проблема"
+
+#~ msgid "When `while` is the right loop"
+#~ msgstr "Кога `while` е правилният цикъл"
+
+#~ msgid "What `for` can loop over"
+#~ msgstr "Какво може да обхожда `for`"
+
+#~ msgid "`range`: a sequence of numbers"
+#~ msgstr "`range`: поредица от числа"
+
+#~ msgid "Accumulators: sum, count, maximum"
+#~ msgstr "Акумулатори: сума, брой, максимум"
+
+#~ msgid "Two names at once"
+#~ msgstr "Две имена наведнъж"
+
+#~ msgid "Nested loops"
+#~ msgstr "Вложени цикли"
+
+#~ msgid "The rows of a file"
+#~ msgstr "Редовете на файл"
+
+#~ msgid "Leave the loop now"
+#~ msgstr "Излезте от цикъла веднага"
+
+#~ msgid "`break` in nested loops"
+#~ msgstr "`break` във вложени цикли"
+
+#~ msgid "`do until`: a loop that runs at least once"
+#~ msgstr "`do until`: цикъл, който се изпълнява поне веднъж"
+
+#~ msgid "\"Not found\": a flag"
+#~ msgstr "\"Не е намерено\": флаг"
+
+#~ msgid "The whole picture"
+#~ msgstr "Цялата картина"
+
+#~ msgid "A repayment schedule"
+#~ msgstr "Погасителен план"
+
+#~ msgid "Find the rate: higher or lower?"
+#~ msgstr "Намерете лихвата: по-висока или по-ниска?"
 
 #~ msgid "That is all you need today. [Session 3](./03-lists-tuples-sets.md#tuples-as-records) shows lists of records like this one, and [session 6](./06-dictionaries.md#keys-values-items) loops over a dictionary the same way."
 #~ msgstr "Днес ви трябва само това. [Занятие 3](./03-lists-tuples-sets.md#tuples-as-records) показва lists от записи като този, а [занятие 6](./06-dictionaries.md#keys-values-items) обхожда dictionary по същия начин."

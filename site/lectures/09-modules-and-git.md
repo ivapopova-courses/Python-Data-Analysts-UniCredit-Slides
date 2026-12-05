@@ -43,7 +43,7 @@ becomes a library you use every month.
 
 ## 1. `import`
 
-### The forms of `import`
+### 1.1. The forms of `import` {#the-forms-of-import}
 
 You have used `import` since [session 1](./01-intro-syntax-types.md). The four forms:
 
@@ -68,7 +68,7 @@ print(med([1, 5, 2]))
 | `import pandas as pd` | the module has a common short name: `pd`, `np`, `plt` |
 | `from x import *` | **never** in your code: it hides where the names come from, and can overwrite your own |
 
-### What `import` does
+### 1.2. What `import` does {#what-import-does}
 
 The first `import` of a module **runs** its file from top to bottom, and keeps the
 result in `sys.modules`. A second `import` of the same module does not run it again -
@@ -133,7 +133,7 @@ for name in ["statistics", "json", "no_such_module"]:
         print(name, "->", error)
 ```
 
-### Where Python looks: `sys.path`
+### 1.3. Where Python looks: `sys.path` {#where-python-looks-sys-path}
 
 `import name` looks for `name.py` (or a folder `name/`) in the folders of `sys.path`,
 in order:
@@ -196,7 +196,7 @@ not a typo?
 
 ## 2. Your own module
 
-### Write the module
+### 2.1. Write the module {#write-the-module}
 
 A module is a `.py` file with functions and constants - and **no** code that does
 work when it is imported. This one collects functions of lectures 4 - 7:
@@ -341,7 +341,7 @@ pu.LGD = 0.45              # back, for the next examples
 ```
 :::
 
-### The `__main__` guard
+### 2.2. The `__main__` guard {#the-main-guard}
 
 Every module has a name in `__name__`. When a file is **run** (`python
 portfolio_utils.py`), its `__name__` is `"__main__"`; when it is **imported**, its
@@ -397,7 +397,7 @@ example stays in `sys.modules`. `sys.modules.pop("name", None)` makes the next `
 read the file again. In your own scripts you do not need it.
 :::
 
-### Change the module, use it again
+### 2.3. Change the module, use it again {#change-the-module-use-it-again}
 
 A script reads the module **when it starts**, so after a change, run the script again.
 In a **Jupyter notebook** the kernel keeps the old version - restart the kernel, or
@@ -432,7 +432,7 @@ with [`write_text`](https://docs.python.org/3/library/pathlib.html#pathlib.Path.
 
 ## 3. Packages and the layout of a project
 
-### A package: a folder of modules
+### 3.1. A package: a folder of modules {#a-package-a-folder-of-modules}
 
 When one module grows too big, split it into several, in a **folder** with a file
 `__init__.py` (it can be empty). The folder is a **package**; import its modules with
@@ -501,7 +501,7 @@ print(sorted(p.name for p in Path("portfolio").glob("*.py")))
 The point in `from .rules import ...` means "the module `rules` of **this** package" - a
 *relative* import, possible only inside a package.
 
-### The layout of a data project
+### 3.2. The layout of a data project {#the-layout-of-a-data-project}
 
 A layout that colleagues recognise - and that works with Git (section 6):
 
@@ -594,7 +594,7 @@ of the example above, and import it with `from portfolio.cleaning import squeeze
 "Batteries included" ([session 1](./01-intro-syntax-types.md#batteries-included)): Python comes with modules for most daily needs.
 The ones an analyst uses most:
 
-### `statistics`: `PROC MEANS` and `PROC UNIVARIATE` for a list
+### 4.1. `statistics`: `PROC MEANS` and `PROC UNIVARIATE` for a list {#statistics-proc-means-and-proc-univariate-for-a-list}
 
 ```python run
 import csv
@@ -627,7 +627,7 @@ print(round(st.correlation(rates, dpd), 3))
 one. [`quantiles(..., n=4)`](https://docs.python.org/3/library/statistics.html#statistics.quantiles) gives the quartiles; note that the methods of computing
 quantiles differ a little between SAS, SQL and Python.
 
-### `collections`: more containers
+### 4.2. `collections`: more containers {#collections-more-containers}
 
 You know one container of this module: [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter) counts values
 ([lecture 7](./07-text-and-regex.md#counting-with-counter)). Two more:
@@ -679,7 +679,7 @@ settings = ChainMap(from_command_line, from_environment, from_file)
 print(settings["report_date"], settings["lgd"], settings["currency"])
 ```
 
-### `math`: careful sums
+### 4.3. `math`: careful sums {#math-careful-sums}
 
 ```python run
 import math
@@ -702,7 +702,7 @@ monthly_growth = [0.012, -0.004, 0.008, 0.010]
 print(round(math.prod(1 + g for g in monthly_growth) - 1, 5))      # the growth of the 4 months
 ```
 
-### Small helpers for reports
+### 4.4. Small helpers for reports {#small-helpers-for-reports}
 
 `pprint` prints nested dictionaries and lists so that you can read them:
 
@@ -768,7 +768,7 @@ for typed in ["Sofiq", "Plovdif", "Stara Zag.", "Vidin"]:
     print(typed, "->", get_close_matches(typed, regions, n=1, cutoff=0.6))
 ```
 
-### `random`: a sample for a manual check
+### 4.5. `random`: a sample for a manual check {#random-a-sample-for-a-manual-check}
 
 An auditor wants 10 loans chosen at random to check by hand. [`random.seed`](https://docs.python.org/3/library/random.html#random.seed) makes the
 choice **repeatable** - the same seed gives the same sample next week:
@@ -792,7 +792,7 @@ print(first == again, first == other)
 
 Like `PROC SURVEYSELECT ... SEED=` in SAS.
 
-### `hashlib`: did the input change?
+### 4.6. `hashlib`: did the input change? {#hashlib-did-the-input-change}
 
 A checksum of a file is a short text that changes when **any** byte of the file
 changes. Keep it with the report: next month you can prove which input was used:
@@ -808,7 +808,7 @@ print(sha256("data/loans.csv")[:16], "...")
 print(sha256("data/clients.csv")[:16], "...")
 ```
 
-### `time`: how long it takes
+### 4.7. `time`: how long it takes {#time-how-long-it-takes}
 
 ```python run
 import csv
@@ -820,7 +820,7 @@ with open("data/balances_monthly.csv", encoding="utf-8") as file:
 print(rows, "rows in", round(time.perf_counter() - start, 3), "s")
 ```
 
-### `os` and `sys`: the environment
+### 4.8. `os` and `sys`: the environment {#os-and-sys-the-environment}
 
 Settings that differ between computers or users - a folder, a server name, a
 **password** - do not belong in the code. Read them from the **environment
@@ -863,7 +863,7 @@ print(os.path.exists("data/loans.csv"), os.path.splitext("loans.csv"))
 print(os.path.basename("data/loans.csv"), Path("data/loans.csv").name)
 ```
 
-### `shutil`: copy and archive
+### 4.9. `shutil`: copy and archive {#shutil-copy-and-archive}
 
 ```python run
 import shutil
@@ -1006,7 +1006,7 @@ numpy. Then `python -m pip show openpyxl`: which packages does it need?
 
 ## 6. Git: versions of your code
 
-### Why
+### 6.1. Why {#why}
 
 Without version control, versions of a program look like this: `report.sas`,
 `report_v2.sas`, `report_v2_final.sas`, `report_v2_final_MARIA.sas`. Which one made
@@ -1023,7 +1023,7 @@ Git runs on your computer (you installed it for [session 1](./01-intro-syntax-ty
 Azure DevOps are websites that keep a copy of a repository, for sharing and backup
 (section 8).
 
-### Three places
+### 6.2. Three places {#three-places}
 
 ```text
   working folder          staging area             repository (.git)
@@ -1038,7 +1038,7 @@ Azure DevOps are websites that keep a copy of a repository, for sharing and back
 - the **staging area** - the changes you have chosen for the next commit (`git add`);
 - the **repository** - the commits, in the hidden folder `.git`.
 
-### The first repository
+### 6.3. The first repository {#the-first-repository}
 
 In a terminal, in the project folder (the commands are the same on Windows and
 Linux):
@@ -1059,7 +1059,7 @@ git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 ```
 
-### See the changes: `diff`
+### 6.4. See the changes: `diff` {#see-the-changes-diff}
 
 What `git diff` shows is a **unified diff**: `-` for a removed line, `+` for an added
 one. The module `difflib` makes the same for two versions of a text:
@@ -1103,7 +1103,7 @@ git log -p -1                # the last commit with its changes
 git show HEAD~1:report.py    # the file as it was one commit ago
 ```
 
-### `.gitignore`: what Git must not keep
+### 6.5. `.gitignore`: what Git must not keep {#gitignore-what-git-must-not-keep}
 
 A text file `.gitignore` in the project folder lists the files and folders Git
 ignores. For a data project, this is not optional:
@@ -1165,7 +1165,7 @@ for name in files:
     print(f"{name:<22}{'ignored' if ignored else 'kept in Git'}")
 ```
 
-### Good commits
+### 6.6. Good commits; Git in VS Code {#good-commits}
 
 - **Small**: one change, one commit - "Add the reject file to the loader", not "work
   of Tuesday".
@@ -1173,9 +1173,7 @@ for name in files:
   date format of the payments file".
 - **Working code**: commit when the script runs.
 
-### Git in VS Code
-
-The **Source Control** view (`Ctrl+Shift+G`) does the same with buttons: the changed
+**Git in VS Code.** The **Source Control** view (`Ctrl+Shift+G`) does the same with buttons: the changed
 files, **+** to stage, a message box and **Commit**, the history, and the changes of
 a file side by side. Use whatever you prefer - the commands are the same underneath.
 
@@ -1208,7 +1206,7 @@ Why branches, for a report script: `main` always holds the version that produced
 last official numbers; the changes for next month are made on a branch, and merged
 after they are checked.
 
-### A conflict
+### 7.1. A conflict {#a-conflict}
 
 When two branches change the **same lines** of a file, Git cannot decide alone. `git
 merge` stops and marks the place in the file:
@@ -1239,7 +1237,7 @@ the branch. Resolve the conflict.
 
 ## 8. GitHub: remotes and pull requests
 
-### A remote repository
+### 8.1. A remote repository {#a-remote-repository}
 
 A **remote** is a copy of the repository on a server. The Homework repository of this
 course has two (how-to page): `upstream` (the course) and `origin` (yours).
@@ -1253,7 +1251,7 @@ git pull                                           # get the commits of others
 
 The usual day: `git pull` before you start, commit as you work, `git push` at the end.
 
-### A pull request: a review before the merge
+### 8.2. A pull request: a review before the merge; without GitHub {#a-pull-request-a-review-before-the-merge}
 
 On GitHub (and GitLab, Azure DevOps, Bitbucket), a **pull request** (a *merge
 request* in GitLab) asks: "please merge my branch into `main`". A colleague reads the
@@ -1268,9 +1266,7 @@ git switch main
 git pull                                 # main now has the merged fix
 ```
 
-### Without GitHub
-
-If your company does not allow github.com, everything of sections 6 and 7 works on
+**Without GitHub.** If your company does not allow github.com, everything of sections 6 and 7 works on
 your computer alone, and a company server (GitLab, Azure DevOps, Bitbucket) works
 like section 8 - only the address in `git clone` is different.
 

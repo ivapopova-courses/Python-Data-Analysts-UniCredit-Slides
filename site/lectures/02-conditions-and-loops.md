@@ -58,7 +58,7 @@ By the end of today you will be able to read every line of this example. In
 
 ## 1. True and False
 
-### The type `bool`
+### 1.1. The type `bool` {#the-type-bool}
 
 A **Boolean** value (after the mathematician [George Boole](https://en.wikipedia.org/wiki/George_Boole))
 is one of two values: `True` or `False`. They are values, like `0` and `1` - not
@@ -73,7 +73,7 @@ print(type(3 > 2))
 Booleans are the result of comparisons (section 2) and the input of every
 decision (sections 4 - 8) and of every `while` loop (section 11).
 
-### What is true and what is false
+### 1.2. What is true and what is false {#what-is-true-and-what-is-false}
 
 `if` and `while` accept **any value**, not only `True` and `False`. Python decides by
 the rules you met in [session 1](./01-intro-syntax-types.md#to-bool-truthy-and-falsy) (*truthy* and *falsy*):
@@ -113,7 +113,7 @@ risk data they usually do - test for `None` explicitly: `if days_past_due is Non
 
 ## 2. Comparisons
 
-### The operators
+### 2.1. The operators {#the-operators}
 
 The result of a comparison is always `True` or `False`:
 
@@ -142,7 +142,7 @@ print("age" in "mortgage")                     # in a string: is it a part of it
 `is` compares **objects**, not values ([session 1](./01-intro-syntax-types.md#names-not-boxes), animation "Names and objects").
 Use it only with `None`: `x is None`, `x is not None`.
 
-### Different types
+### 2.2. Different types {#different-types}
 
 Python does not compare "apples with oranges". `<`, `>`, `<=`, `>=` between a
 number and a string are an error:
@@ -180,7 +180,7 @@ Python 2 could compare values of different types: `"2" >= 2` was `True`, `99999 
 that does this, it is a bug in Python 3.
 :::
 
-### Strings are compared letter by letter
+### 2.3. Strings are compared letter by letter {#strings-are-compared-letter-by-letter}
 
 Strings are compared **lexicographically**, like words in a dictionary: the first
 characters first; if they are equal, the second ones, and so on. Each character is
@@ -208,7 +208,7 @@ print("15.01.2026" < "30.09.2025")      # True - wrong: "1" < "3"
 
 Real dates (`datetime`) come in [lecture 7](./07-text-and-regex.md#from-text-to-a-date).
 
-### Chained comparisons
+### 2.4. Chained comparisons and floats {#chained-comparisons}
 
 Comparisons can be chained, like `BETWEEN` in SQL ([session 1](./01-intro-syntax-types.md#comparison-operators)):
 
@@ -219,9 +219,7 @@ x = 5
 print(0 < x < 10)
 ```
 
-### Floats
-
-Two floats that "should" be equal may not be ([session 1, section 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal)). Compare them
+**Floats.** Two floats that "should" be equal may not be ([session 1, section 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal)). Compare them
 with a tolerance:
 
 ```python run
@@ -234,7 +232,7 @@ print(math.isclose(share, 0.3))
 
 ## 3. Logical operators
 
-### `and`, `or`, `not`
+### 3.1. `and`, `or`, `not` {#and-or-not}
 
 Logical operators combine simple conditions into bigger ones - "the loan is more
 than 90 days late **or** the client is in default":
@@ -265,7 +263,7 @@ print(not days_past_due > 90)
 print(True and False)
 ```
 
-### Python stops as soon as it knows
+### 3.2. Python stops as soon as it knows {#python-stops-as-soon-as-it-knows}
 
 `and` and `or` evaluate the right side **only if needed** (*short-circuit
 evaluation*). When `x` is false, `x and y` is false whatever `y` is - so `y` is
@@ -279,7 +277,7 @@ total = 0.0
 print(count > 0 and total / count > 1000)
 ```
 
-### `and` and `or` return one of their operands
+### 3.3. `and` and `or` return one of their operands {#and-and-or-return-one-of-their-operands}
 
 `and` and `or` do not always return `True` or `False`: they return **one of the two
 values**. `not` always returns a `bool`.
@@ -304,7 +302,7 @@ print(rate or 5.0)              # 5.0 - wrong!
 print(rate if rate is not None else 5.0)    # 0.0 - right (section 7)
 ```
 
-### Order: `not`, then `and`, then `or`
+### 3.4. Order: `not`, then `and`, then `or` {#order-not-then-and-then-or}
 
 Like `*` before `+`: `not` is applied first, then `and`, then `or` (the full table
 is in [session 1, section 11](./01-intro-syntax-types.md#_11-numbers-and-operators)). Use brackets when you mix `and` and `or`:
@@ -330,13 +328,11 @@ missing value in a condition counts as false. In Python, `None` is simply falsy:
 
 ## 4. The `if` statement
 
-### Control flow
-
 Normally a program runs one statement after the other, from top to bottom. The
 **control flow statements** change that: they run a block only when a
 **condition** is true (`if`), or run it again and again (`while`, `for`).
 
-### Syntax
+### 4.1. Syntax {#syntax}
 
 ```text
 if condition:
@@ -371,7 +367,7 @@ end;
 CASE WHEN days_past_due > 90 THEN 3 END
 ```
 
-### The indentation decides
+### 4.2. The indentation decides {#the-indentation-decides}
 
 ```python run
 if False:
@@ -383,7 +379,7 @@ print("3")
 [`print("1")`](https://docs.python.org/3/builtins/functions.html#print) and [`print("2")`](https://docs.python.org/3/builtins/functions.html#print) form the block: they run **only if the condition is
 true**. [`print("3")`](https://docs.python.org/3/builtins/functions.html#print) is not in the block - it always runs.
 
-### `pass`: a block that does nothing
+### 4.3. `pass`: a block that does nothing {#pass-a-block-that-does-nothing}
 
 Python does not allow an empty block. When you need one - for now, or on purpose -
 write `pass`:
@@ -442,7 +438,7 @@ print(status)
 
 ## 6. `if` - `elif` - `else`
 
-### Syntax
+### 6.1. Syntax {#syntax-1}
 
 ```text
 if condition 1:
@@ -476,7 +472,7 @@ else:
 print("-" * 20)
 ```
 
-### `CASE WHEN` in Python
+### 6.2. `CASE WHEN` in Python {#case-when-in-python}
 
 The buckets of days past due:
 
@@ -521,7 +517,7 @@ the first one was already false.
 **Loops step by step:** [2. Decisions in a loop](../animations/loopTrace.html#2){target="_blank"}
 :::
 
-### The order matters
+### 6.3. The order matters {#the-order-matters}
 
 Because the first true condition wins, the order of the conditions is part of the
 logic. Find the bug:
@@ -544,7 +540,7 @@ print(bucket)
 loan is only "late". Put the **strictest** condition first: `> 90`, then `> 0`.
 :::
 
-### No gaps between the ranges
+### 6.4. No gaps between the ranges {#no-gaps-between-the-ranges}
 
 The rating scale of the sample data gives a grade for each band of the
 probability of default (PD). A first try, with both ends of each band:
@@ -586,7 +582,7 @@ else:
 print(grade)
 ```
 
-### Nested `if` or `and`?
+### 6.5. Nested `if` or `and`? {#nested-if-or-and}
 
 An `if` can be inside another `if`. Often `and` says the same in a flatter way -
 "Flat is better than nested" (the Zen of Python):
@@ -605,7 +601,7 @@ if segment == "retail" and outstanding > 200000:
     print("large retail exposure")
 ```
 
-### Example: the IFRS 9 stage
+### 6.6. Example: the IFRS 9 stage {#example-the-ifrs-9-stage}
 
 The rule of the sample data: stage 3 when the loan is more than 90 days past due
 **or** the client is in default (rating 10); stage 2 when it is more than 30 days
@@ -627,7 +623,7 @@ print(stage)
 
 ## 7. Conditional expressions
 
-### `value_1 if condition else value_2`
+### 7.1. `value_1 if condition else value_2` {#value-1-if-condition-else-value-2}
 
 When an `if` - `else` only chooses between two values, a **conditional expression**
 (in other languages: the *ternary operator*) says it in one line:
@@ -665,7 +661,7 @@ else:
 Conditional expressions can be nested, but two of them in one line are already hard
 to read - use `if` / `elif` / `else` instead.
 
-### Statement or expression?
+### 7.2. Statement or expression? {#statement-or-expression}
 
 - An **expression** gives a **value**: `2 + 3`, `rate * 2`, `"late" if dpd > 0 else
   "current"`, a function call. You can print it, or give it a name.
@@ -683,7 +679,7 @@ status = if dpd > 0: "late"         # SyntaxError: if is a statement
 
 ## 8. `match`
 
-### One value, many cases
+### 8.1. One value, many cases {#one-value-many-cases}
 
 `match` (since Python 3.10) compares one value with a list of **patterns**, given in
 `case` blocks, and runs the first one that fits. It is like `SELECT` / `WHEN` in a SAS
@@ -759,7 +755,7 @@ capture 'RETAIL' makes remaining patterns unreachable`. Write the values themsel
 (`case "retail":`), or dotted names (`case Segment.RETAIL:`, [lecture 10](./10-oop-classes.md#enum-named-codes)).
 :::
 
-### Before Python 3.10: `if` - `elif` chains
+### 8.2. Before Python 3.10: `if` - `elif` chains {#before-python-3-10-if-elif-chains}
 
 Older code (and older courses) write the same with `if` / `elif`. A typical
 program menu (this one needs [`input()`](https://docs.python.org/3/builtins/functions.html#input), so try it in VS Code):
@@ -880,7 +876,7 @@ yourself (and in pandas, again, you do not - [lecture 13](./13-numpy-pandas-intr
 
 ## 11. The `while` loop
 
-### Syntax
+### 11.1. Syntax {#syntax-2}
 
 ```text
 while condition:
@@ -906,7 +902,7 @@ while i <= 5:
 This is just a simple example. For a fixed number of iterations, a `for` loop with
 [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) is better (section 12).
 
-### An endless loop - find the problem
+### 11.2. An endless loop - find the problem {#an-endless-loop-find-the-problem}
 
 This loop never ends (do not run it here - in VS Code, `Ctrl+C` in the terminal
 stops a running program):
@@ -924,7 +920,7 @@ while i >= 1:
 be `i -= 1` (`i = i - 1`).
 :::
 
-### When `while` is the right loop
+### 11.3. When `while` is the right loop {#when-while-is-the-right-loop}
 
 Use `while` when you **do not know in advance** how many iterations are needed.
 How many months does it take to repay 20 000 EUR at 6% a year, with 450 EUR a
@@ -978,7 +974,7 @@ The [`input()`](https://docs.python.org/3/builtins/functions.html#input) line is
 
 ## 12. The `for` loop
 
-### Syntax
+### 12.1. Syntax {#syntax-3}
 
 ```text
 for name in sequence:
@@ -994,7 +990,7 @@ for letter in "ada":
     print(letter.capitalize())
 ```
 
-### What `for` can loop over
+### 12.2. What `for` can loop over {#what-for-can-loop-over}
 
 Anything that gives items one by one - an *iterable*. Today: a string (its
 characters), a [`range`](https://docs.python.org/3/builtins/stdtypes.html#range) of numbers, a few values in square brackets, and the lines
@@ -1013,7 +1009,7 @@ for item in [10, 20, 30]:           # a few values: a list (session 3)
     print(item, end=",")
 ```
 
-### `range`: a sequence of numbers
+### 12.3. `range`: a sequence of numbers {#range-a-sequence-of-numbers}
 
 [`range(stop)`](https://docs.python.org/3/builtins/stdtypes.html#range), [`range(start, stop)`](https://docs.python.org/3/builtins/stdtypes.html#range) and [`range(start, stop, step)`](https://docs.python.org/3/builtins/stdtypes.html#range) give whole numbers
 from `start` (0 if not given) up to **`stop - 1`** - the stop itself is **not**
@@ -1032,7 +1028,7 @@ for month in range(3, 13, 3):       # the quarter ends: 3, 6, 9, 12
 at 11: write [`range(1, 13)`](https://docs.python.org/3/builtins/stdtypes.html#range). [`range(12)`](https://docs.python.org/3/builtins/stdtypes.html#range) also runs 12 times, but for 0 ... 11.
 :::
 
-### Accumulators: sum, count, maximum
+### 12.4. Accumulators: sum, count, maximum {#accumulators-sum-count-maximum}
 
 A loop often **accumulates** a result: a variable gets a start value **before** the
 loop and changes in each iteration. In SAS this is the sum statement or `RETAIN`.
@@ -1065,7 +1061,7 @@ print(count_late, "late loans, the worst is", max_days, "days")
 **Loops step by step:** [1. `for` with an accumulator](../animations/loopTrace.html#1){target="_blank"}
 :::
 
-### Two names at once
+### 12.5. Two names at once {#two-names-at-once}
 
 When each item is a **pair** of values in round brackets - `(1, "one")`, a *tuple*
 ([session 3](./03-lists-tuples-sets.md#unpacking)) - the `for` can give each part its own name:
@@ -1079,7 +1075,7 @@ for number, name in pairs:
 That is all you need today. [Session 3](./03-lists-tuples-sets.md#tuples-as-records) shows lists of records like this one, and
 [session 6](./06-dictionaries.md#keys-values-and-items) loops over a dictionary the same way.
 
-### Nested loops
+### 12.6. Nested loops {#nested-loops}
 
 A loop can be inside another loop. The inner loop runs completely in **each**
 iteration of the outer one:
@@ -1124,7 +1120,7 @@ for years in range(1, 6):
 Tables kept in memory come with pandas, in
 [lecture 13](./13-numpy-pandas-intro.md).
 
-### The rows of a file
+### 12.7. The rows of a file {#the-rows-of-a-file}
 
 A text file is a sequence of **lines**, so `for` can read it line by line - like a
 SAS DATA step with `INFILE` or `SET`. The pattern (the details of `with open` come in
@@ -1172,7 +1168,7 @@ converts them first.)
 
 ## 13. `break`
 
-### Leave the loop now
+### 13.1. Leave the loop now {#leave-the-loop-now}
 
 `break` stops the **innermost** `for` or `while` loop at once; the program continues
 after the loop. It is almost always inside an `if`:
@@ -1210,7 +1206,7 @@ for days in days_past_due_values:
 **Loops step by step:** [4. `break`: stop at the first](../animations/loopTrace.html#4){target="_blank"}
 :::
 
-### `break` in nested loops
+### 13.2. `break` in nested loops {#break-in-nested-loops}
 
 `break` leaves only the loop it is in - the outer loop goes on:
 
@@ -1224,7 +1220,7 @@ for year in range(2025, 2028):
     print()                     # the outer loop goes on with the next year
 ```
 
-### `do until`: a loop that runs at least once
+### 13.3. `do until`: a loop that runs at least once {#do-until-a-loop-that-runs-at-least-once}
 
 Python has no `do ... while` loop (C, Java) and no `do until` (SAS) - "there should
 be one obvious way to do it". They are useful when the block must run **at least
@@ -1269,7 +1265,7 @@ while True:                 # do ...
 print(months, balance)
 ```
 
-### "Not found": a flag
+### 13.4. "Not found": a flag {#not-found-a-flag}
 
 After a search with `break`, how do you know if something was found? Set a
 **flag** before the loop - like `found = 0;` in a SAS DATA step:
@@ -1374,7 +1370,7 @@ better.
 **Loops step by step:** [5. `continue`: skip a record](../animations/loopTrace.html#5){target="_blank"}
 :::
 
-### The whole picture
+### 14.1. The whole picture {#the-whole-picture}
 
 `break` and `continue` in one flow (the `else` in the picture is the Advanced box
 of section 13):
@@ -1399,7 +1395,7 @@ for i in range(1, 6):
 
 ## 15. Putting it together
 
-### A repayment schedule
+### 15.1. A repayment schedule {#a-repayment-schedule}
 
 An annuity loan ([session 1](./01-intro-syntax-types.md)): the same payment every month. Each month, the interest
 is calculated on the balance, and the rest of the payment repays the principal.
@@ -1440,7 +1436,7 @@ print(f"total interest: {total_interest:,.2f}")
 (The last balance can show `-0.00`: a float rounding error of a fraction of a cent,
 [session 1, section 14](./01-intro-syntax-types.md#_14-floats-rounding-and-decimal).)
 
-### Find the rate: higher or lower?
+### 15.2. Find the rate: higher or lower? {#find-the-rate-higher-or-lower}
 
 ::: info Optional
 Not needed for the tasks, the homework or the next sessions - read it when you have time.
