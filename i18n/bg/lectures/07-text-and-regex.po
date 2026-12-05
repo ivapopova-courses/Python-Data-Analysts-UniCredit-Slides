@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
 "Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
-"PO-Revision-Date: 2026-11-15\n"
+"PO-Revision-Date: 2026-12-05\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,8 +20,8 @@ msgstr "7. Обработка на текст и регулярни изрази
 
 #. html
 #: site/lectures/07-text-and-regex.md:8
-msgid "<span>Session 7</span><span>practice: <code>07-text-and-regex/</code> in the homework repository</span>"
-msgstr "<span>Занятие 7</span><span>упражнения: <code>07-text-and-regex/</code> в homework repository</span>"
+msgid "<span>Sessions 7 - 8</span><span>practice: <code>07-text-and-regex/</code> in the homework repository</span>"
+msgstr "<span>Занятия 7 - 8</span><span>упражнения: <code>07-text-and-regex/</code> в homework repository</span>"
 
 #. html
 #: site/lectures/07-text-and-regex.md:9
@@ -264,7 +264,7 @@ msgid "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) w
 msgstr "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) без аргумент разрязва текста на думи при всяка група от интервали, а `\" \".join(...)` съединява думите обратно с по един интервал между тях. Раздел 4 обяснява [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split) и [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join) подробно."
 
 #. box title
-#: site/lectures/07-text-and-regex.md:207 site/lectures/07-text-and-regex.md:296 site/lectures/07-text-and-regex.md:438 site/lectures/07-text-and-regex.md:487 site/lectures/07-text-and-regex.md:541 site/lectures/07-text-and-regex.md:710 site/lectures/07-text-and-regex.md:895 site/lectures/07-text-and-regex.md:1038 site/lectures/07-text-and-regex.md:1144 site/lectures/07-text-and-regex.md:1293 site/lectures/07-text-and-regex.md:1360 site/lectures/07-text-and-regex.md:1520 site/lectures/07-text-and-regex.md:1661
+#: site/lectures/07-text-and-regex.md:207 site/lectures/07-text-and-regex.md:296 site/lectures/07-text-and-regex.md:438 site/lectures/07-text-and-regex.md:487 site/lectures/07-text-and-regex.md:541 site/lectures/07-text-and-regex.md:710 site/lectures/07-text-and-regex.md:895 site/lectures/07-text-and-regex.md:1038 site/lectures/07-text-and-regex.md:1144 site/lectures/07-text-and-regex.md:1293 site/lectures/07-text-and-regex.md:1360 site/lectures/07-text-and-regex.md:1520 site/lectures/07-text-and-regex.md:1665
 msgid "Try it"
 msgstr "Пробвайте"
 
@@ -274,7 +274,7 @@ msgid "Clean `\"  GREEN   build  ltd \"` into `\"Green Build Ltd\"`. You need [`
 msgstr "Почистете `\"  GREEN   build  ltd \"` до `\"Green Build Ltd\"`. Трябват ви [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split), [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join) и [`title`](https://docs.python.org/3/builtins/stdtypes.html#str.title)."
 
 #. box title
-#: site/lectures/07-text-and-regex.md:212 site/lectures/07-text-and-regex.md:301 site/lectures/07-text-and-regex.md:445 site/lectures/07-text-and-regex.md:494 site/lectures/07-text-and-regex.md:547 site/lectures/07-text-and-regex.md:715 site/lectures/07-text-and-regex.md:900 site/lectures/07-text-and-regex.md:1032 site/lectures/07-text-and-regex.md:1053 site/lectures/07-text-and-regex.md:1139 site/lectures/07-text-and-regex.md:1152 site/lectures/07-text-and-regex.md:1299 site/lectures/07-text-and-regex.md:1367 site/lectures/07-text-and-regex.md:1526 site/lectures/07-text-and-regex.md:1667 site/lectures/07-text-and-regex.md:1800 site/lectures/07-text-and-regex.md:1879 site/lectures/07-text-and-regex.md:1953 site/lectures/07-text-and-regex.md:2006 site/lectures/07-text-and-regex.md:2071 site/lectures/07-text-and-regex.md:2193 site/lectures/07-text-and-regex.md:2295
+#: site/lectures/07-text-and-regex.md:212 site/lectures/07-text-and-regex.md:301 site/lectures/07-text-and-regex.md:445 site/lectures/07-text-and-regex.md:494 site/lectures/07-text-and-regex.md:547 site/lectures/07-text-and-regex.md:715 site/lectures/07-text-and-regex.md:900 site/lectures/07-text-and-regex.md:1032 site/lectures/07-text-and-regex.md:1053 site/lectures/07-text-and-regex.md:1139 site/lectures/07-text-and-regex.md:1152 site/lectures/07-text-and-regex.md:1299 site/lectures/07-text-and-regex.md:1367 site/lectures/07-text-and-regex.md:1526 site/lectures/07-text-and-regex.md:1671 site/lectures/07-text-and-regex.md:1804 site/lectures/07-text-and-regex.md:1883 site/lectures/07-text-and-regex.md:1957 site/lectures/07-text-and-regex.md:2010 site/lectures/07-text-and-regex.md:2075 site/lectures/07-text-and-regex.md:2197 site/lectures/07-text-and-regex.md:2299
 msgid "Answer"
 msgstr "Отговор"
 
@@ -653,7 +653,7 @@ msgid "6. Numbers and dates from text"
 msgstr "6. Числа и дати от текст"
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:783 site/lectures/07-text-and-regex.md:1699
+#: site/lectures/07-text-and-regex.md:783 site/lectures/07-text-and-regex.md:1703
 msgid "Numbers"
 msgstr "Числа"
 
@@ -1318,7 +1318,7 @@ msgid "Where the pattern must fit"
 msgstr "Къде трябва да пасва pattern-ът"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1388 site/lectures/07-text-and-regex.md:1706
+#: site/lectures/07-text-and-regex.md:1388 site/lectures/07-text-and-regex.md:1710
 msgid "SAS / SQL"
 msgstr "SAS / SQL"
 
@@ -1427,720 +1427,741 @@ msgstr "Същото число: 56. За една фиксирана дума �
 msgid "10. Validate and extract"
 msgstr "10. Валидиране и извличане"
 
-#. heading 3
+#. box title
 #: site/lectures/07-text-and-regex.md:1544
+msgid "Optional"
+msgstr "По желание"
+
+#. paragraph
+#: site/lectures/07-text-and-regex.md:1545
+msgid "We did not cover this section in class - read it at home. Practice tasks 8 and 9 use it."
+msgstr "Този раздел не го взехме в час - прочетете го вкъщи. Задачи 8 и 9 от упражненията го използват."
+
+#. heading 3
+#: site/lectures/07-text-and-regex.md:1548
 msgid "Validate: the patterns of our ids"
 msgstr "Валидиране: patterns на нашите идентификатори"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1546
+#: site/lectures/07-text-and-regex.md:1550
 msgid "Each pattern describes the **shape** of a valid value. With [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), the whole text must fit:"
 msgstr "Всеки pattern описва **формата** на валидна стойност. С [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch) целият текст трябва да пасва:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1572
+#: site/lectures/07-text-and-regex.md:1576
 msgid "The Bulgarian IBAN: `BG`, 2 check digits, 4 letters of the bank, 6 digits (the branch and the account type), 8 letters or digits of the account - 22 characters."
 msgstr "Българският IBAN: `BG`, 2 контролни цифри, 4 букви за банката, 6 цифри (клонът и видът на сметката), 8 букви или цифри за сметката - 22 символа."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1574
+#: site/lectures/07-text-and-regex.md:1578
 msgid "The e-mail: some characters that are not `@` and not a space, an `@`, some more such characters, a point, 2 or more letters. This is a practical pattern, not the full official rule."
 msgstr "E-mail адресът: няколко символа, които не са `@` и не са интервал, `@`, още няколко такива символа, точка, 2 или повече букви. Това е практичен pattern, а не пълното официално правило."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1578
+#: site/lectures/07-text-and-regex.md:1582
 msgid "**All IBANs of the register.** A whole column - the IBANs of the register. Clean them as in section 5, then check the shape:"
 msgstr "**Всички IBAN в регистъра.** Цяла колона - IBAN-ите в регистъра. Почистете ги както в раздел 5, после проверете формата:"
 
 #. box title
-#: site/lectures/07-text-and-regex.md:1596
+#: site/lectures/07-text-and-regex.md:1600
 msgid "The shape is not the meaning"
 msgstr "Формата не е смисълът"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1597
+#: site/lectures/07-text-and-regex.md:1601
 msgid "A regex checks the **form**. `31.09.2026` has the right shape, but there is no 31st of September. So: first the shape with a regex, then the real check - for a date, [`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) (section 6)."
 msgstr "Regex проверява **формата**. `31.09.2026` има правилна форма, но няма 31 септември. Затова: първо формата с regex, после истинската проверка - за дата, [`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) (раздел 6)."
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:1602
+#: site/lectures/07-text-and-regex.md:1606
 msgid "Extract: values from free text"
 msgstr "Извличане: стойности от свободен текст"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1604
+#: site/lectures/07-text-and-regex.md:1608
 msgid "The comments of the credit officers are free text. A payment comment looks like `Payment of 2 069,77 EUR received on 26.04.2026.` One pattern with groups takes the amount and the parts of the date:"
 msgstr "Коментарите на кредитните служители са свободен текст. Коментар за плащане изглежда като `Payment of 2 069,77 EUR received on 26.04.2026.` Един pattern с groups взема сумата и частите на датата:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1620
+#: site/lectures/07-text-and-regex.md:1624
 msgid "**The September payments.** On the file: the total of the payments received in September 2026."
 msgstr "**Плащанията през септември.** Върху файла: сумата на плащанията, получени през септември 2026."
 
 #. box title
-#: site/lectures/07-text-and-regex.md:1641
+#: site/lectures/07-text-and-regex.md:1645
 msgid "The same in pandas and SQL"
 msgstr "Същото в pandas и SQL"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1642
+#: site/lectures/07-text-and-regex.md:1646
 msgid "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) gives a column of `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) and [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) use patterns too ([lecture 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)). Most databases have regex functions: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server only since version 2025."
 msgstr "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) дава колона от `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) и [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) също използват patterns ([лекция 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)). Повечето бази данни имат regex функции: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server - едва от версия 2025."
 
 #. box title
-#: site/lectures/07-text-and-regex.md:1656
+#: site/lectures/07-text-and-regex.md:1660
 msgid "A regex is code: test it"
 msgstr "Regex е код: тествайте го"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1657
+#: site/lectures/07-text-and-regex.md:1661
 msgid "A pattern that looks right can fit too much or too little. Test it on good **and** bad examples, as the checks of the tasks do. [regex101.com](https://regex101.com) shows what each part of a pattern fits."
 msgstr "Pattern, който изглежда правилен, може да пасва на твърде много или на твърде малко. Тествайте го върху добри **и** лоши примери, както правят проверките в задачите. [regex101.com](https://regex101.com) показва на какво пасва всяка част от pattern-а."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1662
+#: site/lectures/07-text-and-regex.md:1666
 msgid "Read `loan_comments.csv` and find all loan ids that the comments **mention** in their text (the column `comment`; `L` and 6 digits, whole words): collect them with [`findall`](https://docs.python.org/3/library/re.html#re.findall) from every comment. How many different ids are there?"
 msgstr "Прочетете `loan_comments.csv` и намерете всички номера на кредити, които коментарите **споменават** в текста си (колоната `comment`; `L` и 6 цифри, цели думи): съберете ги с [`findall`](https://docs.python.org/3/library/re.html#re.findall) от всеки коментар. Колко различни номера има?"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1683
+#: site/lectures/07-text-and-regex.md:1687
 msgid "29 mentions of 28 different ids: one id is mentioned twice. [`set`](https://docs.python.org/3/builtins/stdtypes.html#set) removes the repeats, as `COUNT(DISTINCT ...)` in SQL."
 msgstr "29 споменавания на 28 различни номера: един номер е споменат два пъти. [`set`](https://docs.python.org/3/builtins/stdtypes.html#set) премахва повторенията, както `COUNT(DISTINCT ...)` в SQL."
 
 #. heading 2
-#: site/lectures/07-text-and-regex.md:1687
+#: site/lectures/07-text-and-regex.md:1691
 msgid "11. Summary"
 msgstr "11. Обобщение"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1689
+#: site/lectures/07-text-and-regex.md:1693
 msgid "Topic"
 msgstr "Тема"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1689
+#: site/lectures/07-text-and-regex.md:1693
 msgid "Remember"
 msgstr "Запомнете"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1691
+#: site/lectures/07-text-and-regex.md:1695
 msgid "Immutable"
 msgstr "Immutable"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1691
+#: site/lectures/07-text-and-regex.md:1695
 msgid "every method returns a new string: `s = s.strip()`"
 msgstr "всеки метод връща нов string: `s = s.strip()`"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1692
+#: site/lectures/07-text-and-regex.md:1696
 msgid "Case"
 msgstr "Регистър"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1692
+#: site/lectures/07-text-and-regex.md:1696
 msgid "[`upper`](https://docs.python.org/3/builtins/stdtypes.html#str.upper), [`lower`](https://docs.python.org/3/builtins/stdtypes.html#str.lower), [`title`](https://docs.python.org/3/builtins/stdtypes.html#str.title) (fix legal forms after it); compare with [`.lower()`](https://docs.python.org/3/builtins/stdtypes.html#str.lower) on both sides"
 msgstr "[`upper`](https://docs.python.org/3/builtins/stdtypes.html#str.upper), [`lower`](https://docs.python.org/3/builtins/stdtypes.html#str.lower), [`title`](https://docs.python.org/3/builtins/stdtypes.html#str.title) (след него оправете правните форми); сравнявайте с [`.lower()`](https://docs.python.org/3/builtins/stdtypes.html#str.lower) от двете страни"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1693
+#: site/lectures/07-text-and-regex.md:1697
 msgid "Spaces"
 msgstr "Интервали"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1693
+#: site/lectures/07-text-and-regex.md:1697
 msgid "[`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) / [`lstrip`](https://docs.python.org/3/builtins/stdtypes.html#str.lstrip) / [`rstrip`](https://docs.python.org/3/builtins/stdtypes.html#str.rstrip) at the ends; `\" \".join(s.split())` = `COMPBL`"
 msgstr "[`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) / [`lstrip`](https://docs.python.org/3/builtins/stdtypes.html#str.lstrip) / [`rstrip`](https://docs.python.org/3/builtins/stdtypes.html#str.rstrip) в краищата; `\" \".join(s.split())` = `COMPBL`"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1694
+#: site/lectures/07-text-and-regex.md:1698
 msgid "Find and test"
 msgstr "Търсене и проверка"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1694
+#: site/lectures/07-text-and-regex.md:1698
 msgid "`in`; [`startswith((...))`](https://docs.python.org/3/builtins/stdtypes.html#str.startswith); [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) gives -1; [`count`](https://docs.python.org/3/builtins/stdtypes.html#str.count); [`isdigit`](https://docs.python.org/3/builtins/stdtypes.html#str.isdigit), [`isalpha`](https://docs.python.org/3/builtins/stdtypes.html#str.isalpha), [`isalnum`](https://docs.python.org/3/builtins/stdtypes.html#str.isalnum)"
 msgstr "`in`; [`startswith((...))`](https://docs.python.org/3/builtins/stdtypes.html#str.startswith); [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) дава -1; [`count`](https://docs.python.org/3/builtins/stdtypes.html#str.count); [`isdigit`](https://docs.python.org/3/builtins/stdtypes.html#str.isdigit), [`isalpha`](https://docs.python.org/3/builtins/stdtypes.html#str.isalpha), [`isalnum`](https://docs.python.org/3/builtins/stdtypes.html#str.isalnum)"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1695
+#: site/lectures/07-text-and-regex.md:1699
 msgid "Split and join"
 msgstr "Разделяне и съединяване"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1695
+#: site/lectures/07-text-and-regex.md:1699
 msgid "[`split(\",\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) keeps empty fields; [`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) cuts at any spaces; `\", \".join(strings)`"
 msgstr "[`split(\",\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) запазва празните полета; [`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) разрязва при произволни интервали; `\", \".join(strings)`"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1696
+#: site/lectures/07-text-and-regex.md:1700
 msgid "Replace"
 msgstr "Замяна"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1697
+#: site/lectures/07-text-and-regex.md:1701
 msgid "Cleaning"
 msgstr "Почистване"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1697
+#: site/lectures/07-text-and-regex.md:1701
 msgid "one function per column, `None` for what cannot be fixed; check against a trusted source"
 msgstr "по една функция за колона, `None` за това, което не може да се оправи; проверка спрямо надежден източник"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1698
+#: site/lectures/07-text-and-regex.md:1702
 msgid "Counting"
 msgstr "Броене"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1698
+#: site/lectures/07-text-and-regex.md:1702
 msgid "[`Counter(values)`](https://docs.python.org/3/library/collections.html#collections.Counter) = `GROUP BY` + `COUNT(*)`, `PROC FREQ`; [`most_common(n)`](https://docs.python.org/3/library/collections.html#collections.Counter.most_common); a missing key counts 0; clean the key first"
 msgstr "[`Counter(values)`](https://docs.python.org/3/library/collections.html#collections.Counter) = `GROUP BY` + `COUNT(*)`, `PROC FREQ`; [`most_common(n)`](https://docs.python.org/3/library/collections.html#collections.Counter.most_common); липсващ ключ дава 0; първо почистете ключа"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1699
+#: site/lectures/07-text-and-regex.md:1703
 msgid "know the format of the source; [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), then `float`"
 msgstr "познавайте формата на източника; [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), после `float`"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1700
+#: site/lectures/07-text-and-regex.md:1704
 msgid "Dates"
 msgstr "Дати"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1701
+#: site/lectures/07-text-and-regex.md:1705
 msgid "Patterns"
 msgstr "Patterns"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1701
+#: site/lectures/07-text-and-regex.md:1705
 msgid "always `r\"...\"`; `.` any character, `\\.` a point; `\\d`, `\\s`, `\\w` (`\\D`, `\\S`, `\\W`: not); `[A-Z]`, `[^0-9]`; test on regex101"
 msgstr "винаги `r\"...\"`; `.` произволен символ, `\\.` точка; `\\d`, `\\s`, `\\w` (`\\D`, `\\S`, `\\W`: не); `[A-Z]`, `[^0-9]`; изпробвайте в regex101"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1702
+#: site/lectures/07-text-and-regex.md:1706
 msgid "Quantifiers"
 msgstr "Квантификатори"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1702
+#: site/lectures/07-text-and-regex.md:1706
 msgid "`+` `*` `?` `{n}` `{n,m}`; `*` can match nothing - use `+` for a number"
 msgstr "`+` `*` `?` `{n}` `{n,m}`; `*` може да пасне на нищо - за число използвайте `+`"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1703
+#: site/lectures/07-text-and-regex.md:1707
 msgid "Positions"
 msgstr "Позиции"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1703
+#: site/lectures/07-text-and-regex.md:1707
 msgid "`^` start, `$` end, `\\b` word boundary; `^...$` the whole text"
 msgstr "`^` начало, `$` край, `\\b` граница на дума; `^...$` целия текст"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1704
+#: site/lectures/07-text-and-regex.md:1708
 msgid "Functions"
 msgstr "Функции"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1704
+#: site/lectures/07-text-and-regex.md:1708
 msgid "[`search`](https://docs.python.org/3/library/re.html#re.search) (anywhere), [`match`](https://docs.python.org/3/library/re.html#re.match) (start), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch) (the whole text - to validate), [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`sub`](https://docs.python.org/3/library/re.html#re.sub); `re.I`"
 msgstr "[`search`](https://docs.python.org/3/library/re.html#re.search) (навсякъде), [`match`](https://docs.python.org/3/library/re.html#re.match) (в началото), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch) (целият текст - за валидиране), [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`sub`](https://docs.python.org/3/library/re.html#re.sub); `re.I`"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1705
+#: site/lectures/07-text-and-regex.md:1709
 msgid "Groups"
 msgstr "Groups"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1705
+#: site/lectures/07-text-and-regex.md:1709
 msgid "`( )` and [`group(1)`](https://docs.python.org/3/library/re.html#re.Match.group), [`groups()`](https://docs.python.org/3/library/re.html#re.Match.groups); [`findall`](https://docs.python.org/3/library/re.html#re.findall) with groups; `a\\|b`; `(?:...)` is not a group"
 msgstr "`( )` и [`group(1)`](https://docs.python.org/3/library/re.html#re.Match.group), [`groups()`](https://docs.python.org/3/library/re.html#re.Match.groups); [`findall`](https://docs.python.org/3/library/re.html#re.findall) с groups; `a\\|b`; `(?:...)` не е group"
 
 #. heading 2
-#: site/lectures/07-text-and-regex.md:1708
+#: site/lectures/07-text-and-regex.md:1712
 msgid "Practice"
 msgstr "Упражнения"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1710
+#: site/lectures/07-text-and-regex.md:1714
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the terminal, in the repository root:"
 msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)) и изпълнявайте задачите от терминала, в главната папка на repository-то:"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1718 site/lectures/07-text-and-regex.md:1733
+#: site/lectures/07-text-and-regex.md:1722 site/lectures/07-text-and-regex.md:1737
 msgid "Task"
 msgstr "Задача"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1718 site/lectures/07-text-and-regex.md:1733
+#: site/lectures/07-text-and-regex.md:1722 site/lectures/07-text-and-regex.md:1737
 msgid "File"
 msgstr "Файл"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1718
+#: site/lectures/07-text-and-regex.md:1722
 msgid "What you do"
 msgstr "Какво правите"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1720
+#: site/lectures/07-text-and-regex.md:1724
 msgid "Normalise names, cities and codes: case, spaces, prefixes"
 msgstr "Нормализиране на имена, градове и кодове: регистър, интервали, префикси"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1721
+#: site/lectures/07-text-and-regex.md:1725
 msgid "Predict: [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split), [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip), [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find), [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join), [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), slices"
 msgstr "Предвидете: [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split), [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip), [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find), [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join), [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), slices"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1722
+#: site/lectures/07-text-and-regex.md:1726
 msgid "Settings `key=value;...` into a dict and back; `SCAN`; a CSV line"
 msgstr "Настройки `key=value;...` в dict и обратно; `SCAN`; ред от CSV"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1723
+#: site/lectures/07-text-and-regex.md:1727
 msgid "Clean client ids, EIKs, IBANs and e-mails"
 msgstr "Почистване на номера на клиенти, ЕИК, IBAN и e-mail адреси"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1724
+#: site/lectures/07-text-and-regex.md:1728
 msgid "Dates from text and back; whole years"
 msgstr "Дати от текст и обратно; цели години"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1725
+#: site/lectures/07-text-and-regex.md:1729
 msgid "Write patterns: ids, codes, currencies, whole words"
 msgstr "Писане на patterns: идентификатори, кодове, валути, цели думи"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1726
+#: site/lectures/07-text-and-regex.md:1730
 msgid "Predict [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`search`](https://docs.python.org/3/library/re.html#re.search), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), [`sub`](https://docs.python.org/3/library/re.html#re.sub)"
 msgstr "Предвидете [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`search`](https://docs.python.org/3/library/re.html#re.search), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), [`sub`](https://docs.python.org/3/library/re.html#re.sub)"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1727
+#: site/lectures/07-text-and-regex.md:1731
+msgid "`task8-validate.py` (Optional)"
+msgstr "`task8-validate.py` (по желание)"
+
+#. table cell
+#: site/lectures/07-text-and-regex.md:1731
 msgid "Validators with [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch): loan id, EIK, IBAN, e-mail, date"
 msgstr "Валидатори с [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch): номер на кредит, ЕИК, IBAN, e-mail, дата"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1728
+#: site/lectures/07-text-and-regex.md:1732
 msgid "`task9-extract.py` (Optional)"
 msgstr "`task9-extract.py` (по желание)"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1728
+#: site/lectures/07-text-and-regex.md:1732
 msgid "Loan ids, dates, amounts and percents from comments"
 msgstr "Номера на кредити, дати, суми и проценти от коментари"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1730
+#: site/lectures/07-text-and-regex.md:1734
 msgid "Three more files are for the [Self-study](#self-study) topics - do them after you read the topic:"
 msgstr "Още три файла са за темите от [Самостоятелно изучаване](#self-study) - решете ги, след като прочетете темата:"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1733
+#: site/lectures/07-text-and-regex.md:1737
 msgid "Self-study topic"
 msgstr "Тема за самостоятелно изучаване"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1735
+#: site/lectures/07-text-and-regex.md:1739
 msgid "Numbers in any format; [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate)"
 msgstr "Числа в произволен формат; [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate)"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1736
+#: site/lectures/07-text-and-regex.md:1740
 msgid "Named groups"
 msgstr "Именувани groups (named groups)"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1737
+#: site/lectures/07-text-and-regex.md:1741
 msgid "Greedy and lazy; back-references; a function as the replacement"
 msgstr "Greedy и lazy; обратни препратки (back-references); функция като заместител"
 
 #. heading 2
-#: site/lectures/07-text-and-regex.md:1739
+#: site/lectures/07-text-and-regex.md:1743
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1741
+#: site/lectures/07-text-and-regex.md:1745
 msgid "`07-text-and-regex/homework.py` (in the homework repository): **clean the client register** - a function for each column of `client_register.csv`, then the whole file as a list of clean records, with a summary: how many values were fixed and how many could not be fixed, per column. The last part takes the payments out of the comments with a regular expression. Every check must print `OK`."
 msgstr "`07-text-and-regex/homework.py` (в homework repository): **почистете регистъра на клиентите** - функция за всяка колона на `client_register.csv`, после целият файл като list от чисти записи, с обобщение: колко стойности са оправени и колко не са могли да се оправят, по колони. Последната част извлича плащанията от коментарите с регулярен израз. Всяка проверка трябва да отпечата `OK`."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1746
+#: site/lectures/07-text-and-regex.md:1750
 msgid "The practice tasks you did not finish in class."
 msgstr "Задачите за упражнение, които не сте довършили в клас."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1747
+#: site/lectures/07-text-and-regex.md:1751
 msgid "Optional: `07-text-and-regex/homework2-comments.py` - **read the comments**: find the type of every comment of `loan_comments.csv`, take out the amounts of the payments, the new maturities and the IBANs, and compare the IBANs with the register."
 msgstr "По желание: `07-text-and-regex/homework2-comments.py` - **прочетете коментарите**: намерете типа на всеки коментар в `loan_comments.csv`, извлечете сумите на плащанията, новите падежи и IBAN-ите и сравнете IBAN-ите с регистъра."
 
 #. heading 2
-#: site/lectures/07-text-and-regex.md:1752
+#: site/lectures/07-text-and-regex.md:1756
 msgid "Self-study"
 msgstr "Самостоятелно изучаване"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1754
+#: site/lectures/07-text-and-regex.md:1758
 msgid "This part is not covered in class. It is for reading at home. The first three topics continue the string methods and the dates; the last four continue the regular expressions. Nothing here is needed for the practice tasks 1 - 9 or for the homework."
 msgstr "Тази част не се разглежда в час. Тя е за четене вкъщи. Първите три теми продължават методите на string и датите; последните четири продължават регулярните изрази. Нищо от тук не е нужно за задачите за упражнение 1 - 9 или за домашното."
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:1759
+#: site/lectures/07-text-and-regex.md:1763
 msgid "`translate`: change or delete characters"
 msgstr "`translate`: замяна или изтриване на символи"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1761
+#: site/lectures/07-text-and-regex.md:1765
 msgid "[`str.maketrans`](https://docs.python.org/3/builtins/stdtypes.html#str.maketrans) builds a table of character changes, [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate) applies it - in one pass. The SAS `TRANSLATE` and `COMPRESS(s, chars)`:"
 msgstr "[`str.maketrans`](https://docs.python.org/3/builtins/stdtypes.html#str.maketrans) създава таблица със замени на символи, а [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate) я прилага - с едно минаване. SAS `TRANSLATE` и `COMPRESS(s, chars)`:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1773
+#: site/lectures/07-text-and-regex.md:1777
 msgid "**A trap: two [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) calls.** Why not two [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) calls? Because the second call also changes the result of the first one:"
 msgstr "**Капан: две извиквания на [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace).** Защо не две извиквания на [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace)? Защото второто извикване променя и резултата от първото:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1782
+#: site/lectures/07-text-and-regex.md:1786
 msgid "**Back to the Bulgarian format.** And back: a number in the Bulgarian format for a report. The format spec gives the English format; then swap the characters with [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate):"
 msgstr "**Обратно към българския формат.** И обратно: число в български формат за отчет. Форматът дава английския формат; после разменете символите с [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate):"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1795 site/lectures/07-text-and-regex.md:1874 site/lectures/07-text-and-regex.md:1948 site/lectures/07-text-and-regex.md:2001 site/lectures/07-text-and-regex.md:2066 site/lectures/07-text-and-regex.md:2187 site/lectures/07-text-and-regex.md:2290
+#: site/lectures/07-text-and-regex.md:1799 site/lectures/07-text-and-regex.md:1878 site/lectures/07-text-and-regex.md:1952 site/lectures/07-text-and-regex.md:2005 site/lectures/07-text-and-regex.md:2070 site/lectures/07-text-and-regex.md:2191 site/lectures/07-text-and-regex.md:2294
 msgid "**Exercise**"
 msgstr "**Упражнение**"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1797
+#: site/lectures/07-text-and-regex.md:1801
 msgid "`\"BG80 test 9661-1020 3456 78\"`: make it upper case, without spaces and dashes - in one line with [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate) and [`upper`](https://docs.python.org/3/builtins/stdtypes.html#str.upper)."
 msgstr "`\"BG80 test 9661-1020 3456 78\"`: направете го с главни букви, без интервали и тирета - на един ред с [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate) и [`upper`](https://docs.python.org/3/builtins/stdtypes.html#str.upper)."
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:1807
+#: site/lectures/07-text-and-regex.md:1811
 msgid "Numbers in any format"
 msgstr "Числа в произволен формат"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1809
+#: site/lectures/07-text-and-regex.md:1813
 msgid "The `turnover` column of the register has several formats:"
 msgstr "Колоната `turnover` в регистъра има няколко формата:"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1811
+#: site/lectures/07-text-and-regex.md:1815
 msgid "Text"
 msgstr "Текст"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1811
+#: site/lectures/07-text-and-regex.md:1815
 msgid "Style"
 msgstr "Стил"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1811
+#: site/lectures/07-text-and-regex.md:1815
 msgid "Value"
 msgstr "Стойност"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1813
+#: site/lectures/07-text-and-regex.md:1817
 msgid "Bulgarian: space, comma"
 msgstr "български: интервал, запетая"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1814
+#: site/lectures/07-text-and-regex.md:1818
 msgid "German / Bulgarian Excel: point, comma"
 msgstr "немски / български Excel: точка, запетая"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1815
+#: site/lectures/07-text-and-regex.md:1819
 msgid "English: comma, point"
 msgstr "английски: запетая, точка"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1816
+#: site/lectures/07-text-and-regex.md:1820
 msgid "plain"
 msgstr "обикновен"
 
 #. table cell
-#: site/lectures/07-text-and-regex.md:1817
+#: site/lectures/07-text-and-regex.md:1821
 msgid "a currency, no decimals"
 msgstr "валута, без десетични знаци"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1819
+#: site/lectures/07-text-and-regex.md:1823
 msgid "**The rule in code.** The rule: the **last** of `,` and `.` is the decimal separator - if it has one to two digits after it; everything else is a thousands separator."
 msgstr "**Правилото в код.** Правилото: **последният** от `,` и `.` е десетичният разделител - ако след него има една до две цифри; всичко останало е разделител на хилядите."
 
 #. box title
-#: site/lectures/07-text-and-regex.md:1840
+#: site/lectures/07-text-and-regex.md:1844
 msgid "A number without decimals is ambiguous"
 msgstr "Число без десетични знаци е двусмислено"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1841
+#: site/lectures/07-text-and-regex.md:1845
 msgid "`\"1,234\"` - is it one thousand two hundred thirty-four (English), or one point two three four (Bulgarian)? The rule above says 1234, because three digits after the separator are thousands. In your own data, **ask** which format a source uses, and write it down - do not guess per value."
 msgstr "`\"1,234\"` - хиляда двеста тридесет и четири ли е (английски) или едно цяло двеста тридесет и четири хилядни (български)? Правилото по-горе казва 1234, защото три цифри след разделителя са хиляди. С вашите собствени данни **попитайте** какъв формат използва източникът и го запишете - не гадайте за всяка стойност."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1847
+#: site/lectures/07-text-and-regex.md:1851
 msgid "The SAS informats do the same with a fixed rule per column: `COMMA12.` for `1,234,567.89` and `COMMAX12.` for `1.234.567,89`."
 msgstr "SAS informats правят същото с фиксирано правило за колона: `COMMA12.` за `1,234,567.89` и `COMMAX12.` за `1.234.567,89`."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1850
+#: site/lectures/07-text-and-regex.md:1854
 msgid "**The total turnover.** On the file - the total turnover of the companies:"
 msgstr "**Общият оборот.** Върху файла - общият оборот на фирмите:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1876
+#: site/lectures/07-text-and-regex.md:1880
 msgid "What does `parse_amount(\"12,5\")` give? And `parse_amount(\"1,234\")`? Predict, then run. Which of the two answers would be wrong for a source in the English format?"
 msgstr "Какво дава `parse_amount(\"12,5\")`? А `parse_amount(\"1,234\")`? Предвидете, после изпълнете. Кой от двата отговора би бил грешен за източник в английски формат?"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1880
+#: site/lectures/07-text-and-regex.md:1884
 msgid "`parse_amount(\"12,5\")` gives `12.5`: one digit after the comma, so the comma is the decimal separator. `parse_amount(\"1,234\")` gives `1234.0`: three digits after the comma, so the comma separates the thousands. For a source in the English format the first answer is wrong: there `12,5` cannot be a number at all, and a rule that accepts it hides a typing error."
 msgstr "`parse_amount(\"12,5\")` дава `12.5`: една цифра след запетаята, значи запетаята е десетичният разделител. `parse_amount(\"1,234\")` дава `1234.0`: три цифри след запетаята, значи запетаята разделя хилядите. За източник в английски формат първият отговор е грешен: там `12,5` изобщо не може да е число, а правило, което го приема, скрива грешка при въвеждане."
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:1887
+#: site/lectures/07-text-and-regex.md:1891
 msgid "Several date formats"
 msgstr "Няколко формата на дати"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1889
+#: site/lectures/07-text-and-regex.md:1893
 msgid "The `registered` column of the register has five formats. Decide the format by the **shape** of the text, then read it:"
 msgstr "Колоната `registered` в регистъра има пет формата. Определете формата по **формата на текста**, после го прочетете:"
 
 #. box title
-#: site/lectures/07-text-and-regex.md:1914
+#: site/lectures/07-text-and-regex.md:1918
 msgid "Advanced: month names and the language"
 msgstr "За напреднали: имената на месеците и езикът"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1915
+#: site/lectures/07-text-and-regex.md:1919
 msgid "`%b` and `%B` follow the **locale**. By default Python uses English month names, but if a program (or a library) switches the locale with [`locale.setlocale`](https://docs.python.org/3/library/locale.html#locale.setlocale), `%b` expects the month names of that language, and [`strptime(\"8 Jun 2014\", \"%d %b %Y\")`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) can fail. For data, prefer numeric formats. If a source has English month names, a small dictionary `{\"Jan\": 1, ...}` ([session 6](./06-dictionaries.md)) is the safe way."
 msgstr "`%b` и `%B` следват **locale**. По подразбиране Python използва английските имена на месеците, но ако програма (или библиотека) смени locale с [`locale.setlocale`](https://docs.python.org/3/library/locale.html#locale.setlocale), `%b` очаква имената на месеците на този език и [`strptime(\"8 Jun 2014\", \"%d %b %Y\")`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) може да даде грешка. За данни предпочитайте числови формати. Ако източник има английски имена на месеци, малко dictionary `{\"Jan\": 1, ...}` ([занятие 6](./06-dictionaries.md)) е сигурният начин."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1922
+#: site/lectures/07-text-and-regex.md:1926
 msgid "**On the file.** The registration dates of all clients - the oldest, the newest, and the clients per year:"
 msgstr "**Върху файла.** Датите на регистрация на всички клиенти - най-старата, най-новата и броят клиенти за всяка година:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1950
+#: site/lectures/07-text-and-regex.md:1954
 msgid "Check the parsed dates against `clients.csv`, where `client_since` is a clean ISO date: are all 150 equal?"
 msgstr "Проверете прочетените дати спрямо `clients.csv`, където `client_since` е чиста ISO дата: равни ли са всичките 150?"
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:1961
+#: site/lectures/07-text-and-regex.md:1965
 msgid "Greedy and lazy quantifiers"
 msgstr "Greedy и lazy квантификатори"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1963
+#: site/lectures/07-text-and-regex.md:1967
 msgid "`*` also matches **nothing** - zero digits are \"0 or more\". With [`findall`](https://docs.python.org/3/library/re.html#re.findall), that gives empty strings between the matches:"
 msgstr "`*` пасва и на **нищо** - нула цифри са \"0 или повече\". С [`findall`](https://docs.python.org/3/library/re.html#re.findall) това дава празни strings между съвпаденията:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1973
+#: site/lectures/07-text-and-regex.md:1977
 msgid "When you want \"at least one\", write `+`, not `*`."
 msgstr "Когато искате \"поне едно\", пишете `+`, а не `*`."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1975
+#: site/lectures/07-text-and-regex.md:1979
 msgid "**Greedy.** Quantifiers are **greedy**: they take as much text as they can, and give back only what is needed for the rest of the pattern to match:"
 msgstr "**Greedy.** Квантификаторите са **greedy** (\"лакоми\"): вземат колкото може повече текст и връщат само толкова, колкото е нужно, за да пасне останалата част от pattern-а:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1985
+#: site/lectures/07-text-and-regex.md:1989
 msgid "**Lazy.** A `?` after the quantifier makes it **lazy**: as little as possible."
 msgstr "**Lazy.** `?` след квантификатора го прави **lazy** (\"мързелив\"): колкото може по-малко."
 
 #. box title
-#: site/lectures/07-text-and-regex.md:1995
+#: site/lectures/07-text-and-regex.md:1999
 msgid "`.*` takes too much"
 msgstr "`.*` взема твърде много"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:1996
+#: site/lectures/07-text-and-regex.md:2000
 msgid "`.*` is the most common cause of a wrong match: it runs to the end of the line, then steps back. When the text between two markers cannot contain the marker, write a class with `^`: `\"[^\"]*\"`, `\\([^)]*\\)`."
 msgstr "`.*` е най-честата причина за грешно съвпадение: стига до края на реда, после се връща назад. Когато текстът между два маркера не може да съдържа маркера, пишете клас с `^`: `\"[^\"]*\"`, `\\([^)]*\\)`."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2003
+#: site/lectures/07-text-and-regex.md:2007
 msgid "In `\"(valuation report from 12.06.2026) (checked 2026-06-15)\"`, find the text inside each pair of brackets. First try `\\(.*\\)`, then make it lazy."
 msgstr "В `\"(valuation report from 12.06.2026) (checked 2026-06-15)\"` намерете текста във всяка двойка скоби. Първо пробвайте `\\(.*\\)`, после го направете lazy."
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:2017
+#: site/lectures/07-text-and-regex.md:2021
 msgid "More functions of `re`"
 msgstr "Още функции на `re`"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2019
+#: site/lectures/07-text-and-regex.md:2023
 msgid "**[`finditer`](https://docs.python.org/3/library/re.html#re.finditer): the match objects.** [`finditer`](https://docs.python.org/3/library/re.html#re.finditer) gives the **match objects**, with their positions - when you need more than the text:"
 msgstr "**[`finditer`](https://docs.python.org/3/library/re.html#re.finditer): match обектите.** [`finditer`](https://docs.python.org/3/library/re.html#re.finditer) дава **match обектите**, с техните позиции - когато ви трябва повече от текста:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2030
+#: site/lectures/07-text-and-regex.md:2034
 msgid "**[`split`](https://docs.python.org/3/library/re.html#re.split) with a pattern.** [`re.split`](https://docs.python.org/3/library/re.html#re.split) cuts at every match - when the separators vary:"
 msgstr "**[`split`](https://docs.python.org/3/library/re.html#re.split) с pattern.** [`re.split`](https://docs.python.org/3/library/re.html#re.split) разрязва при всяко съвпадение - когато разделителите са различни:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2039
+#: site/lectures/07-text-and-regex.md:2043
 msgid "**[`re.compile`](https://docs.python.org/3/library/re.html#re.compile): a pattern used many times.** [`re.compile`](https://docs.python.org/3/library/re.html#re.compile) turns a pattern into an object with the same methods. Give it a name at the top of the script, and use it in a loop - it reads well and is checked once:"
 msgstr "**[`re.compile`](https://docs.python.org/3/library/re.html#re.compile): pattern, използван много пъти.** [`re.compile`](https://docs.python.org/3/library/re.html#re.compile) превръща pattern в обект със същите методи. Дайте му име в началото на скрипта и го използвайте в цикъл - чете се добре и се проверява веднъж:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2056
+#: site/lectures/07-text-and-regex.md:2060
 msgid "**[`re.subn`](https://docs.python.org/3/library/re.html#re.subn): count the replacements.** [`re.subn`](https://docs.python.org/3/library/re.html#re.subn) works like [`re.sub`](https://docs.python.org/3/library/re.html#re.sub), and also returns the number of replacements - useful in a cleaning report:"
 msgstr "**[`re.subn`](https://docs.python.org/3/library/re.html#re.subn): брой на замените.** [`re.subn`](https://docs.python.org/3/library/re.html#re.subn) работи като [`re.sub`](https://docs.python.org/3/library/re.html#re.sub) и връща и броя на замените - полезно в отчет за почистването:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2068
+#: site/lectures/07-text-and-regex.md:2072
 msgid "Split `\"retail;sme , corporate,project\"` into the four words with one [`re.split`](https://docs.python.org/3/library/re.html#re.split), without spaces around the words."
 msgstr "Разделете `\"retail;sme , corporate,project\"` на четирите думи с едно [`re.split`](https://docs.python.org/3/library/re.html#re.split), без интервали около думите."
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:2079
+#: site/lectures/07-text-and-regex.md:2083
 msgid "Named groups, back-references, a function as the replacement"
 msgstr "Именувани groups, обратни препратки, функция като заместител"
 
 #. heading 4
-#: site/lectures/07-text-and-regex.md:2081
+#: site/lectures/07-text-and-regex.md:2085
 msgid "Named groups: `(?P<name>...)`"
 msgstr "Именувани groups: `(?P<name>...)`"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2083
+#: site/lectures/07-text-and-regex.md:2087
 msgid "With many groups, numbers are hard to follow. Give each group a **name**:"
 msgstr "При много groups номерата трудно се следят. Дайте на всяка group **име**:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2096
+#: site/lectures/07-text-and-regex.md:2100
 msgid "**An optional group.** A group that did not take part in the match gives `None` - for example an optional part:"
 msgstr "**Незадължителна group.** Group, която не е участвала в съвпадението, дава `None` - например незадължителна част:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2108
+#: site/lectures/07-text-and-regex.md:2112
 msgid "**Records from a text.** A list of records from a text - [`finditer`](https://docs.python.org/3/library/re.html#re.finditer) with named groups and [`groupdict()`](https://docs.python.org/3/library/re.html#re.Match.groupdict), one dictionary per match ([session 6](./06-dictionaries.md)):"
 msgstr "**Записи от текст.** List от записи от текст - [`finditer`](https://docs.python.org/3/library/re.html#re.finditer) с именувани groups и [`groupdict()`](https://docs.python.org/3/library/re.html#re.Match.groupdict), по едно dictionary за съвпадение ([занятие 6](./06-dictionaries.md)):"
 
 #. heading 4
-#: site/lectures/07-text-and-regex.md:2121
+#: site/lectures/07-text-and-regex.md:2125
 msgid "Back-references: reorder the parts"
 msgstr "Обратни препратки: пренареждане на частите"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2123
+#: site/lectures/07-text-and-regex.md:2127
 msgid "In the replacement, `\\1`, `\\2` (or `\\g<name>`) insert the text of a group. A date `dd.mm.yyyy` becomes ISO:"
 msgstr "В заместващия текст `\\1`, `\\2` (или `\\g<name>`) вмъкват текста на group. Дата `dd.mm.yyyy` става ISO:"
 
 #. box title
-#: site/lectures/07-text-and-regex.md:2134
+#: site/lectures/07-text-and-regex.md:2138
 msgid "The replacement is a raw string too"
 msgstr "Заместващият текст също е raw string"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2135
+#: site/lectures/07-text-and-regex.md:2139
 msgid "Without `r`, Python reads `\"\\1\"` itself, as the character number 1 - the group is lost:"
 msgstr "Без `r` Python сам чете `\"\\1\"` като символа с номер 1 - group-ата се губи:"
 
 #. heading 4
-#: site/lectures/07-text-and-regex.md:2146
+#: site/lectures/07-text-and-regex.md:2150
 msgid "A function as the replacement"
 msgstr "Функция като заместител"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2148
+#: site/lectures/07-text-and-regex.md:2152
 msgid "When the new text must be **calculated**, give [`sub`](https://docs.python.org/3/library/re.html#re.sub) a function: it gets the match object and returns the replacement. Every amount in a text, converted to thousands of EUR:"
 msgstr "Когато новият текст трябва да се **изчисли**, подайте на [`sub`](https://docs.python.org/3/library/re.html#re.sub) функция: тя получава match обекта и връща заместващия текст. Всяка сума в текст, преобразувана в хиляди EUR:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2163
+#: site/lectures/07-text-and-regex.md:2167
 msgid "**Legal forms.** Normalise all legal forms in company names with one pattern and a dictionary:"
 msgstr "**Правни форми.** Нормализирайте всички правни форми в имената на фирмите с един pattern и един dictionary:"
 
 #. box title
-#: site/lectures/07-text-and-regex.md:2179
+#: site/lectures/07-text-and-regex.md:2183
 msgid "Advanced: patterns that take forever"
 msgstr "За напреднали: patterns, които работят безкрайно дълго"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2180
+#: site/lectures/07-text-and-regex.md:2184
 msgid "Patterns with nested quantifiers, like `(\\d+)+$`, can take a very long time on a long text that almost matches (\"catastrophic backtracking\"). Keep patterns simple, avoid `(...+)+`, and do not run patterns written by other people on big data without a test. Python 3.11 added *possessive* quantifiers (`*+`, `++`) and atomic groups `(?>...)` that prevent it - rarely needed in data work."
 msgstr "Patterns с вложени квантификатори, като `(\\d+)+$`, могат да работят много дълго върху дълъг текст, който почти пасва (\"catastrophic backtracking\"). Пазете patterns прости, избягвайте `(...+)+` и не пускайте patterns, писани от други хора, върху големи данни без тест. Python 3.11 добави *possessive* квантификатори (`*+`, `++`) и атомарни groups `(?>...)`, които предотвратяват това - рядко са нужни при работа с данни."
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2189
+#: site/lectures/07-text-and-regex.md:2193
 msgid "Write one pattern with named groups for `\"Overdue 60 days. Reminder sent to radoslav.iliev@example.org on 2026-04-24.\"` that gives the days, the e-mail and the date with [`groupdict()`](https://docs.python.org/3/library/re.html#re.Match.groupdict)."
 msgstr "Напишете един pattern с именувани groups за `\"Overdue 60 days. Reminder sent to radoslav.iliev@example.org on 2026-04-24.\"`, който дава дните, e-mail адреса и датата с [`groupdict()`](https://docs.python.org/3/library/re.html#re.Match.groupdict)."
 
 #. heading 3
-#: site/lectures/07-text-and-regex.md:2203
+#: site/lectures/07-text-and-regex.md:2207
 msgid "Extraction from free text"
 msgstr "Извличане от свободен текст"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2205
+#: site/lectures/07-text-and-regex.md:2209
 msgid "The comments of the credit officers (`loan_comments.csv`, new today) are free text. Each type of comment has its own shape:"
 msgstr "Коментарите на кредитните служители (`loan_comments.csv`, нов днес) са свободен текст. Всеки тип коментар има своя форма:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2221
+#: site/lectures/07-text-and-regex.md:2225
 msgid "**Classify the comments.** Classify every comment with a dictionary **type -> pattern**: the first pattern that matches gives the type - like a `CASE WHEN ... LIKE` chain in SQL:"
 msgstr "**Класифициране на коментарите.** Класифицирайте всеки коментар с dictionary **тип -> pattern**: първият pattern, който пасне, дава типа - като верига `CASE WHEN ... LIKE` в SQL:"
 
 #. heading 4
-#: site/lectures/07-text-and-regex.md:2251
+#: site/lectures/07-text-and-regex.md:2255
 msgid "Amounts and their currency"
 msgstr "Суми и тяхната валута"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2253
+#: site/lectures/07-text-and-regex.md:2257
 msgid "A Bulgarian amount with groups of thousands: 1 to 3 digits, then any number of \"a space and 3 digits\", then a comma and 2 digits:"
 msgstr "Българска сума с групи от хиляди: 1 до 3 цифри, после произволен брой \"интервал и 3 цифри\", после запетая и 2 цифри:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2265
+#: site/lectures/07-text-and-regex.md:2269
 msgid "**Amounts in any style.** Amounts are written in different styles: `2 069,77 EUR`, `20,960.03 EUR`, `99,400 EUR`. One pattern for \"digits with spaces, commas and points, then a currency\", and the `parse_amount` of [Numbers in any format](#numbers-in-any-format) for the number:"
 msgstr "**Суми в произволен стил.** Сумите са написани в различни стилове: `2 069,77 EUR`, `20,960.03 EUR`, `99,400 EUR`. Един pattern за \"цифри с интервали, запетаи и точки, после валута\" и `parse_amount` от [Числа в произволен формат](#numbers-in-any-format) за числото:"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2292
+#: site/lectures/07-text-and-regex.md:2296
 msgid "Take the **new maturity** out of every restructuring comment (`\"... new maturity 2034-11-04.\"`) and find the latest one."
 msgstr "Извлечете **новия падеж** от всеки коментар за преструктуриране (`\"... new maturity 2034-11-04.\"`) и намерете най-късния."
 
 #. heading 2
-#: site/lectures/07-text-and-regex.md:2312
+#: site/lectures/07-text-and-regex.md:2316
 msgid "Read more"
 msgstr "Още за четене"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2314
+#: site/lectures/07-text-and-regex.md:2318
 msgid "Reference: [String methods](https://docs.python.org/3/builtins/stdtypes.html#string-methods), [`datetime`](https://docs.python.org/3/library/datetime.html) (the table of [format codes](https://docs.python.org/3/library/datetime.html#format-codes)), [`re`](https://docs.python.org/3/library/re.html)"
 msgstr "Справочник: [String methods](https://docs.python.org/3/builtins/stdtypes.html#string-methods), [`datetime`](https://docs.python.org/3/library/datetime.html) (таблицата с [кодовете за формат](https://docs.python.org/3/library/datetime.html#format-codes)), [`re`](https://docs.python.org/3/library/re.html)"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2318
+#: site/lectures/07-text-and-regex.md:2322
 msgid "[Regular expression HOWTO](https://docs.python.org/3/howto/regex.html) (the official tutorial)"
 msgstr "[Regular expression HOWTO](https://docs.python.org/3/howto/regex.html) (официалното ръководство)"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2320
+#: site/lectures/07-text-and-regex.md:2324
 msgid "[regex101.com](https://regex101.com) - test a pattern and see what each part fits (choose *Python*)"
 msgstr "[regex101.com](https://regex101.com) - тествайте pattern и вижте на какво пасва всяка част (изберете *Python*)"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2322
+#: site/lectures/07-text-and-regex.md:2326
 msgid "Real Python: [Strings and character data](https://realpython.com/python-strings/), [Using Python datetime to work with dates and times](https://realpython.com/python-datetime/), [Regular expressions: regexes in Python](https://realpython.com/regex-python/)"
 msgstr "Real Python: [Strings and character data](https://realpython.com/python-strings/), [Using Python datetime to work with dates and times](https://realpython.com/python-datetime/), [Regular expressions: regexes in Python](https://realpython.com/regex-python/)"
 
 #. paragraph
-#: site/lectures/07-text-and-regex.md:2326
-msgid "**Next session:** errors and files - catch errors instead of stopping, read and write CSV, JSON and Excel files, and load data with bad rows the way a SAS log would report them."
-msgstr "**Следващото занятие:** грешки и файлове - хващане на грешки, вместо програмата да спре, четене и записване на CSV, JSON и Excel файлове и зареждане на данни с лоши редове така, както би ги отчел SAS log."
+#: site/lectures/07-text-and-regex.md:2330
+msgid "**Next session:** NumPy and pandas - arrays that calculate a whole column at once, and the DataFrame: read CSV and Excel files, and look at a dataset the way SAS `PROC CONTENTS`, `PROC MEANS` and `PROC FREQ` do."
+msgstr "**Следващото занятие:** NumPy и pandas - масиви, които изчисляват цяла колона наведнъж, и DataFrame: четене на CSV и Excel файлове и преглед на набор от данни, както го правят `PROC CONTENTS`, `PROC MEANS` и `PROC FREQ` в SAS."
+
+#~ msgid "<span>Session 7</span><span>practice: <code>07-text-and-regex/</code> in the homework repository</span>"
+#~ msgstr "<span>Занятие 7</span><span>упражнения: <code>07-text-and-regex/</code> в homework repository</span>"
+
+#~ msgid "**Next session:** errors and files - catch errors instead of stopping, read and write CSV, JSON and Excel files, and load data with bad rows the way a SAS log would report them."
+#~ msgstr "**Следващото занятие:** грешки и файлове - хващане на грешки, вместо програмата да спре, четене и записване на CSV, JSON и Excel файлове и зареждане на данни с лоши редове така, както би ги отчел SAS log."
 
 #~ msgid "The lecture has two parts. Sections 1 - 6 use the **methods of `str`**: they are enough for most cleaning. Sections 7 - 11 add **regular expressions**: patterns for texts that have a shape, like an IBAN or a date."
 #~ msgstr "Лекцията има две части. Раздели 1 - 6 използват **методите на `str`**: те стигат за повечето почистване. Раздели 7 - 11 добавят **регулярни изрази**: patterns за текстове, които имат форма, като IBAN или дата."

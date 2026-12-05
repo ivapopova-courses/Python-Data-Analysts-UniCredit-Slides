@@ -3,7 +3,7 @@ import { defineCourse, isDevServer } from '@sciscend/course-kit/config'
 import { withLocales } from '@sciscend/course-kit/i18n'
 import { pythonRun } from './pythonRun.mjs'
 import { dataLinks } from './dataLinks.mjs'
-import { releasedUpTo } from './released.mjs'
+import { released } from './released.mjs'
 
 // the footer (shown only on the home page - VitePress hides it next to the side
 // menu): "Created for" and the ProgressBG logo, in place of the course-kit's
@@ -14,7 +14,7 @@ const footerMessage = 'Created for'
 // only the released ones are links, the others plain text - see released.mjs
 const showAll = process.env.TRAINER === '1' || isDevServer()
 const lectureNo = link => Number(link.match(/(?:^|\/)lectures\/(\d\d)-/)?.[1] || 0)
-const isReleased = link => showAll || lectureNo(link) <= releasedUpTo
+const isReleased = link => showAll || lectureNo(link) === 0 || released.includes(lectureNo(link))
 
 const lectures = [
   { text: '1. Introduction, syntax, types', link: '/lectures/01-intro-syntax-types' },
@@ -77,7 +77,8 @@ course.themeConfig.footer = {
 // unreleased lectures: no page (English and Bulgarian), and every link to them
 // (agenda, index, cross-references) is rendered as its plain text
 if (!showAll) {
-  course.srcExclude = Array.from({ length: 99 - releasedUpTo }, (_, i) => String(releasedUpTo + 1 + i).padStart(2, '0'))
+  course.srcExclude = Array.from({ length: 99 }, (_, i) => i + 1).filter(n => !released.includes(n))
+    .map(n => String(n).padStart(2, '0'))
     .flatMap(nn => [`lectures/${nn}-*.md`, `*/lectures/${nn}-*.md`])
   const kitConfig = course.markdown.config
   course.markdown.config = md => {

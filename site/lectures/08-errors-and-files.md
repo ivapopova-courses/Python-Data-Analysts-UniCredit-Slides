@@ -5,7 +5,7 @@ title: 8. Error handling and file handling
 # 8. Error handling and file handling
 
 <div class="lecture-meta">
-  <span>Session 8</span><span>practice: <code>08-errors-and-files/</code> in the homework repository</span>
+  <span>Session 13</span><span>practice: <code>08-errors-and-files/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 

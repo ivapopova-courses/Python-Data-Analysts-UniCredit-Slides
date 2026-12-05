@@ -174,15 +174,16 @@ One line per step, the problems above it, exit code 1 if a step failed:
 ## Releasing a lecture
 
 All lectures can be written in advance. The public site (`npm run build`, run by
-GitHub Actions) shows only the lectures up to the number in
-`site/.vitepress/released.mjs`. A lecture with a higher number has no page in
+GitHub Actions) shows only the lectures listed in `site/.vitepress/released.mjs`
+(by number; not always in order - the pandas lectures 13 - 15 come before 9 - 12).
+A lecture not in the list has no page in
 either language and is not in the search; every link to it (sidebar, agenda,
 index, "see lecture N" in other lectures) is shown as plain text. `npm run dev`
 and `TRAINER=1` builds show all lectures.
 
 On the session day (or just before it):
 
-1. Raise `releasedUpTo` in `site/.vitepress/released.mjs` to the session's number.
+1. Add the lecture's number to `released` in `site/.vitepress/released.mjs`.
 2. `npm run build` - check that the new page is in `site/.vitepress/dist/lectures/`.
 3. Commit and push; GitHub Pages deploys.
 

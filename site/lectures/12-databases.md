@@ -5,7 +5,7 @@ title: 12. Working with databases
 # 12. Working with databases
 
 <div class="lecture-meta">
-  <span>Session 12 (first half)</span><span>practice: <code>12-databases/</code> in the homework repository</span>
+  <span>Session 16 (first half)</span><span>practice: <code>12-databases/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 
@@ -1248,6 +1248,5 @@ Run them with [`con.execute(...).fetchall()`](https://docs.python.org/3/library/
   [psycopg](https://www.psycopg.org/psycopg3/docs/)
 - SQLite: [Window functions](https://www.sqlite.org/windowfunctions.html)
 
-**Next lecture** (it starts in the same session): NumPy and pandas - arrays that calculate a whole column at once, and
-the DataFrame: read CSV and Excel files, and look at a dataset the way SAS
-`PROC CONTENTS`, `PROC MEANS` and `PROC FREQ` do.
+**In the same session:** the result of a query straight into a DataFrame
+([lecture 14, section 7](./14-pandas-select-aggregate-join.md#_7-from-a-database-into-a-dataframe)), and the [final project](/project).

@@ -5,7 +5,7 @@ title: "15. pandas: reports"
 # 15. pandas: reports
 
 <div class="lecture-meta">
-  <span>Session 15</span><span>practice: <code>15-pandas-reports/</code> in the homework repository</span>
+  <span>Session 12 (section 8: session 16)</span><span>practice: <code>15-pandas-reports/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 

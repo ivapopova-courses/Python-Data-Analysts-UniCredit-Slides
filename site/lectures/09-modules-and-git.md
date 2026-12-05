@@ -5,7 +5,7 @@ title: 9. Modules, packages, Git and GitHub
 # 9. Modules, packages, Git and GitHub
 
 <div class="lecture-meta">
-  <span>Session 9</span><span>practice: <code>09-modules-and-git/</code> in the homework repository</span>
+  <span>Session 14</span><span>practice: <code>09-modules-and-git/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 

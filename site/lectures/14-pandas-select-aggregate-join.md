@@ -5,7 +5,7 @@ title: "14. pandas: selection, aggregation, joins"
 # 14. pandas: selection, aggregation, joins
 
 <div class="lecture-meta">
-  <span>Sessions 13 - 14</span><span>practice: <code>14-pandas-select-aggregate-join/</code> in the homework repository</span>
+  <span>Sessions 10 - 11 (section 7: session 16)</span><span>practice: <code>14-pandas-select-aggregate-join/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 
@@ -330,7 +330,7 @@ print(loans["group"].value_counts(dropna=False))     # working_capital is not in
 ```
 
 **A missing code.** A value that is not a key gives `NaN` - check for it, like the "unknown code" of a
-nomenclature ([lecture 11](./11-oop-nomenclatures.md)). The lookup can come from a table: a Series with the codes
+nomenclature ([lecture 11](./11-oop-nomenclatures.md), later in the course). The lookup can come from a table: a Series with the codes
 as its index:
 
 ```python run
@@ -462,7 +462,7 @@ import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
 
-totals = {}                                   # lecture 8: GROUP BY by hand
+totals = {}                                   # session 6: GROUP BY by hand
 for stage, amount in zip(loans["stage"], loans["outstanding"]):
     totals[stage] = totals.get(stage, 0) + amount
 
@@ -685,7 +685,7 @@ when you need only the ids: `~clients["client_id"].isin(loans["client_id"])`.
 ### The portfolio join and the EL
 
 Loans + clients + the rating scale - the join of homework 4 ([session 4](./04-functions.md), with loops;
-[session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), in SQL). Now in pandas:
+[session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), later in the course, in SQL). Now in pandas:
 
 ```python run
 import pandas as pd
@@ -711,7 +711,7 @@ The same number as with loops, dicts and SQL: the tools agree.
 
 `left_on` / `right_on` when the key has another name; `suffixes` when both tables have
 a column with the same name. The rating of each client in August and September from
-`ratings_history.csv` (a self join, as in [lecture 12](./12-databases.md#the-rating-migration-a-self-join)):
+`ratings_history.csv` (a self join; in SQL in [lecture 12](./12-databases.md#the-rating-migration-a-self-join), later in the course):
 
 ```python run
 import pandas as pd

@@ -5,7 +5,7 @@ title: "10. OOP: first steps, classes and objects"
 # 10. OOP: first steps, classes and objects
 
 <div class="lecture-meta">
-  <span>Session 10</span><span>practice: <code>10-oop-classes/</code> in the homework repository</span>
+  <span>Session 15 (first half)</span><span>practice: <code>10-oop-classes/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 
@@ -1583,5 +1583,5 @@ with open("data/loans.csv", encoding="utf-8") as file:
 - Real Python: [Object-oriented programming in Python](https://realpython.com/python3-object-oriented-programming/),
   [Data classes in Python](https://realpython.com/python-data-classes/)
 
-**Next session:** OOP in practice - a nomenclature as a class: its codes, its metadata,
+**Next lecture** (in the same session): OOP in practice - a nomenclature as a class: its codes, its metadata,
 its validation rules and its methods, applied in the same way to different datasets.

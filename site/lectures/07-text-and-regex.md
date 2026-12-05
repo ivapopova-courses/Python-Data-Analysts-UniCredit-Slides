@@ -5,7 +5,7 @@ title: 7. Text processing and regular expressions
 # 7. Text processing and regular expressions
 
 <div class="lecture-meta">
-  <span>Session 7</span><span>practice: <code>07-text-and-regex/</code> in the homework repository</span>
+  <span>Sessions 7 - 8</span><span>practice: <code>07-text-and-regex/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 
@@ -1541,6 +1541,10 @@ is worth it when the text has a shape (digits, a date, whole words with `\b`).
 
 ## 10. Validate and extract
 
+::: info Optional
+We did not cover this section in class - read it at home. Practice tasks 8 and 9 use it.
+:::
+
 ### Validate: the patterns of our ids
 
 Each pattern describes the **shape** of a valid value. With [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), the whole
@@ -1724,7 +1728,7 @@ python 07-text-and-regex/practice/task1-case-and-spaces.py
 | 5 | `task5-dates.py` | Dates from text and back; whole years |
 | 6 | `task6-first-patterns.py` | Write patterns: ids, codes, currencies, whole words |
 | 7 | `task7-predict-regex.py` | Predict [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`search`](https://docs.python.org/3/library/re.html#re.search), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), [`sub`](https://docs.python.org/3/library/re.html#re.sub) |
-| 8 | `task8-validate.py` | Validators with [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch): loan id, EIK, IBAN, e-mail, date |
+| 8 | `task8-validate.py` (Optional) | Validators with [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch): loan id, EIK, IBAN, e-mail, date |
 | 9 | `task9-extract.py` (Optional) | Loan ids, dates, amounts and percents from comments |
 
 Three more files are for the [Self-study](#self-study) topics - do them after you
@@ -2323,6 +2327,6 @@ print(len(found), max(found))      # ISO dates sort correctly as text
   [Using Python datetime to work with dates and times](https://realpython.com/python-datetime/),
   [Regular expressions: regexes in Python](https://realpython.com/regex-python/)
 
-**Next session:** errors and files - catch errors instead of stopping, read and write
-CSV, JSON and Excel files, and load data with bad rows the way a SAS log would report
-them.
+**Next session:** NumPy and pandas - arrays that calculate a whole column at once, and
+the DataFrame: read CSV and Excel files, and look at a dataset the way SAS
+`PROC CONTENTS`, `PROC MEANS` and `PROC FREQ` do.

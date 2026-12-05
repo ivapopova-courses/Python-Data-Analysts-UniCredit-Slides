@@ -29,15 +29,18 @@ The dates are planned and may change.
 | 5 | Mon 09.11 | [Lists (advanced)](/lectures/05-lists-advanced) |
 | 6 | Wed 11.11 | [Dictionaries](/lectures/06-dictionaries) |
 | 7 | Mon 16.11 | [Text processing and regular expressions](/lectures/07-text-and-regex) |
-| 8 | Wed 18.11 | [Error handling and file handling](/lectures/08-errors-and-files) |
-| 9 | Mon 07.12 | [Modules, packages, Git and GitHub](/lectures/09-modules-and-git) |
-| 10 | Wed 09.12 | [OOP: first steps, classes and objects](/lectures/10-oop-classes) |
-| 11 | Mon 14.12 | [OOP in practice: nomenclatures](/lectures/11-oop-nomenclatures) |
-| 12 | Wed 16.12 | [Working with databases](/lectures/12-databases); [NumPy and introduction to pandas](/lectures/13-numpy-pandas-intro) (start) |
-| 13 | Mon 11.01 | [Introduction to pandas](/lectures/13-numpy-pandas-intro) (end); [pandas: selection and new columns](/lectures/14-pandas-select-aggregate-join) |
-| 14 | Wed 13.01 | [pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join) |
-| 15 | Mon 18.01 | [pandas: reports](/lectures/15-pandas-reports) |
-| 16 | Wed 20.01 | [Final project](/project) |
+| 8 | Wed 18.11 | [Text processing and regular expressions](/lectures/07-text-and-regex) (end) |
+| 9 | Mon 07.12 | [NumPy and introduction to pandas](/lectures/13-numpy-pandas-intro) (start) |
+| 10 | Wed 09.12 | [Introduction to pandas](/lectures/13-numpy-pandas-intro) (end); [pandas: selection and new columns](/lectures/14-pandas-select-aggregate-join) |
+| 11 | Mon 14.12 | [pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join) |
+| 12 | Wed 16.12 | [pandas: reports](/lectures/15-pandas-reports) |
+| 13 | Mon 11.01 | [Error handling and file handling](/lectures/08-errors-and-files) |
+| 14 | Wed 13.01 | [Modules, packages, Git and GitHub](/lectures/09-modules-and-git) |
+| 15 | Mon 18.01 | [OOP: first steps, classes and objects](/lectures/10-oop-classes); [OOP in practice: nomenclatures](/lectures/11-oop-nomenclatures) |
+| 16 | Wed 20.01 | [Working with databases](/lectures/12-databases); [Final project](/project) |
+
+From session 9 on, pandas comes first, as the group asked. The lectures keep their
+numbers, so the lecture number is not the session number.
 
 ## Session details
 
@@ -88,12 +91,37 @@ The dates are planned and may change.
   free text.
 - The Python version of `PRXMATCH` (SAS) and `LIKE` / `REGEXP` (SQL).
 
-### 8. Error handling and file handling
+### 8. Text processing and regular expressions (end)
+
+- The rest of session 7: the `re` module, patterns and groups, cleaning text data.
+
+### 9. NumPy and introduction to pandas
+
+- Why NumPy and pandas; `ndarray`, vector operations, broadcasting, aggregates, `np.where`.
+- `Series` and `DataFrame`; reading CSV and Excel files.
+
+### 10. Introduction to pandas; selection and new columns
+
+- `head`, `info`, `describe`, the types of the columns.
+- `loc` / `iloc`, boolean masks, `query`, new columns; sorting and the top N.
+
+### 11. pandas: aggregation, joins, missing values
+
+- `groupby` / `agg` (like `GROUP BY` and `PROC MEANS`).
+- `merge` / `concat` (like `JOIN` and `MERGE` in a DATA step); missing values.
+
+### 12. pandas: reports
+
+- `pivot_table`, `melt`, dates and time series, export to Excel with several
+  sheets.
+- Monthly history (like `LAG` in SAS), a rating migration matrix, charts.
+
+### 13. Error handling and file handling
 
 - `try` / `except` / `else` / `finally`, kinds of exceptions, `raise`.
 - `pathlib`, `with open`; text, CSV and JSON files, encodings.
 
-### 9. Modules, packages, Git and GitHub
+### 14. Modules, packages, Git and GitHub
 
 - `import`, your own modules, the standard library (`datetime`, `collections`,
   `statistics`, `os`).
@@ -101,42 +129,19 @@ The dates are planned and may change.
 - Git: `commit`, `branch`, `merge`, `.gitignore`. GitHub: `clone`, `push`, `pull`,
   pull requests.
 
-### 10. OOP: first steps, classes and objects
+### 15. OOP: classes and objects; nomenclatures
 
 - Class and object, `__init__`, attributes, methods, `self`.
-- `__str__` / `__repr__`; class attributes; `property`; dataclasses.
-
-### 11. OOP in practice: nomenclatures
-
+- `__str__` / `__repr__`; dataclasses.
 - A nomenclature as a class: data, metadata, validation rules and processing
-  methods.
-- `classmethod` and `staticmethod`; inheritance and composition.
-- Applying one nomenclature the same way to different datasets.
+  methods, applied the same way to different datasets.
+- For reading at home: `property`, `classmethod` and `staticmethod`, inheritance
+  and composition.
 
-### 12. Working with databases; NumPy and introduction to pandas
+### 16. Working with databases; final project
 
 - DB-API and `sqlite3`: connection, cursor, parameterised queries, transactions.
 - Drivers for Oracle / MS SQL / PostgreSQL (overview).
-- `ndarray`, vector operations, broadcasting, aggregates, `np.where`.
-
-### 13. Introduction to pandas; selection and new columns
-
-- `Series` and `DataFrame`; reading CSV and Excel files.
-- `head`, `info`, `describe`, the types of the columns.
-- `loc` / `iloc`, boolean masks, `query`, new columns.
-
-### 14. pandas: aggregation, joins, missing values
-
-- `groupby` / `agg` (like `GROUP BY` and `PROC MEANS`).
-- `merge` / `concat` (like `JOIN` and `MERGE` in a DATA step); missing values.
 - SQLAlchemy engine; the result of a query straight into a DataFrame.
-
-### 15. pandas: reports
-
-- `pivot_table`, `melt`, dates and time series, export to Excel with several
-  sheets.
-
-### 16. Final project
-
 - [Final project](/project): load data from a file and a database, nomenclatures
   as classes, cleaning, aggregation and a finished report.

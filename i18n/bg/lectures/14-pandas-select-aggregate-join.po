@@ -20,7 +20,7 @@ msgstr ""
 
 #. html
 #: site/lectures/14-pandas-select-aggregate-join.md:8
-msgid "<span>Sessions 13 - 14</span><span>practice: <code>14-pandas-select-aggregate-join/</code> in the homework repository</span>"
+msgid "<span>Sessions 10 - 11 (section 7: session 16)</span><span>practice: <code>14-pandas-select-aggregate-join/</code> in the homework repository</span>"
 msgstr ""
 
 #. html
@@ -290,7 +290,7 @@ msgstr ""
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:332
-msgid "**A missing code.** A value that is not a key gives `NaN` - check for it, like the \"unknown code\" of a nomenclature ([lecture 11](./11-oop-nomenclatures.md)). The lookup can come from a table: a Series with the codes as its index:"
+msgid "**A missing code.** A value that is not a key gives `NaN` - check for it, like the \"unknown code\" of a nomenclature ([lecture 11](./11-oop-nomenclatures.md), later in the course). The lookup can come from a table: a Series with the codes as its index:"
 msgstr ""
 
 #. heading 3
@@ -540,7 +540,7 @@ msgstr ""
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:687
-msgid "Loans + clients + the rating scale - the join of homework 4 ([session 4](./04-functions.md), with loops; [session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), in SQL). Now in pandas:"
+msgid "Loans + clients + the rating scale - the join of homework 4 ([session 4](./04-functions.md), with loops; [session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), later in the course, in SQL). Now in pandas:"
 msgstr ""
 
 #. paragraph
@@ -555,7 +555,7 @@ msgstr ""
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:712
-msgid "`left_on` / `right_on` when the key has another name; `suffixes` when both tables have a column with the same name. The rating of each client in August and September from `ratings_history.csv` (a self join, as in [lecture 12](./12-databases.md#the-rating-migration-a-self-join)):"
+msgid "`left_on` / `right_on` when the key has another name; `suffixes` when both tables have a column with the same name. The rating of each client in August and September from `ratings_history.csv` (a self join; in SQL in [lecture 12](./12-databases.md#the-rating-migration-a-self-join), later in the course):"
 msgstr ""
 
 #. paragraph

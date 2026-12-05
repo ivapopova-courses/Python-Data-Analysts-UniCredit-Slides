@@ -5,7 +5,7 @@ title: "11. OOP in practice: nomenclatures"
 # 11. OOP in practice: nomenclatures
 
 <div class="lecture-meta">
-  <span>Session 11</span><span>practice: <code>11-oop-nomenclatures/</code> in the homework repository</span>
+  <span>Session 15 (second half)</span><span>practice: <code>11-oop-nomenclatures/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 
@@ -1960,4 +1960,5 @@ print(sum(1 for r in rows if grades.lookup(int(r["rating"]), date.fromisoformat(
   [Python's instance, class, and static methods demystified](https://realpython.com/instance-class-and-static-methods-demystified/)
 
 **Next session:** databases - SQL from Python: connect, query with parameters,
-transactions. In the same session we start NumPy and pandas.
+transactions. In the same session: the result of a query straight into a DataFrame,
+and the final project.

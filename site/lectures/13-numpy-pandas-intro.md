@@ -5,7 +5,7 @@ title: 13. NumPy and introduction to pandas
 # 13. NumPy and introduction to pandas
 
 <div class="lecture-meta">
-  <span>Sessions 12 - 13</span><span>practice: <code>13-numpy-pandas-intro/</code> in the homework repository</span>
+  <span>Sessions 9 - 10</span><span>practice: <code>13-numpy-pandas-intro/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 
