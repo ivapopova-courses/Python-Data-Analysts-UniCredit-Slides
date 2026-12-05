@@ -43,7 +43,33 @@ Since [session 1](./01-intro-syntax-types.md) you have done this kind of work wi
 on whole **columns** - with the same ideas inside (sessions 5 and 6), in C, and in one
 line each.
 
-## 1. Why NumPy and pandas
+## 1. Introduction
+
+### What NumPy is
+
+[**NumPy**](https://numpy.org/) ("Numerical Python") is the base library for numbers
+in Python. Its main object is the **array**: many values of one type, stored side by
+side in memory - like one column of a table. An operation on an array works on all
+its values at once, in compiled C code, with no Python loop. Almost every data
+library in Python is built on NumPy or works with its arrays.
+
+### What pandas is
+
+[**pandas**](https://pandas.pydata.org/) is the library for **tables** in Python. It
+is built on NumPy and adds what an analyst needs every day:
+
+- the `DataFrame` - a table with named columns of different types (text, numbers,
+  dates), like a SAS dataset or an SQL table;
+- reading and writing CSV, Excel, SAS and SQL data;
+- selecting, filtering, new columns, grouping, joining, reshaping, dates, missing
+  values.
+
+Wes McKinney started pandas in 2008 at an investment firm, to analyse financial data
+in Python - so the tasks of this course are exactly what it was made for. Today it is
+the standard tool for tables in Python: most books, courses, examples and answers on
+the internet use it.
+
+### Why they are fast
 
 A loop handles one value at a time, in Python. A NumPy operation handles the whole
 column at once, in compiled C code - often 50 to 100 times faster:
@@ -65,10 +91,6 @@ t_numpy = time.perf_counter() - start
 print(f"loop {t_loop * 1000:.1f} ms, NumPy {t_numpy * 1000:.1f} ms")
 ```
 
-- **NumPy** - arrays of numbers and fast calculations on them.
-- **pandas** - tables with named columns of different types, built on NumPy: read,
-  clean, select, group, join, reshape, write.
-
 In SAS terms: a DATA step loops over the observations; `PROC MEANS` works on whole
 variables. pandas code looks like the second.
 
@@ -78,6 +100,28 @@ pandas 3 too. Where pandas 2.2 behaves differently, these pages say so - mostly 
 type of text columns (`str` in 3, `object` in 2.2) and copies of a DataFrame (lecture
 14). Check your version: `pd.__version__`.
 :::
+
+### The alternatives to pandas
+
+pandas is not the only tool for data in Python. The ones you will meet most often:
+
+- [**polars**](https://docs.pola.rs/) - a newer DataFrame library. It uses all the
+  cores of the processor and is often much faster than pandas on large data. The
+  ideas are the same, the syntax is different.
+- [**DuckDB**](https://duckdb.org/docs/) - a small SQL database inside Python. It
+  runs your SQL directly on DataFrames, CSV and Parquet files - the closest to what
+  you already know from SQL.
+- [**PySpark**](https://spark.apache.org/docs/latest/api/python/) - for data too big
+  for one computer: the work is split across a cluster (for example, on Databricks).
+- [**Dask**](https://docs.dask.org/) - pandas-like code on data larger than the
+  memory, split into parts.
+- **The database itself** - filtering and summing with SQL before the data reaches
+  Python is often still the best first step.
+
+We learn pandas because it is the most widely used, the other tools read and return
+pandas DataFrames, and the ideas - whole columns, `GROUP BY`, `JOIN` - are the same
+in all of them. After pandas, the others are easy to learn. For the data of a
+reporting team (up to a few million rows), pandas on a laptop is enough.
 
 ::: tip Try it
 Change the timing example to compute `a ** 2` instead of `a * 1.05`. Is the difference
