@@ -460,19 +460,30 @@ print(np.nan == np.nan, np.isnan(values))           # nan is not equal to itself
 print(np.array([1, 2, 3]).dtype)                    # int: cannot hold nan
 ```
 
+`np.nan` is a float, so only a float array can hold it. An array of whole numbers
+(`int64`) has no place for a missing value - remember this for pandas (section 8.4).
+
 (SAS missing values sort first and are skipped by `PROC MEANS`; SQL `NULL`s are skipped
 by `SUM`. In NumPy, `nan` is not skipped - in pandas it is, section 7.)
 
-::: tip Try it
-With `days` and `outstanding` of the first example of
-[Comparisons and masks](#comparisons-and-masks-the-where) (not the `days` of `np.select`): the share of the outstanding that
-is more than 30 days past due. Then the DPD bucket of each loan with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html).
-:::
-
 ## 3. `Series`
 
-pandas is imported once, like NumPy - in the first cell of the notebook, under the
-short name `pd`:
+A NumPy array is a column of values, but with no names: the values have only their
+positions `0, 1, 2, ...`. In a report we need more - the loan id of each value, the
+name of the column, and many columns side by side. This is what **pandas** adds. It
+has two main types of objects (section 1.1):
+
+- a **`Series`** - one column: the values (a NumPy array inside) and a **label** for
+  each value;
+- a **`DataFrame`** - a table: several `Series` side by side (section 4).
+
+![A NumPy array has only the positions 0, 1, 2; a pandas Series has the same values, plus a label for each value (the index), a name and a dtype](/diagrams/pandas-series.svg){.diagram width=680 height=300}
+
+We start with the `Series`, because a `DataFrame` is made of them: what you learn
+here works for every column of a table.
+
+pandas is a separate library. Import it once, like NumPy - in the first cell of the
+notebook, under the short name `pd`:
 
 ```python
 import pandas as pd
@@ -482,8 +493,9 @@ The examples below do not repeat this line (nor `import numpy as np`).
 
 ### 3.1. What a Series is {#what-a-series-is}
 
-A **Series** is one column: values (a NumPy array) and an **index** - a label for each
-row:
+You make a Series with `pd.Series(...)`: the first argument is the list of values,
+`index=` gives the labels (one for each value, here the loan ids), and `name=` the name
+of the column. All the labels together are the **index** of the Series:
 
 ```python run
 outstanding = pd.Series([1044231.30, 651927.30, 644.25], index=["L000001", "L000002", "L000003"],
@@ -493,10 +505,15 @@ print(outstanding["L000002"], outstanding.index.tolist(), outstanding.values)
 print((outstanding / 1000).round(1))
 ```
 
-`outstanding["L000002"]` finds a value by its label. `.index` gives the labels,
-`.values` the NumPy array inside. Arithmetic works on all values, as in NumPy.
+`print(outstanding)` shows the labels on the left, the values on the right, and below
+them the name and the `dtype` (the same `dtype` as in NumPy). `outstanding["L000002"]`
+finds a value by its label, like a key in a dictionary. `.index` gives the labels
+(`.tolist()` turns them into a list), `.values` the NumPy array inside. Arithmetic
+works on all values, as in NumPy.
 
-**Keys become the index.** From a dictionary, the keys become the index:
+**Keys become the index.** A Series is like a dictionary with a fixed order: a label ->
+a value. So you can also make one from a dictionary - the keys become the index, the
+values the values. `sort_values(ascending=False)` sorts the values from the largest:
 
 ```python run
 by_segment = pd.Series({"corporate": 93087049.89, "retail": 6837600.42, "sme": 31446058.29})
@@ -508,7 +525,11 @@ print((by_segment / by_segment.sum()).round(4))
 `idxmax()` gives the **label** of the largest value (NumPy's `argmax` gives its
 position). Dividing by the sum gives the share of each segment.
 
-**A Series from a file.** A column of a file is a Series too - with the same methods:
+**A Series from a file.** In real work you do not type the values: you read a file.
+`pd.read_csv("data/loans.csv")` reads the whole file into a table (a DataFrame,
+section 4), and `["outstanding"]` takes one column of it - a Series, with the same
+methods. Its index is the row numbers `0, 1, 2, ...`. `head(3)` shows its first 3
+values, `describe()` its count, mean, min, max and more (section 7):
 
 ```python run
 outstanding = pd.read_csv("data/loans.csv")["outstanding"]
@@ -520,8 +541,11 @@ print(outstanding[outstanding > 5_000_000].round(0))       # a mask, as in NumPy
 
 ### 3.2. A trap: operations match the labels {#a-trap-operations-match-the-labels}
 
-Two Series are combined by their **index**, not by their position. A label that is in
-only one of them gives `NaN`:
+In NumPy, `a - b` pairs the values by their **position**: the first with the first.
+Two Series are paired by their **labels** (the index): `retail` with `retail`, whatever
+their order. A label that is in only one of them gives `NaN` (missing). Below, the
+outstanding of each segment in EUR million, at the end of August and of September -
+the order differs, and the segment `project` is new in September:
 
 ```python run
 august = pd.Series({"retail": 6.9, "sme": 31.2, "corporate": 92.5})
@@ -531,11 +555,16 @@ print(september - august)                       # matched by name; NaN where one
 print(september.sub(august, fill_value=0))      # treat a missing one as 0
 ```
 
-This **alignment** is a feature - you never subtract the wrong rows - but a surprise if
-you expect positions.
+![september - august: sme and corporate are in both Series and give a number; retail and project are only in one and give NaN](/diagrams/pandas-alignment.svg){.diagram width=680 height=300}
+
+`september.sub(august)` is the same as `september - august`, but its `fill_value=0`
+counts a missing label as 0. This pairing by labels is called **alignment**. It is a
+feature - you never subtract the wrong rows - but a surprise if you expect positions.
 
 ### 3.3. Counting: `value_counts` {#counting-value-counts}
 
+The most common question about a column of codes (a stage, a product, a rating): how
+many rows have each value?
 [`value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
 counts how many times each value appears, the most frequent first - SAS `PROC FREQ`, or
 SQL `SELECT stage, COUNT(*) ... GROUP BY stage`. `normalize=True` gives the shares
@@ -550,17 +579,20 @@ print(stages.value_counts().sort_index())
 ```
 
 ::: tip Try it
-Make a Series of the three stage totals of the portfolio with the index `1, 2, 3`, and
-compute the share of each stage. Then add a Series that has only the index `3` - what
-happens to stages 1 and 2?
+Make a Series of the outstanding of the three stages, in EUR million, with the index
+`1, 2, 3` - for example `pd.Series([95.0, 30.0, 6.0], index=[1, 2, 3])`. Compute the
+share of each stage. Then add to it (`+`) a Series that has only the label `3`, for
+example `pd.Series([1.5], index=[3])`. Predict first: what happens to stages 1 and 2?
 :::
 
 ## 4. `DataFrame`
 
 ### 4.1. A table of Series {#a-table-of-series}
 
-A **DataFrame** is a table: several Series with **one** index, each column with its own
-type. Create one from a dictionary of columns:
+A **DataFrame** is a table: several Series side by side, with **one** index for all of
+them (the row labels), each column with its own type - like a SAS dataset or an SQL
+table. You can create one from a dictionary: each key is the name of a column, each
+value the list of its values (all lists of the same length):
 
 ```python run
 loans = pd.DataFrame({
@@ -573,6 +605,12 @@ print(loans)
 print(loans.shape, list(loans.columns))
 ```
 
+The numbers `0` - `3` on the left are the index: pandas numbers the rows when you do
+not give labels. `shape` is `(rows, columns)`, as for a 2D array; `columns` holds the
+names of the columns.
+
+![A DataFrame: the index on the left, the column names on top, and each column is a Series](/diagrams/pandas-dataframe.svg){.diagram width=680 height=330}
+
 **Rows as dictionaries.** From a list of dictionaries (the rows of [session 6](./06-dictionaries.md#a-row-as-a-dictionary)):
 
 ```python run
@@ -583,8 +621,10 @@ pd.DataFrame(rows)
 
 ### 4.2. Columns {#columns}
 
-`df["name"]` gives one column as a **Series**; `df[["a", "b"]]` (a list inside) gives a
-**DataFrame** with those columns - SQL `SELECT a, b`:
+From here on, the examples read the whole loan portfolio from `data/loans.csv` (as in
+section 3.1). `df` stands for any DataFrame. `df["name"]` gives one column as a
+**Series**; `df[["a", "b"]]` (a list inside) gives a **DataFrame** with those columns -
+SQL `SELECT a, b`:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -632,8 +672,9 @@ loans.sort_values("outstanding", ascending=False).head(3)[["loan_id", "product",
 
 ### 4.4. The index {#the-index}
 
-Every DataFrame has an index - by default the numbers `0, 1, 2, ...`. A column can
-become the index - then rows are found by it, like a dictionary:
+Every DataFrame has an index - by default the numbers `0, 1, 2, ...`. With
+`set_index("column")`, a column can become the index - then rows are found by it, like
+values in a dictionary by their keys. `loc[label]` gives the row with that label:
 
 ```python run
 clients = pd.read_csv("data/clients.csv").set_index("client_id")
@@ -669,9 +710,12 @@ that is right. For files from other systems, the options tell pandas how to read
 
 ### 5.2. A real file: `loans_export.csv` {#a-real-file-loans-export-csv}
 
-The same loans as an export of a local system (sample data page): `;`, decimal comma,
-`dd.mm.yyyy` dates, a BOM, column names with spaces, a SAS-style `.` for missing
-values. Read it with the defaults, and see what goes wrong:
+Files from other systems are rarely as clean as `loans.csv`. `loans_export.csv` holds
+the same loans, as an export of a local system ([the sample data page](../sample-data.md#loans-export-csv)):
+`;` between the values, a decimal comma, `dd.mm.yyyy` dates, a BOM (the invisible bytes
+at the start of the file, [lecture 8](./08-errors-and-files.md#encodings-utf-8-cp1251-and-cyrillic)),
+column names with spaces, and a SAS-style `.` for missing values. Read it with the
+defaults first, and see what goes wrong:
 
 ```python run
 raw = pd.read_csv("data/loans_export.csv")
@@ -680,8 +724,9 @@ print(raw.columns[:3].tolist())
 raw.head(2)
 ```
 
-**The wrong separator.** One column with everything in it - the separator was not a comma. With the right
-options:
+**What went wrong.** The table has only one column, with everything in it: pandas split
+the lines at `,`, but this file uses `;`. The same file with the right options (from
+the table in section 5.1):
 
 ```python run
 loans = pd.read_csv(
@@ -715,7 +760,12 @@ print(loans.columns.tolist()[-3:])
 
 `loans.columns.str` gives the string methods of [lecture 7](./07-text-and-regex.md) for all names at once.
 
-**Thousands and a title.** A thousands separator and a title above the table - `thousands=` and `skiprows=`:
+**Thousands and a title.** Some reports have a thousands separator in the numbers and
+a title above the table. `thousands=" "` removes the spaces in `1 044 231,30`;
+`skiprows=2` skips the first 2 lines. To keep the example short, the "file" is a string
+in the code: [`io.StringIO`](https://docs.python.org/3/library/io.html#io.StringIO)
+(from the standard module `io`) makes a string behave like a file, so `read_csv` can
+read it. The next examples use it too:
 
 ```python run
 import io
@@ -756,8 +806,6 @@ print(pd.read_csv(io.StringIO(text)))                                  # 42, 123
 print(pd.read_csv(io.StringIO(text), dtype={"branch": str, "eik": str}))
 ```
 
-([`io.StringIO`](https://docs.python.org/3/library/io.html#io.StringIO) makes a string behave like a file - handy for short examples.)
-
 ### 5.5. Some columns, some rows; another encoding {#some-columns-some-rows-another-encoding}
 
 `usecols` reads only the listed columns, `nrows` only the first rows - useful for a
@@ -775,8 +823,11 @@ print(regions)
 
 ### 5.6. Check the result against a trusted source {#check-the-result-against-a-trusted-source}
 
-The export and `loans.csv` should hold the same loans. A quick check of the totals -
-the habit of [lecture 7](./07-text-and-regex.md):
+The export and `loans.csv` should hold the same loans. After reading a file, compare
+it with a source you trust - the habit of [lecture 7](./07-text-and-regex.md): the
+number of rows, the total amount, duplicates, missing values. `duplicated()` marks with
+`True` each id that already appeared above, `isna()` each missing value; `.sum()`
+counts the `True` values (section 7.3 explains both):
 
 ```python run
 clean = pd.read_csv("data/loans.csv")
@@ -904,7 +955,8 @@ loans["outstanding"].describe(percentiles=[0.01, 0.5, 0.99]).round(2)
 
 ### 7.2. `value_counts()`: `PROC FREQ` {#value-counts-proc-freq}
 
-[`value_counts`](#counting-value-counts) on the columns of a file. By default it leaves
+In section 3.3, [`value_counts`](#counting-value-counts) counted the values of a small
+Series. On the columns of a file it is your `PROC FREQ`. By default it leaves
 out the missing values, like `PROC FREQ`; `dropna=False` counts them too, like the
 `MISSING` option:
 
@@ -935,6 +987,10 @@ pd.crosstab(loans["stage"], loans["currency"], margins=True)
 
 ### 7.3. Distinct values, missing values, duplicates, dates {#distinct-values-missing-values-duplicates}
 
+Before you trust a new file, check four more things: how many distinct values each
+column has, where values are missing, whether rows repeat, and which period the dates
+cover. Here on the export of section 5, which has all these problems:
+
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 
@@ -960,7 +1016,9 @@ print(unique_rows["Loan ID"].duplicated().sum(), "loan ids appear more than once
 [`drop_duplicates(subset=["Loan ID"])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) compares only that column (`NODUPKEY`). A new
 DataFrame comes back; the old one does not change.
 
-**The range of the dates.**
+**The range of the dates.** The first and the last date show which period the file
+covers - is it the month you expected? `parse_dates` (section 5.1) makes the columns
+dates, so `min()` and `max()` work on them:
 
 ```python run
 loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
@@ -972,7 +1030,10 @@ print(loans["maturity_date"].dt.year.value_counts().sort_index().head())
 
 ### 7.4. A profile function {#a-profile-function}
 
-The same questions for every new file - write them once, as a function ([session 4](./04-functions.md)):
+The same questions for every new file - write them once, as a function ([session 4](./04-functions.md)).
+It returns a new DataFrame with one row for each column of `df`: the four Series below
+have the column names as their index, so they fit side by side.
+`df.iloc[0]` is the first row of `df` (`iloc` takes rows by position, [lecture 3](./03-lists-tuples-sets.md#slices-of-strings-sas-sql-substr)):
 
 ```python run
 def profile(df):
@@ -1074,7 +1135,10 @@ print(stage.astype("Int64"))                       # 1, 2, <NA>, 3
 
 ### 8.5. Memory {#memory}
 
-`category` and the right types save memory - it matters with millions of rows:
+`category` and the right types save memory - it matters with millions of rows.
+`memory_usage(deep=True)` gives the bytes of each column (`deep=True` also counts
+the text itself); `.sum()` adds them up. Below, the same file before and after the
+two conversions:
 
 ```python run
 history = pd.read_csv("data/ratings_history.csv")
