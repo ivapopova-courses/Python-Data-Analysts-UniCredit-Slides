@@ -1,7 +1,9 @@
 // "In this page": a click on a section (## 2. NumPy arrays) shows or hides its
 // subsections (### 2.1. ...). They start hidden; the section the reader is in opens
-// by itself and closes again when the reader moves on - unless the reader opened
-// or closed it with a click, which it then keeps. VitePress renders the outline
+// by itself and closes again when the reader moves on to another section. A click
+// changes only the moment: a section opened by a click stays open until the reader
+// has been in it and left it, the section the reader closed stays closed while the
+// reader is in it. VitePress renders the outline
 // itself (VPDocOutlineItem.vue), so this only adds data-fold="open|closed" to each
 // <li> with a sublist (outlineFold.css hides the closed ones). When the current
 // subsection is hidden, its section is marked (outline-parent-active) and the
@@ -19,8 +21,8 @@ function sync() {
   const active = outline.querySelector('.outline-link.active')
   const section = active?.closest(ROOT_ITEMS)
   if (section !== current) {
-    if (current?.dataset.by === 'auto') { current.dataset.fold = 'closed'; delete current.dataset.by }
-    if (section?.dataset.fold === 'closed' && !section.dataset.by) { section.dataset.fold = 'open'; section.dataset.by = 'auto' }
+    if (current) current.dataset.fold = 'closed'
+    if (section) section.dataset.fold = 'open'
     current = section
   }
 
@@ -50,7 +52,6 @@ export function setupOutlineFold() {
     const li = a?.parentElement
     if (!li?.dataset.fold) return
     li.dataset.fold = li.dataset.fold === 'open' ? 'closed' : 'open'
-    li.dataset.by = 'user' // kept as it is, also when the reader moves on
     schedule()
   })
   // the outline is rendered again on every page, and VitePress moves the
