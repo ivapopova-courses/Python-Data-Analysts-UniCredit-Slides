@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
-"Last-Translator: \n"
-"PO-Revision-Date: \n"
+"Last-Translator: Claude Opus 5.5\n"
+"PO-Revision-Date: 2026-12-05\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -170,720 +170,725 @@ msgstr ""
 
 #. paragraph
 #: site/lectures/15-pandas-reports.md:204
+msgid "`table.sum(axis=1)` adds **across** each row - one total for each segment (`axis=0`, the default, adds **down** each column). `div(..., axis=0)` then divides each row by its own total."
+msgstr "`table.sum(axis=1)` събира **по хоризонтала** всеки ред - по една сума за всеки сегмент (`axis=0`, по подразбиране, събира **надолу** всяка колона). След това `div(..., axis=0)` дели всеки ред на собствената му сума."
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:208
 msgid "**One level of names.** Two-level column names (a [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) with several values) are awkward in Excel and in later code. Join them into one level:"
 msgstr ""
 
 #. box title
-#: site/lectures/15-pandas-reports.md:219 site/lectures/15-pandas-reports.md:454 site/lectures/15-pandas-reports.md:594 site/lectures/15-pandas-reports.md:695 site/lectures/15-pandas-reports.md:843 site/lectures/15-pandas-reports.md:954
+#: site/lectures/15-pandas-reports.md:223 site/lectures/15-pandas-reports.md:458 site/lectures/15-pandas-reports.md:598 site/lectures/15-pandas-reports.md:699 site/lectures/15-pandas-reports.md:847 site/lectures/15-pandas-reports.md:958
 msgid "Try it"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:220
+#: site/lectures/15-pandas-reports.md:224
 msgid "A table with the regions in the rows and the segments in the columns: the **number** of clients (`clients.csv`), with totals. Then the same as shares of each region. Which region has the most corporate clients?"
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:225
+#: site/lectures/15-pandas-reports.md:229
 msgid "2. From wide to long: `melt`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:227
+#: site/lectures/15-pandas-reports.md:231
 msgid "[`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) is the opposite of [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html): columns become rows - SAS `PROC TRANSPOSE` back, or SQL `UNPIVOT`. A budget in Excel often comes wide, one column per month:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:243
+#: site/lectures/15-pandas-reports.md:247
 msgid "**Back to wide: [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html).** Long data is what [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html), [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) and charts want: one row per fact. The way back is [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:255
+#: site/lectures/15-pandas-reports.md:259
 msgid "**Melt some columns.** `value_vars` melts only some of the columns. The monthly ratings, wide (section 1), back to long - the same table as the file:"
 msgstr ""
 
 #. box title
-#: site/lectures/15-pandas-reports.md:269
+#: site/lectures/15-pandas-reports.md:273
 msgid "Check yourself: a table has 150 clients and 12 month columns. How many rows does `melt(id_vars=\"client_id\")` give?"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:270
+#: site/lectures/15-pandas-reports.md:274
 msgid "150 x 12 = 1800 rows - one per client and month, with three columns: `client_id`, `variable` (the month) and `value`. That is the shape of `ratings_history.csv`."
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:274
+#: site/lectures/15-pandas-reports.md:278
 msgid "3. Dates and month ends"
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:276
+#: site/lectures/15-pandas-reports.md:280
 msgid "3.1. Text to dates"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:278
+#: site/lectures/15-pandas-reports.md:282
 msgid "[Lecture 7](./07-text-and-regex.md#from-text-to-a-date) parsed dates one by one with [`datetime.strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime). [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) does the whole column; `format=` says how, `errors=\"coerce\"` turns a bad date into `NaT` (the `NaN` of dates):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:291
+#: site/lectures/15-pandas-reports.md:295
 msgid "**The [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) methods.** [`read_csv(parse_dates=...)`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) ([lecture 13](./13-numpy-pandas-intro.md)) does the same while reading. A date column has the [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) methods:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:308
+#: site/lectures/15-pandas-reports.md:312
 msgid "**Several date formats.** Real files mix formats. `client_register.csv` has the registration date in four formats ([lecture 7](./07-text-and-regex.md#several-date-formats)). Try one format after another, and keep the first that works - a SQL `COALESCE` of the parsing attempts:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:324
+#: site/lectures/15-pandas-reports.md:328
 msgid "3.2. Month ends: `INTNX`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:326
+#: site/lectures/15-pandas-reports.md:330
 msgid "[`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) moves a date to a month end - SAS `INTNX('month', date, n, 'end')`:"
 msgstr ""
 
 #. box title
-#: site/lectures/15-pandas-reports.md:339
+#: site/lectures/15-pandas-reports.md:343
 msgid "`MonthEnd(1)` means \"the next month end\""
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:340
+#: site/lectures/15-pandas-reports.md:344
 msgid "From the 15th, the next month end is the end of **this** month; from the 30th of September, it is the end of October. To get the end of the month of any date, use [`MonthEnd(0)`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:345
+#: site/lectures/15-pandas-reports.md:349
 msgid "**Dates around the report date.** The usual report dates from one report date - the start of the year, the end of the previous month, the same day one year ago:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:358
+#: site/lectures/15-pandas-reports.md:362
 msgid "**Report dates of a year.** All the month ends of a period - the report dates of a year:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:368
+#: site/lectures/15-pandas-reports.md:372
 msgid "(`freq=\"ME\"` is \"month end\" since pandas 2.2; older code writes `\"M\"`, which now gives a warning.)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:371
+#: site/lectures/15-pandas-reports.md:375
 msgid "**A date range.** Filter rows by a date range - [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html) works with dates too (both ends included):"
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:384
+#: site/lectures/15-pandas-reports.md:388
 msgid "3.3. Months between: `INTCK`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:386
+#: site/lectures/15-pandas-reports.md:390
 msgid "The number of month boundaries between two dates - `INTCK('month', a, b)`:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:403
+#: site/lectures/15-pandas-reports.md:407
 msgid "**Age bands.** Bands of the loan age - [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) ([lecture 14](./14-pandas-select-aggregate-join.md#bands-pd-cut)) on the months:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:416
+#: site/lectures/15-pandas-reports.md:420
 msgid "**Days, not months.** The difference of two dates is a [`Timedelta`](https://pandas.pydata.org/docs/reference/api/pandas.Timedelta.html) - days, not months:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:427
+#: site/lectures/15-pandas-reports.md:431
 msgid "3.4. Periods: a month as a value"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:429
+#: site/lectures/15-pandas-reports.md:433
 msgid "[`to_period(\"M\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html) turns a date into its month - good for grouping and for labels (`2026-09`):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:442
+#: site/lectures/15-pandas-reports.md:446
 msgid "**Period arithmetic.** Periods can be added and subtracted - a month plus one, the months between two periods:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:455
+#: site/lectures/15-pandas-reports.md:459
 msgid "For each loan: the month end of its start date, and the number of months until the report date 30.09.2026. How many loans are younger than 6 months?"
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:459
+#: site/lectures/15-pandas-reports.md:463
 msgid "4. Monthly history: LAG, changes, running totals"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:461
+#: site/lectures/15-pandas-reports.md:465
 msgid "`balances_monthly.csv` has the outstanding and the days past due of every loan at 12 month ends - the kind of table a monthly risk report is built from."
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:464
+#: site/lectures/15-pandas-reports.md:468
 msgid "4.1. The portfolio over time"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:478
+#: site/lectures/15-pandas-reports.md:482
 msgid "[`diff()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html) is the value minus the previous row (`DIF`), [`pct_change()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pct_change.html) the relative change. The first month has no previous one: `NaN`."
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:481
+#: site/lectures/15-pandas-reports.md:485
 msgid "4.2. LAG by loan"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:483
+#: site/lectures/15-pandas-reports.md:487
 msgid "For each loan, the value of the previous month: sort, then [`shift`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) inside the group - SAS `LAG` with `BY loan_id`, or SQL `LAG() OVER (PARTITION BY loan_id ORDER BY month_end)`:"
 msgstr ""
 
 #. box title
-#: site/lectures/15-pandas-reports.md:498
+#: site/lectures/15-pandas-reports.md:502
 msgid "Sort first"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:499
+#: site/lectures/15-pandas-reports.md:503
 msgid "[`shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) takes the previous **row**. If the rows are not in month order inside each loan, it takes a wrong month - and nothing warns you. Always `sort_values([key, date])` first (in SAS, `PROC SORT` before `BY`)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:504
+#: site/lectures/15-pandas-reports.md:508
 msgid "**The flow into arrears.** A loan that **crossed** 30 days past due this month - the flow into arrears:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:516
+#: site/lectures/15-pandas-reports.md:520
 msgid "**Last and first month.** The last month of each loan - SAS `LAST.loan_id` - and the month a loan first appears in the history (new loans per month):"
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:529
+#: site/lectures/15-pandas-reports.md:533
 msgid "4.3. Running totals: `RETAIN`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:531
+#: site/lectures/15-pandas-reports.md:535
 msgid "[`cumsum`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cumsum.html), [`cummax`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cummax.html), `cumcount` inside a group - a SAS `RETAIN` variable that restarts with each `BY` group:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:544
+#: site/lectures/15-pandas-reports.md:548
 msgid "**By month and segment.** The portfolio by month and segment - a pivot with the months in the rows, the shape for a chart:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:558
+#: site/lectures/15-pandas-reports.md:562
 msgid "**Buckets per month.** The DPD buckets per month - how the arrears move over the year:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:569
+#: site/lectures/15-pandas-reports.md:573
 msgid "4.4. Moving averages and a date index"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:571
+#: site/lectures/15-pandas-reports.md:575
 msgid "[`rolling(3)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html) looks at the last 3 rows - a 3-month average smooths the monthly noise:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:583
+#: site/lectures/15-pandas-reports.md:587
 msgid "**By quarter.** With dates in the index, [`resample`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.resample.html) groups by calendar periods - here, quarters (`QE` = quarter end):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:595
+#: site/lectures/15-pandas-reports.md:599
 msgid "For each month end: the number of loans more than 30 days past due and their share of the outstanding. In which month was the share the highest?"
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:599
+#: site/lectures/15-pandas-reports.md:603
 msgid "5. The rating migration matrix"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:601
+#: site/lectures/15-pandas-reports.md:605
 msgid "How did the ratings of the clients move over the year? The rating at the start of the history in the rows, the rating now in the columns - a **migration matrix**, a standard table of credit risk:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:617
+#: site/lectures/15-pandas-reports.md:621
 msgid "**Shares per row.** The diagonal is \"no change\"; above it, the client got a worse rating (a higher number); below it, a better one. As shares of each row - the probability of moving from one rating to another:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:633
+#: site/lectures/15-pandas-reports.md:637
 msgid "**Upgrades and downgrades.** The summary - upgrades, downgrades, stable - is a comparison of the two columns, no matrix needed:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:652
+#: site/lectures/15-pandas-reports.md:656
 msgid "**A full square matrix.** With the grades as labels, and all ratings in the rows and columns even when a rating has no client ([`reindex`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reindex.html), `fill_value=0`) - the matrix keeps its square shape every month:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:672
+#: site/lectures/15-pandas-reports.md:676
 msgid "**Weighted by exposure.** The same matrix weighted by **exposure** - how much money moved, not how many clients:"
 msgstr ""
 
 #. box title
-#: site/lectures/15-pandas-reports.md:689
+#: site/lectures/15-pandas-reports.md:693
 msgid "The same in SQL (lecture 12)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:690
+#: site/lectures/15-pandas-reports.md:694
 msgid "In SQL, `SELECT s.rating, e.rating, COUNT(*) FROM history s JOIN history e ON ... GROUP BY 1, 2` gives the long form; `crosstab` gives the matrix directly. In SAS: `PROC FREQ; TABLES rating_start * rating_end / NOCOL NOPERCENT;`."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:696
+#: site/lectures/15-pandas-reports.md:700
 msgid "Make the matrix between 31.08.2026 and 30.09.2026 (one month). Is the diagonal stronger than for the whole year? Why would it be?"
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:700
+#: site/lectures/15-pandas-reports.md:704
 msgid "6. An Excel report with several sheets"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:704
+#: site/lectures/15-pandas-reports.md:708
 msgid "One [`to_excel`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html) writes one sheet. For several sheets in one file, open a [`pd.ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html) and write each table with its `sheet_name` - `ODS EXCEL` with `SHEET_NAME=`:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:731
+#: site/lectures/15-pandas-reports.md:735
 msgid "`with` closes the file at the end ([lecture 8](./08-errors-and-files.md#open-read-close-with)) - only then is it a valid Excel file. `index=False` leaves out the row numbers; keep the index when it holds the labels (the segments of the pivot)."
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:735
+#: site/lectures/15-pandas-reports.md:739
 msgid "6.2. A title above the table, widths and number formats"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:737
+#: site/lectures/15-pandas-reports.md:741
 msgid "`startrow` leaves room for a title; then `writer.sheets[...]` gives the sheet as an object of openpyxl - the library that pandas uses for Excel files (more: the [Self-study of lecture 8](./08-errors-and-files.md#excel-files-with-openpyxl)). `sheet[\"A1\"]` is a cell, `column_dimensions[\"A\"].width` the width of a column, and `number_format` how a number is shown:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:765
+#: site/lectures/15-pandas-reports.md:769
 msgid "The numbers stay numbers in Excel (they can be summed); only their display changes. (More formatting - bold headers, frozen panes, colours, a chart inside the file - in Self-study.)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:769
+#: site/lectures/15-pandas-reports.md:773
 msgid "**One sheet, many tables.** Several tables on **one** sheet - each with its `startrow`, one under another:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:787
+#: site/lectures/15-pandas-reports.md:791
 msgid "**Add a sheet.** Add or replace one sheet of an existing file - `mode=\"a\"` with `if_sheet_exists`:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:803
+#: site/lectures/15-pandas-reports.md:807
 msgid "**A dictionary of tables.** A report is often a dictionary of tables - one loop writes them all, in order:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:823
+#: site/lectures/15-pandas-reports.md:827
 msgid "**A CSV for another system.** For a system that wants CSV - the export side of [lecture 13](./13-numpy-pandas-intro.md): `;`, decimal comma, a BOM so that Excel shows the Cyrillic right:"
 msgstr ""
 
 #. box title
-#: site/lectures/15-pandas-reports.md:837
+#: site/lectures/15-pandas-reports.md:841
 msgid "Do not round before you sum"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:838
+#: site/lectures/15-pandas-reports.md:842
 msgid "Round only the numbers you **show**. If you round every loan and then sum, the total in the report is not the total of the data. Keep full precision in the calculations, and round the final table (or use the number format)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:844
+#: site/lectures/15-pandas-reports.md:848
 msgid "Add a third sheet \"migration\" with the migration matrix of section 5 to `portfolio_2026-09.xlsx`, and read the file back to check the sheet names."
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:848
+#: site/lectures/15-pandas-reports.md:852
 msgid "7. Charts"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:850
+#: site/lectures/15-pandas-reports.md:854
 msgid "pandas draws with **matplotlib**: [`df.plot(...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.plot.html) makes the chart, `plt.savefig` writes it to a file. Import `matplotlib.pyplot` yourself (on the site, that also loads it):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:872
+#: site/lectures/15-pandas-reports.md:876
 msgid "**A line chart.** A line over time - the monthly total of section 4:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:890
+#: site/lectures/15-pandas-reports.md:894
 msgid "**A chart as a file.** Save the chart as a file for the report or a presentation:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:907
+#: site/lectures/15-pandas-reports.md:911
 msgid "**One distribution.** The distribution of one column - a histogram (SAS `PROC UNIVARIATE` with `HISTOGRAM`):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:921
+#: site/lectures/15-pandas-reports.md:925
 msgid "**A scatter plot.** Two columns against each other - a scatter plot:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:934
+#: site/lectures/15-pandas-reports.md:938
 msgid "**Charts in a loop.** Several charts in a loop - `plt.close()` after each saved file:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:951
+#: site/lectures/15-pandas-reports.md:955
 msgid "In a script (not a notebook), `plt.show()` opens a window and waits; for a report, only `savefig` - and `plt.close()` after it, so that the next chart starts empty."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:955
+#: site/lectures/15-pandas-reports.md:959
 msgid "A bar chart of the migration summary of section 5 (upgrades, stable, downgrades)."
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:958
+#: site/lectures/15-pandas-reports.md:962
 msgid "8. The final project: from script to process"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:960
+#: site/lectures/15-pandas-reports.md:964
 msgid "The [final project](../project) brings all lectures together: a monthly report that runs again for every new month. The brief is on the project page; here is the shape of the code."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:964
+#: site/lectures/15-pandas-reports.md:968
 msgid "A folder with the modules of the course and one main script:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:977
+#: site/lectures/15-pandas-reports.md:981
 msgid "`report.py` - every step a function that can be tested alone, the report date as a parameter ([lecture 9](./09-modules-and-git.md)):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1028
+#: site/lectures/15-pandas-reports.md:1032
 msgid "**A small version.** The same shape, small enough to run here - every step a function, the date a parameter:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1067
+#: site/lectures/15-pandas-reports.md:1071
 msgid "Rules that make a report reliable:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1069
+#: site/lectures/15-pandas-reports.md:1073
 msgid "**No hard-coded dates or paths** in the functions: the report date is a parameter."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1070
+#: site/lectures/15-pandas-reports.md:1074
 msgid "**Check the totals**: the total outstanding of the report = the total of the input; the EL = 1,140,106.56 for 30.09.2026."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1072
+#: site/lectures/15-pandas-reports.md:1076
 msgid "**Rejects are part of the output**: the rows that failed the validation, with the reason, in their own sheet - never silently dropped."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1074
+#: site/lectures/15-pandas-reports.md:1078
 msgid "**Run it twice**: the second run gives the same file. Then run it for 31.08.2026."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1075
+#: site/lectures/15-pandas-reports.md:1079
 msgid "**Commit** after each step that works ([lecture 9](./09-modules-and-git.md#good-commits))."
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1077
+#: site/lectures/15-pandas-reports.md:1081
 msgid "9. Summary"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1078
+#: site/lectures/15-pandas-reports.md:1082
 msgid "SQL / SAS"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1078
+#: site/lectures/15-pandas-reports.md:1082
 msgid "pandas"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1081
+#: site/lectures/15-pandas-reports.md:1085
 msgid "[`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) (no aggregation), [`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html); back: [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html)"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1083
+#: site/lectures/15-pandas-reports.md:1087
 msgid "SAS dates, `INPUT(x, ddmmyy10.)`"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1087
+#: site/lectures/15-pandas-reports.md:1091
 msgid "`LAG`, `DIF` by group"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1087
+#: site/lectures/15-pandas-reports.md:1091
 msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html), then [`groupby(key)[col].shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) / [`diff()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html)"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1089
+#: site/lectures/15-pandas-reports.md:1093
 msgid "migration matrix"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1089
+#: site/lectures/15-pandas-reports.md:1093
 msgid "merge two month ends, [`pd.crosstab(start, end)`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html)"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1090
+#: site/lectures/15-pandas-reports.md:1094
 msgid "[`pd.ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html) + [`to_excel(writer, sheet_name=...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html); openpyxl for formats"
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1093
+#: site/lectures/15-pandas-reports.md:1097
 msgid "Practice"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1094
+#: site/lectures/15-pandas-reports.md:1098
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the terminal, in the repository root (with the virtual environment active):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1102
+#: site/lectures/15-pandas-reports.md:1106
 msgid "The tasks that write files write them into `out/` (ignored by Git)."
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1104
+#: site/lectures/15-pandas-reports.md:1108
 msgid "Task"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1104
+#: site/lectures/15-pandas-reports.md:1108
 msgid "File"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1104
+#: site/lectures/15-pandas-reports.md:1108
 msgid "What you do"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1106
+#: site/lectures/15-pandas-reports.md:1110
 msgid "[`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) with totals, [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) with shares, [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) back"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1107
+#: site/lectures/15-pandas-reports.md:1111
 msgid "Parse dates, month ends, months between, periods"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1108
+#: site/lectures/15-pandas-reports.md:1112
 msgid "LAG by loan, monthly totals, months in arrears"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1109
+#: site/lectures/15-pandas-reports.md:1113
 msgid "The migration matrix, upgrades and downgrades, the default rate"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1110
+#: site/lectures/15-pandas-reports.md:1114
 msgid "A three-sheet Excel report, read back and checked"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1111
+#: site/lectures/15-pandas-reports.md:1115
 msgid "`task6-chart.py` (Optional)"
 msgstr ""
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1111
+#: site/lectures/15-pandas-reports.md:1115
 msgid "A bar chart and a line chart saved as PNG files"
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1113
+#: site/lectures/15-pandas-reports.md:1117
 msgid "Homework"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1115
+#: site/lectures/15-pandas-reports.md:1119
 msgid "`15-pandas-reports/homework.py` (in the homework repository): **the monthly report, part 1 of the project** - `build_report(data, report_date)` returns a dictionary of tables (summary, segment x stage, DPD buckets, migration, monthly trend, top clients) and `write_report(tables, path)` writes them into one Excel file. Every check must print `OK`."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1120
+#: site/lectures/15-pandas-reports.md:1124
 msgid "The practice tasks you did not finish in class."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1121
+#: site/lectures/15-pandas-reports.md:1125
 msgid "The [final project](../project): start from the homework, add the loading from the database, the validation with your nomenclatures, a chart, and Git."
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1124
+#: site/lectures/15-pandas-reports.md:1128
 msgid "Self-study"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1126
+#: site/lectures/15-pandas-reports.md:1130
 msgid "This part is not covered in class. It is for reading at home: a report that looks finished, charts with more control, and where to go after the course."
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:1129
+#: site/lectures/15-pandas-reports.md:1133
 msgid "A formatted Excel report"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1131
+#: site/lectures/15-pandas-reports.md:1135
 msgid "openpyxl ([lecture 8, Self-study](./08-errors-and-files.md#excel-files-with-openpyxl)) can style everything after pandas has written the data: fonts, fills, number formats, frozen panes, filters, conditional colours - and a native Excel chart:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1171
+#: site/lectures/15-pandas-reports.md:1175
 msgid "The chart is an Excel chart: it changes when somebody edits the numbers in the file. (A PNG from matplotlib can be put in with `openpyxl.drawing.image.Image`; it needs the Pillow package.)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1175
+#: site/lectures/15-pandas-reports.md:1179
 msgid "**Exercises**"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1177
+#: site/lectures/15-pandas-reports.md:1181
 msgid "Write the migration matrix (section 5) to a sheet and colour it with a `ColorScaleRule` from white (0) to red (the maximum). Freeze the first row and the first column (`freeze_panes = \"B2\"`)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1180
+#: site/lectures/15-pandas-reports.md:1184
 msgid "Write the segment x stage pivot with `margins=True` and make the \"total\" row bold."
 msgstr ""
 
 #. box title
-#: site/lectures/15-pandas-reports.md:1183 site/lectures/15-pandas-reports.md:1254
+#: site/lectures/15-pandas-reports.md:1187 site/lectures/15-pandas-reports.md:1258
 msgid "Answer"
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:1216
+#: site/lectures/15-pandas-reports.md:1220
 msgid "Charts in more depth"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1218
+#: site/lectures/15-pandas-reports.md:1222
 msgid "For full control, create the figure and its axes yourself and give each chart its axes - here two charts side by side:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1245
+#: site/lectures/15-pandas-reports.md:1249
 msgid "`fig.savefig(\"chart.png\", dpi=200)` saves the whole figure - 200 dpi is sharp enough for a presentation."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1248
+#: site/lectures/15-pandas-reports.md:1252
 msgid "**Exercise**"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1250
+#: site/lectures/15-pandas-reports.md:1254
 msgid "Draw the share of loans more than 30 days past due per month end (section 4, Try it) as a line, with the y axis in percent (`FuncFormatter(lambda v, _: f\"{v:.1%}\")`), next to a bar chart of the number of such loans."
 msgstr ""
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:1275
+#: site/lectures/15-pandas-reports.md:1279
 msgid "What next"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1277
+#: site/lectures/15-pandas-reports.md:1281
 msgid "You now have the tools for most of the daily work. Where to go from here, when you need it:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1280
+#: site/lectures/15-pandas-reports.md:1284
 msgid "**Jupyter** (installed with `requirements.txt`): for exploring a new dataset step by step, with tables and charts under the code. Keep the final, repeatable report as a `.py` script."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1283
+#: site/lectures/15-pandas-reports.md:1287
 msgid "**The pandas documentation**: the [user guide](https://pandas.pydata.org/docs/user_guide/index.html) and the comparisons with [SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html) and [SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1286
+#: site/lectures/15-pandas-reports.md:1290
 msgid "**DuckDB**: SQL directly on DataFrames, CSV and Parquet files - your SQL, inside Python, very fast on large files."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1288
+#: site/lectures/15-pandas-reports.md:1292
 msgid "**polars**: a newer DataFrame library, faster than pandas on large data, with a different (expression-based) API."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1290
+#: site/lectures/15-pandas-reports.md:1294
 msgid "**statsmodels** and **scikit-learn**: regression, scorecards, model validation - the modelling side."
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1292
+#: site/lectures/15-pandas-reports.md:1296
 msgid "**Scheduling**: a script with a report-date argument can run every month by itself (Windows Task Scheduler, cron on Linux)."
 msgstr ""
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1295
+#: site/lectures/15-pandas-reports.md:1299
 msgid "Read more"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1297
+#: site/lectures/15-pandas-reports.md:1301
 msgid "pandas: [Reshaping and pivot tables](https://pandas.pydata.org/docs/user_guide/reshaping.html), [Time series / date functionality](https://pandas.pydata.org/docs/user_guide/timeseries.html), [Windowing operations](https://pandas.pydata.org/docs/user_guide/window.html), [Chart visualization](https://pandas.pydata.org/docs/user_guide/visualization.html), [`ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1302
+#: site/lectures/15-pandas-reports.md:1306
 msgid "openpyxl: [Styling cells](https://openpyxl.readthedocs.io/en/stable/styles.html), [Charts](https://openpyxl.readthedocs.io/en/stable/charts/introduction.html)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1304
+#: site/lectures/15-pandas-reports.md:1308
 msgid "matplotlib: [Quick start guide](https://matplotlib.org/stable/users/explain/quick_start.html)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1306
+#: site/lectures/15-pandas-reports.md:1310
 msgid "**This was the last lecture.** Session 16 is for the [final project](../project): one report of your own work, in Python, from the data to the Excel file."
 msgstr ""

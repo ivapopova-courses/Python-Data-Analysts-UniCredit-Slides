@@ -319,22 +319,6 @@ np.zeros(3)
 np.ones(3, dtype=int)
 ```
 
-[`reshape`](https://numpy.org/doc/stable/reference/generated/numpy.reshape.html)
-puts the same values into a new shape. The number of values must stay the same
-(36 = 12 x 3):
-
-```python run
-monthly = np.arange(36).reshape(12, 3)   # 12 rows (months) x 3 columns (segments)
-monthly.shape
-```
-
-A slice of a two-dimensional array takes rows:
-
-```python run
-monthly = np.arange(36).reshape(12, 3)
-monthly[:2]                              # the first two months
-```
-
 ### 2.5. Operations on the whole array {#operations-on-the-whole-array}
 
 Arithmetic works **element by element** - no loop:
@@ -407,21 +391,17 @@ new_loans = np.array([1200, 800, 1500, 900])      # new loans in each month
 np.cumsum(new_loans)                               # 1200, 1200+800, ...
 ```
 
-**The top N.** Sort, and the positions of the largest - the top N of [session 5](./05-lists-advanced.md#the-top-n):
+**Sort.** [`np.sort`](https://numpy.org/doc/stable/reference/generated/numpy.sort.html)
+returns the values from the smallest; `[::-1]` reverses them, so the largest come
+first. The first three of them are the top 3 of [session 5](./05-lists-advanced.md#the-top-n):
 
 ```python run
 outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
-ids = np.array(["L1", "L2", "L3", "L4", "L5"])
-
 print(np.sort(outstanding)[::-1])                 # largest first
-order = np.argsort(outstanding)[::-1]             # the positions, largest first
-print(ids[order[:3]], outstanding[order[:3]])
+print(np.sort(outstanding)[::-1][:3])             # the top 3
 ```
 
-`np.sort` returns the values from the smallest; `[::-1]` reverses them. `np.argsort`
-returns the **positions** that would sort the array. With these positions you can take
-the matching values from another array of the same length (here the ids) - like sorting
-a whole table by one column.
+To sort a whole table by one column, pandas has `sort_values` (section 4.3).
 
 ### 2.8. `CASE WHEN`: `np.where` and `np.select` {#np-where-case-when-with-two-branches}
 
@@ -468,33 +448,7 @@ The order matters, as in SQL `CASE WHEN`: `0` also meets `days <= 30`, but `days
 is checked first, so `0` becomes `current`. `60` fails the first two conditions and
 meets the third: `31-90`. `120` meets none: `90+`, the default.
 
-### 2.9. Broadcasting: different shapes together {#broadcasting-different-shapes-together}
-
-A scalar is "stretched" to the shape of the array - that is why `outstanding / 1000`
-works. The same happens with a row and a table: a stress test with three scenarios
-for four loans, in one line:
-
-```python run
-outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11])
-pd_base = np.array([0.004, 0.07, 0.02, 0.01])
-stress = np.array([[1.0], [1.5], [3.0]])          # 3 scenarios: a column
-
-pd_scenarios = np.minimum(pd_base * stress, 1.0)   # (3, 1) x (4,) -> (3, 4)
-el = pd_scenarios * 0.45 * outstanding             # (3, 4) x (4,) -> (3, 4)
-print(el.shape)
-print(np.round(el.sum(axis=1), 2))                 # the EL of each scenario: sum over the loans
-```
-
-How it works: `stress` has the shape `(3, 1)` - 3 rows, 1 column - and `pd_base` the
-shape `(4,)` - one row of 4. NumPy stretches both to `(3, 4)`: each row is one
-scenario, and its factor multiplies all four PDs. [`np.minimum(a, 1.0)`](https://numpy.org/doc/stable/reference/generated/numpy.minimum.html)
-takes the smaller of the two for every element, so no PD is above 1. `0.45` is the LGD,
-so `el` is the expected loss (PD x LGD x EAD) of each loan in each scenario.
-
-`axis=1` sums **across** a row (over the loans); `axis=0` sums **down** a column
-(over the scenarios).
-
-### 2.10. Missing values in NumPy: `NaN` {#missing-values-in-numpy-nan}
+### 2.9. Missing values in NumPy: `NaN` {#missing-values-in-numpy-nan}
 
 A missing number is `np.nan` ("not a number", a float). It spreads: any calculation
 with `nan` gives `nan` - unless you use the `nan...` functions:
@@ -1084,17 +1038,6 @@ print(loans[["stage", "product"]].dtypes)
 print(loans["product"].cat.categories.tolist())
 ```
 
-**An ordered category.** A category can have an **order** - then comparisons and sorting follow it, not the
-alphabet:
-
-```python run
-buckets = pd.Series(["31-90", "current", "90+", "1-30", "current"])
-order = pd.CategoricalDtype(["current", "1-30", "31-90", "90+"], ordered=True)
-buckets = buckets.astype(order)
-print(buckets.sort_values().tolist())
-print((buckets > "1-30").tolist())
-```
-
 ### 8.3. Text to numbers and dates: `to_numeric`, `to_datetime` {#text-to-numbers-and-dates-to-numeric-to-datetime}
 
 [`astype(float)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html) stops at the first bad value. [`pd.to_numeric(..., errors="coerce")`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html)
@@ -1154,7 +1097,6 @@ errors="coerce")`. How many values of each could not be read?
 | NumPy | [`np.array`](https://numpy.org/doc/stable/reference/generated/numpy.array.html); one `dtype`; operations on whole arrays; masks `a[a > 90]`; `&`, `\|`, `~` with brackets |
 | Aggregates | [`sum`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.sum.html), [`mean`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.mean.html), [`min`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.min.html), [`max`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.max.html), [`argmax`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.argmax.html), [`np.percentile`](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html); [`std(ddof=1)`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.std.html) for the sample |
 | `CASE WHEN` | [`np.where(cond, a, b)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html); [`np.select([conds], [choices], default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) - the first true wins |
-| Broadcasting | a scalar or a smaller array is stretched; `axis=0` down, `axis=1` across |
 | `NaN` | spreads in NumPy ([`np.nansum`](https://numpy.org/doc/stable/reference/generated/numpy.nansum.html)); not equal to itself; ints cannot hold it |
 | Series | values + index; operations match labels (alignment); [`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) |
 | DataFrame | columns of Series with one index; `df["a"]` a Series, `df[["a", "b"]]` a DataFrame; new columns from others |
@@ -1176,7 +1118,7 @@ python 13-numpy-pandas-intro/practice/task1-numpy-arrays.py
 | Task | File | What you do |
 |------|------|-------------|
 | 1 | `task1-numpy-arrays.py` | Arrays, masks and aggregates on the outstanding amounts |
-| 2 | `task2-predict-numpy.py` | Predict shapes, types, broadcasting, `NaN`, alignment |
+| 2 | `task2-predict-numpy.py` | Predict shapes, types, `NaN`, alignment |
 | 3 | `task3-where-select.py` | [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) and [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) for buckets, flags and PDs |
 | 4 | `task4-read-export.py` | Read `loans_export.csv` with all the right options |
 | 5 | `task5-profile.py` | The profile of a dataset: shape, types, describe, counts, missing values |
@@ -1231,6 +1173,11 @@ print(f"mean of the simulation:     {losses.mean():>14,.2f}")
 print(f"99.9% quantile (VaR):       {np.quantile(losses, 0.999):>14,.2f}")
 print(f"share of years without loss: {np.mean(losses == 0):.2%}")
 ```
+
+`rng.random((10_000, len(ead)))` is a table of random numbers: one row for each
+scenario, one column for each loan. `< pd_loan` compares every row with the PDs of the
+loans, column by column: NumPy uses the same row of PDs for all 10,000 scenarios (this
+is called *broadcasting*). `sum(axis=1)` adds up each row - the loss of one scenario.
 
 The mean of the simulation is close to the expected loss of homework 4 (1,140,106.56) -
 the formula is the mean of this distribution. The 99.9% quantile is far higher: one or
@@ -1308,8 +1255,7 @@ print((pd.Timestamp("2026-09-30") - pd.Timestamp("1960-01-01")).days)     # 2437
 
 ## Read more
 
-- NumPy: [the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html),
-  [broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)
+- NumPy: [the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html)
 - pandas: [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html),
   [Comparison with SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html),
   [Comparison with SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html),

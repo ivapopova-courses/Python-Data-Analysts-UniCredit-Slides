@@ -97,7 +97,7 @@ numbers, so the lecture number is not the session number.
 
 ### 9. NumPy and introduction to pandas
 
-- Why NumPy and pandas; `ndarray`, vector operations, broadcasting, aggregates, `np.where`.
+- Why NumPy and pandas; `ndarray`, vector operations, aggregates, `np.where`.
 - `Series` and `DataFrame`; reading CSV and Excel files.
 
 ### 10. Introduction to pandas; selection and new columns

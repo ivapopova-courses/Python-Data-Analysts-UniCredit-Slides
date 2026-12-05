@@ -201,6 +201,10 @@ shares = table.div(table.sum(axis=1), axis=0)          # each row / its total
 (shares * 100).round(1)
 ```
 
+`table.sum(axis=1)` adds **across** each row - one total for each segment (`axis=0`,
+the default, adds **down** each column). `div(..., axis=0)` then divides each row by
+its own total.
+
 **One level of names.** Two-level column names (a [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) with several values) are awkward in Excel
 and in later code. Join them into one level:
 
