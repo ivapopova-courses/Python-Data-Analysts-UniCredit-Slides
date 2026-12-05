@@ -116,12 +116,4 @@ dataLinks(course)
 // and the EN / BG button - see i18n/README.md
 // The dev server has no search box and no markdown cache: the course kit does that
 // (0.6.1+, "The dev server" in its README); `npm run dev:search` keeps the search.
-const config = await withLocales(course, { footerMessage })
-
-// "In this page" shows the numbered subsections too (### 2.1. ...), in English and
-// Bulgarian; the course kit (0.6.1) shows only the ## sections
-for (const tc of [config.themeConfig, ...Object.values(config.locales ?? {}).map(l => l.themeConfig)]) {
-  if (tc?.outline) tc.outline = { ...tc.outline, level: [2, 3] }
-}
-
-export default config
+export default await withLocales(course, { footerMessage })
