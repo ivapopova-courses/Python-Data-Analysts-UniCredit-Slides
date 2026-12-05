@@ -1,0 +1,29 @@
+/* "In this page": sections that open and close - see outlineFold.js */
+.VPDocAsideOutline li[data-fold='closed'] > ul {
+  display: none;
+}
+.VPDocAsideOutline li[data-fold] > .outline-link {
+  position: relative;
+  padding-right: 16px;
+}
+/* a small arrow on the right: > closed, v open */
+.VPDocAsideOutline li[data-fold] > .outline-link::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 12px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s;
+  opacity: 0.6;
+}
+.VPDocAsideOutline li[data-fold='open'] > .outline-link::after {
+  top: 10px;
+  transform: rotate(45deg);
+}
+.VPDocAsideOutline .outline-link.outline-parent-active {
+  color: var(--vp-c-text-1);
+}
