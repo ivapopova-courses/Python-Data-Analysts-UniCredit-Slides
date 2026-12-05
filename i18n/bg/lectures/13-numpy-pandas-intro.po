@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
-"Last-Translator: Claude claude-opus-5-5\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
 "PO-Revision-Date: 2026-12-05\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
@@ -183,1067 +183,1107 @@ msgstr "**Самата база данни** - филтрирането и су�
 msgid "We learn pandas because it is the most widely used, the other tools read and return pandas DataFrames, and the ideas - whole columns, `GROUP BY`, `JOIN` - are the same in all of them. After pandas, the others are easy to learn. For the data of a reporting team (up to a few million rows), pandas on a laptop is enough."
 msgstr "Учим pandas, защото е най-широко използваната, другите инструменти четат и връщат pandas DataFrame-и, а идеите - цели колони, `GROUP BY`, `JOIN` - са същите във всички тях. След pandas останалите се учат лесно. За данните на един отчетен екип (до няколко милиона реда) pandas на лаптоп е достатъчна."
 
-#. box title
-#: site/lectures/13-numpy-pandas-intro.md:126 site/lectures/13-numpy-pandas-intro.md:322 site/lectures/13-numpy-pandas-intro.md:395 site/lectures/13-numpy-pandas-intro.md:496 site/lectures/13-numpy-pandas-intro.md:652 site/lectures/13-numpy-pandas-intro.md:713 site/lectures/13-numpy-pandas-intro.md:865 site/lectures/13-numpy-pandas-intro.md:983
-msgid "Try it"
-msgstr ""
+#. heading 3
+#: site/lectures/13-numpy-pandas-intro.md:126
+msgid "Work with pandas in a Jupyter notebook"
+msgstr "Работа с pandas в Jupyter notebook"
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:127
-msgid "Change the timing example to compute `a ** 2` instead of `a * 1.05`. Is the difference bigger or smaller?"
-msgstr ""
+#: site/lectures/13-numpy-pandas-intro.md:128
+msgid "For pandas work, a **Jupyter notebook** is usually better than a script. You load a file once, in the first cell, and then look at the data step by step: each cell shows its table right under it, and the kernel keeps the DataFrame between cells - you do not read the file again for every new question. You met notebooks in [session 1](./01-intro-syntax-types.md#_7-jupyter-notebooks). A notebook in VS Code, in short:"
+msgstr "За работа с pandas **Jupyter notebook** обикновено е по-удобен от скрипт. Зареждате файла веднъж, в първата клетка, и после разглеждате данните стъпка по стъпка: всяка клетка показва таблицата си точно под себе си, а kernel-ът пази DataFrame-а между клетките - не четете файла отново за всеки нов въпрос. Notebook-ите вече видяхте в [сесия 1](./01-intro-syntax-types.md#_7-jupyter-notebooks). Notebook във VS Code, накратко:"
+
+#. paragraph
+#: site/lectures/13-numpy-pandas-intro.md:135
+msgid "Open your folder in VS Code (with its `.venv`, as for the homework)."
+msgstr "Отворете папката си във VS Code (с нейния `.venv`, както за домашните)."
+
+#. paragraph
+#: site/lectures/13-numpy-pandas-intro.md:136
+msgid "`Ctrl+Shift+P` > **Create: New Jupyter Notebook**, then save it (`Ctrl+S`) with a name like `loans-first-look.ipynb`. Or create a new file with the `.ipynb` ending."
+msgstr "`Ctrl+Shift+P` > **Create: New Jupyter Notebook**, после го запазете (`Ctrl+S`) с име като `loans-first-look.ipynb`. Или създайте нов файл с окончание `.ipynb`."
+
+#. paragraph
+#: site/lectures/13-numpy-pandas-intro.md:138
+msgid "**Select Kernel** (top right) > **Python Environments** > the `.venv` of the folder."
+msgstr "**Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на папката."
+
+#. paragraph
+#: site/lectures/13-numpy-pandas-intro.md:139
+msgid "In the first cell: `import pandas as pd` and `loans = pd.read_csv(...)`; `Shift+Enter` runs the cell and goes to the next one."
+msgstr "В първата клетка: `import pandas as pd` и `loans = pd.read_csv(...)`; `Shift+Enter` изпълнява клетката и минава на следващата."
+
+#. paragraph
+#: site/lectures/13-numpy-pandas-intro.md:142
+msgid "Try the examples of this lecture there, one cell each. Before you trust a result, **Restart** the kernel and **Run All**. A job that runs every month without you is still a script ([session 1](./01-intro-syntax-types.md#_7-jupyter-notebooks))."
+msgstr "Изпробвайте там примерите от тази лекция, всеки в своя клетка. Преди да се доверите на резултат, направете **Restart** на kernel-а и **Run All**. Задача, която се изпълнява всеки месец без вас, си остава скрипт ([сесия 1](./01-intro-syntax-types.md#_7-jupyter-notebooks))."
+
+#. heading 3
+#: site/lectures/13-numpy-pandas-intro.md:146
+msgid "Keep the code clean: Ruff"
+msgstr "Чист код с Ruff"
+
+#. paragraph
+#: site/lectures/13-numpy-pandas-intro.md:148
+msgid "Analysis code grows fast, so a **linter** and a **formatter** are worth having. The linter finds mistakes before you run the code (a typo in a name, an import you do not use); the formatter fixes the layout (spaces, quotes, long lines) to the Python style guide. **Ruff** does both, in `.py` files and in notebooks. In VS Code it is the extension **Ruff** by Astral. How to set it up and use it: [Linter and formatter: Ruff](/how-to#ruff)."
+msgstr "Кодът за анализи расте бързо, затова си струва да имате **linter** и **formatter**. Linter-ът намира грешки, преди да изпълните кода (грешно изписано име, import, който не използвате); formatter-ът подрежда кода (интервали, кавички, дълги редове) според стила на Python. **Ruff** прави и двете, във файлове `.py` и в notebook-и. Във VS Code това е разширението **Ruff** на Astral. Как да го настроите и използвате: [Linter и formatter: Ruff](/how-to#ruff)."
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:131
+#: site/lectures/13-numpy-pandas-intro.md:155
 msgid "2. NumPy arrays"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:133
+#: site/lectures/13-numpy-pandas-intro.md:157
 msgid "An array: one type, one shape"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:146
+#: site/lectures/13-numpy-pandas-intro.md:170
 msgid "An array holds values of **one** type (`dtype`): `float64`, `int64`, `bool`, ... A list can mix anything; an array cannot - that is why it is fast."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:149
+#: site/lectures/13-numpy-pandas-intro.md:173
 msgid "**Ranges and zeros.** Arrays without typing the values - ranges, zeros, a 2D table:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:163
+#: site/lectures/13-numpy-pandas-intro.md:187
 msgid "Operations on the whole array"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:165
+#: site/lectures/13-numpy-pandas-intro.md:189
 msgid "Arithmetic works **element by element** - no loop:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:179
+#: site/lectures/13-numpy-pandas-intro.md:203
 msgid "Compare with [session 5](./05-lists-advanced.md#zip-several-lists-side-by-side): `[o * r / 100 for o, r in zip(outstanding, rates)]`. NumPy writes it as the formula itself."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:182
+#: site/lectures/13-numpy-pandas-intro.md:206
 msgid "Comparisons and masks: the `WHERE`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:184
+#: site/lectures/13-numpy-pandas-intro.md:208
 msgid "A comparison gives an array of `True` / `False` - a **mask**. A mask in square brackets keeps the values where it is `True`:"
 msgstr ""
 
 #. box title
-#: site/lectures/13-numpy-pandas-intro.md:200
+#: site/lectures/13-numpy-pandas-intro.md:224
 msgid "`&` and `|`, with brackets"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:201
+#: site/lectures/13-numpy-pandas-intro.md:225
 msgid "In arrays (and in pandas), combine conditions with `&` (and), `|` (or), `~` (not) - not with `and` / `or`. And put each comparison in **brackets**: `(days > 0) & (days <= 90)`. Without them, Python reads `days > (0 & days) <= 90` and gives an error or a wrong result."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:207 site/lectures/13-numpy-pandas-intro.md:993
+#: site/lectures/13-numpy-pandas-intro.md:231 site/lectures/13-numpy-pandas-intro.md:1017
 msgid "Aggregates"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:221
+#: site/lectures/13-numpy-pandas-intro.md:245
 msgid "`ddof=1` matters: NumPy's default [`std()`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.std.html) is the **population** standard deviation, SAS and pandas use the sample one (`n - 1`)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:224
+#: site/lectures/13-numpy-pandas-intro.md:248
 msgid "**[`cumsum`](https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html) and [`diff`](https://numpy.org/doc/stable/reference/generated/numpy.diff.html).** Running totals and differences - `RETAIN` and `LAG` of a SAS DATA step, for a whole array:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:234
+#: site/lectures/13-numpy-pandas-intro.md:258
 msgid "**The top N.** Sort, and the positions of the largest - the top N of [session 5](./05-lists-advanced.md#the-top-n):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:247
+#: site/lectures/13-numpy-pandas-intro.md:271
 msgid "**Keep inside limits.** [`np.clip`](https://numpy.org/doc/stable/reference/generated/numpy.clip.html) keeps values inside limits - a PD after a stress must stay between 0 and 1:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:257
+#: site/lectures/13-numpy-pandas-intro.md:281
 msgid "`np.where`: `CASE WHEN` with two branches"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:259
+#: site/lectures/13-numpy-pandas-intro.md:283
 msgid "[`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) - for every element:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:269
+#: site/lectures/13-numpy-pandas-intro.md:293
 msgid "`np.select`: `CASE WHEN` with many branches"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:281
+#: site/lectures/13-numpy-pandas-intro.md:305
 msgid "The conditions are checked **in order** - the first true one wins, like SQL `CASE WHEN`."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:283
+#: site/lectures/13-numpy-pandas-intro.md:307
 msgid "Broadcasting: different shapes together"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:285
+#: site/lectures/13-numpy-pandas-intro.md:309
 msgid "A scalar is \"stretched\" to the shape of the array - that is why `outstanding / 1000` works. The same happens with a row and a table: a stress test with three scenarios for four loans, in one line:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:302
+#: site/lectures/13-numpy-pandas-intro.md:326
 msgid "`axis=1` sums **across** a row (over the loans); `axis=0` sums **down** a column (over the scenarios)."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:305
+#: site/lectures/13-numpy-pandas-intro.md:329
 msgid "Missing values in NumPy: `NaN`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:307
+#: site/lectures/13-numpy-pandas-intro.md:331
 msgid "A missing number is `np.nan` (\"not a number\", a float). It spreads: any calculation with `nan` gives `nan` - unless you use the `nan...` functions:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:319
+#: site/lectures/13-numpy-pandas-intro.md:343
 msgid "(SAS missing values sort first and are skipped by `PROC MEANS`; SQL `NULL`s are skipped by `SUM`. In NumPy, `nan` is not skipped - in pandas it is, section 7.)"
 msgstr ""
 
+#. box title
+#: site/lectures/13-numpy-pandas-intro.md:346 site/lectures/13-numpy-pandas-intro.md:419 site/lectures/13-numpy-pandas-intro.md:520 site/lectures/13-numpy-pandas-intro.md:676 site/lectures/13-numpy-pandas-intro.md:737 site/lectures/13-numpy-pandas-intro.md:889 site/lectures/13-numpy-pandas-intro.md:1007
+msgid "Try it"
+msgstr ""
+
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:323
+#: site/lectures/13-numpy-pandas-intro.md:347
 msgid "With `days` and `outstanding` of the first example of [Comparisons and masks](#comparisons-and-masks-the-where) (not the `days` of `np.select`): the share of the outstanding that is more than 30 days past due. Then the DPD bucket of each loan with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:330
+#: site/lectures/13-numpy-pandas-intro.md:354
 msgid "A **Series** is one column: values (a NumPy array) and an **index** - a label for each row:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:343
+#: site/lectures/13-numpy-pandas-intro.md:367
 msgid "**Keys become the index.** From a dictionary, the keys become the index:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:354
+#: site/lectures/13-numpy-pandas-intro.md:378
 msgid "**A Series from a file.** A column of a file is a Series too - with the same methods:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:366
+#: site/lectures/13-numpy-pandas-intro.md:390
 msgid "A trap: operations match the labels"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:368
+#: site/lectures/13-numpy-pandas-intro.md:392
 msgid "Two Series are combined by their **index**, not by their position. A label that is in only one of them gives `NaN`:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:381
+#: site/lectures/13-numpy-pandas-intro.md:405
 msgid "This **alignment** is a feature - you never subtract the wrong rows - but a surprise if you expect positions."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:384
+#: site/lectures/13-numpy-pandas-intro.md:408
 msgid "Counting: `value_counts`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:396
+#: site/lectures/13-numpy-pandas-intro.md:420
 msgid "Make a Series of the three stage totals of the portfolio with the index `1, 2, 3`, and compute the share of each stage. Then add a Series that has only the index `3` - what happens to stages 1 and 2?"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:403
+#: site/lectures/13-numpy-pandas-intro.md:427
 msgid "A table of Series"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:405
+#: site/lectures/13-numpy-pandas-intro.md:429
 msgid "A **DataFrame** is a table: several Series with **one** index, each column with its own type. Create one from a dictionary of columns:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:421
+#: site/lectures/13-numpy-pandas-intro.md:445
 msgid "**Rows as dictionaries.** From a list of dictionaries (the rows of [session 6](./06-dictionaries.md#a-row-as-a-dictionary)):"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:431
+#: site/lectures/13-numpy-pandas-intro.md:455
 msgid "Columns"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:433
+#: site/lectures/13-numpy-pandas-intro.md:457
 msgid "`df[\"name\"]` gives one column as a **Series**; `df[[\"a\", \"b\"]]` (a list inside) gives a **DataFrame** with those columns - SQL `SELECT a, b`:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:445
+#: site/lectures/13-numpy-pandas-intro.md:469
 msgid "**A derived variable.** A new column from other columns - a derived variable of a SAS DATA step, for all rows at once:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:457
+#: site/lectures/13-numpy-pandas-intro.md:481
 msgid "**Fewer columns, new names.** Remove and rename columns - `DROP=` and `RENAME=` of a SAS DATA step:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:469
+#: site/lectures/13-numpy-pandas-intro.md:493
 msgid "Rows: `head`, `tail`, `sample`, a first sort"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:480
+#: site/lectures/13-numpy-pandas-intro.md:504
 msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) is SAS `PROC SORT` / SQL `ORDER BY`; selection with conditions (SQL `WHERE`) and `loc` are [lecture 14](./14-pandas-select-aggregate-join.md#loc-rows-and-columns-by-label)."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:483
+#: site/lectures/13-numpy-pandas-intro.md:507
 msgid "The index"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:485
+#: site/lectures/13-numpy-pandas-intro.md:509
 msgid "Every DataFrame has an index - by default the numbers `0, 1, 2, ...`. A column can become the index - then rows are found by it, like a dictionary:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:497
+#: site/lectures/13-numpy-pandas-intro.md:521
 msgid "Read `clients.csv` and add a column `years_client`: 2026 minus the year of `client_since` (hint: `loans[\"start_date\"].str[:4].astype(int)` takes the year from the text). Show the 3 oldest clients with [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:502
+#: site/lectures/13-numpy-pandas-intro.md:526
 msgid "5. Reading CSV files"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:504
+#: site/lectures/13-numpy-pandas-intro.md:528
 msgid "The defaults"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:506
+#: site/lectures/13-numpy-pandas-intro.md:530
 msgid "[`pd.read_csv(path)`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) guesses a lot: the header in the first line, the separator `,`, the decimal point `.`, numbers as numbers, everything else as text. For `loans.csv` that is right. For files from other systems, the options tell pandas how to read:"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:510
+#: site/lectures/13-numpy-pandas-intro.md:534
 msgid "Option"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:510
+#: site/lectures/13-numpy-pandas-intro.md:534
 msgid "Means"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:510
+#: site/lectures/13-numpy-pandas-intro.md:534
 msgid "SAS / informat"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:512
+#: site/lectures/13-numpy-pandas-intro.md:536
 msgid "the separator"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:513
+#: site/lectures/13-numpy-pandas-intro.md:537
 msgid "the decimal comma"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:514
+#: site/lectures/13-numpy-pandas-intro.md:538
 msgid "the thousands separator"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:515
+#: site/lectures/13-numpy-pandas-intro.md:539
 msgid "the encoding ([lecture 8](./08-errors-and-files.md#encodings-utf-8-cp1251-and-cyrillic))"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:516
+#: site/lectures/13-numpy-pandas-intro.md:540
 msgid "the type of a column"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:516
+#: site/lectures/13-numpy-pandas-intro.md:540
 msgid "`$` / an informat"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:517
+#: site/lectures/13-numpy-pandas-intro.md:541
 msgid "dates"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:518
+#: site/lectures/13-numpy-pandas-intro.md:542
 msgid "texts that mean \"missing\""
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:518
+#: site/lectures/13-numpy-pandas-intro.md:542
 msgid "`.` is missing in SAS"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:519
+#: site/lectures/13-numpy-pandas-intro.md:543
 msgid "some columns, the first rows"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:520
+#: site/lectures/13-numpy-pandas-intro.md:544
 msgid "lines to skip; where the header is"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:522
+#: site/lectures/13-numpy-pandas-intro.md:546
 msgid "A real file: `loans_export.csv`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:524
+#: site/lectures/13-numpy-pandas-intro.md:548
 msgid "The same loans as an export of a local system (sample data page): `;`, decimal comma, `dd.mm.yyyy` dates, a BOM, column names with spaces, a SAS-style `.` for missing values. Read it with the defaults, and see what goes wrong:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:537
+#: site/lectures/13-numpy-pandas-intro.md:561
 msgid "**The wrong separator.** One column with everything in it - the separator was not a comma. With the right options:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:554
+#: site/lectures/13-numpy-pandas-intro.md:578
 msgid "Now `Outstanding` is a number (the `.` became `NaN`), the dates are dates, and the BOM is gone from the first column name."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:557
+#: site/lectures/13-numpy-pandas-intro.md:581
 msgid "Clean column names"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:559
+#: site/lectures/13-numpy-pandas-intro.md:583
 msgid "Names with spaces and capitals are awkward in code. Rename them to `snake_case` once, right after reading:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:574
+#: site/lectures/13-numpy-pandas-intro.md:598
 msgid "`loans.columns.str` gives the string methods of [lecture 7](./07-text-and-regex.md) for all names at once."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:576
+#: site/lectures/13-numpy-pandas-intro.md:600
 msgid "**Thousands and a title.** A thousands separator and a title above the table - `thousands=` and `skiprows=`:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:593
+#: site/lectures/13-numpy-pandas-intro.md:617
 msgid "**Many kinds of missing.** Several texts can mean \"missing\" - list them all:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:605
+#: site/lectures/13-numpy-pandas-intro.md:629
 msgid "Ids are text"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:607
+#: site/lectures/13-numpy-pandas-intro.md:631
 msgid "An id that looks like a number - an EIK, an account, a branch code `0042` - must stay **text**: as a number, its leading zeros are lost and nobody should calculate with it. `dtype` fixes the type when reading:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:620
+#: site/lectures/13-numpy-pandas-intro.md:644
 msgid "([`io.StringIO`](https://docs.python.org/3/library/io.html#io.StringIO) makes a string behave like a file - handy for short examples.)"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:622
+#: site/lectures/13-numpy-pandas-intro.md:646
 msgid "Some columns, some rows; another encoding"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:634
+#: site/lectures/13-numpy-pandas-intro.md:658
 msgid "Check the result against a trusted source"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:636
+#: site/lectures/13-numpy-pandas-intro.md:660
 msgid "The export and `loans.csv` should hold the same loans. A quick check of the totals - the habit of [lecture 7](./07-text-and-regex.md):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:650
+#: site/lectures/13-numpy-pandas-intro.md:674
 msgid "The export has 6 rows more (duplicates) and 8 missing amounts - [lecture 14](./14-pandas-select-aggregate-join.md#_6-missing-values) cleans them."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:653
+#: site/lectures/13-numpy-pandas-intro.md:677
 msgid "Read only the columns `Loan ID`, `Product` and `Outstanding` of the export (`usecols`), with the right options. How many rows have no product?"
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:657
+#: site/lectures/13-numpy-pandas-intro.md:681
 msgid "6. Reading Excel (and SAS) files"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:661
+#: site/lectures/13-numpy-pandas-intro.md:685
 msgid "[`pd.read_excel`](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html) reads a sheet of an `.xlsx` file (with openpyxl underneath, [lecture 8, Self-study](./08-errors-and-files.md#excel-files-with-openpyxl)):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:671
+#: site/lectures/13-numpy-pandas-intro.md:695
 msgid "**All sheets.** `sheet_name=None` reads **all** sheets into a dictionary `name -> DataFrame`:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:682
+#: site/lectures/13-numpy-pandas-intro.md:706
 msgid "**All sheets in one table.** To put the sheets under each other in one table, [`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) ([lecture 14](./14-pandas-select-aggregate-join.md#concat-one-table-under-another) explains it):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:693
+#: site/lectures/13-numpy-pandas-intro.md:717
 msgid "Other useful options: `skiprows` (a title above the table), `usecols=\"A:C\"`, `dtype`, `na_values` - the same as for CSV."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:696
+#: site/lectures/13-numpy-pandas-intro.md:720
 msgid "SAS datasets"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:698
+#: site/lectures/13-numpy-pandas-intro.md:722
 msgid "pandas reads `.sas7bdat` and `.xpt` files directly - useful while SAS and Python live side by side:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:708
+#: site/lectures/13-numpy-pandas-intro.md:732
 msgid "SAS dates arrive as dates (pandas converts them), SAS missing values as `NaN`. To get the **labels** and **formats** of the variables as well, the package `pyreadstat` (`pip install pyreadstat`) reads them: `df, meta = pyreadstat.read_sas7bdat(path)`, then `meta.column_labels`."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:714
+#: site/lectures/13-numpy-pandas-intro.md:738
 msgid "Read all sheets of `fx_rates.xlsx`, and print the mean `GBP` rate of each month."
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:717
+#: site/lectures/13-numpy-pandas-intro.md:741
 msgid "7. A first look at the data"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:719
+#: site/lectures/13-numpy-pandas-intro.md:743
 msgid "A new dataset: before any analysis, the same questions every time. In SAS, a few procedures; in pandas, a few methods."
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:722
+#: site/lectures/13-numpy-pandas-intro.md:746
 msgid "Question"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:722 site/lectures/13-numpy-pandas-intro.md:874
+#: site/lectures/13-numpy-pandas-intro.md:746 site/lectures/13-numpy-pandas-intro.md:898
 msgid "SAS"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:722
+#: site/lectures/13-numpy-pandas-intro.md:746
 msgid "pandas"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:724
+#: site/lectures/13-numpy-pandas-intro.md:748
 msgid "how big?"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:725
+#: site/lectures/13-numpy-pandas-intro.md:749
 msgid "which columns, which types?"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:726
+#: site/lectures/13-numpy-pandas-intro.md:750
 msgid "what do rows look like?"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:727
+#: site/lectures/13-numpy-pandas-intro.md:751
 msgid "numbers: n, mean, min, max?"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:728
+#: site/lectures/13-numpy-pandas-intro.md:752
 msgid "categories: how many of each?"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:729
+#: site/lectures/13-numpy-pandas-intro.md:753
 msgid "missing values?"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:730
+#: site/lectures/13-numpy-pandas-intro.md:754
 msgid "duplicates?"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:730
+#: site/lectures/13-numpy-pandas-intro.md:754
 msgid "`PROC SORT NODUPKEY` + the log"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:741
+#: site/lectures/13-numpy-pandas-intro.md:765
 msgid "The columns, their non-missing counts, their types, and the memory. A column whose non-null count is lower than the number of rows has missing values."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:753
+#: site/lectures/13-numpy-pandas-intro.md:777
 msgid "**Text columns.** For the text columns: [`describe(include=\"object\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) in pandas 2.2, `include=\"str\"` in pandas 3 - or simply `include=\"all\"` (works in both):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:763
+#: site/lectures/13-numpy-pandas-intro.md:787
 msgid "**Other percentiles.** `count`, `unique`, `top` (the most frequent value) and `freq` for text; the numeric statistics for numbers. Other percentiles - the tails matter in risk:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:784
+#: site/lectures/13-numpy-pandas-intro.md:808
 msgid "**Counts by range.** A number in ranges - [`value_counts(bins=...)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) - a first histogram as a table:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:793
+#: site/lectures/13-numpy-pandas-intro.md:817
 msgid "**A two-way table.** Two variables - `TABLES stage * currency` - is [`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) ([lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares)):"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:802
+#: site/lectures/13-numpy-pandas-intro.md:826
 msgid "Distinct values, missing values, duplicates"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:815
+#: site/lectures/13-numpy-pandas-intro.md:839
 msgid "[`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) gives a DataFrame of `True` / `False`; [`.sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html) counts the `True` per column - the masks of section 2, for a whole table."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:818
+#: site/lectures/13-numpy-pandas-intro.md:842
 msgid "**Remove copies.** To remove the exact copies, [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) - like SAS `PROC SORT NODUPRECS`, but it keeps the order of the rows (the first copy stays):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:830
+#: site/lectures/13-numpy-pandas-intro.md:854
 msgid "[`drop_duplicates(subset=[\"Loan ID\"])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) compares only that column (`NODUPKEY`). A new DataFrame comes back; the old one does not change."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:833
+#: site/lectures/13-numpy-pandas-intro.md:857
 msgid "Dates: the range"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:843
+#: site/lectures/13-numpy-pandas-intro.md:867
 msgid "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the date parts of a whole column ([lecture 15](./15-pandas-reports.md#_3-dates-and-month-ends) uses it a lot)."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:845
+#: site/lectures/13-numpy-pandas-intro.md:869
 msgid "A profile function"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:847
+#: site/lectures/13-numpy-pandas-intro.md:871
 msgid "The same questions for every new file - write them once, as a function ([session 4](./04-functions.md)):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:866
+#: site/lectures/13-numpy-pandas-intro.md:890
 msgid "Profile `client_register.csv` with the function. Which columns have missing values, and how many distinct cities does it see (compare with [lecture 7](./07-text-and-regex.md#cities-a-mapping-of-variants))?"
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:870
+#: site/lectures/13-numpy-pandas-intro.md:894
 msgid "8. The types of the columns"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:872
+#: site/lectures/13-numpy-pandas-intro.md:896
 msgid "The types you will meet"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:874
+#: site/lectures/13-numpy-pandas-intro.md:898
 msgid "pandas type"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:874
+#: site/lectures/13-numpy-pandas-intro.md:898
 msgid "Holds"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:876
+#: site/lectures/13-numpy-pandas-intro.md:900
 msgid "whole numbers, no missing values"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:876 site/lectures/13-numpy-pandas-intro.md:877
+#: site/lectures/13-numpy-pandas-intro.md:900 site/lectures/13-numpy-pandas-intro.md:901
 msgid "numeric"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:877
+#: site/lectures/13-numpy-pandas-intro.md:901
 msgid "numbers with decimals; `NaN` for missing"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:878
+#: site/lectures/13-numpy-pandas-intro.md:902
 msgid "`str` (pandas 3) / `object` (pandas 2.2)"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:878
+#: site/lectures/13-numpy-pandas-intro.md:902
 msgid "text"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:878
+#: site/lectures/13-numpy-pandas-intro.md:902
 msgid "character"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:879
+#: site/lectures/13-numpy-pandas-intro.md:903
 msgid "numeric 0 / 1"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:880
+#: site/lectures/13-numpy-pandas-intro.md:904
 msgid "dates and times"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:880
+#: site/lectures/13-numpy-pandas-intro.md:904
 msgid "numeric with a date format"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:881
+#: site/lectures/13-numpy-pandas-intro.md:905
 msgid "a few repeated values (codes)"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:881
+#: site/lectures/13-numpy-pandas-intro.md:905
 msgid "a character variable with a format"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:882
+#: site/lectures/13-numpy-pandas-intro.md:906
 msgid "`Int64` (capital I)"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:882
+#: site/lectures/13-numpy-pandas-intro.md:906
 msgid "whole numbers **with** missing values"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:892
+#: site/lectures/13-numpy-pandas-intro.md:916
 msgid "**Count with `True`.** A comparison gives a `bool` column - and `True` counts as 1, so [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html) counts and [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html) gives the share:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:903
+#: site/lectures/13-numpy-pandas-intro.md:927
 msgid "Change a type: `astype`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:915
+#: site/lectures/13-numpy-pandas-intro.md:939
 msgid "**An ordered category.** A category can have an **order** - then comparisons and sorting follow it, not the alphabet:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:928
+#: site/lectures/13-numpy-pandas-intro.md:952
 msgid "Text to numbers and dates: `to_numeric`, `to_datetime`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:930
+#: site/lectures/13-numpy-pandas-intro.md:954
 msgid "[`astype(float)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html) stops at the first bad value. [`pd.to_numeric(..., errors=\"coerce\")`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) turns bad values into `NaN` - the `??` informat of SAS ([lecture 8](./08-errors-and-files.md)) - so you can count them:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:943
+#: site/lectures/13-numpy-pandas-intro.md:967
 msgid "**Read dates.** [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) with a `format` reads dates - for a whole column, much faster than [`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) in a loop ([lecture 7](./07-text-and-regex.md#from-text-to-a-date)):"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:955
+#: site/lectures/13-numpy-pandas-intro.md:979
 msgid "Whole numbers with missing values: `Int64`"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:957
+#: site/lectures/13-numpy-pandas-intro.md:981
 msgid "A `float` can be `NaN`, an `int64` cannot - so a column of whole numbers with one missing value becomes `float64`. The **nullable** type `Int64` keeps it whole:"
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:968
+#: site/lectures/13-numpy-pandas-intro.md:992
 msgid "Memory"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:970
+#: site/lectures/13-numpy-pandas-intro.md:994
 msgid "`category` and the right types save memory - it matters with millions of rows:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:984
+#: site/lectures/13-numpy-pandas-intro.md:1008
 msgid "Read `payments_2026-09.csv` and convert `amount` with `pd.to_numeric(..., errors=\"coerce\")` and `pay_date` with `pd.to_datetime(..., format=\"%Y-%m-%d\", errors=\"coerce\")`. How many values of each could not be read?"
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:989
+#: site/lectures/13-numpy-pandas-intro.md:1013
 msgid "9. Summary"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:990
+#: site/lectures/13-numpy-pandas-intro.md:1014
 msgid "Topic"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:990
+#: site/lectures/13-numpy-pandas-intro.md:1014
 msgid "Remember"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:992
+#: site/lectures/13-numpy-pandas-intro.md:1016
 msgid "NumPy"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:992
+#: site/lectures/13-numpy-pandas-intro.md:1016
 msgid "[`np.array`](https://numpy.org/doc/stable/reference/generated/numpy.array.html); one `dtype`; operations on whole arrays; masks `a[a > 90]`; `&`, `\\|`, `~` with brackets"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:993
+#: site/lectures/13-numpy-pandas-intro.md:1017
 msgid "[`sum`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.sum.html), [`mean`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.mean.html), [`min`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.min.html), [`max`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.max.html), [`argmax`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.argmax.html), [`np.percentile`](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html); [`std(ddof=1)`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.std.html) for the sample"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:994
+#: site/lectures/13-numpy-pandas-intro.md:1018
 msgid "[`np.where(cond, a, b)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html); [`np.select([conds], [choices], default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) - the first true wins"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:995
+#: site/lectures/13-numpy-pandas-intro.md:1019
 msgid "Broadcasting"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:995
+#: site/lectures/13-numpy-pandas-intro.md:1019
 msgid "a scalar or a smaller array is stretched; `axis=0` down, `axis=1` across"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:996
+#: site/lectures/13-numpy-pandas-intro.md:1020
 msgid "spreads in NumPy ([`np.nansum`](https://numpy.org/doc/stable/reference/generated/numpy.nansum.html)); not equal to itself; ints cannot hold it"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:997
+#: site/lectures/13-numpy-pandas-intro.md:1021
 msgid "Series"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:997
+#: site/lectures/13-numpy-pandas-intro.md:1021
 msgid "values + index; operations match labels (alignment); [`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:998
+#: site/lectures/13-numpy-pandas-intro.md:1022
 msgid "DataFrame"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:998
+#: site/lectures/13-numpy-pandas-intro.md:1022
 msgid "columns of Series with one index; `df[\"a\"]` a Series, `df[[\"a\", \"b\"]]` a DataFrame; new columns from others"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1000
+#: site/lectures/13-numpy-pandas-intro.md:1024
 msgid "`sheet_name=...`; `None` for all sheets (a dict); [`read_sas`](https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html) for SAS datasets"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1001
+#: site/lectures/13-numpy-pandas-intro.md:1025
 msgid "First look"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1002
+#: site/lectures/13-numpy-pandas-intro.md:1026
 msgid "Types"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1002
+#: site/lectures/13-numpy-pandas-intro.md:1026
 msgid "int64, float64, str / object, bool, datetime64, category, Int64; [`astype`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html); [`to_numeric`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) / [`to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) with `errors=\"coerce\"`"
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:1004
+#: site/lectures/13-numpy-pandas-intro.md:1028
 msgid "Practice"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1005
+#: site/lectures/13-numpy-pandas-intro.md:1029
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the terminal, in the repository root (with the virtual environment active - the tasks need NumPy and pandas):"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1014
+#: site/lectures/13-numpy-pandas-intro.md:1038
 msgid "Task"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1014
+#: site/lectures/13-numpy-pandas-intro.md:1038
 msgid "File"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1014
+#: site/lectures/13-numpy-pandas-intro.md:1038
 msgid "What you do"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1016
+#: site/lectures/13-numpy-pandas-intro.md:1040
 msgid "Arrays, masks and aggregates on the outstanding amounts"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1017
+#: site/lectures/13-numpy-pandas-intro.md:1041
 msgid "Predict shapes, types, broadcasting, `NaN`, alignment"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1018
+#: site/lectures/13-numpy-pandas-intro.md:1042
 msgid "[`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) and [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) for buckets, flags and PDs"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1019
+#: site/lectures/13-numpy-pandas-intro.md:1043
 msgid "Read `loans_export.csv` with all the right options"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1020
+#: site/lectures/13-numpy-pandas-intro.md:1044
 msgid "The profile of a dataset: shape, types, describe, counts, missing values"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1021
+#: site/lectures/13-numpy-pandas-intro.md:1045
 msgid "`task6-excel-sheets.py` (Optional)"
 msgstr ""
 
 #. table cell
-#: site/lectures/13-numpy-pandas-intro.md:1021
+#: site/lectures/13-numpy-pandas-intro.md:1045
 msgid "All sheets of `fx_rates.xlsx`; the monthly averages"
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:1023
+#: site/lectures/13-numpy-pandas-intro.md:1047
 msgid "Homework"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1025
+#: site/lectures/13-numpy-pandas-intro.md:1049
 msgid "`13-numpy-pandas-intro/homework.py` (in the homework repository): **load and profile the export** - a function that reads `loans_export.csv` into a clean DataFrame (snake_case names, the right types, missing values as `NaN`, no duplicate rows), a profile of it, and a comparison of its totals with `loans.csv`. Every check must print `OK`."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1030
+#: site/lectures/13-numpy-pandas-intro.md:1054
 msgid "The practice tasks you did not finish in class."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1031
+#: site/lectures/13-numpy-pandas-intro.md:1055
 msgid "Optional: open a Jupyter notebook in your Homework folder and do section 7 on `clients.csv` and `client_register.csv` - the notebook is the natural place for a first look."
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:1035
+#: site/lectures/13-numpy-pandas-intro.md:1059
 msgid "Self-study"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1037
+#: site/lectures/13-numpy-pandas-intro.md:1061
 msgid "This part is not covered in class. It is for reading at home: a simulation of the portfolio loss with NumPy - the \"modelling\" side of the team's work - and a short note on SAS files."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:1041
+#: site/lectures/13-numpy-pandas-intro.md:1065
 msgid "Monte Carlo: the distribution of the portfolio loss"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1043
+#: site/lectures/13-numpy-pandas-intro.md:1067
 msgid "The expected loss (`PD x LGD x EAD`, summed) is one number. A risk manager also wants the **distribution** of the loss: how bad can a year be? A simple simulation:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1046
+#: site/lectures/13-numpy-pandas-intro.md:1070
 msgid "For each loan, draw a random number; the loan defaults if it is below its PD."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1047
+#: site/lectures/13-numpy-pandas-intro.md:1071
 msgid "The loss of the year is the sum of `LGD x EAD` of the defaulted loans."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1048
+#: site/lectures/13-numpy-pandas-intro.md:1072
 msgid "Repeat 10,000 times; look at the distribution of the 10,000 losses."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1050
+#: site/lectures/13-numpy-pandas-intro.md:1074
 msgid "**All scenarios at once.** NumPy does all scenarios at once - a 10,000 x 400 array of random numbers:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1076
+#: site/lectures/13-numpy-pandas-intro.md:1100
 msgid "The mean of the simulation is close to the expected loss of homework 4 (1,140,106.56) - the formula is the mean of this distribution. The 99.9% quantile is far higher: one or two large project finance loans that default together make a bad year. (This simple model treats the defaults as independent; real credit portfolio models add a common factor for the economy.)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1082
+#: site/lectures/13-numpy-pandas-intro.md:1106
 msgid "**The scenarios as a histogram.** A histogram (charts: [lecture 15](./15-pandas-reports.md#_7-charts)):"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1104
+#: site/lectures/13-numpy-pandas-intro.md:1128
 msgid "**Exercises**"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1106
+#: site/lectures/13-numpy-pandas-intro.md:1130
 msgid "Run the simulation with LGD 0.25 and 0.60. How do the mean and the 99.9% quantile change? Are they proportional to the LGD?"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1108
+#: site/lectures/13-numpy-pandas-intro.md:1132
 msgid "Remove the 7 loans over EUR 5 million (`ead > 5e6`) and run it again. What happens to the 99.9% quantile - and why is that the concentration risk of homework 5?"
 msgstr ""
 
 #. box title
-#: site/lectures/13-numpy-pandas-intro.md:1111 site/lectures/13-numpy-pandas-intro.md:1146
+#: site/lectures/13-numpy-pandas-intro.md:1135 site/lectures/13-numpy-pandas-intro.md:1170
 msgid "Answer"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1112
+#: site/lectures/13-numpy-pandas-intro.md:1136
 msgid "Both are proportional: the losses are `defaults x LGD x EAD`, so all of them scale with the LGD (with the same seed, exactly)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1114
+#: site/lectures/13-numpy-pandas-intro.md:1138
 msgid "`keep = ead <= 5e6`, then use `pd_loan[keep]` and `ead[keep]`. The mean drops a little, the 99.9% quantile drops a lot: the tail of the distribution comes from the few very large loans - the concentration of the top 10 (47% of the portfolio, homework 5)."
 msgstr ""
 
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:1120
+#: site/lectures/13-numpy-pandas-intro.md:1144
 msgid "Reading SAS datasets"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1122
+#: site/lectures/13-numpy-pandas-intro.md:1146
 msgid "[`pd.read_sas`](https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html) reads `.sas7bdat` (and `.xpt`) files without SAS. Points to know:"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1124
+#: site/lectures/13-numpy-pandas-intro.md:1148
 msgid "**Encoding:** give `encoding=` (the SAS session encoding, often `latin-1` or `utf-8`); without it, text columns come as bytes (`b'...'`)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1126
+#: site/lectures/13-numpy-pandas-intro.md:1150
 msgid "**Dates:** SAS date variables with a date format arrive as `datetime64`; without a format, as numbers of days since 1960-01-01 - convert with [`pd.to_datetime(x, unit=\"D\", origin=\"1960-01-01\")`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1129
+#: site/lectures/13-numpy-pandas-intro.md:1153
 msgid "**Missing values:** `.` and the special missing values `.A` - `.Z` become `NaN`."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1130
+#: site/lectures/13-numpy-pandas-intro.md:1154
 msgid "**Big files:** `chunksize=` gives pieces ([lecture 12](./12-databases.md#big-tables-in-pieces), Self-study)."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1131
+#: site/lectures/13-numpy-pandas-intro.md:1155
 msgid "**Labels and formats:** `pyreadstat.read_sas7bdat(path)` returns `(df, meta)`; `meta.column_names_to_labels` maps the variable names to their labels."
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1141
+#: site/lectures/13-numpy-pandas-intro.md:1165
 msgid "**Exercise**"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1143
+#: site/lectures/13-numpy-pandas-intro.md:1167
 msgid "Convert the SAS date numbers `0`, `366` and `24379` into dates. What is the SAS date of 30.09.2026?"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1152
+#: site/lectures/13-numpy-pandas-intro.md:1176
 msgid "`0` is 1960-01-01, `366` is 1961-01-01 (1960 was a leap year), `24379` is 2026-09-30."
 msgstr ""
 
 #. heading 2
-#: site/lectures/13-numpy-pandas-intro.md:1155
+#: site/lectures/13-numpy-pandas-intro.md:1179
 msgid "Read more"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1157
+#: site/lectures/13-numpy-pandas-intro.md:1181
 msgid "NumPy: [the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html), [broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1159
+#: site/lectures/13-numpy-pandas-intro.md:1183
 msgid "pandas: [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html), [Comparison with SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html), [Comparison with SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html), [`read_csv`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1163
+#: site/lectures/13-numpy-pandas-intro.md:1187
 msgid "pandas 3: [What's new in 3.0](https://pandas.pydata.org/docs/whatsnew/v3.0.0.html) (the string type and copy-on-write)"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1165
+#: site/lectures/13-numpy-pandas-intro.md:1189
 msgid "Book: [Python for Data Analysis, 3rd edition](https://wesmckinney.com/book/) by Wes McKinney, the author of pandas - free online"
 msgstr ""
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1168
+#: site/lectures/13-numpy-pandas-intro.md:1192
 msgid "**Next lecture:** pandas - selection with `loc` and masks, new columns with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) and [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) (the SQL `GROUP BY` and SAS `PROC MEANS` of pandas), [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) (the SQL `JOIN`), and missing values."
 msgstr ""

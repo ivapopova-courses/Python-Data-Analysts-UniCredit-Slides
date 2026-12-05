@@ -123,10 +123,34 @@ pandas DataFrames, and the ideas - whole columns, `GROUP BY`, `JOIN` - are the s
 in all of them. After pandas, the others are easy to learn. For the data of a
 reporting team (up to a few million rows), pandas on a laptop is enough.
 
-::: tip Try it
-Change the timing example to compute `a ** 2` instead of `a * 1.05`. Is the difference
-bigger or smaller?
-:::
+### Work with pandas in a Jupyter notebook
+
+For pandas work, a **Jupyter notebook** is usually better than a script. You load a
+file once, in the first cell, and then look at the data step by step: each cell
+shows its table right under it, and the kernel keeps the DataFrame between cells -
+you do not read the file again for every new question. You met notebooks in
+[session 1](./01-intro-syntax-types.md#_7-jupyter-notebooks). A notebook in VS Code,
+in short:
+
+1. Open your folder in VS Code (with its `.venv`, as for the homework).
+2. `Ctrl+Shift+P` > **Create: New Jupyter Notebook**, then save it (`Ctrl+S`) with a
+   name like `loans-first-look.ipynb`. Or create a new file with the `.ipynb` ending.
+3. **Select Kernel** (top right) > **Python Environments** > the `.venv` of the folder.
+4. In the first cell: `import pandas as pd` and `loans = pd.read_csv(...)`;
+   `Shift+Enter` runs the cell and goes to the next one.
+
+Try the examples of this lecture there, one cell each. Before you trust a result,
+**Restart** the kernel and **Run All**. A job that runs every month without you is
+still a script ([session 1](./01-intro-syntax-types.md#_7-jupyter-notebooks)).
+
+### Keep the code clean: Ruff
+
+Analysis code grows fast, so a **linter** and a **formatter** are worth having. The
+linter finds mistakes before you run the code (a typo in a name, an import you do not
+use); the formatter fixes the layout (spaces, quotes, long lines) to the Python style
+guide. **Ruff** does both, in `.py` files and in notebooks. In VS Code it is the
+extension **Ruff** by Astral. How to set it up and use it:
+[Linter and formatter: Ruff](/how-to#ruff).
 
 ## 2. NumPy arrays
 
