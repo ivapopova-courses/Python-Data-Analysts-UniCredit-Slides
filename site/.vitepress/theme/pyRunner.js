@@ -7,6 +7,8 @@
 //   so `pd.read_csv("data/loans.csv")` works like in the Homework repository.
 // - Every example runs in its own fresh namespace; the value of a last line that is an
 //   expression is printed (like in Jupyter), so `df.head()` shows the table.
+// - An example may use np, pd and plt without importing them (as in a notebook whose
+//   first cell has the imports): the runner imports them for it (_course_auto_imports).
 // - matplotlib figures are returned as PNG images.
 // - Runs are queued: one example runs at a time.
 // - When something fails, write() gets { kind: 'error', problem, detail }: a key of
@@ -159,10 +161,26 @@ async def _course_openpyxl(source):
         import micropip
         await micropip.install("openpyxl")
 
+_COURSE_ALIASES = {"np": "numpy", "pd": "pandas", "plt": "matplotlib.pyplot"}
+
+def _course_auto_imports(source):
+    """The imports an example needs but does not write: the usual short names
+    (np, pd, plt) used without their import line, as in a notebook whose first cell
+    has the imports. Returns the import lines (runPython loads their packages)."""
+    import re   # no backslashes here: run-examples.mjs reads this text as it is in the file
+    lines = []
+    for alias, module in _COURSE_ALIASES.items():
+        used = re.search("(^|[^A-Za-z0-9_.])" + alias + "[.]", source, re.M)
+        imported = re.search("as[ ]+" + alias + "($|[^A-Za-z0-9_])", source, re.M)
+        if used and not imported:
+            lines.append(f"import {module} as {alias}")
+    return chr(10).join(lines)
+
 async def _course_run(source):
     from pyodide.code import eval_code_async
     await _course_openpyxl(source)
     namespace = {"__name__": "__main__"}
+    exec(_course_auto_imports(source), namespace)
     stdout = sys.stdout
     sys.stdout = tracked = _LineEnd(stdout)
     try:
@@ -238,7 +256,12 @@ async function startPython(onStatus) {
 async function loadPackages(py, source) {
   const failed = []
   const options = { messageCallback: () => {}, errorCallback: message => failed.push(message) }
-  await py.loadPackagesFromImports(source, options)
+  const autoImports = py.globals.get('_course_auto_imports')
+  try {
+    await py.loadPackagesFromImports(autoImports(source) + '\n' + source, options)
+  } finally {
+    autoImports.destroy()
+  }
   if (EXCEL.test(source)) await py.loadPackage('micropip', options)
   if (failed.length) {
     console.warn('Python: packages that could not be loaded:\n' + failed.join('\n'))
