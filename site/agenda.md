@@ -30,14 +30,14 @@ The dates are planned and may change.
 | 6 | Wed 11.11 | [Dictionaries](/lectures/06-dictionaries) |
 | 7 | Mon 16.11 | [Text processing and regular expressions](/lectures/07-text-and-regex) |
 | 8 | Wed 18.11 | [Error handling and file handling](/lectures/08-errors-and-files) |
-| 9 | Mon 23.11 | [Modules, packages, Git and GitHub](/lectures/09-modules-and-git) |
-| 10 | Wed 25.11 | [OOP: first steps, classes and objects](/lectures/10-oop-classes) |
-| 11 | Mon 30.11 | [OOP in practice: nomenclatures](/lectures/11-oop-nomenclatures) |
-| 12 | Wed 02.12 | [Working with databases](/lectures/12-databases); [NumPy and introduction to pandas](/lectures/13-numpy-pandas-intro) (start) |
-| 13 | Mon 07.12 | [Introduction to pandas](/lectures/13-numpy-pandas-intro) (end); [pandas: selection and new columns](/lectures/14-pandas-select-aggregate-join) |
-| 14 | Wed 09.12 | [pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join) |
-| 15 | Mon 14.12 | [pandas: reports](/lectures/15-pandas-reports) |
-| 16 | Wed 16.12 | [Final project](/project) |
+| 9 | Mon 07.12 | [Modules, packages, Git and GitHub](/lectures/09-modules-and-git) |
+| 10 | Wed 09.12 | [OOP: first steps, classes and objects](/lectures/10-oop-classes) |
+| 11 | Mon 14.12 | [OOP in practice: nomenclatures](/lectures/11-oop-nomenclatures) |
+| 12 | Wed 16.12 | [Working with databases](/lectures/12-databases); [NumPy and introduction to pandas](/lectures/13-numpy-pandas-intro) (start) |
+| 13 | Mon 11.01 | [Introduction to pandas](/lectures/13-numpy-pandas-intro) (end); [pandas: selection and new columns](/lectures/14-pandas-select-aggregate-join) |
+| 14 | Wed 13.01 | [pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join) |
+| 15 | Mon 18.01 | [pandas: reports](/lectures/15-pandas-reports) |
+| 16 | Wed 20.01 | [Final project](/project) |
 
 ## Session details
 
