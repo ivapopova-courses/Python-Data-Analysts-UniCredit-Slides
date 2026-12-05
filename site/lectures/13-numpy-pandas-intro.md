@@ -377,6 +377,9 @@ result.
 
 ### 2.7. Aggregates {#aggregates}
 
+An **aggregate** turns many values into one number - SQL `SUM`, `AVG`, `MIN`, `MAX`,
+or SAS `PROC MEANS`. In NumPy they are methods of the array:
+
 ```python run
 outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
 
@@ -387,15 +390,21 @@ print(np.percentile(outstanding, [25, 50, 75]))
 print(np.median(outstanding))
 ```
 
+`argmax()` gives the **position** of the largest value, not the value - use it to
+find *which* loan is the largest. `np.percentile(a, [25, 50, 75])` gives the
+quartiles; the 50th percentile is the median.
+
 `ddof=1` matters: NumPy's default [`std()`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.std.html) is the **population** standard deviation,
 SAS and pandas use the sample one (`n - 1`).
 
-**Cumulative sum**: [`cumsum`](https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html)
+**Cumulative sum.** [`cumsum`](https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html)
+adds the values one by one and keeps every step: the 2nd result is the sum of the first
+two values, the 3rd of the first three, and so on. It is a running total, like
+`RETAIN` in a SAS DATA step or `SUM(...) OVER (ORDER BY ...)` in SQL:
 
 ```python run
-monthly_outstanding = np.array([128.4, 129.1, 130.2, 129.6, 131.4])
-print(np.cumsum([1200, 800, 1500, 900]))          # a running total
-
+new_loans = np.array([1200, 800, 1500, 900])      # new loans in each month
+np.cumsum(new_loans)                               # 1200, 1200+800, ...
 ```
 
 **The top N.** Sort, and the positions of the largest - the top N of [session 5](./05-lists-advanced.md#the-top-n):
@@ -409,10 +418,19 @@ order = np.argsort(outstanding)[::-1]             # the positions, largest first
 print(ids[order[:3]], outstanding[order[:3]])
 ```
 
+`np.sort` returns the values from the smallest; `[::-1]` reverses them. `np.argsort`
+returns the **positions** that would sort the array. With these positions you can take
+the matching values from another array of the same length (here the ids) - like sorting
+a whole table by one column.
 
 ### 2.8. `CASE WHEN`: `np.where` and `np.select` {#np-where-case-when-with-two-branches}
 
-**`np.where`: two branches.** [`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) - for every element:
+**`np.where`: two branches.** [`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
+takes a mask (section 2.6) and two values. It goes through the mask element by
+element: where the mask is `True`, it takes the first value; where it is `False`, the
+second one. The result has the same length as the mask. It is SQL
+`CASE WHEN condition THEN a ELSE b END`, or SAS `IF ... THEN ...; ELSE ...;`, for a
+whole column at once:
 
 ```python run
 days = np.array([0, 35, 0, 120, 15])
@@ -420,7 +438,23 @@ print(np.where(days > 30, "late", "ok"))
 print(np.where(days > 90, 1.0, 0.02))          # a PD: 1 for defaulted loans
 ```
 
-**`np.select`: many branches.**
+`days > 30` is the mask `[False, True, False, True, False]`, so the first line gives
+`ok`, `late`, `ok`, `late`, `ok`.
+
+**`np.select`: many branches.** For more than two results,
+[`np.select(conditions, choices, default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html)
+takes two lists of the same length: the conditions (masks) and the choices (one value
+for each condition). For each element, it checks the conditions in order and takes the
+choice of the **first** true one. If no condition is true, it takes `default`. The same
+in SQL:
+
+```sql
+CASE WHEN days = 0  THEN 'current'
+     WHEN days <= 30 THEN '1-30'
+     WHEN days <= 90 THEN '31-90'
+     ELSE '90+'
+END
+```
 
 ```python run
 days = np.array([0, 35, 0, 120, 15, 60])
@@ -430,7 +464,9 @@ choices = ["current", "1-30", "31-90"]
 print(np.select(conditions, choices, default="90+"))
 ```
 
-The conditions are checked **in order** - the first true one wins, like SQL `CASE WHEN`.
+The order matters, as in SQL `CASE WHEN`: `0` also meets `days <= 30`, but `days == 0`
+is checked first, so `0` becomes `current`. `60` fails the first two conditions and
+meets the third: `31-90`. `120` meets none: `90+`, the default.
 
 ### 2.9. Broadcasting: different shapes together {#broadcasting-different-shapes-together}
 
@@ -448,6 +484,12 @@ el = pd_scenarios * 0.45 * outstanding             # (3, 4) x (4,) -> (3, 4)
 print(el.shape)
 print(np.round(el.sum(axis=1), 2))                 # the EL of each scenario: sum over the loans
 ```
+
+How it works: `stress` has the shape `(3, 1)` - 3 rows, 1 column - and `pd_base` the
+shape `(4,)` - one row of 4. NumPy stretches both to `(3, 4)`: each row is one
+scenario, and its factor multiplies all four PDs. [`np.minimum(a, 1.0)`](https://numpy.org/doc/stable/reference/generated/numpy.minimum.html)
+takes the smaller of the two for every element, so no PD is above 1. `0.45` is the LGD,
+so `el` is the expected loss (PD x LGD x EAD) of each loan in each scenario.
 
 `axis=1` sums **across** a row (over the loans); `axis=0` sums **down** a column
 (over the scenarios).
@@ -497,6 +539,9 @@ print(outstanding["L000002"], outstanding.index.tolist(), outstanding.values)
 print((outstanding / 1000).round(1))
 ```
 
+`outstanding["L000002"]` finds a value by its label. `.index` gives the labels,
+`.values` the NumPy array inside. Arithmetic works on all values, as in NumPy.
+
 **Keys become the index.** From a dictionary, the keys become the index:
 
 ```python run
@@ -505,6 +550,9 @@ print(by_segment.sort_values(ascending=False))
 print(by_segment.sum(), by_segment.idxmax())
 print((by_segment / by_segment.sum()).round(4))
 ```
+
+`idxmax()` gives the **label** of the largest value (NumPy's `argmax` gives its
+position). Dividing by the sum gives the share of each segment.
 
 **A Series from a file.** A column of a file is a Series too - with the same methods:
 
@@ -533,6 +581,12 @@ This **alignment** is a feature - you never subtract the wrong rows - but a surp
 you expect positions.
 
 ### 3.3. Counting: `value_counts` {#counting-value-counts}
+
+[`value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
+counts how many times each value appears, the most frequent first - SAS `PROC FREQ`, or
+SQL `SELECT stage, COUNT(*) ... GROUP BY stage`. `normalize=True` gives the shares
+instead of the counts; `sort_index()` sorts by the value (here the stage) instead of
+the count:
 
 ```python run
 stages = pd.Series([1, 2, 2, 1, 3, 1, 1])
@@ -607,6 +661,11 @@ print(loans.shape, small.shape)                       # loans itself is unchange
 
 ### 4.3. Rows: `head`, `tail`, `sample`, a first sort {#rows-head-tail-sample-a-first-sort}
 
+`head(n)` and `tail(n)` show the first and the last `n` rows (5 by default) - SAS
+`PROC PRINT (OBS=5)`. `sample(n)` takes `n` random rows; `random_state` fixes the
+random choice, so you get the same rows every time. `sort_values("col",
+ascending=False)` sorts from the largest:
+
 ```python run
 loans = pd.read_csv("data/loans.csv")
 print(loans.tail(2))                                  # the last rows
@@ -630,7 +689,7 @@ print(clients.index[:3].tolist())
 
 ::: tip Try it
 Read `clients.csv` and add a column `years_client`: 2026 minus the year of
-`client_since` (hint: `loans["start_date"].str[:4].astype(int)` takes the year from the
+`client_since` (hint: `clients["client_since"].str[:4].astype(int)` takes the year from the
 text). Show the 3 oldest clients with [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html).
 :::
 
@@ -747,6 +806,11 @@ print(pd.read_csv(io.StringIO(text), dtype={"branch": str, "eik": str}))
 
 ### 5.5. Some columns, some rows; another encoding {#some-columns-some-rows-another-encoding}
 
+`usecols` reads only the listed columns, `nrows` only the first rows - useful for a
+first look at a big file (SAS `KEEP=` and `OBS=`). A file from an old Windows system
+with Cyrillic text is often in `cp1251`: give its `encoding`, or the letters come out
+wrong ([lecture 8](./08-errors-and-files.md#encodings-utf-8-cp1251-and-cyrillic)):
+
 ```python run
 first = pd.read_csv("data/loans.csv", usecols=["loan_id", "product", "outstanding"], nrows=5)
 print(first)
@@ -862,6 +926,9 @@ loans = pd.read_csv("data/loans.csv")
 loans.describe().round(2)
 ```
 
+For every number column: `count` (the non-missing values), `mean`, `std`, `min`, the
+percentiles `25%`, `50%` (the median) and `75%`, and `max`.
+
 **Text columns.** For the text columns: [`describe(include="object")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) in pandas 2.2, `include="str"` in
 pandas 3 - or simply `include="all"` (works in both):
 
@@ -870,8 +937,11 @@ clients = pd.read_csv("data/clients.csv")
 clients.describe(include="all")
 ```
 
-**Other percentiles.** `count`, `unique`, `top` (the most frequent value) and `freq` for text; the numeric
-statistics for numbers. Other percentiles - the tails matter in risk:
+For text columns: `count`, `unique` (the distinct values), `top` (the most frequent
+value) and `freq` (how often `top` appears); for numbers, the statistics above.
+
+**Other percentiles.** `percentiles=` asks for other percentiles than 25%, 50% and
+75% - the tails matter in risk:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -880,6 +950,10 @@ loans["outstanding"].describe(percentiles=[0.01, 0.5, 0.99]).round(2)
 
 ### 7.2. `value_counts()`: `PROC FREQ` {#value-counts-proc-freq}
 
+[`value_counts`](#counting-value-counts) on the columns of a file. By default it leaves
+out the missing values, like `PROC FREQ`; `dropna=False` counts them too, like the
+`MISSING` option:
+
 ```python run
 loans = pd.read_csv("data/loans.csv")
 print(loans["product"].value_counts())
@@ -887,14 +961,18 @@ print(loans["stage"].value_counts(normalize=True).sort_index().round(3))
 print(loans["currency"].value_counts(dropna=False))      # also count the missing ones
 ```
 
-**Counts by range.** A number in ranges - [`value_counts(bins=...)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) - a first histogram as a table:
+**Counts by range.** [`value_counts(bins=[0, 4, 8, 12, 16])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
+puts each number into a range and counts the rows in each one - a first histogram as a
+table. `(4.0, 8.0]` means "above 4, up to 8":
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans["interest_rate"].value_counts(bins=[0, 4, 8, 12, 16]).sort_index()
 ```
 
-**A two-way table.** Two variables - `TABLES stage * currency` - is [`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) ([lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares)):
+**A two-way table.** Two variables - `TABLES stage * currency` - is [`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) ([lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares)).
+It counts the rows for each pair of values: the stages in the rows, the currencies in
+the columns; `margins=True` adds the totals (`All`):
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -991,6 +1069,12 @@ print(late.dtype, late.sum(), round(late.mean(), 4))
 ```
 
 ### 8.2. Change a type: `astype` {#change-a-type-astype}
+
+[`astype`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html)
+converts a column to another type and returns a new column - assign it back to keep
+it (in SAS, `PUT` / `INPUT` into a new variable). Below, the stage becomes text (a
+code, not a number to add), and `product` becomes a `category`: pandas stores each
+distinct text once, and a small code for each row:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
