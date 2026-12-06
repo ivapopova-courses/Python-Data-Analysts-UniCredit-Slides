@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
-"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"Last-Translator: Claude claude-opus-5-5 (machine translation - to review)\n"
 "PO-Revision-Date: 2026-12-06\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
@@ -395,8 +395,8 @@ msgstr "В този курс ще използвате най-вече едно�
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:326
-msgid "2.4. Arrays without typing the values"
-msgstr "2.4. Arrays, без да въвеждате стойностите"
+msgid "2.4. Create arrays with `arange`, `linspace`, `zeros`, `ones`"
+msgstr "2.4. Създаване на arrays с `arange`, `linspace`, `zeros`, `ones`"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:328
@@ -450,8 +450,8 @@ msgstr "Сравнете със [занятие 5](./05-lists-advanced.md#zip-se
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:394
-msgid "2.6. Comparisons and masks: the `WHERE`"
-msgstr "2.6. Сравнения и маски: `WHERE`"
+msgid "2.6. Comparisons and masks: SQL `WHERE`"
+msgstr "2.6. Сравнения и маски: SQL `WHERE`"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:396
@@ -825,8 +825,8 @@ msgstr "**Редовете като dictionaries.** От list от dictionaries 
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:888
-msgid "4.2. Columns"
-msgstr "4.2. Колони"
+msgid "4.2. Columns: select, add, drop, rename"
+msgstr "4.2. Колони: избор, добавяне, премахване, преименуване"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:890
@@ -890,8 +890,8 @@ msgstr "Избирането с условия (SQL `WHERE`) и `loc` са в [�
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:978
-msgid "4.4. The index"
-msgstr "4.4. Index-ът"
+msgid "4.4. The index: labels for the rows"
+msgstr "4.4. Index-ът: етикети на редовете"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:980
@@ -915,8 +915,8 @@ msgstr "5. Четене на CSV файлове"
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:1004
-msgid "5.1. The defaults"
-msgstr "5.1. Стойностите по подразбиране"
+msgid "5.1. What `read_csv` assumes, and its options"
+msgstr "5.1. Какво приема `read_csv` по подразбиране и неговите опции"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:1006
@@ -995,8 +995,8 @@ msgstr "редове за пропускане; къде е заглавният
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:1022
-msgid "5.2. A real file: `loans_export.csv`"
-msgstr "5.2. Истински файл: `loans_export.csv`"
+msgid "5.2. A messy file: `loans_export.csv`"
+msgstr "5.2. Неподреден файл: `loans_export.csv`"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:1024
@@ -1080,8 +1080,8 @@ msgstr "`dtype` задава типа при четенето:"
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:1174
-msgid "5.5. Some columns, some rows; another encoding"
-msgstr "5.5. Някои колони, някои редове; друга кодировка"
+msgid "5.5. Only some columns and rows; a `cp1251` file"
+msgstr "5.5. Само някои колони и редове; файл в `cp1251`"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:1176
@@ -1355,8 +1355,8 @@ msgstr "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.ht
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:1479
-msgid "7.4. A profile function"
-msgstr "7.4. Функция за профил"
+msgid "7.4. A function that profiles every column"
+msgstr "7.4. Функция, която описва всяка колона"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:1481
@@ -1540,8 +1540,8 @@ msgstr "Типът `Int64`, който допуска липсващи стой�
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:1645
-msgid "8.5. Memory"
-msgstr "8.5. Памет"
+msgid "8.5. Save memory with the right types"
+msgstr "8.5. По-малко памет с правилните типове"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:1647
@@ -1907,6 +1907,33 @@ msgstr "Книга: [Python for Data Analysis, 3rd edition](https://wesmckinney.
 #: site/lectures/13-numpy-pandas-intro.md:1853
 msgid "**Next lecture:** pandas - selection with `loc` and masks, new columns with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) and [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) (the SQL `GROUP BY` and SAS `PROC MEANS` of pandas), [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) (the SQL `JOIN`), and missing values."
 msgstr "**Следваща лекция:** pandas - избиране с `loc` и маски, нови колони с [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) и [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) (SQL `GROUP BY` и SAS `PROC MEANS` в pandas), [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) (SQL `JOIN`) и липсващи стойности."
+
+#~ msgid "2.4. Arrays without typing the values"
+#~ msgstr "2.4. Arrays, без да въвеждате стойностите"
+
+#~ msgid "2.6. Comparisons and masks: the `WHERE`"
+#~ msgstr "2.6. Сравнения и маски: `WHERE`"
+
+#~ msgid "4.2. Columns"
+#~ msgstr "4.2. Колони"
+
+#~ msgid "4.4. The index"
+#~ msgstr "4.4. Index-ът"
+
+#~ msgid "5.1. The defaults"
+#~ msgstr "5.1. Стойностите по подразбиране"
+
+#~ msgid "5.2. A real file: `loans_export.csv`"
+#~ msgstr "5.2. Истински файл: `loans_export.csv`"
+
+#~ msgid "5.5. Some columns, some rows; another encoding"
+#~ msgstr "5.5. Някои колони, някои редове; друга кодировка"
+
+#~ msgid "7.4. A profile function"
+#~ msgstr "7.4. Функция за профил"
+
+#~ msgid "8.5. Memory"
+#~ msgstr "8.5. Памет"
 
 #~ msgid "An array made from a **list of lists** has two dimensions - a table with rows and columns. Its shape is `(rows, columns)`:"
 #~ msgstr "Array, създаден от **list от lists**, има две измерения - таблица с редове и колони. Неговият shape е `(rows, columns)` (редове, колони):"

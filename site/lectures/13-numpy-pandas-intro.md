@@ -323,7 +323,7 @@ len(monthly)
 In this course you will use mostly one-dimensional arrays: a pandas column is one.
 A pandas table has two dimensions, and its `shape` is `(rows, columns)` too.
 
-### 2.4. Arrays without typing the values {#arrays-without-typing-the-values}
+### 2.4. Create arrays with `arange`, `linspace`, `zeros`, `ones` {#create-arrays-arange-linspace-zeros-ones}
 
 [`np.arange`](https://numpy.org/doc/stable/reference/generated/numpy.arange.html) works
 like `range` - the end is not included:
@@ -391,7 +391,7 @@ rates = np.array([8.83, 5.44, 4.79, 8.35])
 Compare with [session 5](./05-lists-advanced.md#zip-several-lists-side-by-side): `[o * r / 100 for o, r in zip(outstanding, rates)]`. NumPy
 writes it as the formula itself.
 
-### 2.6. Comparisons and masks: the `WHERE` {#comparisons-and-masks-the-where}
+### 2.6. Comparisons and masks: SQL `WHERE` {#comparisons-and-masks-the-where}
 
 A comparison gives an array of `True` / `False` - a **mask**:
 
@@ -885,7 +885,7 @@ rows = [{"client_id": "C0001", "segment": "retail", "rating": 3},
 pd.DataFrame(rows)
 ```
 
-### 4.2. Columns {#columns}
+### 4.2. Columns: select, add, drop, rename {#columns}
 
 From here on, the examples read the whole loan portfolio from `data/loans.csv` (as in
 section 3.1). `df` stands for any DataFrame. `df["name"]` gives one column as a
@@ -975,7 +975,7 @@ loans.sort_values("outstanding", ascending=False).head(3)[["loan_id", "product",
 
 Selection with conditions (SQL `WHERE`) and `loc` are [lecture 14](./14-pandas-select-aggregate-join.md#loc-rows-and-columns-by-label).
 
-### 4.4. The index {#the-index}
+### 4.4. The index: labels for the rows {#the-index}
 
 Every DataFrame has an index - by default the numbers `0, 1, 2, ...`. With
 `set_index("column")`, a column can become the index - then rows are found by it, like
@@ -1001,7 +1001,7 @@ text). Show the 3 oldest clients with [`sort_values`](https://pandas.pydata.org/
 
 ## 5. Reading CSV files
 
-### 5.1. The defaults {#the-defaults}
+### 5.1. What `read_csv` assumes, and its options {#the-defaults}
 
 [`pd.read_csv(path)`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) guesses a lot: the header in the first line, the separator `,`,
 the decimal point `.`, numbers as numbers, everything else as text. For `loans.csv`
@@ -1019,7 +1019,7 @@ that is right. For files from other systems, the options tell pandas how to read
 | `usecols=[...]`, `nrows=100` | some columns, the first rows | `KEEP=`, `OBS=` |
 | `skiprows`, `header` | lines to skip; where the header is | `FIRSTOBS=` |
 
-### 5.2. A real file: `loans_export.csv` {#a-real-file-loans-export-csv}
+### 5.2. A messy file: `loans_export.csv` {#a-real-file-loans-export-csv}
 
 Files from other systems are rarely as clean as `loans.csv`. `loans_export.csv` holds
 the same loans, as an export of a local system ([the sample data page](../sample-data.md#loans-export-csv)):
@@ -1171,7 +1171,7 @@ text = "branch,eik,limit\n0042,131234567,1000\n0107,000123456,2500\n"
 pd.read_csv(io.StringIO(text), dtype={"branch": str, "eik": str})
 ```
 
-### 5.5. Some columns, some rows; another encoding {#some-columns-some-rows-another-encoding}
+### 5.5. Only some columns and rows; a `cp1251` file {#some-columns-some-rows-another-encoding}
 
 `usecols` reads only the listed columns, `nrows` only the first rows - useful for a
 first look at a big file (SAS `KEEP=` and `OBS=`):
@@ -1476,7 +1476,7 @@ loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"
 loans["maturity_date"].dt.year.value_counts().sort_index().head()
 ```
 
-### 7.4. A profile function {#a-profile-function}
+### 7.4. A function that profiles every column {#a-profile-function}
 
 The same questions for every new file - write them once, as a function ([session 4](./04-functions.md)).
 It returns a new DataFrame with one row for each column of `df`: the four Series below
@@ -1642,7 +1642,7 @@ stage = pd.Series([1, 2, None, 3])
 stage.astype("Int64")                          # 1, 2, <NA>, 3
 ```
 
-### 8.5. Memory {#memory}
+### 8.5. Save memory with the right types {#memory}
 
 `category` and the right types save memory - it matters with millions of rows.
 `memory_usage(deep=True)` gives the bytes of each column (`deep=True` also counts
