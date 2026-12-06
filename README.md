@@ -89,6 +89,15 @@ Write ` ```python run ` instead of ` ```python ` (line highlighting works too:
   matplotlib figures are shown as images;
 - `input()` does not work.
 
+**Saved output.** For a lecture with a file `site/.vitepress/outputs/NN-topic.json`
+(only lecture 13 for now), every block shows its output as soon as the page opens -
+no Run needed; Run replaces it, Reset brings it back. The file is written by
+`node ../trainer/tools/run-examples.mjs NN --save` (the same Pyodide as the site), and
+the output is found by a hash of the block's code. After changing an example, run
+`--save` again: until then the changed block shows no output, and `npm run check`
+reports it. ` ```python run hidden `: the block keeps its output for Run (a question
+whose answer is the output).
+
 The Pyodide version is set in `site/.vitepress/theme/pyRunner.js`
 (`PYODIDE_VERSION`). Pyodide runs Python 3.14; the students may have any Python
 from 3.12 on - avoid features newer than 3.12 in the examples. When you change the
@@ -138,7 +147,8 @@ One line per step, the problems above it, exit code 1 if a step failed:
 4. **build** - `npm run build` passes;
 5. **course** - every `python run` block runs as on the site, and only the blocks
    that fail on purpose fail (`trainer/tools/run-examples.mjs --check`; needs the
-   `trainer/` folder next to this repo).
+   `trainer/` folder next to this repo); for a lecture with saved output, also that
+   every block has its output and that it is still the same.
 
 ## Writing a lecture
 

@@ -1,0 +1,1626 @@
+{
+ "63215961": [
+  {
+   "kind": "log",
+   "text": "<class 'pandas.DataFrame'>"
+  }
+ ],
+ "99776728": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>rows</th>\n      <th>total_mln</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>loans.csv</th>\n      <td>400</td>\n      <td>131.37</td>\n    </tr>\n    <tr>\n      <th>export</th>\n      <td>406</td>\n      <td>130.29</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "fbdce7a2": [
+  {
+   "kind": "log",
+   "text": "loan_id              str"
+  },
+  {
+   "kind": "log",
+   "text": "client_id            str"
+  },
+  {
+   "kind": "log",
+   "text": "product              str"
+  },
+  {
+   "kind": "log",
+   "text": "currency             str"
+  },
+  {
+   "kind": "log",
+   "text": "start_date           str"
+  },
+  {
+   "kind": "log",
+   "text": "maturity_date        str"
+  },
+  {
+   "kind": "log",
+   "text": "amount           float64"
+  },
+  {
+   "kind": "log",
+   "text": "outstanding      float64"
+  },
+  {
+   "kind": "log",
+   "text": "interest_rate    float64"
+  },
+  {
+   "kind": "log",
+   "text": "days_past_due      int64"
+  },
+  {
+   "kind": "log",
+   "text": "stage              int64"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: object"
+  }
+ ],
+ "b22304e6": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>outstanding</th>\n      <th>interest_rate</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>count</th>\n      <td>400.00</td>\n      <td>400.00</td>\n    </tr>\n    <tr>\n      <th>mean</th>\n      <td>328426.77</td>\n      <td>8.13</td>\n    </tr>\n    <tr>\n      <th>std</th>\n      <td>1051459.97</td>\n      <td>3.39</td>\n    </tr>\n    <tr>\n      <th>min</th>\n      <td>105.66</td>\n      <td>2.54</td>\n    </tr>\n    <tr>\n      <th>25%</th>\n      <td>3988.74</td>\n      <td>5.18</td>\n    </tr>\n    <tr>\n      <th>50%</th>\n      <td>21430.36</td>\n      <td>7.96</td>\n    </tr>\n    <tr>\n      <th>75%</th>\n      <td>173622.24</td>\n      <td>11.19</td>\n    </tr>\n    <tr>\n      <th>max</th>\n      <td>8999760.03</td>\n      <td>13.98</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "6a8f9b1e": [
+  {
+   "kind": "log",
+   "text": "product"
+  },
+  {
+   "kind": "log",
+   "text": "overdraft          84"
+  },
+  {
+   "kind": "log",
+   "text": "consumer           70"
+  },
+  {
+   "kind": "log",
+   "text": "credit_card        68"
+  },
+  {
+   "kind": "log",
+   "text": "investment         63"
+  },
+  {
+   "kind": "log",
+   "text": "working_capital    49"
+  },
+  {
+   "kind": "log",
+   "text": "mortgage           45"
+  },
+  {
+   "kind": "log",
+   "text": "project_finance    21"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "ae623e67": [
+  {
+   "kind": "log",
+   "text": "9"
+  }
+ ],
+ "25ee645a": [
+  {
+   "kind": "log",
+   "text": "array([1.0442313e+06, 6.5192730e+05, 6.4425000e+02, 5.8751100e+03,"
+  },
+  {
+   "kind": "log",
+   "text": "       2.2506000e+02])"
+  }
+ ],
+ "b8efd2fc": [
+  {
+   "kind": "log",
+   "text": "np.float64(1044231.3)"
+  }
+ ],
+ "7752e0d9": [
+  {
+   "kind": "log",
+   "text": "array([6.519273e+05, 6.442500e+02])"
+  }
+ ],
+ "44d1919c": [
+  {
+   "kind": "log",
+   "text": "dtype('float64')"
+  }
+ ],
+ "7c6850ee": [
+  {
+   "kind": "log",
+   "text": "dtype('int32')"
+  }
+ ],
+ "15636a9d": [
+  {
+   "kind": "log",
+   "text": "dtype('bool')"
+  }
+ ],
+ "89f0cee3": [
+  {
+   "kind": "log",
+   "text": "array([1. , 2.5, 3. ])"
+  }
+ ],
+ "2fa67cdf": [
+  {
+   "kind": "log",
+   "text": "array(['1200', '800', 'n/a'], dtype='<U11')"
+  }
+ ],
+ "01ff0e1f": [
+  {
+   "kind": "log",
+   "text": "(5,)"
+  }
+ ],
+ "d73bcb1c": [
+  {
+   "kind": "log",
+   "text": "array([[120.5,  80.2,  45. ],"
+  },
+  {
+   "kind": "log",
+   "text": "       [122.1,  79.8,  46.3]])"
+  }
+ ],
+ "06198103": [
+  {
+   "kind": "log",
+   "text": "(2, 3)"
+  }
+ ],
+ "81cde691": [
+  {
+   "kind": "log",
+   "text": "2"
+  }
+ ],
+ "df1f6550": [
+  {
+   "kind": "log",
+   "text": "2"
+  }
+ ],
+ "12ba2d97": [
+  {
+   "kind": "log",
+   "text": "array([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12])"
+  }
+ ],
+ "7cc4fa8e": [
+  {
+   "kind": "log",
+   "text": "array([0.  , 0.25, 0.5 , 0.75, 1.  ])"
+  }
+ ],
+ "a8f35b67": [
+  {
+   "kind": "log",
+   "text": "array([0., 0., 0.])"
+  }
+ ],
+ "4265cc62": [
+  {
+   "kind": "log",
+   "text": "array([1, 1, 1])"
+  }
+ ],
+ "9545c84a": [
+  {
+   "kind": "log",
+   "text": "array([1.0442313e+03, 6.5192730e+02, 6.4425000e-01, 5.8751100e+00])"
+  }
+ ],
+ "a643a7fb": [
+  {
+   "kind": "log",
+   "text": "array([1.0442e+03, 6.5190e+02, 6.0000e-01, 5.9000e+00])"
+  }
+ ],
+ "26e5d3c1": [
+  {
+   "kind": "log",
+   "text": "array([9.22056238e+04, 3.54648451e+04, 3.08595750e+01, 4.90571685e+02])"
+  }
+ ],
+ "edb7dcfc": [
+  {
+   "kind": "log",
+   "text": "np.float64(128191.9)"
+  }
+ ],
+ "e62f6510": [
+  {
+   "kind": "log",
+   "text": "array([False,  True, False,  True, False,  True])"
+  }
+ ],
+ "b3fc5c6e": [
+  {
+   "kind": "log",
+   "text": "array([2500., 4000.,  300.])"
+  }
+ ],
+ "1b3776b0": [
+  {
+   "kind": "log",
+   "text": "np.int32(3)"
+  }
+ ],
+ "abc6a368": [
+  {
+   "kind": "log",
+   "text": "np.float64(0.5)"
+  }
+ ],
+ "14a37767": [
+  {
+   "kind": "log",
+   "text": "np.float64(6800.0)"
+  }
+ ],
+ "e1b1b089": [
+  {
+   "kind": "log",
+   "text": "array([2500., 1200.])"
+  }
+ ],
+ "e6836b10": [
+  {
+   "kind": "log",
+   "text": "np.float64(1702903.02)"
+  }
+ ],
+ "7e66fff3": [
+  {
+   "kind": "log",
+   "text": "np.float64(340580.6)"
+  }
+ ],
+ "9f24c298": [
+  {
+   "kind": "log",
+   "text": "np.float64(1044231.3)"
+  }
+ ],
+ "638c0219": [
+  {
+   "kind": "log",
+   "text": "np.int32(0)"
+  }
+ ],
+ "cd29f0a7": [
+  {
+   "kind": "log",
+   "text": "array([6.442500e+02, 5.875110e+03, 6.519273e+05])"
+  }
+ ],
+ "f676c979": [
+  {
+   "kind": "log",
+   "text": "np.float64(5875.11)"
+  }
+ ],
+ "a4695d80": [
+  {
+   "kind": "log",
+   "text": "np.float64(483603.0)"
+  }
+ ],
+ "2062ee2c": [
+  {
+   "kind": "log",
+   "text": "array([1200, 2000, 3500, 4400])"
+  }
+ ],
+ "06a626b3": [
+  {
+   "kind": "log",
+   "text": "array([1.0442313e+06, 6.5192730e+05, 5.8751100e+03, 6.4425000e+02,"
+  },
+  {
+   "kind": "log",
+   "text": "       2.2506000e+02])"
+  }
+ ],
+ "5875b5cc": [
+  {
+   "kind": "log",
+   "text": "array([1044231.3 ,  651927.3 ,    5875.11])"
+  }
+ ],
+ "6833cf1f": [
+  {
+   "kind": "log",
+   "text": "array(['ok', 'late', 'ok', 'late', 'ok'], dtype='<U4')"
+  }
+ ],
+ "8428b592": [
+  {
+   "kind": "log",
+   "text": "array([0.02, 0.02, 0.02, 1.  , 0.02])"
+  }
+ ],
+ "eb594684": [
+  {
+   "kind": "log",
+   "text": "array(['current', '31-90', 'current', '90+', '1-30', '31-90'], dtype='<U7')"
+  }
+ ],
+ "2ea78d40": [
+  {
+   "kind": "log",
+   "text": "np.float64(nan)"
+  }
+ ],
+ "59638c56": [
+  {
+   "kind": "log",
+   "text": "np.float64(350.0)"
+  }
+ ],
+ "9307b16e": [
+  {
+   "kind": "log",
+   "text": "np.float64(175.0)"
+  }
+ ],
+ "437e3d8a": [
+  {
+   "kind": "log",
+   "text": "False"
+  }
+ ],
+ "7730ae54": [
+  {
+   "kind": "log",
+   "text": "array([False,  True, False])"
+  }
+ ],
+ "a7aedd2b": [
+  {
+   "kind": "log",
+   "text": "dtype('int32')"
+  }
+ ],
+ "c6d9ec30": [
+  {
+   "kind": "log",
+   "text": "L000001    1044231.30"
+  },
+  {
+   "kind": "log",
+   "text": "L000002     651927.30"
+  },
+  {
+   "kind": "log",
+   "text": "L000003        644.25"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding, dtype: float64"
+  }
+ ],
+ "f016f0cb": [
+  {
+   "kind": "log",
+   "text": "np.float64(651927.3)"
+  }
+ ],
+ "d1758510": [
+  {
+   "kind": "log",
+   "text": "['L000001', 'L000002', 'L000003']"
+  }
+ ],
+ "2fe65210": [
+  {
+   "kind": "log",
+   "text": "array([1.0442313e+06, 6.5192730e+05, 6.4425000e+02])"
+  }
+ ],
+ "fd27028c": [
+  {
+   "kind": "log",
+   "text": "L000001    1044.2"
+  },
+  {
+   "kind": "log",
+   "text": "L000002     651.9"
+  },
+  {
+   "kind": "log",
+   "text": "L000003       0.6"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding, dtype: float64"
+  }
+ ],
+ "f533ca1f": [
+  {
+   "kind": "log",
+   "text": "corporate    93087049.89"
+  },
+  {
+   "kind": "log",
+   "text": "sme          31446058.29"
+  },
+  {
+   "kind": "log",
+   "text": "retail        6837600.42"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: float64"
+  }
+ ],
+ "3147d618": [
+  {
+   "kind": "log",
+   "text": "np.float64(131370708.6)"
+  }
+ ],
+ "7fd0996d": [
+  {
+   "kind": "log",
+   "text": "'corporate'"
+  }
+ ],
+ "2ac9b813": [
+  {
+   "kind": "log",
+   "text": "corporate    0.7086"
+  },
+  {
+   "kind": "log",
+   "text": "retail       0.0520"
+  },
+  {
+   "kind": "log",
+   "text": "sme          0.2394"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: float64"
+  }
+ ],
+ "d0b8ee92": [
+  {
+   "kind": "log",
+   "text": "<class 'pandas.Series'>"
+  }
+ ],
+ "e5820694": [
+  {
+   "kind": "log",
+   "text": "0    1044231.30"
+  },
+  {
+   "kind": "log",
+   "text": "1     651927.30"
+  },
+  {
+   "kind": "log",
+   "text": "2        644.25"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding, dtype: float64"
+  }
+ ],
+ "6944cae9": [
+  {
+   "kind": "log",
+   "text": "count        400.00"
+  },
+  {
+   "kind": "log",
+   "text": "mean      328426.77"
+  },
+  {
+   "kind": "log",
+   "text": "std      1051459.97"
+  },
+  {
+   "kind": "log",
+   "text": "min          105.66"
+  },
+  {
+   "kind": "log",
+   "text": "25%         3988.74"
+  },
+  {
+   "kind": "log",
+   "text": "50%        21430.36"
+  },
+  {
+   "kind": "log",
+   "text": "75%       173622.24"
+  },
+  {
+   "kind": "log",
+   "text": "max      8999760.03"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding, dtype: float64"
+  }
+ ],
+ "225bb0cb": [
+  {
+   "kind": "log",
+   "text": "59     5915533.0"
+  },
+  {
+   "kind": "log",
+   "text": "69     8999760.0"
+  },
+  {
+   "kind": "log",
+   "text": "245    8675199.0"
+  },
+  {
+   "kind": "log",
+   "text": "350    6128279.0"
+  },
+  {
+   "kind": "log",
+   "text": "357    5181738.0"
+  },
+  {
+   "kind": "log",
+   "text": "358    6904466.0"
+  },
+  {
+   "kind": "log",
+   "text": "385    8073305.0"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding, dtype: float64"
+  }
+ ],
+ "ef828e3b": [
+  {
+   "kind": "log",
+   "text": "corporate    0.6"
+  },
+  {
+   "kind": "log",
+   "text": "project      NaN"
+  },
+  {
+   "kind": "log",
+   "text": "retail       NaN"
+  },
+  {
+   "kind": "log",
+   "text": "sme          0.2"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: float64"
+  }
+ ],
+ "5e343603": [
+  {
+   "kind": "log",
+   "text": "corporate    0.6"
+  },
+  {
+   "kind": "log",
+   "text": "project      5.0"
+  },
+  {
+   "kind": "log",
+   "text": "retail      -6.9"
+  },
+  {
+   "kind": "log",
+   "text": "sme          0.2"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: float64"
+  }
+ ],
+ "ea3e24fb": [
+  {
+   "kind": "log",
+   "text": "1    4"
+  },
+  {
+   "kind": "log",
+   "text": "2    2"
+  },
+  {
+   "kind": "log",
+   "text": "3    1"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "3aad597b": [
+  {
+   "kind": "log",
+   "text": "1    0.571"
+  },
+  {
+   "kind": "log",
+   "text": "2    0.286"
+  },
+  {
+   "kind": "log",
+   "text": "3    0.143"
+  },
+  {
+   "kind": "log",
+   "text": "Name: proportion, dtype: float64"
+  }
+ ],
+ "f881847a": [
+  {
+   "kind": "log",
+   "text": "1    4"
+  },
+  {
+   "kind": "log",
+   "text": "2    2"
+  },
+  {
+   "kind": "log",
+   "text": "3    1"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "86f26a0b": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n      <th>outstanding</th>\n      <th>stage</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>investment</td>\n      <td>1044231.30</td>\n      <td>1</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>investment</td>\n      <td>651927.30</td>\n      <td>2</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>credit_card</td>\n      <td>644.25</td>\n      <td>2</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>L000004</td>\n      <td>overdraft</td>\n      <td>5875.11</td>\n      <td>1</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "c9a8f7d9": [
+  {
+   "kind": "log",
+   "text": "(4, 4)"
+  }
+ ],
+ "981f2cb0": [
+  {
+   "kind": "log",
+   "text": "['loan_id', 'product', 'outstanding', 'stage']"
+  }
+ ],
+ "5f6faeaa": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>client_id</th>\n      <th>segment</th>\n      <th>rating</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>C0001</td>\n      <td>retail</td>\n      <td>3</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>C0002</td>\n      <td>sme</td>\n      <td>5</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "2731999b": [
+  {
+   "kind": "log",
+   "text": "<class 'pandas.Series'>"
+  }
+ ],
+ "c780a3f3": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>investment</td>\n      <td>1044231.30</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>investment</td>\n      <td>651927.30</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>credit_card</td>\n      <td>644.25</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "88913ee6": [
+  {
+   "kind": "log",
+   "text": "np.float64(131370708.6)"
+  }
+ ],
+ "2426703a": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>amount</th>\n      <th>outstanding</th>\n      <th>repaid_share</th>\n      <th>yearly_interest</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>1156900.0</td>\n      <td>1044231.30</td>\n      <td>0.0974</td>\n      <td>92205.62</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>1977400.0</td>\n      <td>651927.30</td>\n      <td>0.6703</td>\n      <td>35464.85</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>800.0</td>\n      <td>644.25</td>\n      <td>0.1947</td>\n      <td>30.86</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>L000004</td>\n      <td>15900.0</td>\n      <td>5875.11</td>\n      <td>0.6305</td>\n      <td>490.57</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>L000005</td>\n      <td>7900.0</td>\n      <td>225.06</td>\n      <td>0.9715</td>\n      <td>22.73</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "479d65cc": [
+  {
+   "kind": "log",
+   "text": "['loan_id', 'client_id', 'product', 'currency', 'outstanding', 'rate', 'dpd', 'stage']"
+  }
+ ],
+ "80109f19": [
+  {
+   "kind": "log",
+   "text": "((400, 11), (400, 8))"
+  }
+ ],
+ "208c9c20": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>client_id</th>\n      <th>product</th>\n      <th>currency</th>\n      <th>start_date</th>\n      <th>maturity_date</th>\n      <th>amount</th>\n      <th>outstanding</th>\n      <th>interest_rate</th>\n      <th>days_past_due</th>\n      <th>stage</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>398</th>\n      <td>L000399</td>\n      <td>C0095</td>\n      <td>credit_card</td>\n      <td>EUR</td>\n      <td>2025-10-02</td>\n      <td>2028-10-02</td>\n      <td>2700.0</td>\n      <td>1891.24</td>\n      <td>4.04</td>\n      <td>0</td>\n      <td>1</td>\n    </tr>\n    <tr>\n      <th>399</th>\n      <td>L000400</td>\n      <td>C0134</td>\n      <td>overdraft</td>\n      <td>EUR</td>\n      <td>2026-08-09</td>\n      <td>2028-08-09</td>\n      <td>26300.0</td>\n      <td>24952.64</td>\n      <td>3.18</td>\n      <td>0</td>\n      <td>1</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "2927835d": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>398</th>\n      <td>L000399</td>\n      <td>credit_card</td>\n    </tr>\n    <tr>\n      <th>125</th>\n      <td>L000126</td>\n      <td>overdraft</td>\n    </tr>\n    <tr>\n      <th>328</th>\n      <td>L000329</td>\n      <td>investment</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "33a8e36b": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>69</th>\n      <td>L000070</td>\n      <td>project_finance</td>\n      <td>8999760.03</td>\n    </tr>\n    <tr>\n      <th>245</th>\n      <td>L000246</td>\n      <td>project_finance</td>\n      <td>8675199.12</td>\n    </tr>\n    <tr>\n      <th>385</th>\n      <td>L000386</td>\n      <td>project_finance</td>\n      <td>8073305.05</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "1464a210": [
+  {
+   "kind": "log",
+   "text": "segment                sme"
+  },
+  {
+   "kind": "log",
+   "text": "region                Ruse"
+  },
+  {
+   "kind": "log",
+   "text": "industry                 M"
+  },
+  {
+   "kind": "log",
+   "text": "rating                   5"
+  },
+  {
+   "kind": "log",
+   "text": "client_since    2014-06-08"
+  },
+  {
+   "kind": "log",
+   "text": "Name: C0002, dtype: object"
+  }
+ ],
+ "7de6ee7c": [
+  {
+   "kind": "log",
+   "text": "['C0001', 'C0002', 'C0003']"
+  }
+ ],
+ "36860bc6": [
+  {
+   "kind": "log",
+   "text": "(406, 1)"
+  }
+ ],
+ "f97fce15": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th></th>\n      <th></th>\n      <th>Loan ID;Client ID;Product;Currency;Start date;Maturity date;Amount;Outstanding;Interest rate %;Days past due;Stage</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>L000001;C0080;investment;EUR;22.01.2026;22.01.2031;1156900</th>\n      <th>00;1044231</th>\n      <th>30;8</th>\n      <td>83;0;1</td>\n    </tr>\n    <tr>\n      <th>L000002;C0132;investment;EUR;16.04.2019;16.04.2029;1977400</th>\n      <th>00;651927</th>\n      <th>30;5</th>\n      <td>44;35;2</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "db9a41dd": [
+  {
+   "kind": "log",
+   "text": "Loan ID                       str"
+  },
+  {
+   "kind": "log",
+   "text": "Client ID                     str"
+  },
+  {
+   "kind": "log",
+   "text": "Product                       str"
+  },
+  {
+   "kind": "log",
+   "text": "Currency                      str"
+  },
+  {
+   "kind": "log",
+   "text": "Start date         datetime64[us]"
+  },
+  {
+   "kind": "log",
+   "text": "Maturity date      datetime64[us]"
+  },
+  {
+   "kind": "log",
+   "text": "Amount                    float64"
+  },
+  {
+   "kind": "log",
+   "text": "Outstanding               float64"
+  },
+  {
+   "kind": "log",
+   "text": "Interest rate %           float64"
+  },
+  {
+   "kind": "log",
+   "text": "Days past due               int64"
+  },
+  {
+   "kind": "log",
+   "text": "Stage                       int64"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: object"
+  }
+ ],
+ "63f10d36": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Loan ID</th>\n      <th>Client ID</th>\n      <th>Product</th>\n      <th>Currency</th>\n      <th>Start date</th>\n      <th>Maturity date</th>\n      <th>Amount</th>\n      <th>Outstanding</th>\n      <th>Interest rate %</th>\n      <th>Days past due</th>\n      <th>Stage</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>C0080</td>\n      <td>investment</td>\n      <td>EUR</td>\n      <td>2026-01-22</td>\n      <td>2031-01-22</td>\n      <td>1156900.0</td>\n      <td>1044231.30</td>\n      <td>8.83</td>\n      <td>0</td>\n      <td>1</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>C0132</td>\n      <td>investment</td>\n      <td>EUR</td>\n      <td>2019-04-16</td>\n      <td>2029-04-16</td>\n      <td>1977400.0</td>\n      <td>651927.30</td>\n      <td>5.44</td>\n      <td>35</td>\n      <td>2</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>C0084</td>\n      <td>credit_card</td>\n      <td>EUR</td>\n      <td>2025-12-02</td>\n      <td>2028-12-02</td>\n      <td>800.0</td>\n      <td>644.25</td>\n      <td>4.79</td>\n      <td>0</td>\n      <td>2</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "732b538f": [
+  {
+   "kind": "log",
+   "text": "['loan_id', 'client_id', 'product', 'currency', 'start_date', 'maturity_date', 'amount', 'outstanding', 'interest_rate_pct', 'days_past_due', 'stage']"
+  }
+ ],
+ "505ef947": [
+  {
+   "kind": "log",
+   "text": "['interest_rate', 'days_past_due', 'stage']"
+  }
+ ],
+ "e495a653": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>1044231.3</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>651927.3</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "2d27b84e": [
+  {
+   "kind": "log",
+   "text": "np.float64(1696158.6)"
+  }
+ ],
+ "103863f6": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>rating</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L1</td>\n      <td>5.0</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L2</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L3</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>L4</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>L5</td>\n      <td>NaN</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "d725e275": [
+  {
+   "kind": "log",
+   "text": "np.int64(4)"
+  }
+ ],
+ "3df3efa8": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>branch</th>\n      <th>eik</th>\n      <th>limit</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>42</td>\n      <td>131234567</td>\n      <td>1000</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>107</td>\n      <td>123456</td>\n      <td>2500</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "379cd0ec": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>branch</th>\n      <th>eik</th>\n      <th>limit</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>0042</td>\n      <td>131234567</td>\n      <td>1000</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>0107</td>\n      <td>000123456</td>\n      <td>2500</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "aef449c5": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>investment</td>\n      <td>1044231.30</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>investment</td>\n      <td>651927.30</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>credit_card</td>\n      <td>644.25</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>L000004</td>\n      <td>overdraft</td>\n      <td>5875.11</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>L000005</td>\n      <td>credit_card</td>\n      <td>225.06</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "1f911064": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>code</th>\n      <th>name_bg</th>\n      <th>name_en</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>SOF</td>\n      <td>София</td>\n      <td>Sofia</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>PDV</td>\n      <td>Пловдив</td>\n      <td>Plovdiv</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>VAR</td>\n      <td>Варна</td>\n      <td>Varna</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>BGS</td>\n      <td>Бургас</td>\n      <td>Burgas</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>RSE</td>\n      <td>Русе</td>\n      <td>Ruse</td>\n    </tr>\n    <tr>\n      <th>5</th>\n      <td>SZR</td>\n      <td>Стара Загора</td>\n      <td>Stara Zagora</td>\n    </tr>\n    <tr>\n      <th>6</th>\n      <td>PVN</td>\n      <td>Плевен</td>\n      <td>Pleven</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "b4789af6": [
+  {
+   "kind": "log",
+   "text": "np.int64(6)"
+  }
+ ],
+ "1a47df16": [
+  {
+   "kind": "log",
+   "text": "np.int64(8)"
+  }
+ ],
+ "39469e52": [
+  {
+   "kind": "log",
+   "text": "date    datetime64[us]"
+  },
+  {
+   "kind": "log",
+   "text": "USD            float64"
+  },
+  {
+   "kind": "log",
+   "text": "GBP            float64"
+  },
+  {
+   "kind": "log",
+   "text": "CHF            float64"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: object"
+  }
+ ],
+ "e83a8079": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>date</th>\n      <th>USD</th>\n      <th>GBP</th>\n      <th>CHF</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>2026-09-01</td>\n      <td>1.1620</td>\n      <td>0.8760</td>\n      <td>0.9307</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>2026-09-02</td>\n      <td>1.1552</td>\n      <td>0.8768</td>\n      <td>0.9358</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>2026-09-03</td>\n      <td>1.1602</td>\n      <td>0.8761</td>\n      <td>0.9375</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "2c113215": [
+  {
+   "kind": "log",
+   "text": "['2026-07', '2026-08', '2026-09']"
+  }
+ ],
+ "bfb5aae4": [
+  {
+   "kind": "log",
+   "text": "2026-07 23 days, USD from 1.1498 to 1.1671"
+  },
+  {
+   "kind": "log",
+   "text": "2026-08 21 days, USD from 1.1486 to 1.1693"
+  },
+  {
+   "kind": "log",
+   "text": "2026-09 22 days, USD from 1.1407 to 1.162"
+  }
+ ],
+ "2203924c": [
+  {
+   "kind": "log",
+   "text": "(66, 4)"
+  }
+ ],
+ "00fd255e": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>date</th>\n      <th>USD</th>\n      <th>GBP</th>\n      <th>CHF</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>63</th>\n      <td>2026-09-28</td>\n      <td>1.1517</td>\n      <td>0.8668</td>\n      <td>0.9415</td>\n    </tr>\n    <tr>\n      <th>64</th>\n      <td>2026-09-29</td>\n      <td>1.1482</td>\n      <td>0.8666</td>\n      <td>0.9466</td>\n    </tr>\n    <tr>\n      <th>65</th>\n      <td>2026-09-30</td>\n      <td>1.1551</td>\n      <td>0.8665</td>\n      <td>0.9457</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "6171a6d7": [
+  {
+   "kind": "log",
+   "text": "<class 'pandas.DataFrame'>"
+  },
+  {
+   "kind": "log",
+   "text": "RangeIndex: 400 entries, 0 to 399"
+  },
+  {
+   "kind": "log",
+   "text": "Data columns (total 11 columns):"
+  },
+  {
+   "kind": "log",
+   "text": " #   Column         Non-Null Count  Dtype  "
+  },
+  {
+   "kind": "log",
+   "text": "---  ------         --------------  -----  "
+  },
+  {
+   "kind": "log",
+   "text": " 0   loan_id        400 non-null    str    "
+  },
+  {
+   "kind": "log",
+   "text": " 1   client_id      400 non-null    str    "
+  },
+  {
+   "kind": "log",
+   "text": " 2   product        400 non-null    str    "
+  },
+  {
+   "kind": "log",
+   "text": " 3   currency       400 non-null    str    "
+  },
+  {
+   "kind": "log",
+   "text": " 4   start_date     400 non-null    str    "
+  },
+  {
+   "kind": "log",
+   "text": " 5   maturity_date  400 non-null    str    "
+  },
+  {
+   "kind": "log",
+   "text": " 6   amount         400 non-null    float64"
+  },
+  {
+   "kind": "log",
+   "text": " 7   outstanding    400 non-null    float64"
+  },
+  {
+   "kind": "log",
+   "text": " 8   interest_rate  400 non-null    float64"
+  },
+  {
+   "kind": "log",
+   "text": " 9   days_past_due  400 non-null    int64  "
+  },
+  {
+   "kind": "log",
+   "text": " 10  stage          400 non-null    int64  "
+  },
+  {
+   "kind": "log",
+   "text": "dtypes: float64(3), int64(2), str(6)"
+  },
+  {
+   "kind": "log",
+   "text": "memory usage: 25.1 KB"
+  }
+ ],
+ "f0190747": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>amount</th>\n      <th>outstanding</th>\n      <th>interest_rate</th>\n      <th>days_past_due</th>\n      <th>stage</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>count</th>\n      <td>400.00</td>\n      <td>400.00</td>\n      <td>400.00</td>\n      <td>400.00</td>\n      <td>400.00</td>\n    </tr>\n    <tr>\n      <th>mean</th>\n      <td>479498.50</td>\n      <td>328426.77</td>\n      <td>8.13</td>\n      <td>8.35</td>\n      <td>1.24</td>\n    </tr>\n    <tr>\n      <th>std</th>\n      <td>1334697.33</td>\n      <td>1051459.97</td>\n      <td>3.39</td>\n      <td>32.67</td>\n      <td>0.53</td>\n    </tr>\n    <tr>\n      <th>min</th>\n      <td>500.00</td>\n      <td>105.66</td>\n      <td>2.54</td>\n      <td>0.00</td>\n      <td>1.00</td>\n    </tr>\n    <tr>\n      <th>25%</th>\n      <td>7675.00</td>\n      <td>3988.74</td>\n      <td>5.18</td>\n      <td>0.00</td>\n      <td>1.00</td>\n    </tr>\n    <tr>\n      <th>50%</th>\n      <td>33850.00</td>\n      <td>21430.36</td>\n      <td>7.96</td>\n      <td>0.00</td>\n      <td>1.00</td>\n    </tr>\n    <tr>\n      <th>75%</th>\n      <td>289875.00</td>\n      <td>173622.24</td>\n      <td>11.19</td>\n      <td>0.00</td>\n      <td>1.00</td>\n    </tr>\n    <tr>\n      <th>max</th>\n      <td>9983500.00</td>\n      <td>8999760.03</td>\n      <td>13.98</td>\n      <td>200.00</td>\n      <td>3.00</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "0c27916d": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>client_id</th>\n      <th>segment</th>\n      <th>region</th>\n      <th>industry</th>\n      <th>rating</th>\n      <th>client_since</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>count</th>\n      <td>150</td>\n      <td>150</td>\n      <td>150</td>\n      <td>59</td>\n      <td>150.000000</td>\n      <td>150</td>\n    </tr>\n    <tr>\n      <th>unique</th>\n      <td>150</td>\n      <td>3</td>\n      <td>7</td>\n      <td>9</td>\n      <td>NaN</td>\n      <td>149</td>\n    </tr>\n    <tr>\n      <th>top</th>\n      <td>C0001</td>\n      <td>retail</td>\n      <td>Ruse</td>\n      <td>M</td>\n      <td>NaN</td>\n      <td>2007-04-21</td>\n    </tr>\n    <tr>\n      <th>freq</th>\n      <td>1</td>\n      <td>91</td>\n      <td>28</td>\n      <td>12</td>\n      <td>NaN</td>\n      <td>2</td>\n    </tr>\n    <tr>\n      <th>mean</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>5.126667</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>std</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>1.684101</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>min</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>1.000000</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>25%</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>4.000000</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>50%</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>5.000000</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>75%</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>6.000000</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>max</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>10.000000</td>\n      <td>NaN</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "1b8edd3e": [
+  {
+   "kind": "log",
+   "text": "count        400.00"
+  },
+  {
+   "kind": "log",
+   "text": "mean      328426.77"
+  },
+  {
+   "kind": "log",
+   "text": "std      1051459.97"
+  },
+  {
+   "kind": "log",
+   "text": "min          105.66"
+  },
+  {
+   "kind": "log",
+   "text": "1%           224.74"
+  },
+  {
+   "kind": "log",
+   "text": "50%        21430.36"
+  },
+  {
+   "kind": "log",
+   "text": "99%      6136040.58"
+  },
+  {
+   "kind": "log",
+   "text": "max      8999760.03"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding, dtype: float64"
+  }
+ ],
+ "23ea55d7": [
+  {
+   "kind": "log",
+   "text": "product"
+  },
+  {
+   "kind": "log",
+   "text": "overdraft          84"
+  },
+  {
+   "kind": "log",
+   "text": "consumer           70"
+  },
+  {
+   "kind": "log",
+   "text": "credit_card        68"
+  },
+  {
+   "kind": "log",
+   "text": "investment         63"
+  },
+  {
+   "kind": "log",
+   "text": "working_capital    49"
+  },
+  {
+   "kind": "log",
+   "text": "mortgage           45"
+  },
+  {
+   "kind": "log",
+   "text": "project_finance    21"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "9e4912c0": [
+  {
+   "kind": "log",
+   "text": "stage"
+  },
+  {
+   "kind": "log",
+   "text": "1    0.808"
+  },
+  {
+   "kind": "log",
+   "text": "2    0.145"
+  },
+  {
+   "kind": "log",
+   "text": "3    0.048"
+  },
+  {
+   "kind": "log",
+   "text": "Name: proportion, dtype: float64"
+  }
+ ],
+ "3bcc2fac": [
+  {
+   "kind": "log",
+   "text": "currency"
+  },
+  {
+   "kind": "log",
+   "text": "EUR    361"
+  },
+  {
+   "kind": "log",
+   "text": "USD     39"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "bc7acd22": [
+  {
+   "kind": "log",
+   "text": "(-0.001, 4.0]     62"
+  },
+  {
+   "kind": "log",
+   "text": "(4.0, 8.0]       139"
+  },
+  {
+   "kind": "log",
+   "text": "(8.0, 12.0]      133"
+  },
+  {
+   "kind": "log",
+   "text": "(12.0, 16.0]      66"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "92570df9": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>currency</th>\n      <th>EUR</th>\n      <th>USD</th>\n      <th>All</th>\n    </tr>\n    <tr>\n      <th>stage</th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>1</th>\n      <td>289</td>\n      <td>34</td>\n      <td>323</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>54</td>\n      <td>4</td>\n      <td>58</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>18</td>\n      <td>1</td>\n      <td>19</td>\n    </tr>\n    <tr>\n      <th>All</th>\n      <td>361</td>\n      <td>39</td>\n      <td>400</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "694c5c8f": [
+  {
+   "kind": "log",
+   "text": "Loan ID            400"
+  },
+  {
+   "kind": "log",
+   "text": "Client ID          143"
+  },
+  {
+   "kind": "log",
+   "text": "Product              7"
+  },
+  {
+   "kind": "log",
+   "text": "Currency             2"
+  },
+  {
+   "kind": "log",
+   "text": "Start date         360"
+  },
+  {
+   "kind": "log",
+   "text": "Maturity date      372"
+  },
+  {
+   "kind": "log",
+   "text": "Amount             338"
+  },
+  {
+   "kind": "log",
+   "text": "Outstanding        392"
+  },
+  {
+   "kind": "log",
+   "text": "Interest rate %    321"
+  },
+  {
+   "kind": "log",
+   "text": "Days past due       11"
+  },
+  {
+   "kind": "log",
+   "text": "Stage                3"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: int64"
+  }
+ ],
+ "b96ac97e": [
+  {
+   "kind": "log",
+   "text": "Loan ID            0"
+  },
+  {
+   "kind": "log",
+   "text": "Client ID          0"
+  },
+  {
+   "kind": "log",
+   "text": "Product            3"
+  },
+  {
+   "kind": "log",
+   "text": "Currency           0"
+  },
+  {
+   "kind": "log",
+   "text": "Start date         0"
+  },
+  {
+   "kind": "log",
+   "text": "Maturity date      0"
+  },
+  {
+   "kind": "log",
+   "text": "Amount             0"
+  },
+  {
+   "kind": "log",
+   "text": "Outstanding        8"
+  },
+  {
+   "kind": "log",
+   "text": "Interest rate %    5"
+  },
+  {
+   "kind": "log",
+   "text": "Days past due      0"
+  },
+  {
+   "kind": "log",
+   "text": "Stage              0"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: int64"
+  }
+ ],
+ "4319bd90": [
+  {
+   "kind": "log",
+   "text": "np.int64(6)"
+  }
+ ],
+ "76a0a812": [
+  {
+   "kind": "log",
+   "text": "np.int64(6)"
+  }
+ ],
+ "b1750e92": [
+  {
+   "kind": "log",
+   "text": "(406, 400)"
+  }
+ ],
+ "ee58a387": [
+  {
+   "kind": "log",
+   "text": "np.int64(0)"
+  }
+ ],
+ "6846e241": [
+  {
+   "kind": "log",
+   "text": "(Timestamp('2018-11-19 00:00:00'), Timestamp('2026-08-31 00:00:00'))"
+  }
+ ],
+ "4263a622": [
+  {
+   "kind": "log",
+   "text": "maturity_date"
+  },
+  {
+   "kind": "log",
+   "text": "2026     36"
+  },
+  {
+   "kind": "log",
+   "text": "2027    134"
+  },
+  {
+   "kind": "log",
+   "text": "2028     67"
+  },
+  {
+   "kind": "log",
+   "text": "2029     45"
+  },
+  {
+   "kind": "log",
+   "text": "2030     28"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "b41d870e": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>type</th>\n      <th>missing</th>\n      <th>distinct</th>\n      <th>example</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>loan_id</th>\n      <td>str</td>\n      <td>0</td>\n      <td>400</td>\n      <td>L000001</td>\n    </tr>\n    <tr>\n      <th>client_id</th>\n      <td>str</td>\n      <td>0</td>\n      <td>143</td>\n      <td>C0080</td>\n    </tr>\n    <tr>\n      <th>product</th>\n      <td>str</td>\n      <td>0</td>\n      <td>7</td>\n      <td>investment</td>\n    </tr>\n    <tr>\n      <th>currency</th>\n      <td>str</td>\n      <td>0</td>\n      <td>2</td>\n      <td>EUR</td>\n    </tr>\n    <tr>\n      <th>start_date</th>\n      <td>str</td>\n      <td>0</td>\n      <td>360</td>\n      <td>2026-01-22</td>\n    </tr>\n    <tr>\n      <th>maturity_date</th>\n      <td>str</td>\n      <td>0</td>\n      <td>372</td>\n      <td>2031-01-22</td>\n    </tr>\n    <tr>\n      <th>amount</th>\n      <td>float64</td>\n      <td>0</td>\n      <td>338</td>\n      <td>1156900.0</td>\n    </tr>\n    <tr>\n      <th>outstanding</th>\n      <td>float64</td>\n      <td>0</td>\n      <td>400</td>\n      <td>1044231.3</td>\n    </tr>\n    <tr>\n      <th>interest_rate</th>\n      <td>float64</td>\n      <td>0</td>\n      <td>323</td>\n      <td>8.83</td>\n    </tr>\n    <tr>\n      <th>days_past_due</th>\n      <td>int64</td>\n      <td>0</td>\n      <td>11</td>\n      <td>0</td>\n    </tr>\n    <tr>\n      <th>stage</th>\n      <td>int64</td>\n      <td>0</td>\n      <td>3</td>\n      <td>1</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "e7ca2360": [
+  {
+   "kind": "log",
+   "text": "str        6"
+  },
+  {
+   "kind": "log",
+   "text": "float64    3"
+  },
+  {
+   "kind": "log",
+   "text": "int64      2"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "6fc0dd1c": [
+  {
+   "kind": "log",
+   "text": "loan_id      str"
+  },
+  {
+   "kind": "log",
+   "text": "client_id    str"
+  },
+  {
+   "kind": "log",
+   "text": "product      str"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: object"
+  }
+ ],
+ "b8219311": [
+  {
+   "kind": "log",
+   "text": "dtype('bool')"
+  }
+ ],
+ "83cdeb97": [
+  {
+   "kind": "log",
+   "text": "np.int64(26)"
+  }
+ ],
+ "87b8bcbb": [
+  {
+   "kind": "log",
+   "text": "np.float64(0.065)"
+  }
+ ],
+ "11ae2458": [
+  {
+   "kind": "log",
+   "text": "stage           str"
+  },
+  {
+   "kind": "log",
+   "text": "product    category"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: object"
+  }
+ ],
+ "14a80545": [
+  {
+   "kind": "log",
+   "text": "['consumer', 'credit_card', 'investment', 'mortgage', 'overdraft', 'project_finance', 'working_capital']"
+  }
+ ],
+ "8a95a7c0": [
+  {
+   "kind": "log",
+   "text": "0    125.5"
+  },
+  {
+   "kind": "log",
+   "text": "1      NaN"
+  },
+  {
+   "kind": "log",
+   "text": "2      NaN"
+  },
+  {
+   "kind": "log",
+   "text": "3      NaN"
+  },
+  {
+   "kind": "log",
+   "text": "4      7.0"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: float64"
+  }
+ ],
+ "a6a8e44a": [
+  {
+   "kind": "log",
+   "text": "np.int64(3)"
+  }
+ ],
+ "0484f26c": [
+  {
+   "kind": "log",
+   "text": "['12O.50', '', 'n/a']"
+  }
+ ],
+ "076e20ce": [
+  {
+   "kind": "log",
+   "text": "0   2026-09-30"
+  },
+  {
+   "kind": "log",
+   "text": "1   2026-01-15"
+  },
+  {
+   "kind": "log",
+   "text": "2          NaT"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: datetime64[us]"
+  }
+ ],
+ "b02dd9b6": [
+  {
+   "kind": "log",
+   "text": "0      0.0"
+  },
+  {
+   "kind": "log",
+   "text": "1    258.0"
+  },
+  {
+   "kind": "log",
+   "text": "2      NaN"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: float64"
+  }
+ ],
+ "e9218747": [
+  {
+   "kind": "log",
+   "text": "0    1.0"
+  },
+  {
+   "kind": "log",
+   "text": "1    2.0"
+  },
+  {
+   "kind": "log",
+   "text": "2    NaN"
+  },
+  {
+   "kind": "log",
+   "text": "3    3.0"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: float64"
+  }
+ ],
+ "789b97ed": [
+  {
+   "kind": "log",
+   "text": "0       1"
+  },
+  {
+   "kind": "log",
+   "text": "1       2"
+  },
+  {
+   "kind": "log",
+   "text": "2    <NA>"
+  },
+  {
+   "kind": "log",
+   "text": "3       3"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: Int64"
+  }
+ ],
+ "ca8da488": [
+  {
+   "kind": "log",
+   "text": "(128, 36)"
+  }
+ ],
+ "b077d7b6": [
+  {
+   "kind": "log",
+   "text": "expected loss (formula):      1,140,106.56"
+  },
+  {
+   "kind": "log",
+   "text": "mean of the simulation:       1,136,717.10"
+  },
+  {
+   "kind": "log",
+   "text": "99.9% quantile (VaR):         6,888,418.49"
+  },
+  {
+   "kind": "log",
+   "text": "share of years without loss: 0.00%"
+  }
+ ],
+ "4fff1f2d": [
+  {
+   "kind": "image",
+   "text": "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06fL29vb/Dvp1auXevXqpby8PG3dulWJiYkaMGCAGjVqpLZt215RbUBFYYYIcLGSfgQlmaecQkNDK3X7jRo10s6dO53a1q1bpzNnzlxyPZvNJsMwil2c+8477xS7a+tin9/OGrVr107XX3+99u7dq1atWpX48fT0lK+vr1q3bq2PP/7YaXbr9OnT+uc//1nmfT19+nSxC8oXL16sWrVq6Z577pEkdejQQWfOnNGyZcuc+r333nvm8sspbX9Lc/PNN6t+/fpavHixDMMw28+ePauPPvrIvPOsrC7WuGjRIqf2jz76SGfPni3TPvzafffdV+J4qamp2rdvX4nj2Ww2NWvWTLNmzdL111+vHTt2FOvj5eWlmJgYzZgxQ9KFO9QAV2GGCHCxLl266IYbblCPHj10yy23qKioSGlpaXr11Vd13XXX6ZlnnqnU7cfFxWny5Ml64YUXFBMTo7179yo5OVl2u/2S6/n7++uee+7Ryy+/rKCgIDVq1Ejr16/Xu+++q+uvv96pb2RkpCRp3rx58vPzU+3atRUeHq7AwEC98cYbGjx4sE6ePKmHH35YwcHBOn78uP71r3/p+PHjmjt3riTpT3/6k+6//3516tRJY8eOVWFhoWbMmCFfX98yz0gFBgZq2LBhOnTokG666SatXLlS8+fP17Bhw9SgQQNJ0qBBg/Tmm29q8ODBOnjwoKKiorRp0yYlJCTogQceUMeOHS+7HT8/PzVs2FD/+Mc/1KFDBwUEBJjHqCS1atVSUlKSBg4cqO7du+upp55SXl6eXn75ZZ06dUovvfRSmfbvok6dOqlLly4aP368cnJy1K5dO/Mus+bNmysuLu6Kxrv55pv1+9//Xm+88YZq1aqlrl27mneZhYWF6dlnn5UkffLJJ5ozZ4569+6txo0byzAMffzxxzp16pQ6deokSXrhhRd05MgRdejQQTfccINOnTql1157TR4eHhX2XCagXFx4QTcA48KdPwMGDDAiIiKM6667zvDw8DAaNGhgxMXFGXv37nXqW9pdZi+//LJTv5LuZDKM/92hlJqaarbl5eUZzz33nBEWFmZ4e3sbMTExRlpaWpnuMjty5IjRp08fo06dOoafn59x//33G7t37y62rmFcuPMtPDzccHNzMyQZCxYsMJetX7/e6NatmxEQEGB4eHgY9evXN7p161as/uXLlxu333674enpaTRo0MB46aWXit0RVZqYmBjjtttuM7788kujVatWhpeXl1GvXj3j+eefN86fP+/U9+effzaefvppo169eoa7u7vRsGFDY+LEicYvv/zi1E+SMWLEiBK39/nnnxvNmzc3vLy8DEnm8Sjt38YwDGPZsmVGmzZtjNq1axu+vr5Ghw4djK+++sqpT1nuMjMMw8jNzTXGjx9vNGzY0PDw8DDq1atnDBs2zMjKyrrssSrpmBYWFhozZswwbrrpJsPDw8MICgoyHnvsMePw4cNmn3//+9/Go48+atx4442Gt7e3YbfbjdatWxspKSlmn08++cTo2rWrUb9+fcPT09MIDg42HnjgAWPjxo2XrQuoTDbD+NX8LADUULGxsTpx4kSlX5MFoHriGiIAAGB5BCIAAGB5nDIDAACWxwwRAACwPAIRAACwPAIRAACwPB7MWEZFRUU6evSo/Pz8KuRR/QAAoPIZhqHTp08rNDTU6eXJv0UgKqOjR48qLCzM1WUAAIByOHz4cLF38f0agaiM/Pz8JF04oP7+/i6uBgAAlEVOTo7CwsLM3/HSEIjK6OJpMn9/fwIRAADVzOUud+GiagAAYHkEIgAAYHkEIgAAYHkuDUQbNmxQjx49FBoaKpvNpmXLlpnLzp8/r/HjxysqKkq+vr4KDQ3VoEGDdPToUacx8vLyNGrUKAUFBcnX11c9e/bUkSNHnPpkZWUpLi5OdrtddrtdcXFxOnXq1DXYQwAAUB24NBCdPXtWzZo1U3JycrFl586d044dOzR58mTt2LFDH3/8sfbv36+ePXs69YuPj9fSpUu1ZMkSbdq0SWfOnFH37t1VWFho9hkwYIDS0tK0atUqrVq1SmlpaYqLi6v0/QMAANVDlXm5q81m09KlS9W7d+9S+6Smpqp169ZKT09XgwYNlJ2drbp16+r9999X//79Jf3veUErV65Uly5dtG/fPt16663aunWr2rRpI0naunWr2rZtq3//+9+6+eaby1RfTk6O7Ha7srOzucsMAIBqoqy/39XqGqLs7GzZbDZdf/31kqTt27fr/Pnz6ty5s9knNDRUkZGR2rx5syRpy5YtstvtZhiSpLvuukt2u93sAwAArK3aPIfol19+0YQJEzRgwAAz4WVkZMjT01N16tRx6hsSEqKMjAyzT3BwcLHxgoODzT4lycvLU15envk9JyenInYDAABUQdVihuj8+fN65JFHVFRUpDlz5ly2v2EYTg9gKulhTL/t81uJiYnmRdh2u53XdgAAUINV+UB0/vx59evXTwcOHNCaNWuczv85HA7l5+crKyvLaZ3MzEyFhISYfX766adi4x4/ftzsU5KJEycqOzvb/Bw+fLiC9ggAAFQ1VToQXQxD//nPf/T5558rMDDQaXnLli3l4eGhNWvWmG3Hjh3T7t27FR0dLUlq27atsrOz9c0335h9vv76a2VnZ5t9SuLl5WW+poPXdQAAULO59BqiM2fO6Pvvvze/HzhwQGlpaQoICFBoaKgefvhh7dixQ5988okKCwvNa34CAgLk6ekpu92uoUOHauzYsQoMDFRAQIDGjRunqKgodezYUZLUtGlT3X///XryySf19ttvS5J+//vfq3v37mW+wwwAANRsLr3t/ssvv9S9995brH3w4MGaOnWqwsPDS1zviy++UGxsrKQLF1v/4Q9/0OLFi5Wbm6sOHTpozpw5Ttf8nDx5UqNHj9by5cslST179lRycrJ5t1pZcNs9AADVT1l/v6vMc4iqOgIRAADVT418DhEAAEBlqDbPIULJGk1YccnlB1/qdo0qAQCg+mKGCAAAWB6BCAAAWB6BCAAAWB6BCAAAWB6BCAAAWB6BCAAAWB6BCAAAWB6BCAAAWB6BCAAAWB6BCAAAWB6BCAAAWB7vMqvhLvWuM95zBgDABcwQAQAAyyMQAQAAyyMQAQAAyyMQAQAAyyMQAQAAyyMQAQAAy+O2ewu71C35ErflAwCsgxkiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeQQiAABgeS4NRBs2bFCPHj0UGhoqm82mZcuWOS03DENTp05VaGiovL29FRsbqz179jj1ycvL06hRoxQUFCRfX1/17NlTR44cceqTlZWluLg42e122e12xcXF6dSpU5W8dwAAoLpwaSA6e/asmjVrpuTk5BKXJyUlaebMmUpOTlZqaqocDoc6deqk06dPm33i4+O1dOlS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d3eXu7u71q9fr9dff13u7u7mzNBvZ3oyMzPNZQ6HQ/n5+crKyiq1T0m8vLzk7+/v9AEAADVTlQ5EHTp00K5du5SWlmZ+WrVqpYEDByotLU2NGzeWw+HQmjVrzHXy8/O1fv16RUdHS5JatmwpDw8Ppz7Hjh3T7t27zT4AAMDaqvQ1RH5+foqMjHRq8/X1VWBgoNkeHx+vhIQERUREKCIiQgkJCfLx8dGAAQMkSXa7XUOHDtXYsWMVGBiogIAAjRs3TlFRUcUu0gYAANZUpQNRWTz33HPKzc3V8OHDlZWVpTZt2mj16tXy8/Mz+8yaNUvu7u7q16+fcnNz1aFDB6WkpMjNzc2FlQMAgKrCZhiG4eoiqoOcnBzZ7XZlZ2dX+PVEjSasqNDxqruDL3VzdQkAgBqirL/fVfoaIgAAgGuBQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACyPQAQAACzP3dUFAL/VaMKKUpcdfKnbNawEAGAVzBABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLIxABAADLq9KBKDExUXfeeaf8/PwUHBys3r1767vvvnPqYxiGpk6dqtDQUHl7eys2NlZ79uxx6pOXl6dRo0YpKChIvr6+6tmzp44cOXItdwUAAFRhVToQrV+/XiNGjNDWrVu1Zs0aFRQUqHPnzjp79qzZJykpSTNnzlRycrJSU1PlcDjUqVMnnT592uwTHx+vpUuXasmSJdq0aZPOnDmj7t27q7Cw0BW7BQAAqhibYRiGq4soq+PHjys4OFjr16/XPffcI8MwFBoaqvj4eI0fP17ShdmgkJAQzZgxQ0899ZSys7NVt25dvf/+++rfv78k6ejRowoLC9PKlSvVpUuXMm07JydHdrtd2dnZ8vf3r9D9ajRhRYWOZ2UHX+rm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e3u7uLrqy8/Pr9h1WL6+vgoMDOT6rKv07LPPKjo6WgkJCerXr5+++eYbzZs3T/PmzXN1adVejx499OKLL6pBgwa67bbb9O2332rmzJl6/PHHXV1atXLmzBl9//335vcDBw4oLS1NAQEBatCggeLj45WQkKCIiAhFREQoISFBPj4+GjBggAurLgfX3uRmbW+++abRsGFDw9PT02jRogW3hlcASSV+FixY4OrSahxuu684//znP43IyEjDy8vLuOWWW4x58+a5uqQaIScnx3jmmWeMBg0aGLVr1zYaN25sTJo0ycjLy3N1adXKF198UeL/rg4ePNgwjAu33k+ZMsVwOByGl5eXcc899xi7du1ybdHlYDMMw3BRFgMAAKgSuIYIAABYHoEIAABYHoEIAABYHoEIAABYHoEIAABYHoEIAABYHoEIAABYHoEIqAJiY2MVHx/v6jJK9dVXXykqKkoeHh7q3bt3mddLSUnR9ddfX2l1oWJ9+eWXstlsOnXqlKTi/35Tp07VHXfcYX4fMmTIFf09AFUZgQjAZY0ZM0Z33HGHDhw4oJSUlBL7NGrUSLNnz76mdVVVsbGxstlsxT4XX81z8OBB2Ww2paWlFVu3d+/eGjJkSIljeXp66sYbb9TEiROVl5dX4XVHR0fr2LFjstvtZer/2muvlfr3AFQ3vMsMwGX997//1dNPP60bbrjB1aW4TGFhoWw2W7GXhZbmySef1PTp053afHx8yrXti2Pl5+crNTVVv/vd7yRJiYmJ5RqvNJ6enubby8uirMEJqA6YIQKqoKysLA0aNEh16tSRj4+Punbtqv/85z/m8vT0dPXo0UN16tSRr6+vbrvtNq1cudJcd+DAgapbt668vb0VERGhBQsWlLqtvLw8jR49WsHBwapdu7bat2+v1NRUSf+byfj555/1+OOPy2azlTgjEBsbq/T0dD377LPmbMavffbZZ2ratKmuu+463X///Tp27JjT8gULFqhp06aqXbu2brnlFs2ZM6fUet977z0FBgYWmyHp06ePBg0aZH7/5z//qZYtW6p27dpq3Lixpk2bpoKCAnP5zJkzFRUVJV9fX4WFhWn48OE6c+aMufzi6aJPPvlEt956q7y8vJSenl5qXb/l4+Mjh8Ph9PH39y/z+iWN1aBBA/Xp00edOnXS6tWrL7lObGysRo0apfj4eNWpU0chISGaN2+ezp49q9/97nfy8/PTjTfeqE8//dRc57enzC7nt6fMLvW39Ovx165dq1atWsnHx0fR0dH67rvvruh4AJWBQARUQUOGDNG2bdu0fPlybdmyRYZh6IEHHtD58+clSSNGjFBeXp42bNigXbt2acaMGbruuuskSZMnT9bevXv16aefat++fZo7d66CgoJK3dZzzz2njz76SAsXLtSOHTvUpEkTdenSRSdPnlRYWJiOHTsmf39/zZ49W8eOHVP//v2LjfHxxx/rhhtu0PTp03Xs2DGnwHPu3Dm98sorev/997VhwwYdOnRI48aNM5fPnz9fkyZN0osvvqh9+/YpISFBkydP1sKFC0ust2/fviosLNTy5cvNthMnTuiTTz4xZ04+++wzPfbYYxo9erT27t2rt99+WykpKXrxxRfNdWrVqqXXX39du3fv1sKFC7Vu3To999xzTts6d+6cEhMT9c4772jPnj0KDg4u9TheK//617/01VdfycPD47J9Fy5cqKCgIH3zzTcaNWqUhg0bpr59+yo6Olo7duxQly5dFBcXp3PnzlVIbZf6W/q1SZMm6dVXX9W2bdvk7u7O2+dRNbj45bIADOc3x+/fv9+QZHz11Vfm8hMnThje3t7Ghx9+aBiGYURFRRlTp04tcawePXoYv/vd78q03TNnzhgeHh7GX/7yF7MtPz/fCA0NNZKSksw2u91uLFiw4JJjNWzY0Jg1a5ZT24IFCwxJxvfff2+2vfnmm0ZISIj5PSwszFi8eLHTen/605+Mtm3blrqtYcOGGV27djW/z54922jcuLFRVFRkGIZh3H333UZCQoLTOu+//75Rr169Usf88MMPjcDAwGK1p6WllbpOaWJiYgwPDw/D19fX6ZOSkmIYhmEcOHDAkGR8++23xdbt1auX+Rbx347l6elpSDJq1apl/P3vf79sDe3btze/FxQUGL6+vkZcXJzZduzYMUOSsWXLFsMw/vdW86ysLPMY2O12s/+UKVOMZs2amd8HDx5s9OrVyzCMsv0tXRz/888/N/usWLHCkGTk5uZecn+AysY1REAVs2/fPrm7u6tNmzZmW2BgoG6++Wbt27dPkjR69GgNGzZMq1evVseOHdWnTx/dfvvtkqRhw4apT58+2rFjhzp37qzevXsrOjq6xG3997//1fnz59WuXTuzzcPDQ61btza3dbV8fHx04403mt/r1aunzMxMSdLx48d1+PBhDR06VE8++aTZp6Cg4JLXpzz55JO688479eOPP6p+/fpasGCBhgwZYp6q2759u1JTU51mhAoLC/XLL7/o3Llz8vHx0RdffKGEhATt3btXOTk5Kigo0C+//KKzZ8/K19dX0oVrai4e1ys1cOBATZo0yamtvDNMF8fKycnRjBkz5O/vrz59+lx2vV/X7ubmpsDAQEVFRZltISEhkmT+e1yNK/lb+nVd9erVM2to0KDBVdcBlBenzIAqxjCMUtsv/uA/8cQT+uGHHxQXF6ddu3apVatWeuONNyRJXbt2VXp6uuLj43X06FF16NDB6RRVSdv67TU/v97W1frtqR2bzWZut6ioSNKF02ZpaWnmZ/fu3dq6dWupYzZv3lzNmjXTe++9px07dmjXrl1Od2YVFRVp2rRpTmPu2rVL//nPf1S7dm2lp6frgQceUGRkpD766CNt375db775piSZpyUlydvbu9zHwW63q0mTJk6fi9cQXQx72dnZxdY7depUsTB4cawWLVpo0aJFWr9+vd59993L1lDSsf9128V9u/jvcDWu5G+psmoArgaBCKhibr31VhUUFOjrr782237++Wft379fTZs2NdvCwsL09NNP6+OPP9bYsWM1f/58c1ndunU1ZMgQLVq0SLNnz9a8efNK3FaTJk3k6empTZs2mW3nz5/Xtm3bnLZVFp6eniosLLyidUJCQlS/fn398MMPxcJDeHj4Jdd94okntGDBAv3f//2fOnbsqLCwMHNZixYt9N133xUbs0mTJqpVq5a2bdumgoICvfrqq7rrrrt000036ejRo1dU+9WoU6eO6tat63TBsSTl5uZqz549uvnmm0td18PDQ88//7z++Mc/Vti1PxWhIv+WAFfglBlQxURERKhXr1568skn9fbbb8vPz08TJkxQ/fr11atXL0lSfHy8unbtqptuuklZWVlat26d+aPzwgsvqGXLlrrtttuUl5enTz75pNQfJF9fXw0bNkx/+MMfFBAQoAYNGigpKUnnzp3T0KFDr6juRo0aacOGDXrkkUfk5eV1yQu5f23q1KkaPXq0/P391bVrV+Xl5Wnbtm3KysrSmDFjSl1v4MCBGjdunObPn6/33nvPadkLL7yg7t27KywsTH379lWtWrW0c+dO7dq1S3/+85914403qqCgQG+88YZ69Oihr776Sm+99dYV7e/lnDt3ThkZGU5tXl5eqlOnjiRp3LhxSkhIUEhIiKKjo5WVlaUZM2bI3d1djz322CXHHjBggJ5//nnNmTOn1Nm/a60i/5YAV2CGCKiCFixYoJYtW6p79+5q27atDMPQypUrzVMNhYWFGjFihJo2bar7779fN998s3mruqenpyZOnKjbb79d99xzj9zc3LRkyZJSt/XSSy+pT58+iouLU4sWLfT999/rs88+M3+4y2r69Ok6ePCgbrzxRtWtW7fM6z3xxBN65513lJKSoqioKMXExCglJeWyM0QXr6O57rrrij0tuUuXLvrkk0+0Zs0a3Xnnnbrrrrs0c+ZMNWzYUJJ0xx13aObMmZoxY4YiIyP1l7/8pczP9Ll46/jBgwcv2W/+/PmqV6+e0+fRRx81l48bN05//vOf9corr6hZs2bq3bu3DMPQxo0bL3t7vqenp0aOHKmkpCSnRwW4WkX9LQGuYDNKu2ABAKq4Tp06qWnTpnr99dev2TYv3r6/d+/eMt36DqB64JQZgGrn5MmTWr16tdatW6fk5ORruu1Vq1YpISGBMATUMMwQAah2GjVqpKysLE2ePLnKXEMDoHojEAEAAMvjomoAAGB5BCIAAGB5BCIAAGB5BCIAAGB5BCIAAGB5BCIAAGB5BCIAAGB5BCIAAGB5BCIAAGB5/w/MDht294TWSwAAAABJRU5ErkJggg=="
+  }
+ ]
+}

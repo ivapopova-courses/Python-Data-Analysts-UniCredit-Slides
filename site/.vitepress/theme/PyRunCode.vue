@@ -2,13 +2,17 @@
 // A ```python run block with "Run", "Edit" and "Reset" buttons. The code runs in
 // the browser with Pyodide (see pyRunner.js); print() output, the value of the last
 // line (a DataFrame as an HTML table, as in Jupyter) and matplotlib figures are shown
-// under the block. The buttons are in
+// under the block. A block with a saved output (pythonRun.mjs) shows it when the page
+// opens; Run replaces it, Reset brings it back. The buttons are in
 // Bulgarian on the /bg/ pages. Same CSS classes as the kit's RunCode.
 import { ref, computed, nextTick } from 'vue'
 import { useData } from 'vitepress'
 import { runPython } from './pyRunner.js'
 
-const props = defineProps({ code: { type: String, required: true } })
+const props = defineProps({
+  code: { type: String, required: true },
+  output: { type: String, default: '' }   // base64 of JSON: the saved output lines
+})
 
 const TEXT = {
   en: { run: 'Run', edit: 'Edit', done: 'Done', reset: 'Reset', empty: '(no output)',
@@ -74,11 +78,12 @@ function decode(b64) {
 }
 
 const original = decode(props.code)
+const saved = props.output ? JSON.parse(decode(props.output)) : null
 const source = ref(original)
 const editing = ref(false)
-const ran = ref(false)
+const ran = ref(false)        // Run was clicked
 const status = ref('')
-const lines = ref([])
+const lines = ref(saved ?? [])
 const editor = ref(null)
 let runId = 0
 
@@ -108,7 +113,7 @@ async function toggleEdit() {
 function reset() {
   runId++
   source.value = original
-  lines.value = []
+  lines.value = saved ?? []
   ran.value = false
   status.value = ''
 }
@@ -144,7 +149,7 @@ function onKeydown(e) {
       <button v-if="changed || ran" @click="reset">{{ t.reset }}</button>
       <span class="hint">{{ editing ? t.hintEdit : t.hint }}</span>
     </div>
-    <div v-if="ran" class="run-code-output py-output">
+    <div v-if="ran || saved" class="run-code-output py-output">
       <template v-for="(line, i) in lines" :key="i">
         <img v-if="line.kind === 'image'" class="py-figure" :src="'data:image/png;base64,' + line.text" :alt="t.figure + ' ' + (i + 1)">
         <div v-else-if="line.problem" class="error py-problem">{{ problemText(line) }}</div>
