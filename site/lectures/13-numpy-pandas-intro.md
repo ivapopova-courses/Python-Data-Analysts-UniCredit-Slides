@@ -528,6 +528,14 @@ outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
 np.sort(outstanding)[::-1]                    # largest first
 ```
 
+::: details Advanced: `np.sort(..., descending=True)`
+NumPy 2.5 and newer can also sort from the largest with
+`np.sort(outstanding, descending=True)`. Older versions (and the NumPy on this
+site) do not have this parameter, so we use `[::-1]`, which works everywhere. One
+difference: `descending=True` keeps the `NaN` values at the end, `[::-1]` moves them
+to the front.
+:::
+
 The first three of them are the top 3 of [session 5](./05-lists-advanced.md#the-top-n):
 
 ```python run
