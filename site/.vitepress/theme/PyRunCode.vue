@@ -1,7 +1,8 @@
 <script setup>
 // A ```python run block with "Run", "Edit" and "Reset" buttons. The code runs in
 // the browser with Pyodide (see pyRunner.js); print() output, the value of the last
-// line and matplotlib figures are shown under the block. The buttons are in
+// line (a DataFrame as an HTML table, as in Jupyter) and matplotlib figures are shown
+// under the block. The buttons are in
 // Bulgarian on the /bg/ pages. Same CSS classes as the kit's RunCode.
 import { ref, computed, nextTick } from 'vue'
 import { useData } from 'vitepress'
@@ -147,6 +148,7 @@ function onKeydown(e) {
       <template v-for="(line, i) in lines" :key="i">
         <img v-if="line.kind === 'image'" class="py-figure" :src="'data:image/png;base64,' + line.text" :alt="t.figure + ' ' + (i + 1)">
         <div v-else-if="line.problem" class="error py-problem">{{ problemText(line) }}</div>
+        <div v-else-if="line.kind === 'html'" class="py-html" v-html="line.text" />
         <div v-else :class="line.kind">{{ line.text }}</div>
       </template>
       <div v-if="status" class="empty">{{ t[status] }}</div>
@@ -160,5 +162,23 @@ function onKeydown(e) {
 .py-output > div { white-space: pre; }
 .py-output { overflow-x: auto; }
 .py-output > div.py-problem { white-space: pre-wrap; }   /* a long message wraps */
+/* a DataFrame as an HTML table, styled like the output of a Jupyter notebook */
+.py-output > div.py-html { white-space: normal; margin: 4px 0; }
+.py-html table.dataframe {
+  display: table; width: auto; margin: 0; border: none; border-collapse: collapse;
+  font-family: var(--vp-font-family-base); font-size: 12px; line-height: normal;
+  font-variant-numeric: tabular-nums;
+}
+.py-html table.dataframe thead { border-bottom: 1px solid var(--vp-c-text-2); vertical-align: bottom; }
+.py-html table.dataframe tr { border: none; background: transparent; }
+.py-html table.dataframe th,
+.py-html table.dataframe td {
+  border: none; padding: 0.4em 0.6em; text-align: right; vertical-align: middle;
+  white-space: nowrap; color: var(--ck-out-fg); font-size: 12px; background: transparent;
+}
+.py-html table.dataframe th { font-weight: bold; }
+.py-html table.dataframe tbody tr:nth-child(odd) { background: var(--vp-c-default-soft); }
+.py-html table.dataframe tbody tr:hover { background: var(--vp-c-brand-soft); }
+.py-html p { margin: 4px 0 0; font-family: var(--vp-font-family-base); font-size: 12px; }
 .py-figure { display: block; max-width: 100%; margin: 8px 0; background: #fff; border-radius: 4px; }
 </style>

@@ -6,7 +6,10 @@
 // - The sample data (Slides/data/*) is copied into Python's file system as data/...,
 //   so `pd.read_csv("data/loans.csv")` works like in the Homework repository.
 // - Every example runs in its own fresh namespace; the value of a last line that is an
-//   expression is printed (like in Jupyter), so `df.head()` shows the table.
+//   expression is shown (like in Jupyter), so `df.head()` shows the table. An object
+//   with _repr_html_ (a DataFrame, a Styler) is shown as an HTML table, as in Jupyter;
+//   anything else as its repr(). display(x) shows a value in the middle of an
+//   example the same way (Jupyter has display() without an import too).
 // - An example may use np, pd and plt without importing them (as in a notebook whose
 //   first cell has the imports): the runner imports them for it (_course_auto_imports).
 // - matplotlib figures are returned as PNG images.
@@ -125,7 +128,7 @@ function watchStart(onStatus) {
 }
 
 const DRIVER = `
-import base64, io, os, sys, traceback, warnings
+import base64, io, json, os, sys, traceback, warnings
 os.environ.setdefault("MPLBACKEND", "AGG")
 os.environ.setdefault("COLUMNS", "200")   # pandas: print wide tables without "..." (the output scrolls)
 warnings.filterwarnings("ignore", message=".*non-interactive.*")
@@ -161,6 +164,32 @@ async def _course_openpyxl(source):
         import micropip
         await micropip.install("openpyxl")
 
+_COURSE_HTML = chr(1) + "html "   # an HTML output line: this mark + base64 of JSON {html, text}
+
+def _course_show(value):
+    """Shows a value the way Jupyter does: HTML if the object has _repr_html_ (a
+    DataFrame), else repr(). The HTML goes to stdout as one marked line, so it stays
+    in order with the print() output; the runner turns it back into HTML."""
+    html = None
+    if hasattr(value, "_repr_html_") and not isinstance(value, type):
+        try:
+            html = value._repr_html_()
+        except Exception:
+            html = None
+    if not html:
+        print(repr(value))
+        return
+    payload = json.dumps({"html": html, "text": repr(value)})
+    out = sys.stdout
+    if getattr(out, "open_line", False):
+        out.write(chr(10))
+    out.write(_COURSE_HTML + base64.b64encode(payload.encode("utf-8")).decode("ascii") + chr(10))
+
+def display(*values):
+    """Jupyter's display(): shows each value as the last line of a cell would."""
+    for value in values:
+        _course_show(value)
+
 _COURSE_ALIASES = {"np": "numpy", "pd": "pandas", "plt": "matplotlib.pyplot"}
 
 def _course_auto_imports(source):
@@ -179,14 +208,14 @@ def _course_auto_imports(source):
 async def _course_run(source):
     from pyodide.code import eval_code_async
     await _course_openpyxl(source)
-    namespace = {"__name__": "__main__"}
+    namespace = {"__name__": "__main__", "display": display}
     exec(_course_auto_imports(source), namespace)
     stdout = sys.stdout
     sys.stdout = tracked = _LineEnd(stdout)
     try:
         result = await eval_code_async(source, namespace, filename="<example>")
         if result is not None:
-            print(repr(result))
+            _course_show(result)
     except BaseException as error:
         # show only the lines of the example, not the ones of this runner
         tb = error.__traceback__
@@ -211,6 +240,16 @@ async def _course_run(source):
     sys.stderr.flush()
     return images
 `
+
+// an HTML output line of _course_show: the mark, then base64 of JSON { html, text }
+export const HTML_MARK = '\u0001html '
+
+/** The JSON of an HTML output line, or null for an ordinary line. */
+export function htmlOutput(text) {
+  if (!text.startsWith(HTML_MARK)) return null
+  const bytes = Uint8Array.from(atob(text.slice(HTML_MARK.length).trim()), c => c.charCodeAt(0))
+  return JSON.parse(new TextDecoder().decode(bytes))
+}
 
 // the examples that need openpyxl (the same words as in _course_openpyxl)
 const EXCEL = /excel|openpyxl|\.xlsx/i
@@ -290,8 +329,8 @@ function python(onStatus) {
 }
 
 /**
- * Runs one example. write({ kind: 'log' | 'error' | 'image', text }) gets every
- * output line (and every figure, as base64 PNG in text); a problem comes as
+ * Runs one example. write({ kind: 'log' | 'html' | 'error' | 'image', text }) gets
+ * every output line (a table as HTML, every figure as base64 PNG in text); a problem comes as
  * write({ kind: 'error', problem, detail }) (see the top of this file).
  * onStatus('loading' | 'slow' | 'packages' | 'running') tells what is happening.
  * The returned promise never rejects.
@@ -300,7 +339,12 @@ export function runPython(source, write, onStatus) {
   const job = queue.then(async () => {
     try {
       const py = await python(onStatus)
-      py.setStdout({ batched: text => write({ kind: 'log', text }) })
+      py.setStdout({
+        batched: text => {
+          const html = htmlOutput(text)
+          write(html ? { kind: 'html', text: html.html } : { kind: 'log', text })
+        }
+      })
       py.setStderr({ batched: text => write({ kind: 'error', text }) })
       onStatus?.('packages')
       await loadPackages(py, source)
