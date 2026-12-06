@@ -1270,8 +1270,24 @@ then `meta.column_labels`.
 
 ## 7. A first look at the data
 
-A new dataset: before any analysis, the same questions every time. In SAS, a few
-procedures; in pandas, a few methods.
+When you get a new dataset - an export from another system, a file from a colleague,
+a new month of the portfolio - do not start the analysis right away. First take a
+short look at the data and check that it is what you expect. The questions are the
+same every time: How many rows and columns are there? Which columns are there, and
+what is the type of each one? What do a few rows look like? What are the smallest,
+the largest and the average values of the numbers? Which values does each category
+column have, and how often? Are any values missing? Are any rows repeated?
+
+These checks take a few minutes, and they catch most problems early: a column of
+numbers that was read as text, a filter that was forgotten in the export, a month in
+which half of the loans are missing. If you skip them, you find the same problems
+later, as a wrong number in a report.
+
+In SAS you answer these questions with a few procedures: `PROC CONTENTS`,
+`PROC PRINT`, `PROC MEANS` and `PROC FREQ`. In pandas, each question is answered by
+one method (or attribute) of the DataFrame. The table below shows, for each question,
+the SAS procedure you know and the pandas method that does the same job. The
+subsections after it run each method on the loan portfolio.
 
 | Question | SAS | pandas |
 |---|---|---|
