@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
-"Last-Translator: \n"
-"PO-Revision-Date: \n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-06\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -16,1114 +16,1480 @@ msgstr ""
 #. front matter: title
 #: site/lectures/14-pandas-select-aggregate-join.md:2 site/lectures/14-pandas-select-aggregate-join.md:5
 msgid "14. pandas: selection, aggregation, joins"
-msgstr ""
+msgstr "14. pandas: избиране, агрегиране, join"
 
 #. html
 #: site/lectures/14-pandas-select-aggregate-join.md:8
 msgid "<span>Sessions 10 - 11 (section 7: session 16)</span><span>practice: <code>14-pandas-select-aggregate-join/</code> in the homework repository</span>"
-msgstr ""
+msgstr "<span>Занятия 10 - 11 (раздел 7: занятие 16)</span><span>упражнения: <code>14-pandas-select-aggregate-join/</code> в Homework repository</span>"
 
 #. html
 #: site/lectures/14-pandas-select-aggregate-join.md:9
 msgid "<span><a href=\"../sample-data\">the sample data</a></span>"
-msgstr ""
+msgstr "<span><a href=\"../sample-data\">примерните данни</a></span>"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:12
 msgid "**Today you will learn to:**"
-msgstr ""
+msgstr "**Днес ще се научите да:**"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:14
 msgid "select rows and columns with masks, `loc`, `iloc` and [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) - the SQL `WHERE` of pandas;"
-msgstr ""
+msgstr "избирате редове и колони с маски, `loc`, `iloc` и [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) - SQL `WHERE` в pandas;"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:16
 msgid "add new columns: formulas, SQL `CASE WHEN` with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), bands with [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), codes with [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html);"
-msgstr ""
+msgstr "добавяте нови колони: формули, SQL `CASE WHEN` с [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), интервали с [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), кодове с [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html);"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:18
 msgid "sort and take the top N;"
-msgstr ""
+msgstr "сортирате и вземате първите N;"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:19
 msgid "group and aggregate with [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) and [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html) - SQL `GROUP BY` and SAS `PROC MEANS`;"
-msgstr ""
+msgstr "групирате и агрегирате с [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) и [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html) - SQL `GROUP BY` и SAS `PROC MEANS`;"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:20
 msgid "join tables with [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) and stack them with [`concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) - SQL `JOIN`, SAS `MERGE` and `SET`;"
-msgstr ""
+msgstr "свързвате таблици с [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) и ги слагате една под друга с [`concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) - SQL `JOIN`, SAS `MERGE` и `SET`;"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:22
 msgid "handle missing values in all of these;"
-msgstr ""
+msgstr "работите с липсващи стойности във всичко това;"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:23
 msgid "read the result of an SQL query straight into a DataFrame, with pandas and SQLAlchemy."
-msgstr ""
+msgstr "четете резултата от SQL заявка направо в DataFrame, с pandas и SQLAlchemy."
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:26
 msgid "From SQL to pandas - one query, two ways:"
-msgstr ""
+msgstr "От SQL към pandas - една заявка, два начина:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:56
 msgid "Every clause has its own tool, and the tools can be chained. Today we take them one by one."
-msgstr ""
-
-#. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:59
-msgid "1. Selecting rows and columns"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:61
-msgid "1.1. Columns: `KEEP` and `DROP`"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:63
-msgid "You know `df[\"col\"]` (a Series) and `df[[\"a\", \"b\"]]` (a DataFrame) from [lecture 13](./13-numpy-pandas-intro.md#columns). [`drop`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) removes columns - SAS `DROP=`:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:74
-msgid "**By type, and new names.** Columns by their type, and new names - `RENAME=`:"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:85
-msgid "1.2. Rows: a mask is the `WHERE`"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:87
-msgid "A comparison on a column gives a Series of `True` / `False` (a mask, as in NumPy). The mask in square brackets keeps the rows where it is `True`:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:99
-msgid "**`&`, `|` and `~`.** Several conditions: `&` (and), `|` (or), `~` (not), each comparison in brackets - the rule of [lecture 13](./13-numpy-pandas-intro.md):"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:111
-msgid "**`IN`, `BETWEEN`, `LIKE`.** SQL `IN (...)`, `BETWEEN` and `LIKE 'abc%'` have their own methods:"
-msgstr ""
+msgstr "Всяка клауза има свой инструмент, а инструментите могат да се свързват във верига. Днес ги разглеждаме един по един."
 
 #. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:123
-msgid "Compare with session 5"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:59
+msgid "The examples are notebook cells"
+msgstr "Примерите са клетки на notebook"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:60
+msgid "As in [lecture 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line, without `print`, and it reads its file again because it starts from zero."
+msgstr "Както в [лекция 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред, без `print`, и чете файла си отново, защото започва от нулата."
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:65
+msgid "1. Selecting rows and columns"
+msgstr "1. Избиране на редове и колони"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:67
+msgid "1.1. Columns: `KEEP` and `DROP`"
+msgstr "1.1. Колони: `KEEP` и `DROP`"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:69
+msgid "You know `df[\"col\"]` (a Series) and `df[[\"a\", \"b\"]]` (a DataFrame) from [lecture 13](./13-numpy-pandas-intro.md#columns). A list of columns keeps only these columns - SAS `KEEP=`:"
+msgstr "Познавате `df[\"col\"]` (Series) и `df[[\"a\", \"b\"]]` (DataFrame) от [лекция 13](./13-numpy-pandas-intro.md#columns). Списък от колони запазва само тези колони - SAS `KEEP=`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:79
+msgid "[`drop`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) removes columns - SAS `DROP=`. Here the names of the columns that are left:"
+msgstr "[`drop`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) премахва колони - SAS `DROP=`. Ето имената на колоните, които остават:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:86
+msgid "**By type, and new names.** `select_dtypes` chooses the columns by their type:"
+msgstr "**По тип и с нови имена.** `select_dtypes` избира колоните по техния тип:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:95
+msgid "`rename` gives columns new names - SAS `RENAME=`:"
+msgstr "`rename` дава нови имена на колони - SAS `RENAME=`:"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:103
+msgid "1.2. Rows: a mask is the `WHERE`"
+msgstr "1.2. Редове: маската е `WHERE`"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:105
+msgid "A comparison on a column gives a Series of `True` / `False` (a mask, as in NumPy). `True` counts as 1, so the `sum()` of the mask is the number of rows where it is `True`:"
+msgstr "Сравнение върху колона дава Series от `True` / `False` (маска, както в NumPy). `True` се брои за 1, така че `sum()` на маската е броят на редовете, в които тя е `True`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:116
+msgid "The mask in square brackets keeps the rows where it is `True`:"
+msgstr "Маската в квадратни скоби запазва редовете, в които е `True`:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:124
-msgid "`[row for row in loans if row[\"days_past_due\"] > 90]` was the SQL `WHERE` with a list. The mask does the same for a whole column at once, and keeps the table a table."
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:128
-msgid "1.3. `loc`: rows and columns by label"
-msgstr ""
+msgid "**`&`, `|` and `~`.** Several conditions: `&` (and), `|` (or), `~` (not), each comparison in brackets - the rule of [lecture 13](./13-numpy-pandas-intro.md). The number of rows that meet all three:"
+msgstr "**`&`, `|` и `~`.** Няколко условия: `&` (и), `|` (или), `~` (не), всяко сравнение в скоби - правилото от [лекция 13](./13-numpy-pandas-intro.md). Броят на редовете, които отговарят и на трите:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:130
-msgid "`loc[rows, columns]` selects both at once. The rows can be a mask, the columns a list:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:136
+msgid "And their total outstanding:"
+msgstr "И тяхната обща непогасена сума:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:139
-msgid "**Rows by label.** With an index of ids ([lecture 13](./13-numpy-pandas-intro.md#the-index)), `loc` takes the labels - like a lookup in a dictionary:"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:152
-msgid "1.4. `iloc`: by position"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:144
+msgid "**`IN`, `BETWEEN`, `LIKE`.** SQL `IN (...)`, `BETWEEN` and `LIKE 'abc%'` have their own methods. `isin` is SQL `IN (...)` - here, how many loans are mortgages or investment loans:"
+msgstr "**`IN`, `BETWEEN`, `LIKE`.** SQL `IN (...)`, `BETWEEN` и `LIKE 'abc%'` имат свои методи. `isin` е SQL `IN (...)` - тук: колко кредита са ипотечни или инвестиционни:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:154
-msgid "`iloc` counts positions from 0, like a list - the end is **not** included:"
-msgstr ""
-
-#. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:165
-msgid "`loc` includes the end, `iloc` does not"
-msgstr ""
+msgid "`between` is SQL `BETWEEN`:"
+msgstr "`between` е SQL `BETWEEN`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:166
-msgid "`loc[\"L000001\":\"L000004\"]` has 4 rows (labels, both ends); `iloc[0:4]` has 4 rows too (positions 0, 1, 2, 3). Use `loc` with names and masks, `iloc` only when the position itself matters (the first row, the last 5)."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:161
+msgid "`str.startswith` is SQL `LIKE 'abc%'`:"
+msgstr "`str.startswith` е SQL `LIKE 'abc%'`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:168
+msgid "`~` before `isin` is SQL `NOT IN`:"
+msgstr "`~` пред `isin` е SQL `NOT IN`:"
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:175
+msgid "Compare with session 5"
+msgstr "Сравнете със занятие 5"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:176
+msgid "`[row for row in loans if row[\"days_past_due\"] > 90]` was the SQL `WHERE` with a list. The mask does the same for a whole column at once, and keeps the table a table."
+msgstr "`[row for row in loans if row[\"days_past_due\"] > 90]` беше SQL `WHERE` с list. Маската прави същото за цяла колона наведнъж и запазва таблицата като таблица."
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:171
-msgid "1.5. `query`: the `WHERE` as text"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:180
+msgid "1.3. `loc`: rows and columns by label"
+msgstr "1.3. `loc`: редове и колони по етикет"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:173
-msgid "[`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) takes the condition as a string - shorter, and close to SQL. `@name` uses a Python variable (like `&macro_var` in SAS):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:182
+msgid "`loc[rows, columns]` selects both at once. The rows can be a mask, the columns a list:"
+msgstr "`loc[rows, columns]` избира и двете наведнъж. Редовете могат да са маска, колоните - list:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:185
-msgid "`and`, `or`, `not` and `in` are allowed inside [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html). Column names with spaces go in backticks: `` query(\"`Days past due` > 90\") ``."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:191
+msgid "**Rows by label.** With an index of ids ([lecture 13](./13-numpy-pandas-intro.md#the-index)), `loc` takes the labels - like a lookup in a dictionary. One label gives one row, as a Series:"
+msgstr "**Редове по етикет.** С index от идентификатори ([лекция 13](./13-numpy-pandas-intro.md#the-index)) `loc` приема етикетите - като търсене в речник. Един етикет дава един ред, като Series:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:201
+msgid "A label and a column give one value:"
+msgstr "Етикет и колона дават една стойност:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:208
+msgid "Two lists give a smaller table - these rows and these columns:"
+msgstr "Два списъка дават по-малка таблица - тези редове и тези колони:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:215
+msgid "A range of labels, with `:`, includes **both** ends:"
+msgstr "Интервал от етикети, с `:`, включва **и двата** края:"
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:188
-msgid "1.6. Change a filtered table: make a copy"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:190
-msgid "A filtered DataFrame is a new table. If you want to change it, say so with [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html):"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:202
-msgid "Without [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html), pandas 2.2 shows a `SettingWithCopyWarning` (it cannot know if you wanted to change `loans` too). pandas 3 has **copy-on-write**: a filtered table always behaves as a copy, and the warning is gone - [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html) is still clear, and works in both."
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:207
-msgid "**Change the original.** To change rows **of the original**, use one `loc` with the mask and the column:"
-msgstr ""
-
-#. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:218
-msgid "Two brackets in a row do not change the table"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:219
-msgid "`loans[loans[\"days_past_due\"] > 90][\"stage\"] = 3` changes a temporary copy and is lost (pandas 3 warns with `ChainedAssignmentError`). Always one `loc[mask, column]`."
-msgstr ""
-
-#. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:223 site/lectures/14-pandas-select-aggregate-join.md:386 site/lectures/14-pandas-select-aggregate-join.md:639 site/lectures/14-pandas-select-aggregate-join.md:810 site/lectures/14-pandas-select-aggregate-join.md:948 site/lectures/14-pandas-select-aggregate-join.md:1141
-msgid "Try it"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:222
+msgid "1.4. `iloc`: by position"
+msgstr "1.4. `iloc`: по позиция"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:224
-msgid "Select the USD and GBP loans of stage 2 or 3 with a mask, then with [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html). Do you get the same number of rows? What is their total outstanding?"
-msgstr ""
+msgid "`iloc` counts positions from 0, like a list - the end is **not** included. `iloc[0]` is the first row:"
+msgstr "`iloc` брои позициите от 0, като list - краят **не** се включва. `iloc[0]` е първият ред:"
 
-#. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:228
-msgid "2. New columns"
-msgstr ""
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:234
+msgid "Ranges of rows and columns, like SAS `FIRSTOBS=` / `OBS=`:"
+msgstr "Интервали от редове и колони, като SAS `FIRSTOBS=` / `OBS=`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:241
+msgid "`-1` counts from the end, as in a list:"
+msgstr "`-1` брои от края, както в list:"
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:248
+msgid "`loc` includes the end, `iloc` does not"
+msgstr "`loc` включва края, `iloc` - не"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:249
+msgid "`loc[\"L000001\":\"L000004\"]` has 4 rows (labels, both ends); `iloc[0:4]` has 4 rows too (positions 0, 1, 2, 3). Use `loc` with names and masks, `iloc` only when the position itself matters (the first row, the last 5)."
+msgstr "`loc[\"L000001\":\"L000004\"]` има 4 реда (етикети, двата края); `iloc[0:4]` също има 4 реда (позиции 0, 1, 2, 3). Използвайте `loc` с имена и маски, а `iloc` - само когато самата позиция има значение (първият ред, последните 5)."
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:230
-msgid "2.1. From other columns"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:254
+msgid "1.5. `query`: the `WHERE` as text"
+msgstr "1.5. `query`: `WHERE` като текст"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:232
-msgid "A formula on columns works on all rows - the derived column of a SAS DATA step:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:256
+msgid "[`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) takes the condition as a string - shorter, and close to SQL. `@name` uses a Python variable (like `&macro_var` in SAS). The number of EUR loans of stage 3:"
+msgstr "[`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) приема условието като string - по-кратко и близко до SQL. `@name` използва Python променлива (като `&macro_var` в SAS). Броят на кредитите в EUR в етап 3:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:244
-msgid "**A new DataFrame instead.** [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html) does the same, but returns a new DataFrame - handy in a chain (and the original stays as it was):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:266
+msgid "`@limit` takes the value of the variable `limit`:"
+msgstr "`@limit` взема стойността на променливата `limit`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:259
-msgid "`lambda d:` gets the DataFrame at that step of the chain ([session 4](./04-functions.md#_10-lambda): a small function without a name)."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:274
+msgid "`and`, `or`, `not` and `in` are allowed inside [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html). Column names with spaces go in backticks: `` query(\"`Days past due` > 90\") ``."
+msgstr "`and`, `or`, `not` и `in` са позволени в [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html). Имена на колони с интервали се пишат в обратни кавички: `` query(\"`Days past due` > 90\") ``."
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:262
-msgid "2.2. `CASE WHEN`: `np.where` and `np.select`"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:277
+msgid "1.6. Change a filtered table: make a copy"
+msgstr "1.6. Промяна на филтрирана таблица: направете копие"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:264
-msgid "The tools of [lecture 13](./13-numpy-pandas-intro.md) work on columns too:"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:281
-msgid "2.3. Bands: `pd.cut`"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:279
+msgid "A filtered DataFrame is a new table. If you want to change it, say so with [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html):"
+msgstr "Филтриран DataFrame е нова таблица. Ако искате да го променяте, кажете го изрично с [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html):"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:283
-msgid "[`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) puts numbers into intervals - the DPD buckets of homework 2, or a format with ranges (`PROC FORMAT; VALUE dpd 0='current' 1-30='1-30' ...`):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:290
+msgid "The original table did not get the new column:"
+msgstr "Оригиналната таблица не получи новата колона:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:299
-msgid "The empty band `61-90` is still listed (with 0): the labels are fixed in advance, like the values of a format."
-msgstr ""
+msgid "Without [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html), pandas 2.2 shows a `SettingWithCopyWarning` (it cannot know if you wanted to change `loans` too). pandas 3 has **copy-on-write**: a filtered table always behaves as a copy, and the warning is gone - [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html) is still clear, and works in both."
+msgstr "Без [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html) pandas 2.2 показва `SettingWithCopyWarning` (не може да знае дали не сте искали да промените и `loans`). pandas 3 има **copy-on-write**: филтрираната таблица винаги се държи като копие и предупреждението го няма - [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html) пак е ясно и работи и в двете версии."
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:302
-msgid "**The edges of the bins.** The bins are `(a, b]`: open on the left, closed on the right - `(0, 30]` is 1 - 30. That is why the first edge is `-1`: `(-1, 0]` holds the 0. `right=False` turns them into `[a, b)`:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:314
-msgid "The result is a **category** column ([lecture 13](./13-numpy-pandas-intro.md)): the labels keep their order (not alphabetical), which is right for a report."
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:317
-msgid "2.4. Codes and descriptions: `map`"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:319
-msgid "[`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) with a dictionary replaces each value by its description - `PUT(code, $fmt.)` with a SAS format, or the dictionary lookup of [session 6](./06-dictionaries.md#_5-lookup-tables-and-nomenclatures):"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:332
-msgid "**A missing code.** A value that is not a key gives `NaN` - check for it, like the \"unknown code\" of a nomenclature ([lecture 11](./11-oop-nomenclatures.md), later in the course). The lookup can come from a table: a Series with the codes as its index:"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:346
-msgid "2.5. Text and dates in a column"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:348
-msgid "The [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html) methods of [lecture 7](./07-text-and-regex.md) and the [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) date parts work on a whole column:"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:360
-msgid "2.6. `apply`: the last resort"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:362
-msgid "[`apply(func, axis=1)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html) calls a Python function for every row - easy to write, but it is a hidden loop:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:383
-msgid "Look for a column operation first ([`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html), [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html), [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html), [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html)); [`apply`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html) only when the rule really needs Python code per row."
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:387
-msgid "Add a column `pd_band` to `clients.csv` with [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) on the rating: 1 - 3 \"low\", 4 - 6 \"medium\", 7 - 9 \"high\", 10 \"default\". How many clients are in each band?"
-msgstr ""
-
-#. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:391
-msgid "3. Sorting and the top N"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:393
-msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with several columns and directions - SQL `ORDER BY a, b DESC`:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:403
-msgid "**Only the largest.** The top N without sorting everything: [`nlargest`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html) / [`nsmallest`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nsmallest.html):"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:412
-msgid "**The rank.** [`rank`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rank.html) gives the place of every row - SAS `PROC RANK`, or SQL `RANK() OVER (ORDER BY ...)`:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:422
-msgid "After a sort, the index keeps the old row numbers. [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) numbers the rows again from 0 - do it when the old numbers mean nothing."
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:425
-msgid "**Missing values in a sort.** Missing values go **last** in pandas (SAS sorts its `.` first) - `na_position` changes it:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:304
+msgid "**Change the original.** To change rows **of the original**, use one `loc` with the mask and the column:"
+msgstr "**Промяна на оригинала.** За да промените редове **на оригинала**, използвайте един `loc` с маската и колоната:"
 
 #. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:436
-msgid "Check yourself: what is the difference between `sort_values(\"outstanding\").head(5)` and `nlargest(5, \"outstanding\")`?"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:315
+msgid "Two brackets in a row do not change the table"
+msgstr "Две скоби една след друга не променят таблицата"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:437
-msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) sorts ascending by default, so [`.head(5)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) gives the 5 **smallest**. [`nlargest(5, ...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html) gives the 5 largest, largest first - the same as [`sort_values(\"outstanding\", ascending=False).head(5)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:316
+msgid "`loans[loans[\"days_past_due\"] > 90][\"stage\"] = 3` changes a temporary copy and is lost (pandas 3 warns with `ChainedAssignmentError`). Always one `loc[mask, column]`."
+msgstr "`loans[loans[\"days_past_due\"] > 90][\"stage\"] = 3` променя временно копие и промяната се губи (pandas 3 предупреждава с `ChainedAssignmentError`). Винаги един `loc[mask, column]`."
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:320 site/lectures/14-pandas-select-aggregate-join.md:523 site/lectures/14-pandas-select-aggregate-join.md:826 site/lectures/14-pandas-select-aggregate-join.md:1129 site/lectures/14-pandas-select-aggregate-join.md:1345 site/lectures/14-pandas-select-aggregate-join.md:1645
+msgid "Try it"
+msgstr "Пробвайте"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:321
+msgid "Select the USD and GBP loans of stage 2 or 3 with a mask, then with [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html). Do you get the same number of rows? What is their total outstanding?"
+msgstr "Изберете кредитите в USD и GBP в етап 2 или 3 с маска, после с [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html). Получавате ли същия брой редове? Каква е общата им непогасена сума?"
 
 #. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:442
-msgid "4. `groupby`: GROUP BY and PROC MEANS"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:325
+msgid "2. New columns"
+msgstr "2. Нови колони"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:327
+msgid "2.1. From other columns"
+msgstr "2.1. От други колони"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:329
+msgid "A formula on columns works on all rows - the derived column of a SAS DATA step:"
+msgstr "Формула върху колони работи за всички редове - изведената колона на SAS DATA step:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:341
+msgid "**A new DataFrame instead.** [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html) does the same, but returns a new DataFrame - handy in a chain (and the original stays as it was):"
+msgstr "**Вместо това нов DataFrame.** [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html) прави същото, но връща нов DataFrame - удобно във верига (а оригиналът остава какъвто е):"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:355
+msgid "`lambda d:` gets the DataFrame at that step of the chain ([session 4](./04-functions.md#_10-lambda): a small function without a name)."
+msgstr "`lambda d:` получава DataFrame-а в тази стъпка на веригата ([занятие 4](./04-functions.md#_10-lambda): малка функция без име)."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:358
+msgid "`loans` still has its own columns, and no new ones. `columns.size` is the number of columns - of `loans`, then of `small`:"
+msgstr "`loans` има все още своите колони и никакви нови. `columns.size` е броят на колоните - на `loans`, после на `small`:"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:370
+msgid "2.2. `CASE WHEN`: `np.where` and `np.select`"
+msgstr "2.2. `CASE WHEN`: `np.where` и `np.select`"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:372
+msgid "The tools of [lecture 13](./13-numpy-pandas-intro.md) work on columns too. `np.where` has two branches - here 1 for a defaulted loan, else 0. The sum is the number of defaulted loans:"
+msgstr "Инструментите от [лекция 13](./13-numpy-pandas-intro.md) работят и върху колони. `np.where` има два клона - тук 1 за кредит в неизпълнение, иначе 0. Сумата е броят на кредитите в неизпълнение:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:385
+msgid "`np.select` has many branches, like `CASE WHEN` with several `WHEN`s:"
+msgstr "`np.select` има много клонове, като `CASE WHEN` с няколко `WHEN`:"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:397
+msgid "2.3. Bands: `pd.cut`"
+msgstr "2.3. Интервали: `pd.cut`"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:399
+msgid "[`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) puts numbers into intervals - the DPD buckets of homework 2, or a format with ranges (`PROC FORMAT; VALUE dpd 0='current' 1-30='1-30' ...`):"
+msgstr "[`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) разпределя числата в интервали - групите по дни просрочие от домашно 2, или формат с диапазони (`PROC FORMAT; VALUE dpd 0='current' 1-30='1-30' ...`):"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:414
+msgid "How many loans are in each band - `sort=False` keeps the order of the labels:"
+msgstr "Колко кредита има във всеки интервал - `sort=False` запазва реда на етикетите:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:426
+msgid "The empty band `61-90` is still listed (with 0): the labels are fixed in advance, like the values of a format."
+msgstr "Празният интервал `61-90` пак е в списъка (с 0): етикетите са зададени предварително, като стойностите на формат."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:429
+msgid "**The edges of the bins.** The bins are `(a, b]`: open on the left, closed on the right - `(0, 30]` is 1 - 30. That is why the first edge is `-1`: `(-1, 0]` holds the 0. `right=False` turns them into `[a, b)`:"
+msgstr "**Границите на интервалите.** Интервалите са `(a, b]`: отворени отляво, затворени отдясно - `(0, 30]` е от 1 до 30. Затова първата граница е `-1`: `(-1, 0]` съдържа 0. `right=False` ги превръща в `[a, b)`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:441
+msgid "The result is a **category** column ([lecture 13](./13-numpy-pandas-intro.md)): the labels keep their order (not alphabetical), which is right for a report."
+msgstr "Резултатът е колона от тип **category** ([лекция 13](./13-numpy-pandas-intro.md)): етикетите запазват реда си (не по азбучен ред), което е правилно за отчет."
 
 #. heading 3
 #: site/lectures/14-pandas-select-aggregate-join.md:444
-msgid "4.1. One key, one value"
-msgstr ""
+msgid "2.4. Codes and descriptions: `map`"
+msgstr "2.4. Кодове и описания: `map`"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:446
-msgid "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) splits the table into groups, applies a function to each, and combines the results - split, apply, combine:"
-msgstr ""
+msgid "[`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) with a dictionary replaces each value by its description - `PUT(code, $fmt.)` with a SAS format, or the dictionary lookup of [session 6](./06-dictionaries.md#_5-lookup-tables-and-nomenclatures):"
+msgstr "[`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) с речник заменя всяка стойност с нейното описание - `PUT(code, $fmt.)` със SAS формат, или търсенето в речник от [занятие 6](./06-dictionaries.md#_5-lookup-tables-and-nomenclatures):"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:456
-msgid "**Totals per stage.** The totals per stage (`110184825.28`, `16884527.04`, `4301356.28`) - in one line. The result is a Series with the groups as its index. Compare with the sum by group by hand, with a dictionary:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:459
+msgid "**A missing code.** A value that is not a key gives `NaN` - check for it, like the \"unknown code\" of a nomenclature ([lecture 11](./11-oop-nomenclatures.md), later in the course). The lookup can come from a table: a Series with the codes as its index:"
+msgstr "**Липсващ код.** Стойност, която не е ключ, дава `NaN` - проверявайте за нея, като за \"непознат код\" на номенклатура ([лекция 11](./11-oop-nomenclatures.md), по-нататък в курса). Справочникът може да идва от таблица: Series с кодовете като index:"
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:474
-msgid "4.2. Several statistics: `agg`"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:473
+msgid "2.5. Text and dates in a column"
+msgstr "2.5. Текст и дати в колона"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:476
-msgid "A list of functions - SAS `PROC MEANS N SUM MEAN MAX`:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:485
-msgid "**Named aggregation** gives every result column its name - SQL `COUNT(*) AS loans`:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:499
-msgid "Each item is `new_name=(column, function)`. This is the form to use in reports."
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:501
-msgid "**[`describe`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) per group.** The full SAS `PROC MEANS` output for every group - [`describe`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) after [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:475
+msgid "The [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html) methods of [lecture 7](./07-text-and-regex.md) and the [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) date parts work on a whole column:"
+msgstr "Методите [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html) от [лекция 7](./07-text-and-regex.md) и частите на датата с [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) работят върху цяла колона:"
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:510
-msgid "4.3. Several keys"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:487
+msgid "2.6. `apply`: the last resort"
+msgstr "2.6. `apply`: последното средство"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:521
-msgid "**A flat table.** The index has two levels now (a [`MultiIndex`](https://pandas.pydata.org/docs/reference/api/pandas.MultiIndex.html)). For a flat table - columns as in SQL - use `as_index=False` or [`reset_index()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:489
+msgid "[`apply(func, axis=1)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html) calls a Python function for every row - easy to write, but it is a hidden loop:"
+msgstr "[`apply(func, axis=1)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html) извиква Python функция за всеки ред - лесно се пише, но е скрит цикъл:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:533
-msgid "**Share in the segment.** The share of each stage **in its segment** - a group total of a group result ([`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html), below, explains the second line):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:509
+msgid "Both ways give the same column - `all()` is `True` when every row is equal:"
+msgstr "Двата начина дават една и съща колона - `all()` е `True`, когато всички редове са равни:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:547
-msgid "(The same table with the stages as columns is a **pivot** - [lecture 15](./15-pandas-reports.md#_1-pivot-tables).)"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:520
+msgid "Look for a column operation first ([`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html), [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html), [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html), [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html)); [`apply`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html) only when the rule really needs Python code per row."
+msgstr "Първо търсете операция върху колона ([`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html), [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html), [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html), [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html)); [`apply`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html) - само когато правилото наистина изисква Python код за всеки ред."
 
-#. heading 3
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:524
+msgid "Add a column `pd_band` to `clients.csv` with [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) on the rating: 1 - 3 \"low\", 4 - 6 \"medium\", 7 - 9 \"high\", 10 \"default\". How many clients are in each band?"
+msgstr "Добавете колона `pd_band` към `clients.csv` с [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) върху рейтинга: 1 - 3 \"low\", 4 - 6 \"medium\", 7 - 9 \"high\", 10 \"default\". Колко клиенти има във всеки интервал?"
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:528
+msgid "3. Sorting and the top N"
+msgstr "3. Сортиране и първите N"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:530
+msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with several columns and directions - SQL `ORDER BY a, b DESC`:"
+msgstr "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) с няколко колони и посоки - SQL `ORDER BY a, b DESC`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:540
+msgid "**Only the largest.** The top N without sorting everything: [`nlargest`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html) / [`nsmallest`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nsmallest.html):"
+msgstr "**Само най-големите.** Първите N, без да се сортира всичко: [`nlargest`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html) / [`nsmallest`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nsmallest.html):"
+
+#. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:549
-msgid "4.4. `size`, `count` and `HAVING`"
-msgstr ""
+msgid "**The rank.** [`rank`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rank.html) gives the place of every row - SAS `PROC RANK`, or SQL `RANK() OVER (ORDER BY ...)`:"
+msgstr "**Рангът.** [`rank`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rank.html) дава мястото на всеки ред - SAS `PROC RANK` или SQL `RANK() OVER (ORDER BY ...)`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:551
-msgid "[`size()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.size.html) counts the rows of each group (SQL `COUNT(*)`); [`count()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.count.html) counts the values that are not missing (SQL `COUNT(col)`):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:559
+msgid "After a sort, the index keeps the old row numbers. [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) numbers the rows again from 0 - do it when the old numbers mean nothing."
+msgstr "След сортиране index-ът пази старите номера на редовете. [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) номерира редовете отново от 0 - направете го, когато старите номера не означават нищо."
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:562
-msgid "**`HAVING`: filter after the grouping.**"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:574
-msgid "4.5. `PROC FREQ` with two variables"
-msgstr ""
+msgid "**Missing values in a sort.** Missing values go **last** in pandas (SAS sorts its `.` first). The last 3 rows after the sort:"
+msgstr "**Липсващи стойности при сортиране.** В pandas липсващите стойности отиват **последни** (SAS слага своята `.` първа). Последните 3 реда след сортирането:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:576
-msgid "[`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) on several columns counts the combinations:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:586
-msgid "([`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) - the two-way table with rows and columns - is [lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares).)"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:588
-msgid "4.6. The share inside a group: `transform`"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:590
-msgid "The share of each loan in its client's total needs the group total **on every row**. In SQL that is a window function: `SUM(outstanding) OVER (PARTITION BY client_id)`. In pandas, [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html):"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:603
-msgid "**[`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html).** [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html) gives one row per group; [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html) gives one value per **row** (the group result repeated) - so it fits as a new column. Other window functions in the same way:"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:617
-msgid "4.7. Groups from bands"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:619
-msgid "Group by a column made with [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html). For category columns, `observed=True` shows only the bands that have rows (the default in pandas 3; pandas 2.2 warns if you do not say it):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:572
+msgid "`na_position=\"first\"` puts them first, as in SAS:"
+msgstr "`na_position=\"first\"` ги слага първи, както в SAS:"
 
 #. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:633
-msgid "`groupby` and SAS"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:579
+msgid "Check yourself: what is the difference between `sort_values(\"outstanding\").head(5)` and `nlargest(5, \"outstanding\")`?"
+msgstr "Проверете се: каква е разликата между `sort_values(\"outstanding\").head(5)` и `nlargest(5, \"outstanding\")`?"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:580
+msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) sorts ascending by default, so [`.head(5)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) gives the 5 **smallest**. [`nlargest(5, ...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html) gives the 5 largest, largest first - the same as [`sort_values(\"outstanding\", ascending=False).head(5)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
+msgstr "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) по подразбиране сортира във възходящ ред, така че [`.head(5)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) дава 5-те **най-малки**. [`nlargest(5, ...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html) дава 5-те най-големи, най-голямата първа - същото като [`sort_values(\"outstanding\", ascending=False).head(5)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:585
+msgid "4. `groupby`: GROUP BY and PROC MEANS"
+msgstr "4. `groupby`: GROUP BY и PROC MEANS"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:587
+msgid "4.1. One key, one value"
+msgstr "4.1. Един ключ, една стойност"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:589
+msgid "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) splits the table into groups, applies a function to each, and combines the results - split, apply, combine:"
+msgstr "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) разделя таблицата на групи, прилага функция към всяка и събира резултатите - split, apply, combine:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:599
+msgid "**Totals per stage.** The totals per stage (`110184825.28`, `16884527.04`, `4301356.28`) - in one line. The result is a Series with the groups as its index. Compare with the sum by group by hand, with a dictionary:"
+msgstr "**Суми по етап.** Сумите по етап (`110184825.28`, `16884527.04`, `4301356.28`) - на един ред. Резултатът е Series с групите като index. Сравнете със сумата по групи на ръка, с речник:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:615
+msgid "The pandas result as a dictionary (`to_dict()`) - the same numbers:"
+msgstr "Резултатът на pandas като речник (`to_dict()`) - същите числа:"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:623
+msgid "4.2. Several statistics: `agg`"
+msgstr "4.2. Няколко статистики: `agg`"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:625
+msgid "A list of functions - SAS `PROC MEANS N SUM MEAN MAX`:"
+msgstr "Списък от функции - SAS `PROC MEANS N SUM MEAN MAX`:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:634
-msgid "SAS `PROC MEANS DATA=loans; CLASS segment stage; VAR outstanding; OUTPUT OUT=...` is [`groupby([\"segment\", \"stage\"]).agg(...)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html). There is no need to sort first (in SAS, `BY` needs `PROC SORT`; [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) does not), and the groups come out sorted by the keys."
-msgstr ""
+msgid "**Named aggregation** gives every result column its name - SQL `COUNT(*) AS loans`:"
+msgstr "**Именуваното агрегиране (named aggregation)** дава име на всяка колона на резултата - SQL `COUNT(*) AS loans`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:640
-msgid "By `currency`: the number of loans, the total and the mean outstanding, the maximum days past due - with named aggregation. Then keep only the currencies with more than 20 loans."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:648
+msgid "Each item is `new_name=(column, function)`. This is the form to use in reports."
+msgstr "Всеки елемент е `new_name=(column, function)`. Това е формата за отчети."
 
-#. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:645
-msgid "5. `merge` and `concat`: JOIN and SET"
-msgstr ""
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:650
+msgid "**[`describe`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) per group.** The full SAS `PROC MEANS` output for every group - [`describe`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) after [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html):"
+msgstr "**[`describe`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) по групи.** Пълният изход на SAS `PROC MEANS` за всяка група - [`describe`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) след [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html):"
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:647
-msgid "5.1. The kinds of join"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:659
+msgid "4.3. Several keys"
+msgstr "4.3. Няколко ключа"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:649
-msgid "A small example first - two tables, one key:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:661
+msgid "A list of columns groups by all of them - SQL `GROUP BY currency, stage`:"
+msgstr "Списък от колони групира по всички тях - SQL `GROUP BY currency, stage`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:662
-msgid "`how=\"right\"` exists too. The rows without a partner get `NaN` - and an int column with `NaN` becomes float ([lecture 13](./13-numpy-pandas-intro.md#whole-numbers-with-missing-values-int64): `5.0`, `3.0`)."
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:665
-msgid "5.2. `IN=` of SAS: `indicator=True`"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:671
+msgid "`loc` with the two keys in brackets finds one value:"
+msgstr "`loc` с двата ключа в скоби намира една стойност:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:667
-msgid "In SAS, the DATA step `MERGE a(in=a) b(in=b); BY id;` tells where each row came from. `indicator=True` adds the column `_merge` with `both`, `left_only`, `right_only`:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:679
+msgid "**A flat table.** The index has two levels now (a [`MultiIndex`](https://pandas.pydata.org/docs/reference/api/pandas.MultiIndex.html)). For a flat table - columns as in SQL - use `as_index=False`:"
+msgstr "**Плоска таблица.** Сега index-ът има две нива ([`MultiIndex`](https://pandas.pydata.org/docs/reference/api/pandas.MultiIndex.html)). За плоска таблица - колони като в SQL - използвайте `as_index=False`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:682
-msgid "The 7 clients without loans - the anti-join (in SQL: `WHERE l.client_id IS NULL`). Simpler, when you need only the ids: `~clients[\"client_id\"].isin(loans[\"client_id\"])`."
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:685
-msgid "5.3. The portfolio join and the EL"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:690
+msgid "[`reset_index()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) after the grouping gives the same table - `equals` compares two tables:"
+msgstr "[`reset_index()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) след групирането дава същата таблица - `equals` сравнява две таблици:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:687
-msgid "Loans + clients + the rating scale - the join of homework 4 ([session 4](./04-functions.md), with loops; [session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), later in the course, in SQL). Now in pandas:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:708
-msgid "The same number as with loops, dicts and SQL: the tools agree."
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:710
-msgid "5.4. Different key names, the same column names"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:698
+msgid "**Share in the segment.** The share of each stage **in its segment** - a group total of a group result ([`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html), below, explains the second line):"
+msgstr "**Дял в сегмента.** Делът на всеки етап **в неговия сегмент** - групова сума от групов резултат ([`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html), по-долу, обяснява втория ред):"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:712
-msgid "`left_on` / `right_on` when the key has another name; `suffixes` when both tables have a column with the same name. The rating of each client in August and September from `ratings_history.csv` (a self join; in SQL in [lecture 12](./12-databases.md#the-rating-migration-a-self-join), later in the course):"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:730
-msgid "**Different key names.** `left_on` and `right_on` - the `currency` of the loans against the `code` of a small table:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:740
-msgid "**Loan and month as the key.** A key of **two** columns - `on=[...]`, like `BY loan_id month_end` or `ON a.x = b.x AND a.y = b.y`. The monthly balance of each loan with the rating of its client in the same month:"
-msgstr ""
+msgid "(The same table with the stages as columns is a **pivot** - [lecture 15](./15-pandas-reports.md#_1-pivot-tables).)"
+msgstr "(Същата таблица с етапите като колони е **pivot** - [лекция 15](./15-pandas-reports.md#_1-pivot-tables).)"
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:757
-msgid "5.5. The trap: a duplicated key"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:714
+msgid "4.4. `size`, `count` and `HAVING`"
+msgstr "4.4. `size`, `count` и `HAVING`"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:759
-msgid "If the key is not unique on the \"one\" side, every match is a row: the table grows and the totals double - the many-to-many join. `validate` stops it with an error:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:716
+msgid "[`size()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.size.html) counts the rows of each group (SQL `COUNT(*)`); [`count()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.count.html) counts the values that are not missing (SQL `COUNT(col)`). The clients of each segment:"
+msgstr "[`size()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.size.html) брои редовете на всяка група (SQL `COUNT(*)`); [`count()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.count.html) брои стойностите, които не липсват (SQL `COUNT(col)`). Клиентите във всеки сегмент:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:779
-msgid "Rule: on a lookup join, write `validate=\"many_to_one\"` (or check `key.is_unique` first), and compare the row count before and after."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:726
+msgid "The clients of each segment that have an industry:"
+msgstr "Клиентите във всеки сегмент, които имат отрасъл:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:733
+msgid "**`HAVING`: filter after the grouping.** A mask on the grouped table - here the clients with 6 loans or more:"
+msgstr "**`HAVING`: филтър след групирането.** Маска върху групираната таблица - тук клиентите с 6 или повече кредита:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:745
+msgid "[`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) works too - the clients with more than 5 million outstanding:"
+msgstr "[`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) също работи - клиентите с повече от 5 милиона непогасена сума:"
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:782
-msgid "5.6. `concat`: one table under another"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:754
+msgid "4.5. `PROC FREQ` with two variables"
+msgstr "4.5. `PROC FREQ` с две променливи"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:784
-msgid "[`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) puts tables under each other - SAS `SET a b;`, SQL `UNION ALL`. The columns are matched by name:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:756
+msgid "[`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) on several columns counts the combinations:"
+msgstr "[`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) върху няколко колони брои комбинациите:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:797
-msgid "**Where each part came from.** `keys=` labels where each part came from (like `INDSNAME=` in SAS), and a missing column is filled with `NaN`:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:765
+msgid "After [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html), `normalize=True` gives the share of each region inside its segment instead of the count:"
+msgstr "След [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) `normalize=True` дава дела на всеки регион в неговия сегмент вместо броя:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:808
-msgid "(SQL `UNION` without `ALL` = [`concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) + [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html).)"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:773
+msgid "([`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) - the two-way table with rows and columns - is [lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares).)"
+msgstr "([`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) - двумерната таблица с редове и колони - е в [лекция 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares).)"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:775
+msgid "4.6. The share inside a group: `transform`"
+msgstr "4.6. Делът в групата: `transform`"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:811
-msgid "Join `loans.csv` with `client_register.csv` on `client_id` with `how=\"left\"` and `indicator=True`. Do all loans find their client? (Look at the ids in the register - [lecture 7](./07-text-and-regex.md#client-ids).) How would you fix the key before the join?"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:777
+msgid "The share of each loan in its client's total needs the group total **on every row**. In SQL that is a window function: `SUM(outstanding) OVER (PARTITION BY client_id)`. In pandas, [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html):"
+msgstr "Делът на всеки кредит в общата сума на неговия клиент изисква груповата сума **на всеки ред**. В SQL това е window функция: `SUM(outstanding) OVER (PARTITION BY client_id)`. В pandas - [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html):"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:790
+msgid "**[`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html).** [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html) gives one row per group; [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html) gives one value per **row** (the group result repeated) - so it fits as a new column. Other window functions in the same way:"
+msgstr "**[`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html).** [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html) дава един ред за група; [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html) дава една стойност за всеки **ред** (груповият резултат, повторен) - затова пасва като нова колона. Други window функции по същия начин:"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:804
+msgid "4.7. Groups from bands"
+msgstr "4.7. Групи от интервали"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:806
+msgid "Group by a column made with [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html). For category columns, `observed=True` shows only the bands that have rows (the default in pandas 3; pandas 2.2 warns if you do not say it):"
+msgstr "Групирайте по колона, направена с [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html). За колони от тип category `observed=True` показва само интервалите, в които има редове (по подразбиране в pandas 3; pandas 2.2 предупреждава, ако не го зададете):"
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:820
+msgid "`groupby` and SAS"
+msgstr "`groupby` и SAS"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:821
+msgid "SAS `PROC MEANS DATA=loans; CLASS segment stage; VAR outstanding; OUTPUT OUT=...` is [`groupby([\"segment\", \"stage\"]).agg(...)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html). There is no need to sort first (in SAS, `BY` needs `PROC SORT`; [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) does not), and the groups come out sorted by the keys."
+msgstr "SAS `PROC MEANS DATA=loans; CLASS segment stage; VAR outstanding; OUTPUT OUT=...` е [`groupby([\"segment\", \"stage\"]).agg(...)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.agg.html). Не е нужно първо да сортирате (в SAS `BY` изисква `PROC SORT`; [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) - не), а групите излизат сортирани по ключовете."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:827
+msgid "By `currency`: the number of loans, the total and the mean outstanding, the maximum days past due - with named aggregation. Then keep only the currencies with more than 20 loans."
+msgstr "По `currency`: броят на кредитите, общата и средната непогасена сума, максималните дни просрочие - с именувано агрегиране. После запазете само валутите с повече от 20 кредита."
 
 #. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:816
-msgid "6. Missing values"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:820
-msgid "pandas marks a missing value with `NaN` in number columns, and with `NaN` or `None` in text columns (pandas 3: `NaN` in the `str` type). Nullable types (`Int64`, [lecture 13](./13-numpy-pandas-intro.md#whole-numbers-with-missing-values-int64)) use `pd.NA`. Do not compare with them - use [`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) / [`notna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.notna.html):"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:832
+msgid "5. `merge` and `concat`: JOIN and SET"
+msgstr "5. `merge` и `concat`: JOIN и SET"
 
 #. heading 3
 #: site/lectures/14-pandas-select-aggregate-join.md:834
-msgid "6.2. Aggregates skip them"
-msgstr ""
+msgid "5.1. The kinds of join"
+msgstr "5.1. Видовете join"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:836
-msgid "Unlike NumPy ([lecture 13](./13-numpy-pandas-intro.md#missing-values-in-numpy-nan)), pandas skips `NaN` in [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html), [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html), [`min`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.min.html), [`max`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html) - like SQL and SAS `PROC MEANS`:"
-msgstr ""
-
-#. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:849
-msgid "A mean that skips is a different mean"
-msgstr ""
+msgid "A small example first - two tables, one key. By default `merge` is an `INNER JOIN`: only the ids that are in both tables:"
+msgstr "Първо малък пример - две таблици, един ключ. По подразбиране `merge` е `INNER JOIN`: само идентификаторите, които са и в двете таблици:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:850
-msgid "[`mean()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html) divides by the values that are there (398 here), not by all rows. If a missing amount means 0, fill it first - that changes the mean. Decide what a missing value means before you aggregate."
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:855
-msgid "6.3. Fill: `fillna`"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:848
+msgid "`how=\"left\"` is a `LEFT JOIN`: all rows of `left`:"
+msgstr "`how=\"left\"` е `LEFT JOIN`: всички редове на `left`:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:857
-msgid "With one value, with a value per column, or from another column - SQL `COALESCE`:"
-msgstr ""
+msgid "`how=\"outer\"` is a `FULL OUTER JOIN`: all rows of both tables:"
+msgstr "`how=\"outer\"` е `FULL OUTER JOIN`: всички редове на двете таблици:"
 
 #. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:866
+msgid "`how=\"right\"` exists too. The rows without a partner get `NaN` - and an int column with `NaN` becomes float ([lecture 13](./13-numpy-pandas-intro.md#whole-numbers-with-missing-values-int64): `5.0`, `3.0`)."
+msgstr "Има и `how=\"right\"`. Редовете без партньор получават `NaN` - а int колона с `NaN` става float ([лекция 13](./13-numpy-pandas-intro.md#whole-numbers-with-missing-values-int64): `5.0`, `3.0`)."
+
+#. heading 3
 #: site/lectures/14-pandas-select-aggregate-join.md:869
-msgid "**From another column.** Fill the gaps of one column with the values of another:"
-msgstr ""
+msgid "5.2. `IN=` of SAS: `indicator=True`"
+msgstr "5.2. `IN=` от SAS: `indicator=True`"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:871
+msgid "In SAS, the DATA step `MERGE a(in=a) b(in=b); BY id;` tells where each row came from. `indicator=True` adds the column `_merge` with `both`, `left_only`, `right_only`. How many rows of each kind:"
+msgstr "В SAS DATA step-ът `MERGE a(in=a) b(in=b); BY id;` казва откъде е дошъл всеки ред. `indicator=True` добавя колоната `_merge` със стойности `both`, `left_only`, `right_only`. Колко реда има от всеки вид:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:885
+msgid "The `left_only` rows are the clients without a loan:"
+msgstr "Редовете `left_only` са клиентите без кредит:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:896
+msgid "The 7 clients without loans - the anti-join (in SQL: `WHERE l.client_id IS NULL`). Simpler, when you need only the ids: `~clients[\"client_id\"].isin(loans[\"client_id\"])`."
+msgstr "7-те клиенти без кредити - anti-join (в SQL: `WHERE l.client_id IS NULL`). По-просто, когато ви трябват само идентификаторите: `~clients[\"client_id\"].isin(loans[\"client_id\"])`."
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:881
-msgid "6.4. Drop: `dropna`"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:899
+msgid "5.3. The portfolio join and the EL"
+msgstr "5.3. Join на портфейла и EL"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:890
-msgid "[`dropna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html) without `subset` drops a row with **any** missing value - often too much. Name the columns that matter."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:901
+msgid "Loans + clients + the rating scale - the join of homework 4 ([session 4](./04-functions.md), with loops; [session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), later in the course, in SQL). Now in pandas. The joined table has one row per loan, as `loans`:"
+msgstr "Кредити + клиенти + рейтинговата скала - join-ът от домашно 4 ([занятие 4](./04-functions.md), с цикли; [занятие 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), с dicts; [лекция 12](./12-databases.md#a-join-in-sql), по-нататък в курса, в SQL). Сега в pandas. Свързаната таблица има по един ред за всеки кредит, като `loans`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:893
-msgid "**Missing values per column.** How complete is each column? [`isna().mean()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) is the share of missing values - the first table of a data quality report:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:918
+msgid "The PD is the middle of the PD band of the grade, and the EL is PD x LGD (0.45) x outstanding. The EL of the whole portfolio:"
+msgstr "PD е средата на PD интервала на оценката, а EL е PD x LGD (0.45) x непогасената сума. EL на целия портфейл:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:935
+msgid "And the EL per segment:"
+msgstr "И EL по сегменти:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:951
+msgid "The same number as with loops, dicts and SQL: the tools agree."
+msgstr "Същото число като с цикли, dicts и SQL: инструментите са съгласни."
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:904
-msgid "6.5. NaN in comparisons, groups and joins"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:953
+msgid "5.4. Different key names, the same column names"
+msgstr "5.4. Различни имена на ключа, еднакви имена на колони"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:916
-msgid "**`NaN` traps.** `!=` is `True` for `NaN` (SQL would give `NULL`, and drop the row); [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) drops the `NaN` key unless `dropna=False`. In [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html), `NaN` keys **match each other** - unlike SQL, where `NULL = NULL` is not true:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:955
+msgid "`left_on` / `right_on` when the key has another name; `suffixes` when both tables have a column with the same name. The rating of each client in August and September from `ratings_history.csv` (a self join; in SQL in [lecture 12](./12-databases.md#the-rating-migration-a-self-join), later in the course). Both months have the columns `month_end` and `rating`, so they get the endings of `suffixes`:"
+msgstr "`left_on` / `right_on`, когато ключът има друго име; `suffixes`, когато и двете таблици имат колона с едно и също име. Рейтингът на всеки клиент през август и септември от `ratings_history.csv` (self join; в SQL в [лекция 12](./12-databases.md#the-rating-migration-a-self-join), по-нататък в курса). И двата месеца имат колоните `month_end` и `rating`, затова те получават окончанията от `suffixes`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:972
+msgid "The number of clients whose rating got worse (a higher number) in September:"
+msgstr "Броят на клиентите, чийто рейтинг се е влошил (по-високо число) през септември:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:984
+msgid "The first of them:"
+msgstr "Първите от тях:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:996
+msgid "**Different key names.** `left_on` and `right_on` - the `currency` of the loans against the `code` of a small table:"
+msgstr "**Различни имена на ключа.** `left_on` и `right_on` - `currency` на кредитите срещу `code` на малка таблица:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1006
+msgid "**Loan and month as the key.** A key of **two** columns - `on=[...]`, like `BY loan_id month_end` or `ON a.x = b.x AND a.y = b.y`. The monthly balance of each loan with the rating of its client in the same month:"
+msgstr "**Кредит и месец като ключ.** Ключ от **две** колони - `on=[...]`, като `BY loan_id month_end` или `ON a.x = b.x AND a.y = b.y`. Месечното салдо на всеки кредит с рейтинга на неговия клиент в същия месец:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1022
+msgid "The size of the joined table:"
+msgstr "Размерът на свързаната таблица:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1034
+msgid "How many rows found no rating (the left join keeps them, with `NaN`):"
+msgstr "Колко реда не са намерили рейтинг (left join ги запазва, с `NaN`):"
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:928
-msgid "6.6. Repair the export from a trusted source"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1046
+msgid "5.5. The trap: a duplicated key"
+msgstr "5.5. Капанът: повторен ключ"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:930
-msgid "The 8 missing amounts of the export are in `loans.csv`. A left join brings the reference value next to each row, [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html) takes it where the export has none:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1048
+msgid "If the key is not unique on the \"one\" side, every match is a row: the table grows and the totals double - the many-to-many join. Here 3 clients appear twice. The number of rows before and after the join:"
+msgstr "Ако ключът не е уникален от страната \"едно\", всяко съвпадение е ред: таблицата расте и сумите се удвояват - many-to-many join. Тук 3 клиенти се срещат два пъти. Броят на редовете преди и след join:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:946
-msgid "The totals agree: 131,370,708.60."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1063
+msgid "The total outstanding before and after the join - it grew, but there is no new money:"
+msgstr "Общата непогасена сума преди и след join - тя е нараснала, но нови пари няма:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:949
-msgid "How many rows of the export have **some** missing value? Fill the missing interest rates with the mean rate of the same product (hint: [`groupby(\"Product\")[\"Interest rate %\"].transform(\"mean\")`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html))."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1074
+msgid "`validate=\"many_to_one\"` stops it with an error: many loans may have the same client, but each client must be in `clients` only once. `try` / `except` catches the error and prints it:"
+msgstr "`validate=\"many_to_one\"` го спира с грешка: много кредити може да имат един и същ клиент, но всеки клиент трябва да е в `clients` само веднъж. `try` / `except` хваща грешката и я отпечатва:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1089
+msgid "Rule: on a lookup join, write `validate=\"many_to_one\"` (or check `key.is_unique` first), and compare the row count before and after."
+msgstr "Правило: при join за справка пишете `validate=\"many_to_one\"` (или първо проверете `key.is_unique`) и сравнете броя на редовете преди и след."
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:1092
+msgid "5.6. `concat`: one table under another"
+msgstr "5.6. `concat`: една таблица под друга"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1094
+msgid "[`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) puts tables under each other - SAS `SET a b;`, SQL `UNION ALL`. The columns are matched by name. Here three months of ratings, one under another - the size of the result:"
+msgstr "[`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) слага таблици една под друга - SAS `SET a b;`, SQL `UNION ALL`. Колоните се съпоставят по име. Тук три месеца рейтинги, един под друг - размерът на резултата:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1107
+msgid "The rows of each month in the new table:"
+msgstr "Редовете на всеки месец в новата таблица:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1116
+msgid "**Where each part came from.** `keys=` labels where each part came from (like `INDSNAME=` in SAS), and a missing column is filled with `NaN`:"
+msgstr "**Откъде е дошла всяка част.** `keys=` отбелязва откъде е дошла всяка част (като `INDSNAME=` в SAS), а липсваща колона се попълва с `NaN`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1127
+msgid "(SQL `UNION` without `ALL` = [`concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) + [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html).)"
+msgstr "(SQL `UNION` без `ALL` = [`concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) + [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html).)"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1130
+msgid "Join `loans.csv` with `client_register.csv` on `client_id` with `how=\"left\"` and `indicator=True`. Do all loans find their client? (Look at the ids in the register - [lecture 7](./07-text-and-regex.md#client-ids).) How would you fix the key before the join?"
+msgstr "Свържете `loans.csv` с `client_register.csv` по `client_id` с `how=\"left\"` и `indicator=True`. Всички кредити ли намират своя клиент? (Вижте идентификаторите в регистъра - [лекция 7](./07-text-and-regex.md#client-ids).) Как бихте поправили ключа преди join?"
 
 #. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:954
-msgid "7. From a database into a DataFrame"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:956
-msgid "7.1. The result of a query as a DataFrame"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:958
-msgid "In [lecture 12](./12-databases.md) the rows of a query came back as tuples. [`pd.read_sql(sql, connection)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) runs the query and returns a **DataFrame**, with the column names of the query:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:974
-msgid "**`?` parameters.** Parameters work the same way as in lecture 12 - a `?` in the SQL and the values in `params`:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:990
-msgid "**Real dates.** `parse_dates` turns the text dates of SQLite into real dates:"
-msgstr ""
-
-#. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:1003
-msgid "Advanced: a DataFrame back to Python rows"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1004
-msgid "A DataFrame goes back to Python rows when you need them - [`to_dict(\"records\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_dict.html) gives a list of dictionaries ([session 6](./06-dictionaries.md#a-row-as-a-dictionary)):"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:1017
-msgid "7.2. SQLAlchemy: one way to connect to every database"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1019
-msgid "**SQLAlchemy** (in `requirements.txt`) is a library on top of the drivers: one **engine** object, made from a URL, for any database. pandas works best with it - for SQLite a plain connection is fine, for other databases pandas expects an engine:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1038
-msgid "**Named parameters.** A DataFrame from the engine with **named** parameters - `text()` and a dictionary:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1052
-msgid "`create_engine(url)` - the URL names the kind of database and where it is:"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1054
-msgid "Database"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1054
-msgid "SQLAlchemy URL"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1056
-msgid "Oracle"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1057
-msgid "MS SQL Server"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1058
-msgid "PostgreSQL"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1059
-msgid "Teradata"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1059
-msgid "`teradatasql://user:pw@host` (with the package `teradatasqlalchemy`)"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1060
-msgid "SQLite"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1062
-msgid "Never write a real password into the URL in your code   ([lecture 12](./12-databases.md#never-a-password-in-the-code))."
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1064
-msgid "`text(...)` marks a string as SQL; parameters are `:name`."
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1065
-msgid "`engine.dispose()` closes the connections of the engine when you are done."
-msgstr ""
-
-#. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:1067
-msgid "Advanced: look into a database; read a whole table"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1068
-msgid "SQLAlchemy can also **look into** a database - the tables and their columns, for any database kind:"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1082
-msgid "**A whole table.** With an engine, pandas reads a whole table by its name:"
-msgstr ""
-
-#. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:1096
-msgid "7.3. Write a DataFrame to a table: `to_sql`"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1109
-msgid "`if_exists=\"replace\"` drops and recreates the table; `\"append\"` adds rows; `\"fail\"` (the default) stops if the table exists."
-msgstr ""
-
-#. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:1112
-msgid "Advanced: the trap of `\"append\"`"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1113
-msgid "The trap of `\"append\"`: run the load twice - the second run of the same month - and every row is there twice. Delete the month first (one transaction), then append:"
-msgstr ""
-
-#. box title
 #: site/lectures/14-pandas-select-aggregate-join.md:1135
-msgid "pandas 2 and pandas 3"
-msgstr ""
+msgid "6. Missing values"
+msgstr "6. Липсващи стойности"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1136
-msgid "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) with a `sqlite3` connection works in both. With any **other** DB-API connection (oracledb, pyodbc), pandas shows a `UserWarning` and asks for an SQLAlchemy engine - use one."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1139
+msgid "pandas marks a missing value with `NaN` in number columns, and with `NaN` or `None` in text columns (pandas 3: `NaN` in the `str` type). Nullable types (`Int64`, [lecture 13](./13-numpy-pandas-intro.md#whole-numbers-with-missing-values-int64)) use `pd.NA`. Do not compare with them - use [`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) / [`notna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.notna.html):"
+msgstr "pandas отбелязва липсваща стойност с `NaN` в числовите колони и с `NaN` или `None` в текстовите (pandas 3: `NaN` в типа `str`). Типовете, които допускат липсващи стойности (`Int64`, [лекция 13](./13-numpy-pandas-intro.md#whole-numbers-with-missing-values-int64)), използват `pd.NA`. Не сравнявайте с тях - използвайте [`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) / [`notna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.notna.html):"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1142
-msgid "Read `ratings_history` for `2026-09-30` into a DataFrame with a parameter, and print its `shape`. Then count the clients per rating with [`df[\"rating\"].value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)."
-msgstr ""
-
-#. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:1146
-msgid "8. The final project"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1151
+msgid "`None` became `NaN` too. [`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) is `True` where a value is missing:"
+msgstr "`None` също стана `NaN`. [`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) е `True` там, където стойност липсва:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1148
-msgid "The [final project](../project) is a monthly portfolio report from end to end: load (files and the database), validate (the nomenclatures of [lecture 11](./11-oop-nomenclatures.md)), clean, aggregate, report (Excel and a chart - [lecture 15](./15-pandas-reports.md#_6-an-excel-report-with-several-sheets)), and keep it in Git. Read the brief today; [lecture 15](./15-pandas-reports.md) adds the last tools (pivot tables, dates, Excel output) and the time to start."
-msgstr ""
-
-#. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:1154
-msgid "9. Summary"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1155
-msgid "SQL / SAS"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1155
-msgid "pandas"
-msgstr ""
-
-#. table cell
 #: site/lectures/14-pandas-select-aggregate-join.md:1158
-msgid "`df[mask]`, `df.loc[mask, cols]`, [`df.query(\"...\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html); `&`, `\\|`, `~` with brackets"
-msgstr ""
+msgid "[`notna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.notna.html) is `True` where a value is there - its `sum()` counts them:"
+msgstr "[`notna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.notna.html) е `True` там, където стойност има - нейната `sum()` ги брои:"
 
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1160
-msgid "`df.loc[mask, \"col\"] = value` (one `loc`, never two brackets)"
-msgstr ""
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1165
+msgid "A comparison with `np.nan` finds nothing:"
+msgstr "Сравнение с `np.nan` не намира нищо:"
 
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1161
-msgid "derived column, `CASE WHEN`"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1162
-msgid "`PROC FORMAT` ranges / values"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1163
-msgid "`ORDER BY`, top N, `RANK`"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1166
-msgid "a mask on the grouped result"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1170
-msgid "`NaN`; [`isna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html); aggregates skip it; [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html), [`dropna(subset=...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html)"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1171
-msgid "a query from Python"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1171
-msgid "[`pd.read_sql(sql, con, params=..., parse_dates=...)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html); SQLAlchemy `create_engine(url)`; [`df.to_sql(...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html)"
-msgstr ""
-
-#. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:1173
-msgid "Practice"
-msgstr ""
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:1172
+msgid "6.2. Aggregates skip them"
+msgstr "6.2. Агрегатите ги пропускат"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:1174
-msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the terminal, in the repository root (with the virtual environment active):"
-msgstr ""
+msgid "Unlike NumPy ([lecture 13](./13-numpy-pandas-intro.md#missing-values-in-numpy-nan)), pandas skips `NaN` in [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html), [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html), [`min`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.min.html), [`max`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html) - like SQL and SAS `PROC MEANS`. First the counts: all rows, the values that are there, and the missing ones - SAS `N` and `NMISS`:"
+msgstr "За разлика от NumPy ([лекция 13](./13-numpy-pandas-intro.md#missing-values-in-numpy-nan)), pandas пропуска `NaN` в [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html), [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html), [`min`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.min.html), [`max`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html) - като SQL и SAS `PROC MEANS`. Първо броят: всички редове, стойностите, които ги има, и липсващите - SAS `N` и `NMISS`:"
 
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1182
-msgid "Task"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1182
-msgid "File"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1182
-msgid "What you do"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1184
-msgid "Rows and columns: masks, `loc`, `iloc`, [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html), [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html), [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html)"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1185
-msgid "Predict: masks, groups, joins, missing values"
-msgstr ""
-
-#. table cell
+#. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:1186
-msgid "New columns with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) and [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html)"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1187
-msgid "Totals by group, named aggregation, `HAVING`, shares with [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html)"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1188
-msgid "Joins with clients and the rating scale, the anti-join, the EL"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1189
-msgid "`task6-missing.py` (Optional)"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1189
-msgid "Missing values in the export: count, fill, drop, repair"
-msgstr ""
-
-#. table cell
-#: site/lectures/14-pandas-select-aggregate-join.md:1190
-msgid "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) with parameters; shape, columns, a total"
-msgstr ""
-
-#. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:1192
-msgid "Homework"
-msgstr ""
+msgid "The sum and the mean skip the missing values:"
+msgstr "Сумата и средната стойност пропускат липсващите стойности:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:1194
-msgid "`14-pandas-select-aggregate-join/homework.py` (in the homework repository): **the portfolio report in pandas** - one function per table: exposure and EL by segment and stage, the top 10 clients with their region and grade, the concentration of the top 10, the clients without loans, the loans of defaulted clients. The checks compare with the numbers of lectures 4, 6 and 12. Every check must print `OK`."
-msgstr ""
+msgid "`skipna=False` does not skip them, so the sum is `NaN`:"
+msgstr "`skipna=False` не ги пропуска, затова сумата е `NaN`:"
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:1202
+msgid "A mean that skips is a different mean"
+msgstr "Средна стойност с пропускане е друга средна стойност"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1199
-msgid "The practice tasks you did not finish in class."
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1200
-msgid "Read the [final project](../project) brief and choose your report date and the tables you want in your report."
-msgstr ""
-
-#. heading 2
 #: site/lectures/14-pandas-select-aggregate-join.md:1203
-msgid "Self-study"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1205
-msgid "This part is not covered in class. It is for reading at home: how to write in pandas the SAS DATA step tricks you use every day, and how to write a long transformation as one readable chain."
-msgstr ""
+msgid "[`mean()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html) divides by the values that are there (398 here), not by all rows. If a missing amount means 0, fill it first - that changes the mean. Decide what a missing value means before you aggregate."
+msgstr "[`mean()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html) дели на стойностите, които ги има (тук 398), а не на всички редове. Ако липсваща сума означава 0, първо я попълнете - това променя средната стойност. Решете какво означава липсващата стойност, преди да агрегирате."
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:1209
-msgid "SAS idioms in pandas"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1208
+msgid "6.3. Fill: `fillna`"
+msgstr "6.3. Попълване: `fillna`"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1211
-msgid "**SAS `FIRST.` and `LAST.`** - the first or last row of each `BY` group. Sort, then keep the first row per key:"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1210
+msgid "With one value, with a value per column, or from another column - SQL `COALESCE`. One value for one column - the missing products become `\"unknown\"`:"
+msgstr "С една стойност, със стойност за всяка колона или от друга колона - SQL `COALESCE`. Една стойност за една колона - липсващите продукти стават `\"unknown\"`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1225
-msgid "[`groupby(\"client_id\").head(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.head.html) does the same, and [`.head(2)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) keeps the first two of each group - not possible with SAS `FIRST.` alone. `keep=\"last\"` is SAS `LAST.`."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1220
+msgid "A dictionary gives a value per column. After it, these columns have no missing values:"
+msgstr "Речник дава стойност за всяка колона. След него в тези колони няма липсващи стойности:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:1228
-msgid "**`NODUPKEY`** - [`drop_duplicates(subset=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) ([lecture 13](./13-numpy-pandas-intro.md#distinct-values-missing-values-duplicates)); [`duplicated(keep=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html) marks **all** copies, to look at them:"
-msgstr ""
+msgid "**From another column.** Fill the gaps of one column with the values of another:"
+msgstr "**От друга колона.** Попълнете празните места на една колона със стойностите на друга:"
 
-#. paragraph
+#. heading 3
 #: site/lectures/14-pandas-select-aggregate-join.md:1240
-msgid "**SAS `LAG` and `RETAIN` by group** - the value of the previous row of the same client, and a running total that restarts for each client:"
-msgstr ""
+msgid "6.4. Drop: `dropna`"
+msgstr "6.4. Премахване: `dropna`"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1254
-msgid "[`shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) inside the group gives `NaN` on the first row of each client - exactly what SAS `LAG` with `IF FIRST.client_id THEN prev = .` does, without the trap of `LAG` in a condition."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1242
+msgid "The rows of the export:"
+msgstr "Редовете на експорта:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1251
+msgid "[`dropna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html) without `subset` drops a row with **any** missing value - often too much:"
+msgstr "[`dropna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html) без `subset` премахва ред с **каквато и да е** липсваща стойност - често твърде много:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:1258
-msgid "**A row counter per group** - `cumcount` (in SAS: `IF FIRST. THEN n = 0; n + 1;`):"
-msgstr ""
+msgid "Name the columns that matter with `subset` - here only the rows without an amount go:"
+msgstr "Посочете колоните, които имат значение, със `subset` - тук отпадат само редовете без сума:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1268
-msgid "**Exercises**"
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1270
-msgid "For every client, the month (`month_end`) of the worst rating of the last 12 months (the highest number). If there are several, take the last one."
-msgstr ""
-
-#. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1272
-msgid "For every client, the number of months in which the rating changed (up or down). Which client changed the most?"
-msgstr ""
-
-#. box title
-#: site/lectures/14-pandas-select-aggregate-join.md:1275 site/lectures/14-pandas-select-aggregate-join.md:1329
-msgid "Answer"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1265
+msgid "**Missing values per column.** How complete is each column? [`isna().mean()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) is the share of missing values - the first table of a data quality report:"
+msgstr "**Липсващи стойности по колони.** Колко пълна е всяка колона? [`isna().mean()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) е делът на липсващите стойности - първата таблица на отчет за качеството на данните:"
 
 #. heading 3
-#: site/lectures/14-pandas-select-aggregate-join.md:1294
-msgid "Method chaining"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1276
+msgid "6.5. NaN in comparisons, groups and joins"
+msgstr "6.5. NaN в сравнения, групи и join"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1278
+msgid "**`NaN` traps.** `!=` is `True` for `NaN` (SQL would give `NULL`, and drop the row). So the rows that are not `credit_card` include the 3 rows without a product:"
+msgstr "**Капаните на `NaN`.** `!=` е `True` за `NaN` (SQL би дал `NULL` и би изпуснал реда). Затова редовете, които не са `credit_card`, включват и 3-те реда без продукт:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1289
+msgid "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) drops the `NaN` key. The rows in all the groups together:"
+msgstr "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) изпуска ключа `NaN`. Редовете във всички групи заедно:"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:1296
-msgid "Many steps with temporary names (`df1`, `df2`, `df3`) are hard to read and easy to mix up. A chain reads top to bottom, like a SQL query or a SAS DATA step - each line one step, in brackets so that it can span lines:"
-msgstr ""
+msgid "`dropna=False` keeps the `NaN` key as a group of its own:"
+msgstr "`dropna=False` запазва ключа `NaN` като отделна група:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1319
-msgid "To look inside a chain while you build it, stop it after any line and look at the result. Do not chain 30 steps: a chain per idea (load, clean, aggregate) is easier to test."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1303
+msgid "In [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html), `NaN` keys **match each other** - unlike SQL, where `NULL = NULL` is not true:"
+msgstr "В [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) ключовете `NaN` **съвпадат помежду си** - за разлика от SQL, където `NULL = NULL` не е вярно:"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:1314
+msgid "6.6. Repair the export from a trusted source"
+msgstr "6.6. Поправка на експорта от надежден източник"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1323
-msgid "**Exercise**"
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1316
+msgid "The 8 missing amounts of the export are in `loans.csv`. A left join brings the reference value next to each row, [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html) takes it where the export has none:"
+msgstr "8-те липсващи суми на експорта са в `loans.csv`. Left join слага еталонната стойност до всеки ред, а [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html) я взема там, където експортът няма стойност:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1325
-msgid "Write one chain: the loans of stage 1 in EUR, with the client's rating ([`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html)), a column `rating_band` with [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) (1 - 3, 4 - 6, 7 - 10), and per band the number of loans and the mean interest rate, sorted by the band."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1331
+msgid "The total of the repaired export, and the total of `loans.csv`:"
+msgstr "Общата сума на поправения експорт и общата сума на `loans.csv`:"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1345
-msgid "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) on a category column sorts by the order of the labels, so no [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) is needed."
-msgstr ""
+#: site/lectures/14-pandas-select-aggregate-join.md:1343
+msgid "The totals agree: 131,370,708.60."
+msgstr "Сумите съвпадат: 131,370,708.60."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1346
+msgid "How many rows of the export have **some** missing value? Fill the missing interest rates with the mean rate of the same product (hint: [`groupby(\"Product\")[\"Interest rate %\"].transform(\"mean\")`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html))."
+msgstr "Колко реда на експорта имат **някаква** липсваща стойност? Попълнете липсващите лихвени проценти със средния процент на същия продукт (подсказка: [`groupby(\"Product\")[\"Interest rate %\"].transform(\"mean\")`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html))."
 
 #. heading 2
-#: site/lectures/14-pandas-select-aggregate-join.md:1349
-msgid "Read more"
-msgstr ""
-
-#. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:1351
+msgid "7. From a database into a DataFrame"
+msgstr "7. От база данни в DataFrame"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:1353
+msgid "7.1. The result of a query as a DataFrame"
+msgstr "7.1. Резултатът от заявка като DataFrame"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1355
+msgid "In [lecture 12](./12-databases.md) the rows of a query came back as tuples. [`pd.read_sql(sql, connection)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) runs the query and returns a **DataFrame**, with the column names of the query:"
+msgstr "В [лекция 12](./12-databases.md) редовете на заявка се връщаха като tuples. [`pd.read_sql(sql, connection)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) изпълнява заявката и връща **DataFrame** с имената на колоните от заявката:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1369
+msgid "It is a normal DataFrame:"
+msgstr "Това е обикновен DataFrame:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1380
+msgid "Its `shape`, as for a table read from a file:"
+msgstr "Неговият `shape`, както за таблица, прочетена от файл:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1391
+msgid "Its columns are the columns of the `SELECT`:"
+msgstr "Колоните му са колоните на `SELECT`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1402
+msgid "**`?` parameters.** Parameters work the same way as in lecture 12 - a `?` in the SQL and the values in `params`:"
+msgstr "**Параметри с `?`.** Параметрите работят както в лекция 12 - `?` в SQL и стойностите в `params`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1418
+msgid "**Real dates.** `parse_dates` turns the text dates of SQLite into real dates - the type of the two columns is `datetime64`:"
+msgstr "**Истински дати.** `parse_dates` превръща текстовите дати на SQLite в истински дати - типът на двете колони е `datetime64`:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1431
+msgid "So `max()` gives the latest date:"
+msgstr "Затова `max()` дава най-късната дата:"
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:1442
+msgid "Advanced: a DataFrame back to Python rows"
+msgstr "Advanced: от DataFrame обратно към Python редове"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1443
+msgid "A DataFrame goes back to Python rows when you need them - [`to_dict(\"records\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_dict.html) gives a list of dictionaries ([session 6](./06-dictionaries.md#a-row-as-a-dictionary)):"
+msgstr "DataFrame се връща към Python редове, когато ви трябват - [`to_dict(\"records\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_dict.html) дава list от речници ([занятие 6](./06-dictionaries.md#a-row-as-a-dictionary)):"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:1456
+msgid "7.2. SQLAlchemy: one way to connect to every database"
+msgstr "7.2. SQLAlchemy: един начин за връзка с всяка база данни"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1458
+msgid "**SQLAlchemy** (in `requirements.txt`) is a library on top of the drivers: one **engine** object, made from a URL, for any database. pandas works best with it - for SQLite a plain connection is fine, for other databases pandas expects an engine:"
+msgstr "**SQLAlchemy** (в `requirements.txt`) е библиотека над драйверите: един обект **engine**, създаден от URL, за всяка база данни. pandas работи най-добре с него - за SQLite обикновена връзка е достатъчна, за другите бази данни pandas очаква engine:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1473
+msgid "The engine works also without pandas. `engine.connect()` opens a connection, `con.execute` runs the query, and `scalar()` gives the one value of its result:"
+msgstr "Engine-ът работи и без pandas. `engine.connect()` отваря връзка, `con.execute` изпълнява заявката, а `scalar()` дава единствената стойност от резултата ѝ:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1488
+msgid "**Named parameters.** A DataFrame from the engine with **named** parameters - `text()` and a dictionary:"
+msgstr "**Именувани параметри.** DataFrame от engine-а с **именувани** параметри - `text()` и речник:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1502
+msgid "`create_engine(url)` - the URL names the kind of database and where it is:"
+msgstr "`create_engine(url)` - URL-ът казва вида на базата данни и къде е тя:"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1504
+msgid "Database"
+msgstr "База данни"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1504
+msgid "SQLAlchemy URL"
+msgstr "SQLAlchemy URL"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1506
+msgid "Oracle"
+msgstr "Oracle"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1507
+msgid "MS SQL Server"
+msgstr "MS SQL Server"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1508
+msgid "PostgreSQL"
+msgstr "PostgreSQL"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1509
+msgid "Teradata"
+msgstr "Teradata"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1509
+msgid "`teradatasql://user:pw@host` (with the package `teradatasqlalchemy`)"
+msgstr "`teradatasql://user:pw@host` (с пакета `teradatasqlalchemy`)"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1510
+msgid "SQLite"
+msgstr "SQLite"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1512
+msgid "Never write a real password into the URL in your code   ([lecture 12](./12-databases.md#never-a-password-in-the-code))."
+msgstr "Никога не пишете истинска парола в URL-а в кода си ([лекция 12](./12-databases.md#never-a-password-in-the-code))."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1514
+msgid "`text(...)` marks a string as SQL; parameters are `:name`."
+msgstr "`text(...)` отбелязва string като SQL; параметрите са `:name`."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1515
+msgid "`engine.dispose()` closes the connections of the engine when you are done."
+msgstr "`engine.dispose()` затваря връзките на engine-а, когато сте готови."
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:1517
+msgid "Advanced: look into a database; read a whole table"
+msgstr "Advanced: поглед в база данни; четене на цяла таблица"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1518
+msgid "SQLAlchemy can also **look into** a database - the tables and their columns, for any database kind. `inspect(engine)` gives an inspector. Its `get_table_names()` gives the tables:"
+msgstr "SQLAlchemy може и да **погледне в** база данни - таблиците и техните колони, за всеки вид база данни. `inspect(engine)` дава inspector. Неговият `get_table_names()` дава таблиците:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1532
+msgid "`get_columns` gives the columns of one table, each as a dictionary - here only their names:"
+msgstr "`get_columns` дава колоните на една таблица, всяка като речник - тук само имената им:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1545
+msgid "`get_pk_constraint` gives the primary key of a table:"
+msgstr "`get_pk_constraint` дава първичния ключ на таблица:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1557
+msgid "**A whole table.** With an engine, pandas reads a whole table by its name:"
+msgstr "**Цяла таблица.** С engine pandas чете цяла таблица по нейното име:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1569
+msgid "Its last rows:"
+msgstr "Последните ѝ редове:"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:1581
+msgid "7.3. Write a DataFrame to a table: `to_sql`"
+msgstr "7.3. Запис на DataFrame в таблица: `to_sql`"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1583
+msgid "`to_sql` writes the rows of a DataFrame into a table. Here into a database in memory, then a `SELECT` reads them back:"
+msgstr "`to_sql` записва редовете на DataFrame в таблица. Тук - в база данни в паметта, после `SELECT` ги прочита обратно:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1598
+msgid "`if_exists=\"replace\"` drops and recreates the table; `\"append\"` adds rows; `\"fail\"` (the default) stops if the table exists."
+msgstr "`if_exists=\"replace\"` изтрива таблицата и я създава отново; `\"append\"` добавя редове; `\"fail\"` (по подразбиране) спира, ако таблицата съществува."
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:1601
+msgid "Advanced: the trap of `\"append\"`"
+msgstr "Advanced: капанът на `\"append\"`"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1602
+msgid "The trap of `\"append\"`: run the load twice - the second run of the same month - and every row is there twice:"
+msgstr "Капанът на `\"append\"`: пуснете зареждането два пъти - второ пускане за същия месец - и всеки ред е там два пъти:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1619
+msgid "Delete the month first (one transaction), then append:"
+msgstr "Първо изтрийте месеца (една транзакция), после добавете:"
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:1639
+msgid "pandas 2 and pandas 3"
+msgstr "pandas 2 и pandas 3"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1640
+msgid "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) with a `sqlite3` connection works in both. With any **other** DB-API connection (oracledb, pyodbc), pandas shows a `UserWarning` and asks for an SQLAlchemy engine - use one."
+msgstr "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) с връзка от `sqlite3` работи и в двете. С всяка **друга** DB-API връзка (oracledb, pyodbc) pandas показва `UserWarning` и иска SQLAlchemy engine - използвайте такъв."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1646
+msgid "Read `ratings_history` for `2026-09-30` into a DataFrame with a parameter, and print its `shape`. Then count the clients per rating with [`df[\"rating\"].value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)."
+msgstr "Прочетете `ratings_history` за `2026-09-30` в DataFrame с параметър и отпечатайте неговия `shape`. После пребройте клиентите по рейтинг с [`df[\"rating\"].value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)."
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:1650
+msgid "8. The final project"
+msgstr "8. Финалният проект"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1652
+msgid "The [final project](../project) is a monthly portfolio report from end to end: load (files and the database), validate (the nomenclatures of [lecture 11](./11-oop-nomenclatures.md)), clean, aggregate, report (Excel and a chart - [lecture 15](./15-pandas-reports.md#_6-an-excel-report-with-several-sheets)), and keep it in Git. Read the brief today; [lecture 15](./15-pandas-reports.md) adds the last tools (pivot tables, dates, Excel output) and the time to start."
+msgstr "[Финалният проект](../project) е месечен отчет за портфейла от край до край: зареждане (файлове и базата данни), валидиране (номенклатурите от [лекция 11](./11-oop-nomenclatures.md)), почистване, агрегиране, отчет (Excel и графика - [лекция 15](./15-pandas-reports.md#_6-an-excel-report-with-several-sheets)) и съхраняване в Git. Прочетете заданието днес; [лекция 15](./15-pandas-reports.md) добавя последните инструменти (pivot tables, дати, изход в Excel) и време да започнете."
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:1658
+msgid "9. Summary"
+msgstr "9. Обобщение"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1659
+msgid "SQL / SAS"
+msgstr "SQL / SAS"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1659
+msgid "pandas"
+msgstr "pandas"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1662
+msgid "`df[mask]`, `df.loc[mask, cols]`, [`df.query(\"...\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html); `&`, `\\|`, `~` with brackets"
+msgstr "`df[mask]`, `df.loc[mask, cols]`, [`df.query(\"...\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html); `&`, `\\|`, `~` със скоби"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1664
+msgid "`df.loc[mask, \"col\"] = value` (one `loc`, never two brackets)"
+msgstr "`df.loc[mask, \"col\"] = value` (един `loc`, никога две скоби)"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1665
+msgid "derived column, `CASE WHEN`"
+msgstr "изведена колона, `CASE WHEN`"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1666
+msgid "`PROC FORMAT` ranges / values"
+msgstr "`PROC FORMAT` диапазони / стойности"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1667
+msgid "`ORDER BY`, top N, `RANK`"
+msgstr "`ORDER BY`, първите N, `RANK`"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1670
+msgid "a mask on the grouped result"
+msgstr "маска върху групирания резултат"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1674
+msgid "`NaN`; [`isna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html); aggregates skip it; [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html), [`dropna(subset=...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html)"
+msgstr "`NaN`; [`isna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html); агрегатите го пропускат; [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html), [`dropna(subset=...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html)"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1675
+msgid "a query from Python"
+msgstr "заявка от Python"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1675
+msgid "[`pd.read_sql(sql, con, params=..., parse_dates=...)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html); SQLAlchemy `create_engine(url)`; [`df.to_sql(...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html)"
+msgstr "[`pd.read_sql(sql, con, params=..., parse_dates=...)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html); SQLAlchemy `create_engine(url)`; [`df.to_sql(...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html)"
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:1677
+msgid "Practice"
+msgstr "Упражнения"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1678
+msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). As in lecture 13, the tasks are **Jupyter notebooks**, in `14-pandas-select-aggregate-join/practice/`. Open one and choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository."
+msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Както в лекция 13, задачите са **Jupyter notebooks**, в `14-pandas-select-aggregate-join/practice/`. Отворете един и изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1684
+msgid "Each notebook starts with a **Setup** cell: run it first. Then each part has:"
+msgstr "Всеки notebook започва с клетка **Setup**: пуснете я първа. След това всяка част има:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1686
+msgid "a Markdown cell with the task: what to compute, the name of the result and its type, a hint, and the SQL / SAS equivalent;"
+msgstr "Markdown клетка със задачата: какво да изчислите, името на резултата и неговия тип, подсказка и съответствието в SQL / SAS;"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1688
+msgid "a cell for **your code**: replace each `None` with your code;"
+msgstr "клетка за **вашия код**: заменете всяко `None` с вашия код;"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1689
+msgid "a **check** cell: run it after your cell. It prints `OK`, `FAIL` (with what you got and what is expected) or `TODO` (not done yet)."
+msgstr "клетка с **проверки**: пуснете я след вашата клетка. Тя отпечатва `OK`, `FAIL` (с това, което сте получили, и това, което се очаква) или `TODO` (още не е направено)."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1692
+msgid "The last cell prints how many checks are OK. Before you trust it, **Restart** the kernel and **Run All**: is everything still `OK`?"
+msgstr "Последната клетка отпечатва колко проверки са OK. Преди да ѝ се доверите, направете **Restart** на kernel-а и **Run All**: всичко ли е още `OK`?"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1695
+msgid "Task"
+msgstr "Задача"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1695
+msgid "Notebook"
+msgstr "Notebook"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1695
+msgid "What you do"
+msgstr "Какво правите"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1697
+msgid "Rows and columns: masks, `loc`, `iloc`, [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html), [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html), [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html)"
+msgstr "Редове и колони: маски, `loc`, `iloc`, [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html), [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html), [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html)"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1698
+msgid "Predict masks, groups, joins, missing values: replace each `\"?\"` with your prediction (`OK` / `WRONG`, never the real value)"
+msgstr "Предскажете маски, групи, съединения, липсващи стойности: заменете всяко `\"?\"` с вашата прогноза (`OK` / `WRONG`, никога истинската стойност)"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1699
+msgid "New columns with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) and [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html)"
+msgstr "Нови колони с [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) и [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html)"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1700
+msgid "Totals by group, named aggregation, `HAVING`, shares with [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html)"
+msgstr "Суми по групи, именувано агрегиране, `HAVING`, дялове с [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html)"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1701
+msgid "Joins with clients and the rating scale, the anti-join, the EL"
+msgstr "Join с клиентите и рейтинговата скала, anti-join, EL"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1702
+msgid "`task6-missing.ipynb` (Optional)"
+msgstr "`task6-missing.ipynb` (по желание)"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1702
+msgid "Missing values in the export: count, fill, repair"
+msgstr "Липсващи стойности в експорта: преброяване, попълване, поправка"
+
+#. table cell
+#: site/lectures/14-pandas-select-aggregate-join.md:1703
+msgid "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) with parameters and dates, through `sqlite3` and SQLAlchemy; a DataFrame into a table"
+msgstr "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) с параметри и дати, през `sqlite3` и SQLAlchemy; DataFrame в таблица"
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:1705
+msgid "Homework"
+msgstr "Домашно"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1707
+msgid "`14-pandas-select-aggregate-join/homework.ipynb` (in the homework repository): **the portfolio report in pandas**, step by step - join the loans with the clients and the rating scale, add the PD and the EL, then the tables: exposure and EL by segment and stage, the top 10 clients with their region and grade, the concentration of the top 10, the loans of defaulted clients, the EL by segment and by region. The checks compare with the numbers of lectures 4, 6 and 12. Every check must print `OK`."
+msgstr "`14-pandas-select-aggregate-join/homework.ipynb` (в homework repository-то): **отчетът за портфейла в pandas**, стъпка по стъпка - съединете кредитите с клиентите и рейтинговата скала, добавете PD и EL, после таблиците: експозиция и EL по сегмент и етап, топ 10 клиента с техния регион и оценка, концентрацията на топ 10, кредитите на клиентите в неизпълнение, EL по сегмент и по регион. Проверките сравняват с числата от лекции 4, 6 и 12. Всяка проверка трябва да отпечата `OK`."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1714
+msgid "The practice tasks you did not finish in class."
+msgstr "Задачите за упражнение, които не сте довършили в клас."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1715
+msgid "Read the [final project](../project) brief and choose your report date and the tables you want in your report."
+msgstr "Прочетете заданието на [финалния проект](../project) и изберете датата на отчета си и таблиците, които искате в него."
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:1718
+msgid "Self-study"
+msgstr "Самостоятелно изучаване"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1720
+msgid "This part is not covered in class. It is for reading at home: how to write in pandas the SAS DATA step tricks you use every day, and how to write a long transformation as one readable chain."
+msgstr "Тази част не се разглежда в клас. Тя е за четене у дома: как да пишете в pandas трикове от SAS DATA step, които използвате всеки ден, и как да напишете дълга трансформация като една четлива верига."
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:1724
+msgid "SAS idioms in pandas"
+msgstr "SAS идиоми в pandas"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1726
+msgid "**SAS `FIRST.` and `LAST.`** - the first or last row of each `BY` group. Sort, then keep the first row per key:"
+msgstr "**SAS `FIRST.` и `LAST.`** - първият или последният ред на всяка `BY` група. Сортирайте, после запазете първия ред за всеки ключ:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1739
+msgid "One row is left for each client, so the number of rows is the number of clients:"
+msgstr "За всеки клиент остава по един ред, така че броят на редовете е броят на клиентите:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1748
+msgid "[`groupby(\"client_id\").head(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.head.html) does the same as the sort and `drop_duplicates`, and [`.head(2)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) keeps the first two of each group - not possible with SAS `FIRST.` alone. `keep=\"last\"` is SAS `LAST.`."
+msgstr "[`groupby(\"client_id\").head(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.head.html) прави същото като сортирането и `drop_duplicates`, а [`.head(2)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) запазва първите два реда от всяка група - нещо, което не става само със SAS `FIRST.`. `keep=\"last\"` е SAS `LAST.`."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1751
+msgid "**`NODUPKEY`** - [`drop_duplicates(subset=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) ([lecture 13](./13-numpy-pandas-intro.md#distinct-values-missing-values-duplicates)); [`duplicated(keep=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html) marks **all** copies. The number of rows whose id is there more than once:"
+msgstr "**`NODUPKEY`** - [`drop_duplicates(subset=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) ([лекция 13](./13-numpy-pandas-intro.md#distinct-values-missing-values-duplicates)); [`duplicated(keep=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html) отбелязва **всички** копия. Броят на редовете, чийто идентификатор се среща повече от веднъж:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1762
+msgid "Sorted by the id, the copies are next to each other, to look at them:"
+msgstr "Сортирани по идентификатора, копията са едно до друго, за да ги разгледате:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1770
+msgid "**SAS `LAG` and `RETAIN` by group** - the value of the previous row of the same client, and a running total that restarts for each client:"
+msgstr "**SAS `LAG` и `RETAIN` по групи** - стойността от предишния ред на същия клиент и натрупана сума, която започва отначало за всеки клиент:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1784
+msgid "[`shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) inside the group gives `NaN` on the first row of each client - exactly what SAS `LAG` with `IF FIRST.client_id THEN prev = .` does, without the trap of `LAG` in a condition."
+msgstr "[`shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) в групата дава `NaN` на първия ред на всеки клиент - точно това, което прави SAS `LAG` с `IF FIRST.client_id THEN prev = .`, без капана на `LAG` в условие."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1788
+msgid "**A row counter per group** - `cumcount` (in SAS: `IF FIRST. THEN n = 0; n + 1;`):"
+msgstr "**Брояч на редовете в група** - `cumcount` (в SAS: `IF FIRST. THEN n = 0; n + 1;`):"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1798
+msgid "**Exercises**"
+msgstr "**Упражнения**"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1800
+msgid "For every client, the month (`month_end`) of the worst rating of the last 12 months (the highest number). If there are several, take the last one."
+msgstr "За всеки клиент - месецът (`month_end`) на най-лошия рейтинг от последните 12 месеца (най-голямото число). Ако са няколко, вземете последния."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1802
+msgid "For every client, the number of months in which the rating changed (up or down). Which client changed the most?"
+msgstr "За всеки клиент - броят на месеците, в които рейтингът се е променил (нагоре или надолу). Кой клиент се е променял най-много?"
+
+#. box title
+#: site/lectures/14-pandas-select-aggregate-join.md:1805 site/lectures/14-pandas-select-aggregate-join.md:1865
+msgid "Answer"
+msgstr "Отговор"
+
+#. heading 3
+#: site/lectures/14-pandas-select-aggregate-join.md:1830
+msgid "Method chaining"
+msgstr "Method chaining"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1832
+msgid "Many steps with temporary names (`df1`, `df2`, `df3`) are hard to read and easy to mix up. A chain reads top to bottom, like a SQL query or a SAS DATA step - each line one step, in brackets so that it can span lines:"
+msgstr "Много стъпки с временни имена (`df1`, `df2`, `df3`) се четат трудно и лесно се объркват. Веригата се чете отгоре надолу, като SQL заявка или SAS DATA step - всеки ред е една стъпка, в скоби, за да може да заема няколко реда:"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1855
+msgid "To look inside a chain while you build it, stop it after any line and look at the result. Do not chain 30 steps: a chain per idea (load, clean, aggregate) is easier to test."
+msgstr "За да погледнете във веригата, докато я пишете, спрете я след който и да е ред и вижте резултата. Не свързвайте 30 стъпки: по една верига за всяка идея (зареждане, почистване, агрегиране) се тества по-лесно."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1859
+msgid "**Exercise**"
+msgstr "**Упражнение**"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1861
+msgid "Write one chain: the loans of stage 1 in EUR, with the client's rating ([`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html)), a column `rating_band` with [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) (1 - 3, 4 - 6, 7 - 10), and per band the number of loans and the mean interest rate, sorted by the band."
+msgstr "Напишете една верига: кредитите в етап 1 в EUR, с рейтинга на клиента ([`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html)), колона `rating_band` с [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) (1 - 3, 4 - 6, 7 - 10) и за всеки интервал броят на кредитите и средният лихвен процент, сортирани по интервала."
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1881
+msgid "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) on a category column sorts by the order of the labels, so no [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) is needed."
+msgstr "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) върху колона от тип category сортира по реда на етикетите, така че не е нужен [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
+
+#. heading 2
+#: site/lectures/14-pandas-select-aggregate-join.md:1885
+msgid "Read more"
+msgstr "Още за четене"
+
+#. paragraph
+#: site/lectures/14-pandas-select-aggregate-join.md:1887
 msgid "pandas: [Indexing and selecting data](https://pandas.pydata.org/docs/user_guide/indexing.html), [Group by: split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html), [Merge, join, concatenate](https://pandas.pydata.org/docs/user_guide/merging.html), [Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html), [Copy-on-write](https://pandas.pydata.org/docs/user_guide/copy_on_write.html)"
-msgstr ""
+msgstr "pandas: [Indexing and selecting data](https://pandas.pydata.org/docs/user_guide/indexing.html), [Group by: split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html), [Merge, join, concatenate](https://pandas.pydata.org/docs/user_guide/merging.html), [Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html), [Copy-on-write](https://pandas.pydata.org/docs/user_guide/copy_on_write.html)"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1356
+#: site/lectures/14-pandas-select-aggregate-join.md:1892
 msgid "[Comparison with SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html) and [with SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html) (the official tables)"
-msgstr ""
+msgstr "[Сравнение със SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html) и [със SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html) (официалните таблици)"
 
 #. paragraph
-#: site/lectures/14-pandas-select-aggregate-join.md:1360
+#: site/lectures/14-pandas-select-aggregate-join.md:1896
 msgid "**Next lecture:** pandas for reports - pivot tables (SAS `PROC TABULATE` / `TRANSPOSE`), [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html), dates and month ends, a rating migration matrix, an Excel file with several sheets, charts - and the start of the final project."
-msgstr ""
+msgstr "**Следваща лекция:** pandas за отчети - pivot tables (SAS `PROC TABULATE` / `TRANSPOSE`), [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html), дати и краища на месеци, матрица на миграцията на рейтингите, Excel файл с няколко листа, графики - и началото на финалния проект."
+
+#~ msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the terminal, in the repository root (with the virtual environment active):"
+#~ msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)) и пускайте задачите от терминала, в главната папка на repository-то (с активна виртуална среда):"
+
+#~ msgid "File"
+#~ msgstr "Файл"
+
+#~ msgid "Predict: masks, groups, joins, missing values"
+#~ msgstr "Предскажете: маски, групи, join, липсващи стойности"
+
+#~ msgid "`task6-missing.py` (Optional)"
+#~ msgstr "`task6-missing.py` (по желание)"
+
+#~ msgid "Missing values in the export: count, fill, drop, repair"
+#~ msgstr "Липсващи стойности в експорта: преброяване, попълване, премахване, поправка"
+
+#~ msgid "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) with parameters; shape, columns, a total"
+#~ msgstr "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) с параметри; shape, колони, обща сума"
+
+#~ msgid "`14-pandas-select-aggregate-join/homework.py` (in the homework repository): **the portfolio report in pandas** - one function per table: exposure and EL by segment and stage, the top 10 clients with their region and grade, the concentration of the top 10, the clients without loans, the loans of defaulted clients. The checks compare with the numbers of lectures 4, 6 and 12. Every check must print `OK`."
+#~ msgstr "`14-pandas-select-aggregate-join/homework.py` (в Homework repository): **отчетът за портфейла в pandas** - по една функция за всяка таблица: експозиция и EL по сегмент и етап, първите 10 клиенти с региона и оценката им, концентрацията на първите 10, клиентите без кредити, кредитите на клиентите в неизпълнение. Проверките сравняват с числата от лекции 4, 6 и 12. Всяка проверка трябва да отпечата `OK`."

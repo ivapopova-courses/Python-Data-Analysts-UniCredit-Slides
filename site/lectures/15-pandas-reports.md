@@ -76,9 +76,27 @@ loans = pd.read_csv("data/loans.csv")
 table = loans.pivot_table(index="stage", columns="currency",
                           values=["outstanding", "interest_rate"],
                           aggfunc={"outstanding": "sum", "interest_rate": "mean"})
-print(table.round(2))
-print(table.columns.tolist()[:3])            # (value, currency) pairs
-print(table["outstanding"].round(2))         # one block of columns
+table.round(2)
+```
+
+Each column name is now a pair: (value, currency). The first three:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+table = loans.pivot_table(index="stage", columns="currency",
+                          values=["outstanding", "interest_rate"],
+                          aggfunc={"outstanding": "sum", "interest_rate": "mean"})
+table.columns.tolist()[:3]            # (value, currency) pairs
+```
+
+The first level alone gives one block of columns:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+table = loans.pivot_table(index="stage", columns="currency",
+                          values=["outstanding", "interest_rate"],
+                          aggfunc={"outstanding": "sum", "interest_rate": "mean"})
+table["outstanding"].round(2)         # one block of columns
 ```
 
 **A display format.** Large numbers come out as `1.101848e+08`. A display format for the whole session -
@@ -89,12 +107,19 @@ import pandas as pd
 
 pd.options.display.float_format = "{:,.2f}".format          # 110,184,825.28
 loans = pd.read_csv("data/loans.csv")
-print(loans.pivot_table(index="currency", columns="stage", values="outstanding", aggfunc="sum"))
+loans.pivot_table(index="currency", columns="stage", values="outstanding", aggfunc="sum")
+```
+
+The format stays until you reset it - in a notebook, and on this page too:
+
+```python run
 pd.reset_option("display.float_format")                      # back to the default
 ```
 
 **Count and sum.** A list of functions - the count and the sum side by side (`N` and `SUM` in SAS
-`PROC TABULATE`):
+`PROC TABULATE`). `pd.option_context` sets a display format only inside its `with`
+block. Inside `with`, a value on its own line shows nothing, so here `print` shows the
+table:
 
 ```python run
 import pandas as pd
@@ -106,8 +131,7 @@ with pd.option_context("display.float_format", "{:,.0f}".format):   # this forma
     print(table)
 ```
 
-**The order of the rows.** The rows in the order of the report, not alphabetical: [`reindex`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reindex.html) with the list of
-labels:
+**The order of the rows.** `pivot_table` sorts the rows alphabetically:
 
 ```python run
 import pandas as pd
@@ -116,21 +140,38 @@ loans = pd.read_csv("data/loans.csv")
 clients = pd.read_csv("data/clients.csv")
 portfolio = loans.merge(clients[["client_id", "segment"]], on="client_id")
 table = portfolio.pivot_table(index="segment", columns="stage", values="loan_id", aggfunc="count")
-print(table)
-print(table.reindex(["retail", "sme", "corporate"]))                     # the order of the report
+table
+```
+
+For the order of the report, use [`reindex`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reindex.html) with the list of labels:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+clients = pd.read_csv("data/clients.csv")
+portfolio = loans.merge(clients[["client_id", "segment"]], on="client_id")
+table = portfolio.pivot_table(index="segment", columns="stage", values="loan_id", aggfunc="count")
+table.reindex(["retail", "sme", "corporate"])                     # the order of the report
 ```
 
 ### 1.2. `unstack`: a pivot from a `groupby` {#unstack-a-pivot-from-a-groupby}
 
 A [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) with two keys ([lecture 14](./14-pandas-select-aggregate-join.md#several-keys)) gives a long Series; [`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html) moves the last
-key into the columns - the same table:
+key into the columns - the same table. First the long Series, one row per (product,
+stage):
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
 long = loans.groupby(["product", "stage"])["outstanding"].sum()
-print(long.head(4))
+long.head(4)
+```
+
+[`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html) makes it wide - the stages become columns:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+long = loans.groupby(["product", "stage"])["outstanding"].sum()
 wide = long.unstack(fill_value=0).round(2)
 wide
 ```
@@ -139,14 +180,21 @@ wide
 
 [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) only reshapes: every (row, column) pair must appear **once**. It is the right
 tool for a monthly history - one row per client, one column per month (SAS `PROC
-TRANSPOSE`):
+TRANSPOSE`). The wide table has one row per client and one column per month:
 
 ```python run
 import pandas as pd
 
 history = pd.read_csv("data/ratings_history.csv")
 wide = history.pivot(index="client_id", columns="month_end", values="rating")
-print(wide.shape)
+wide.shape
+```
+
+A corner of it:
+
+```python run
+history = pd.read_csv("data/ratings_history.csv")
+wide = history.pivot(index="client_id", columns="month_end", values="rating")
 wide.iloc[:5, -4:]                           # 5 clients, the last 4 months
 ```
 
@@ -156,7 +204,8 @@ default).
 
 ### 1.4. `pd.crosstab`: counts and shares {#pd-crosstab-counts-and-shares}
 
-[`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) counts the combinations of two columns - SAS `PROC FREQ; TABLES a * b;`:
+[`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) counts the combinations of two columns - SAS `PROC FREQ; TABLES a * b;`.
+`margins=True` adds the totals:
 
 ```python run
 import pandas as pd
@@ -164,12 +213,20 @@ import pandas as pd
 loans = pd.read_csv("data/loans.csv")
 loans["dpd_bucket"] = pd.cut(loans["days_past_due"], bins=[-1, 0, 30, 90, float("inf")],
                              labels=["current", "1-30", "31-90", "90+"])
-print(pd.crosstab(loans["product"], loans["dpd_bucket"], margins=True))
+pd.crosstab(loans["product"], loans["dpd_bucket"], margins=True)
+```
+
+`normalize="index"` gives the share of each row (each row sums to 1) - the row percent
+of SAS `PROC FREQ`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["dpd_bucket"] = pd.cut(loans["days_past_due"], bins=[-1, 0, 30, 90, float("inf")],
+                             labels=["current", "1-30", "31-90", "90+"])
 pd.crosstab(loans["product"], loans["dpd_bucket"], normalize="index").round(3)   # row %
 ```
 
-`normalize="index"` gives the share of each row (each row sums to 1), `"columns"` of
-each column, `True` of the whole table. With `values=` and `aggfunc=`, [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html)
+`normalize="columns"` gives the share of each column, `True` of the whole table. With `values=` and `aggfunc=`, [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html)
 sums amounts instead of counting rows.
 
 **Amounts in a crosstab.** [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) with amounts - the outstanding by product and DPD bucket, in EUR
@@ -216,7 +273,17 @@ table = loans.pivot_table(index="product", columns="stage", values="outstanding"
                           aggfunc=["count", "sum"], fill_value=0)
 table.columns = [f"{func}_stage{stage}" for func, stage in table.columns]
 table = table.reset_index()
-print(table.columns.tolist())
+table.columns.tolist()
+```
+
+The table with the new names:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+table = loans.pivot_table(index="product", columns="stage", values="outstanding",
+                          aggfunc=["count", "sum"], fill_value=0)
+table.columns = [f"{func}_stage{stage}" for func, stage in table.columns]
+table = table.reset_index()
 table.head(3)
 ```
 
@@ -245,19 +312,26 @@ long
 ```
 
 **Back to wide: [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html).** Long data is what [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html), [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) and charts want: one row per fact. The way back
-is [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html):
+is [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html). First, a total per month - easy in the long form:
 
 ```python run
 import pandas as pd
 
 budget = pd.DataFrame({"segment": ["retail", "sme"], "2026-10": [7.0, 31.5], "2026-11": [7.1, 31.8]})
 long = budget.melt(id_vars="segment", var_name="month", value_name="plan")
-print(long.groupby("month")["plan"].sum())                     # easy in long form
-print(long.pivot(index="segment", columns="month", values="plan"))
+long.groupby("month")["plan"].sum()                     # easy in long form
+```
+
+Then [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) makes the long table wide again:
+
+```python run
+budget = pd.DataFrame({"segment": ["retail", "sme"], "2026-10": [7.0, 31.5], "2026-11": [7.1, 31.8]})
+long = budget.melt(id_vars="segment", var_name="month", value_name="plan")
+long.pivot(index="segment", columns="month", values="plan")
 ```
 
 **Melt some columns.** `value_vars` melts only some of the columns. The monthly ratings, wide (section 1),
-back to long - the same table as the file:
+back to long - the same table as the file. Three months of all clients:
 
 ```python run
 import pandas as pd
@@ -266,8 +340,17 @@ history = pd.read_csv("data/ratings_history.csv")
 wide = history.pivot(index="client_id", columns="month_end", values="rating").reset_index()
 q3 = wide.melt(id_vars="client_id", value_vars=["2026-07-31", "2026-08-31", "2026-09-30"],
                var_name="month_end", value_name="rating")
-print(q3.shape)
-print(q3.sort_values(["client_id", "month_end"]).head(4))
+q3.shape
+```
+
+Sorted by client and month, the rows look like the rows of the file:
+
+```python run
+history = pd.read_csv("data/ratings_history.csv")
+wide = history.pivot(index="client_id", columns="month_end", values="rating").reset_index()
+q3 = wide.melt(id_vars="client_id", value_vars=["2026-07-31", "2026-08-31", "2026-09-30"],
+               var_name="month_end", value_name="rating")
+q3.sort_values(["client_id", "month_end"]).head(4)
 ```
 
 ::: details Check yourself: a table has 150 clients and 12 month columns. How many rows does `melt(id_vars="client_id")` give?
@@ -288,8 +371,15 @@ import pandas as pd
 
 raw = pd.Series(["30.09.2026", "31.08.2026", "31.13.2026", ""])
 dates = pd.to_datetime(raw, format="%d.%m.%Y", errors="coerce")
-print(dates)
-print(dates.isna().sum(), "bad or missing")
+dates
+```
+
+`isna()` finds the `NaT` values too - the dates that were bad or missing:
+
+```python run
+raw = pd.Series(["30.09.2026", "31.08.2026", "31.13.2026", ""])
+dates = pd.to_datetime(raw, format="%d.%m.%Y", errors="coerce")
+dates.isna().sum()                         # bad or missing
 ```
 
 **The [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) methods.** [`read_csv(parse_dates=...)`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) ([lecture 13](./13-numpy-pandas-intro.md)) does the same while reading. A date column
@@ -311,7 +401,7 @@ parts.head()
 
 **Several date formats.** Real files mix formats. `client_register.csv` has the registration date in four
 formats ([lecture 7](./07-text-and-regex.md#several-date-formats)). Try one format after another, and keep the first that works -
-a SQL `COALESCE` of the parsing attempts:
+a SQL `COALESCE` of the parsing attempts. How many dates are still not parsed:
 
 ```python run
 import pandas as pd
@@ -321,23 +411,58 @@ raw = register["registered"]
 parsed = pd.to_datetime(raw, format="%Y-%m-%d", errors="coerce")
 for fmt in ["%d.%m.%Y", "%d/%m/%Y", "%Y%m%d"]:
     parsed = parsed.fillna(pd.to_datetime(raw, format=fmt, errors="coerce"))
-print(parsed.isna().sum(), "not parsed")
-print(pd.DataFrame({"raw": raw, "parsed": parsed}).drop_duplicates("raw").head(6))
+parsed.isna().sum()                        # not parsed
+```
+
+The text and the date side by side, for a few different texts:
+
+```python run
+register = pd.read_csv("data/client_register.csv")
+raw = register["registered"]
+parsed = pd.to_datetime(raw, format="%Y-%m-%d", errors="coerce")
+for fmt in ["%d.%m.%Y", "%d/%m/%Y", "%Y%m%d"]:
+    parsed = parsed.fillna(pd.to_datetime(raw, format=fmt, errors="coerce"))
+pd.DataFrame({"raw": raw, "parsed": parsed}).drop_duplicates("raw").head(6)
 ```
 
 ### 3.2. Month ends: `INTNX` {#month-ends-intnx}
 
-[`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) moves a date to a month end - SAS `INTNX('month', date, n, 'end')`:
+[`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) moves a date to a month end - SAS `INTNX('month', date, n, 'end')`.
+`pd.Timestamp` is one date (and time). `MonthEnd(0)` gives the end of its month:
 
 ```python run
 import pandas as pd
 
 d = pd.Timestamp("2026-09-15")
-print(d + pd.offsets.MonthEnd(0))          # this month's end      INTNX('month', d, 0, 'end')
-print(d + pd.offsets.MonthEnd(1))          # the next month end (from the 15th: this one!)
-print(d - pd.offsets.MonthEnd(1))          # the previous month end
-print(pd.Timestamp("2026-09-30") + pd.offsets.MonthEnd(1))   # from a month end: the next one
-print(pd.Timestamp("2026-01-31") + pd.DateOffset(months=1))  # one month later: 2026-02-28
+d + pd.offsets.MonthEnd(0)          # this month's end      INTNX('month', d, 0, 'end')
+```
+
+`MonthEnd(1)` gives the next month end - from the 15th, that is the end of the same
+month:
+
+```python run
+d = pd.Timestamp("2026-09-15")
+d + pd.offsets.MonthEnd(1)          # the next month end (from the 15th: this one!)
+```
+
+Minus `MonthEnd(1)` gives the previous month end:
+
+```python run
+d = pd.Timestamp("2026-09-15")
+d - pd.offsets.MonthEnd(1)          # the previous month end
+```
+
+From a month end, `MonthEnd(1)` goes to the end of the next month:
+
+```python run
+pd.Timestamp("2026-09-30") + pd.offsets.MonthEnd(1)   # from a month end: the next one
+```
+
+`pd.DateOffset(months=1)` adds one calendar month. February has no 31st, so the result
+is its last day:
+
+```python run
+pd.Timestamp("2026-01-31") + pd.DateOffset(months=1)  # one month later: 2026-02-28
 ```
 
 ::: warning `MonthEnd(1)` means "the next month end"
@@ -347,42 +472,74 @@ September, it is the end of October. To get the end of the month of any date, us
 :::
 
 **Dates around the report date.** The usual report dates from one report date - the start of the year, the end of the
-previous month, the same day one year ago:
+previous month, the same day one year ago. `YearBegin` gives the start of the year:
 
 ```python run
 import pandas as pd
 
 report_date = pd.Timestamp("2026-09-30")
-print(report_date - pd.offsets.YearBegin(1))      # 2026-01-01  INTNX('year', d, 0, 'begin')
-print(report_date - pd.offsets.MonthEnd(1))       # 2026-08-31  the previous month end
-print(report_date - pd.DateOffset(years=1))       # 2025-09-30  one year ago
-print(report_date + pd.offsets.QuarterEnd(0))     # 2026-09-30  the end of this quarter
+report_date - pd.offsets.YearBegin(1)      # 2026-01-01  INTNX('year', d, 0, 'begin')
 ```
 
-**Report dates of a year.** All the month ends of a period - the report dates of a year:
+The end of the previous month:
+
+```python run
+report_date = pd.Timestamp("2026-09-30")
+report_date - pd.offsets.MonthEnd(1)       # 2026-08-31  the previous month end
+```
+
+The same day one year ago:
+
+```python run
+report_date = pd.Timestamp("2026-09-30")
+report_date - pd.DateOffset(years=1)       # 2025-09-30  one year ago
+```
+
+`QuarterEnd(0)` gives the end of the quarter:
+
+```python run
+report_date = pd.Timestamp("2026-09-30")
+report_date + pd.offsets.QuarterEnd(0)     # 2026-09-30  the end of this quarter
+```
+
+**Report dates of a year.** All the month ends of a period - the report dates of a year.
+`pd.date_range` makes them; there are 12:
 
 ```python run
 import pandas as pd
 
 ends = pd.date_range("2025-10-31", "2026-09-30", freq="ME")
-print(len(ends))
-print(ends.strftime("%Y-%m-%d").tolist())
+len(ends)
+```
+
+`strftime` turns them into texts, to look at them:
+
+```python run
+ends = pd.date_range("2025-10-31", "2026-09-30", freq="ME")
+ends.strftime("%Y-%m-%d").tolist()
 ```
 
 (`freq="ME"` is "month end" since pandas 2.2; older code writes `"M"`, which now gives
 a warning.)
 
-**A date range.** Filter rows by a date range - [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html) works with dates too (both ends included):
+**A date range.** Filter rows by a date range - [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html) works with dates too (both ends included).
+The loans that started in the third quarter of 2026:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
 q3 = loans[loans["start_date"].between("2026-07-01", "2026-09-30")]
-print(len(q3), "loans started in Q3 2026")
+len(q3)                                    # loans started in Q3 2026
+```
+
+The ends of the range can be computed - the loans that mature in the next 3 months:
+
+```python run
+loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
 report_date = pd.Timestamp("2026-09-30")
 due_soon = loans[loans["maturity_date"].between(report_date, report_date + pd.DateOffset(months=3))]
-print(len(due_soon), "loans mature in the next 3 months")
+len(due_soon)                              # loans mature in the next 3 months
 ```
 
 ### 3.3. Months between: `INTCK` {#months-between-intck}
@@ -424,14 +581,21 @@ import pandas as pd
 
 loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
 term = loans["maturity_date"] - loans["start_date"]
-print(term.head(3))
-print((term.dt.days / 365.25).round(1).head(3).tolist())       # years
+term.head(3)
+```
+
+`.dt.days` gives the days as a number; divided by 365.25, they are years:
+
+```python run
+loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
+term = loans["maturity_date"] - loans["start_date"]
+(term.dt.days / 365.25).round(1).head(3).tolist()       # years
 ```
 
 ### 3.4. Periods: a month as a value {#periods-a-month-as-a-value}
 
 [`to_period("M")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html) turns a date into its month - good for grouping and for labels
-(`2026-09`):
+(`2026-09`). Here the amount of the new loans of each month of 2026:
 
 ```python run
 import pandas as pd
@@ -439,20 +603,37 @@ import pandas as pd
 loans = pd.read_csv("data/loans.csv", parse_dates=["start_date"])
 loans["start_month"] = loans["start_date"].dt.to_period("M")
 recent = loans[loans["start_date"] >= "2026-01-01"]               # a date filter with a text date
-print(recent.groupby("start_month")["amount"].sum().round(0))
-print(pd.Period("2026-09", freq="M").end_time.date())              # back to the last day
+recent.groupby("start_month")["amount"].sum().round(0)
 ```
 
-**Period arithmetic.** Periods can be added and subtracted - a month plus one, the months between two
-periods:
+`pd.Period` is one month as a value. `end_time.date()` goes back to its last day:
+
+```python run
+pd.Period("2026-09", freq="M").end_time.date()              # back to the last day
+```
+
+**Period arithmetic.** Periods can be added and subtracted. A month plus one, and a month
+minus 12:
 
 ```python run
 import pandas as pd
 
 september = pd.Period("2026-09", freq="M")
-print(september + 1, september - 12)               # 2026-10 2025-09
-print((september - pd.Period("2025-10", freq="M")).n, "months")    # 11
-print(september.strftime("%B %Y"))                 # a label for a report title
+september + 1, september - 12               # 2026-10 2025-09
+```
+
+The months between two periods - `.n` gives the number:
+
+```python run
+september = pd.Period("2026-09", freq="M")
+(september - pd.Period("2025-10", freq="M")).n    # 11 months
+```
+
+`strftime` gives a label for a report title:
+
+```python run
+september = pd.Period("2026-09", freq="M")
+september.strftime("%B %Y")                 # a label for a report title
 ```
 
 ::: tip Try it
@@ -466,6 +647,9 @@ report date 30.09.2026. How many loans are younger than 6 months?
 month ends - the kind of table a monthly risk report is built from.
 
 ### 4.1. The portfolio over time {#the-portfolio-over-time}
+
+The number of loans and the total outstanding at each month end, and the change from
+the month before:
 
 ```python run
 import pandas as pd
@@ -505,7 +689,8 @@ loan, it takes a wrong month - and nothing warns you. Always `sort_values([key,
 date])` first (in SAS, `PROC SORT` before `BY`).
 :::
 
-**The flow into arrears.** A loan that **crossed** 30 days past due this month - the flow into arrears:
+**The flow into arrears.** A loan that **crossed** 30 days past due this month - the flow into arrears.
+How many times it happened in the whole history:
 
 ```python run
 import pandas as pd
@@ -513,21 +698,35 @@ import pandas as pd
 balances = pd.read_csv("data/balances_monthly.csv", parse_dates=["month_end"]).sort_values(["loan_id", "month_end"])
 balances["prev_dpd"] = balances.groupby("loan_id")["days_past_due"].shift(1)
 new_late = balances[(balances["prev_dpd"] <= 30) & (balances["days_past_due"] > 30)]
-print(len(new_late), "times a loan crossed 30 days past due")
+len(new_late)                        # times a loan crossed 30 days past due
+```
+
+And in each month:
+
+```python run
+balances = pd.read_csv("data/balances_monthly.csv", parse_dates=["month_end"]).sort_values(["loan_id", "month_end"])
+balances["prev_dpd"] = balances.groupby("loan_id")["days_past_due"].shift(1)
+new_late = balances[(balances["prev_dpd"] <= 30) & (balances["days_past_due"] > 30)]
 new_late.groupby("month_end").size()
 ```
 
-**Last and first month.** The last month of each loan - SAS `LAST.loan_id` - and the month a loan first appears
-in the history (new loans per month):
+**Last and first month.** The last month of each loan - SAS `LAST.loan_id`. `tail(1)` keeps the last row
+of each group; then count the loans per last month:
 
 ```python run
 import pandas as pd
 
 balances = pd.read_csv("data/balances_monthly.csv", parse_dates=["month_end"]).sort_values(["loan_id", "month_end"])
 last = balances.groupby("loan_id").tail(1)                         # IF LAST.loan_id
-print(last["month_end"].value_counts())
+last["month_end"].value_counts()
+```
+
+The month a loan first appears in the history - the new loans per month:
+
+```python run
+balances = pd.read_csv("data/balances_monthly.csv", parse_dates=["month_end"]).sort_values(["loan_id", "month_end"])
 first_month = balances.groupby("loan_id")["month_end"].min()       # the first appearance
-print(first_month.value_counts().sort_index().tail(4))
+first_month.value_counts().sort_index().tail(4)
 ```
 
 ### 4.3. Running totals: `RETAIN` {#running-totals-retain}
@@ -592,7 +791,7 @@ import pandas as pd
 
 balances = pd.read_csv("data/balances_monthly.csv", parse_dates=["month_end"])
 total = balances.groupby("month_end")["outstanding"].sum()
-print((total.resample("QE").last() / 1e6).round(2))          # the value at each quarter end
+(total.resample("QE").last() / 1e6).round(2)          # the value at each quarter end
 ```
 
 ::: tip Try it
@@ -649,8 +848,18 @@ pairs = start.merge(end, on="client_id", suffixes=("_start", "_end"))
 pairs["move"] = np.select(
     [pairs["rating_end"] > pairs["rating_start"], pairs["rating_end"] < pairs["rating_start"]],
     ["downgrade", "upgrade"], default="stable")
-print(pairs["move"].value_counts())
-print("default rate:", round((pairs["rating_end"] == 10).mean(), 4))
+pairs["move"].value_counts()
+```
+
+The default rate: the share of the clients that have rating 10 at the end:
+
+```python run
+history = pd.read_csv("data/ratings_history.csv")
+start = history[history["month_end"] == "2025-10-31"][["client_id", "rating"]]
+end = history[history["month_end"] == "2026-09-30"][["client_id", "rating"]]
+pairs = start.merge(end, on="client_id", suffixes=("_start", "_end"))
+
+round((pairs["rating_end"] == 10).mean(), 4)               # default rate
 ```
 
 **A full square matrix.** With the grades as labels, and all ratings in the rows and columns even when a
@@ -763,7 +972,7 @@ with pd.ExcelWriter("out/products.xlsx") as writer:
         for cell in row:
             cell.number_format = "#,##0.00"
 
-print(pd.read_excel("out/products.xlsx", skiprows=2).head(3))
+pd.read_excel("out/products.xlsx", skiprows=2).head(3)
 ```
 
 The numbers stay numbers in Excel (they can be summed); only their display changes.
@@ -785,7 +994,7 @@ with pd.ExcelWriter("out/one_sheet.xlsx") as writer:
     by_stage.to_excel(writer, sheet_name="summary", index=False, startrow=0)
     by_currency.to_excel(writer, sheet_name="summary", index=False, startrow=len(by_stage) + 3)
 
-print(pd.read_excel("out/one_sheet.xlsx", header=None))
+pd.read_excel("out/one_sheet.xlsx", header=None)
 ```
 
 **Add a sheet.** Add or replace one sheet of an existing file - `mode="a"` with `if_sheet_exists`:
@@ -825,7 +1034,8 @@ list(pd.read_excel("out/report_loop.xlsx", sheet_name=None))
 ```
 
 **A CSV for another system.** For a system that wants CSV - the export side of [lecture 13](./13-numpy-pandas-intro.md): `;`, decimal comma, a
-BOM so that Excel shows the Cyrillic right:
+BOM so that Excel shows the Cyrillic right. The last line reads the file back;
+`splitlines()` shows it as a list of its lines:
 
 ```python run
 from pathlib import Path
@@ -835,7 +1045,7 @@ loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"
 Path("out").mkdir(exist_ok=True)
 loans.head(3).to_csv("out/loans_for_excel.csv", sep=";", decimal=",", index=False,
                      encoding="utf-8-sig", date_format="%d.%m.%Y")
-print(Path("out/loans_for_excel.csv").read_text(encoding="utf-8-sig"))
+Path("out/loans_for_excel.csv").read_text(encoding="utf-8-sig").splitlines()
 ```
 
 ::: warning Do not round before you sum
@@ -905,7 +1115,7 @@ ax = counts.plot(kind="barh", figsize=(6, 3.5), title="Loans by product")
 plt.tight_layout()
 Path("out").mkdir(exist_ok=True)
 plt.savefig("out/products.png", dpi=150)
-print(Path("out/products.png").stat().st_size > 0)
+Path("out/products.png").stat().st_size > 0
 ```
 
 **One distribution.** The distribution of one column - a histogram (SAS `PROC UNIVARIATE` with `HISTOGRAM`):
@@ -949,7 +1159,7 @@ for column in ["product", "currency", "stage"]:
     plt.tight_layout()
     plt.savefig(f"out/by_{column}.png")
     plt.close()
-print(sorted(p.name for p in Path("out").glob("by_*.png")))
+sorted(p.name for p in Path("out").glob("by_*.png"))
 ```
 
 In a script (not a notebook), `plt.show()` opens a window and waits; for a report,
@@ -1096,34 +1306,46 @@ Rules that make a report reliable:
 
 ## Practice
 Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework)
-in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the
-terminal, in the repository root (with the virtual environment active):
+in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)).
+As in lectures 13 and 14, the tasks are **Jupyter notebooks**, in
+`15-pandas-reports/practice/`. Open one and choose the kernel: **Select Kernel** (top
+right) > **Python Environments** > the `.venv` of the repository.
 
-```bash
-python 15-pandas-reports/practice/task1-pivot.py
-```
+Each notebook starts with a **Setup** cell: run it first. Then each part has:
 
-The tasks that write files write them into `out/` (ignored by Git).
+- a Markdown cell with the task: what to compute, the name of the result and its
+  type, a hint, and the SQL / SAS equivalent;
+- a cell for **your code**: replace each `None` with your code;
+- a **check** cell: run it after your cell. It prints `OK`, `FAIL` (with what
+  you got and what is expected) or `TODO` (not done yet).
 
-| Task | File | What you do |
+The last cell prints how many checks are OK. Before you trust it, **Restart** the
+kernel and **Run All**: is everything still `OK`?
+
+The tasks that write files (the Excel report, the charts) write them into `out/` of
+the repository (ignored by Git); the check cell reads the file back.
+
+| Task | Notebook | What you do |
 |------|------|-------------|
-| 1 | `task1-pivot.py` | [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) with totals, [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) with shares, [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) back |
-| 2 | `task2-dates.py` | Parse dates, month ends, months between, periods |
-| 3 | `task3-monthly-history.py` | LAG by loan, monthly totals, months in arrears |
-| 4 | `task4-migration.py` | The migration matrix, upgrades and downgrades, the default rate |
-| 5 | `task5-excel-report.py` | A three-sheet Excel report, read back and checked |
-| 6 | `task6-chart.py` (Optional) | A bar chart and a line chart saved as PNG files |
+| 1 | `task1-pivot.ipynb` | [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) with totals, [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) with shares, [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) back |
+| 2 | `task2-dates.ipynb` | Parse dates, month ends, months between, periods |
+| 3 | `task3-monthly-history.ipynb` | LAG by loan, monthly totals, months in arrears |
+| 4 | `task4-migration.ipynb` | The migration matrix, upgrades and downgrades, the default rate |
+| 5 | `task5-excel-report.ipynb` | A three-sheet Excel report, read back and checked |
+| 6 | `task6-chart.ipynb` (Optional) | A bar chart and a line chart, shown in the notebook and saved as PNG files |
 
 ## Homework
 
-1. `15-pandas-reports/homework.py` (in the homework repository): **the monthly
-   report, part 1 of the project** - `build_report(data, report_date)` returns a
-   dictionary of tables (summary, segment x stage, DPD buckets, migration, monthly
-   trend, top clients) and `write_report(tables, path)` writes them into one Excel
-   file. Every check must print `OK`.
+1. `15-pandas-reports/homework.ipynb` (in the homework repository): **the monthly
+   report, part 1 of the project**, step by step for one report date - the loans of
+   the month with their client, rating, PD and EL, then the tables (summary, segment
+   x grade, DPD buckets, migration, monthly trend, top clients), all written into
+   one Excel file. The last step makes numbers of other months with functions that
+   take the report date. Every check must print `OK`.
 2. The practice tasks you did not finish in class.
-3. The [final project](../project): start from the homework, add the loading from the
-   database, the validation with your nomenclatures, a chart, and Git.
+3. The [final project](../project): start from the code of the homework, add the
+   loading from the database, the validation with your nomenclatures, a chart, and
+   Git.
 
 ## Self-study
 
@@ -1169,7 +1391,7 @@ with pd.ExcelWriter("out/formatted.xlsx") as writer:
     chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=last))
     ws.add_chart(chart, "E2")
 
-print(pd.read_excel("out/formatted.xlsx").shape)
+pd.read_excel("out/formatted.xlsx").shape
 ```
 
 The chart is an Excel chart: it changes when somebody edits the numbers in the

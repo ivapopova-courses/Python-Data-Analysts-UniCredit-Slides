@@ -56,68 +56,120 @@ result.sort_values("outstanding", ascending=False)            # ORDER BY
 Every clause has its own tool, and the tools can be chained. Today we take them one by
 one.
 
+::: info The examples are notebook cells
+As in [lecture 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook),
+each example is written like a cell of a Jupyter notebook: it shows the value of its
+last line, without `print`, and it reads its file again because it starts from zero.
+:::
+
 ## 1. Selecting rows and columns
 
 ### 1.1. Columns: `KEEP` and `DROP` {#columns-keep-and-drop}
 
 You know `df["col"]` (a Series) and `df[["a", "b"]]` (a DataFrame) from [lecture 13](./13-numpy-pandas-intro.md#columns).
-[`drop`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) removes columns - SAS `DROP=`:
+A list of columns keeps only these columns - SAS `KEEP=`:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
-print(loans[["loan_id", "product", "outstanding"]].head(3))      # KEEP=
-print(loans.drop(columns=["amount", "maturity_date"]).columns.tolist())   # DROP=
+loans[["loan_id", "product", "outstanding"]].head(3)      # KEEP=
 ```
 
-**By type, and new names.** Columns by their type, and new names - `RENAME=`:
+[`drop`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) removes columns - SAS `DROP=`. Here the names of the columns that are left:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans.drop(columns=["amount", "maturity_date"]).columns.tolist()   # DROP=
+```
+
+**By type, and new names.** `select_dtypes` chooses the columns by their type:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
-print(loans.select_dtypes("number").columns.tolist())            # all number columns
+loans.select_dtypes("number").columns.tolist()            # all number columns
+```
+
+`rename` gives columns new names - SAS `RENAME=`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
 short = loans.rename(columns={"outstanding": "balance", "days_past_due": "dpd"})
-print(short.columns.tolist())
+short.columns.tolist()
 ```
 
 ### 1.2. Rows: a mask is the `WHERE` {#rows-a-mask-is-the-where}
 
-A comparison on a column gives a Series of `True` / `False` (a mask, as in NumPy). The
-mask in square brackets keeps the rows where it is `True`:
+A comparison on a column gives a Series of `True` / `False` (a mask, as in NumPy).
+`True` counts as 1, so the `sum()` of the mask is the number of rows where it is `True`:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
 late = loans["days_past_due"] > 90                  # a mask: one True / False per row
-print(late.sum(), "loans more than 90 days past due")
+late.sum()                                          # loans more than 90 days past due
+```
+
+The mask in square brackets keeps the rows where it is `True`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+late = loans["days_past_due"] > 90
 loans[late][["loan_id", "product", "outstanding", "days_past_due"]].head()
 ```
 
 **`&`, `|` and `~`.** Several conditions: `&` (and), `|` (or), `~` (not), each comparison in brackets -
-the rule of [lecture 13](./13-numpy-pandas-intro.md):
+the rule of [lecture 13](./13-numpy-pandas-intro.md). The number of rows that meet all
+three:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
 mask = (loans["currency"] == "EUR") & (loans["stage"] >= 2) & ~(loans["product"] == "overdraft")
-print(mask.sum(), "rows")
-print(loans.loc[mask, "outstanding"].sum().round(2))
+mask.sum()                                          # rows
 ```
 
-**`IN`, `BETWEEN`, `LIKE`.** SQL `IN (...)`, `BETWEEN` and `LIKE 'abc%'` have their own methods:
+And their total outstanding:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+mask = (loans["currency"] == "EUR") & (loans["stage"] >= 2) & ~(loans["product"] == "overdraft")
+loans.loc[mask, "outstanding"].sum().round(2)
+```
+
+**`IN`, `BETWEEN`, `LIKE`.** SQL `IN (...)`, `BETWEEN` and `LIKE 'abc%'` have their own methods.
+`isin` is SQL `IN (...)` - here, how many loans are mortgages or investment loans:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
-print(loans["product"].isin(["mortgage", "investment"]).sum())          # IN (...)
-print(loans["interest_rate"].between(5, 6).sum())                      # BETWEEN 5 AND 6 (both ends included)
-print(loans["client_id"].str.startswith("C00").sum())                  # LIKE 'C00%'
-print((~loans["currency"].isin(["EUR"])).sum())                        # NOT IN
+loans["product"].isin(["mortgage", "investment"]).sum()          # IN (...)
+```
+
+`between` is SQL `BETWEEN`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["interest_rate"].between(5, 6).sum()                      # BETWEEN 5 AND 6 (both ends included)
+```
+
+`str.startswith` is SQL `LIKE 'abc%'`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["client_id"].str.startswith("C00").sum()                  # LIKE 'C00%'
+```
+
+`~` before `isin` is SQL `NOT IN`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+(~loans["currency"].isin(["EUR"])).sum()                        # NOT IN
 ```
 
 ::: info Compare with session 5
@@ -137,29 +189,60 @@ loans.loc[loans["stage"] == 3, ["loan_id", "client_id", "outstanding"]].head()
 ```
 
 **Rows by label.** With an index of ids ([lecture 13](./13-numpy-pandas-intro.md#the-index)), `loc` takes the labels - like a lookup in a
-dictionary:
+dictionary. One label gives one row, as a Series:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv").set_index("loan_id")
-print(loans.loc["L000002"])                                   # one row: a Series
-print(loans.loc["L000002", "outstanding"])                    # one value
-print(loans.loc[["L000001", "L000003"], ["product", "outstanding"]])
-print(loans.loc["L000001":"L000004", "stage"])                # a range of labels: BOTH ends included
+loans.loc["L000002"]                                   # one row: a Series
+```
+
+A label and a column give one value:
+
+```python run
+loans = pd.read_csv("data/loans.csv").set_index("loan_id")
+loans.loc["L000002", "outstanding"]                    # one value
+```
+
+Two lists give a smaller table - these rows and these columns:
+
+```python run
+loans = pd.read_csv("data/loans.csv").set_index("loan_id")
+loans.loc[["L000001", "L000003"], ["product", "outstanding"]]
+```
+
+A range of labels, with `:`, includes **both** ends:
+
+```python run
+loans = pd.read_csv("data/loans.csv").set_index("loan_id")
+loans.loc["L000001":"L000004", "stage"]                # a range of labels: BOTH ends included
 ```
 
 ### 1.4. `iloc`: by position {#iloc-by-position}
 
-`iloc` counts positions from 0, like a list - the end is **not** included:
+`iloc` counts positions from 0, like a list - the end is **not** included. `iloc[0]`
+is the first row:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
-print(loans.iloc[0])                    # the first row
-print(loans.iloc[:3, :4])               # rows 0 - 2, columns 0 - 3 (FIRSTOBS / OBS)
-print(loans.iloc[-1]["loan_id"])        # the last row
+loans.iloc[0]                    # the first row
+```
+
+Ranges of rows and columns, like SAS `FIRSTOBS=` / `OBS=`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans.iloc[:3, :4]               # rows 0 - 2, columns 0 - 3 (FIRSTOBS / OBS)
+```
+
+`-1` counts from the end, as in a list:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans.iloc[-1]["loan_id"]        # the last row
 ```
 
 ::: warning `loc` includes the end, `iloc` does not
@@ -171,13 +254,19 @@ itself matters (the first row, the last 5).
 ### 1.5. `query`: the `WHERE` as text {#query-the-where-as-text}
 
 [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) takes the condition as a string - shorter, and close to SQL. `@name` uses a
-Python variable (like `&macro_var` in SAS):
+Python variable (like `&macro_var` in SAS). The number of EUR loans of stage 3:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
-print(len(loans.query("stage == 3 and currency == 'EUR'")))
+len(loans.query("stage == 3 and currency == 'EUR'"))
+```
+
+`@limit` takes the value of the variable `limit`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
 limit = 1_000_000
 loans.query("outstanding > @limit and product in ['investment', 'project_finance']")[["loan_id", "product", "outstanding"]].head()
 ```
@@ -195,8 +284,16 @@ import pandas as pd
 loans = pd.read_csv("data/loans.csv")
 late = loans[loans["days_past_due"] > 30].copy()     # a separate table
 late["flag"] = "late"
-print(late[["loan_id", "flag"]].head(3))
-print("flag" in loans.columns)                       # the original did not change
+late[["loan_id", "flag"]].head(3)
+```
+
+The original table did not get the new column:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+late = loans[loans["days_past_due"] > 30].copy()
+late["flag"] = "late"
+"flag" in loans.columns                       # the original did not change
 ```
 
 Without [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html), pandas 2.2 shows a `SettingWithCopyWarning` (it cannot know if you
@@ -212,7 +309,7 @@ import pandas as pd
 loans = pd.read_csv("data/loans.csv")
 loans["watch"] = "no"
 loans.loc[loans["days_past_due"] > 30, "watch"] = "yes"     # UPDATE loans SET watch = 'yes' WHERE ...
-print(loans["watch"].value_counts())
+loans["watch"].value_counts()
 ```
 
 ::: danger Two brackets in a row do not change the table
@@ -252,16 +349,29 @@ small = loans[["loan_id", "amount", "outstanding"]].assign(
     repaid=lambda d: d["amount"] - d["outstanding"],
     in_thousands=lambda d: (d["outstanding"] / 1000).round(1),
 )
-print(small.head(3))
-print(loans.columns.size, small.columns.size)
+small.head(3)
 ```
 
 `lambda d:` gets the DataFrame at that step of the chain ([session 4](./04-functions.md#_10-lambda): a small
 function without a name).
 
+`loans` still has its own columns, and no new ones. `columns.size` is the number of
+columns - of `loans`, then of `small`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+small = loans[["loan_id", "amount", "outstanding"]].assign(
+    repaid=lambda d: d["amount"] - d["outstanding"],
+    in_thousands=lambda d: (d["outstanding"] / 1000).round(1),
+)
+loans.columns.size, small.columns.size
+```
+
 ### 2.2. `CASE WHEN`: `np.where` and `np.select` {#case-when-np-where-and-np-select}
 
-The tools of [lecture 13](./13-numpy-pandas-intro.md) work on columns too:
+The tools of [lecture 13](./13-numpy-pandas-intro.md) work on columns too. `np.where`
+has two branches - here 1 for a defaulted loan, else 0. The sum is the number of
+defaulted loans:
 
 ```python run
 import numpy as np
@@ -269,12 +379,18 @@ import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
 loans["is_default"] = np.where(loans["days_past_due"] > 90, 1, 0)
+loans["is_default"].sum()
+```
+
+`np.select` has many branches, like `CASE WHEN` with several `WHEN`s:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
 loans["size"] = np.select(
     [loans["outstanding"] >= 1_000_000, loans["outstanding"] >= 100_000],
     ["large", "medium"],
     default="small",
 )
-print(loans["is_default"].sum())
 loans["size"].value_counts()
 ```
 
@@ -292,7 +408,18 @@ loans["dpd_bucket"] = pd.cut(
     bins=[-1, 0, 30, 60, 90, float("inf")],
     labels=["current", "1-30", "31-60", "61-90", "90+"],
 )
-print(loans[["days_past_due", "dpd_bucket"]].head())
+loans[["days_past_due", "dpd_bucket"]].head()
+```
+
+How many loans are in each band - `sort=False` keeps the order of the labels:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["dpd_bucket"] = pd.cut(
+    loans["days_past_due"],
+    bins=[-1, 0, 30, 60, 90, float("inf")],
+    labels=["current", "1-30", "31-60", "61-90", "90+"],
+)
 loans["dpd_bucket"].value_counts(sort=False)
 ```
 
@@ -307,8 +434,8 @@ into `[a, b)`:
 import pandas as pd
 
 amounts = pd.Series([0, 50_000, 99_999.99, 100_000, 2_500_000])
-print(pd.cut(amounts, bins=[0, 100_000, 1_000_000, float("inf")], right=False,
-             labels=["< 100k", "100k - 1m", "1m +"]))
+pd.cut(amounts, bins=[0, 100_000, 1_000_000, float("inf")], right=False,
+       labels=["< 100k", "100k - 1m", "1m +"])
 ```
 
 The result is a **category** column ([lecture 13](./13-numpy-pandas-intro.md)): the labels keep their order (not
@@ -326,7 +453,7 @@ loans = pd.read_csv("data/loans.csv")
 product_group = {"mortgage": "secured", "investment": "secured", "project_finance": "secured",
                  "consumer": "unsecured", "credit_card": "unsecured", "overdraft": "unsecured"}
 loans["group"] = loans["product"].map(product_group)
-print(loans["group"].value_counts(dropna=False))     # working_capital is not in the dict: NaN
+loans["group"].value_counts(dropna=False)     # working_capital is not in the dict: NaN
 ```
 
 **A missing code.** A value that is not a key gives `NaN` - check for it, like the "unknown code" of a
@@ -377,7 +504,17 @@ fast = np.where(big["days_past_due"] > 30, "late", "ok")
 end = time.perf_counter()
 
 print(f"apply: {middle - start:.3f} s, np.where: {end - middle:.4f} s")
-print((slow == fast).all())
+```
+
+Both ways give the same column - `all()` is `True` when every row is equal:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+big = pd.concat([loans] * 100, ignore_index=True)        # 40,000 rows
+
+slow = big.apply(lambda row: "late" if row["days_past_due"] > 30 else "ok", axis=1)
+fast = np.where(big["days_past_due"] > 30, "late", "ok")
+(slow == fast).all()
 ```
 
 Look for a column operation first ([`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html), [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html), [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html),
@@ -422,15 +559,21 @@ loans.sort_values("size_rank")[["loan_id", "outstanding", "size_rank"]].head(3)
 After a sort, the index keeps the old row numbers. [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) numbers
 the rows again from 0 - do it when the old numbers mean nothing.
 
-**Missing values in a sort.** Missing values go **last** in pandas (SAS sorts its `.` first) - `na_position` changes
-it:
+**Missing values in a sort.** Missing values go **last** in pandas (SAS sorts its `.` first). The
+last 3 rows after the sort:
 
 ```python run
 import pandas as pd
 
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
-print(export.sort_values("Outstanding")[["Loan ID", "Outstanding"]].tail(3))
-print(export.sort_values("Outstanding", na_position="first")[["Loan ID", "Outstanding"]].head(3))
+export.sort_values("Outstanding")[["Loan ID", "Outstanding"]].tail(3)
+```
+
+`na_position="first"` puts them first, as in SAS:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export.sort_values("Outstanding", na_position="first")[["Loan ID", "Outstanding"]].head(3)
 ```
 
 ::: details Check yourself: what is the difference between `sort_values("outstanding").head(5)` and `nlargest(5, "outstanding")`?
@@ -466,9 +609,15 @@ totals = {}                                   # session 6: GROUP BY by hand
 for stage, amount in zip(loans["stage"], loans["outstanding"]):
     totals[stage] = totals.get(stage, 0) + amount
 
+{k: round(v, 2) for k, v in sorted(totals.items())}
+```
+
+The pandas result as a dictionary (`to_dict()`) - the same numbers:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
 by_pandas = loans.groupby("stage")["outstanding"].sum()
-print({k: round(v, 2) for k, v in sorted(totals.items())})
-print(by_pandas.round(2).to_dict())
+by_pandas.round(2).to_dict()
 ```
 
 ### 4.2. Several statistics: `agg` {#several-statistics-agg}
@@ -509,25 +658,41 @@ loans.groupby("stage")["interest_rate"].describe().round(2)
 
 ### 4.3. Several keys {#several-keys}
 
+A list of columns groups by all of them - SQL `GROUP BY currency, stage`:
+
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
 by_two = loans.groupby(["currency", "stage"])["outstanding"].sum().round(2)
-print(by_two)
-print(by_two.loc[("EUR", 3)])                 # a value by its two keys
+by_two
+```
+
+`loc` with the two keys in brackets finds one value:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+by_two = loans.groupby(["currency", "stage"])["outstanding"].sum().round(2)
+by_two.loc[("EUR", 3)]                 # a value by its two keys
 ```
 
 **A flat table.** The index has two levels now (a [`MultiIndex`](https://pandas.pydata.org/docs/reference/api/pandas.MultiIndex.html)). For a flat table - columns as in SQL -
-use `as_index=False` or [`reset_index()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html):
+use `as_index=False`:
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
 flat = loans.groupby(["currency", "stage"], as_index=False)["outstanding"].sum()
-print(flat.head())
-print(loans.groupby(["currency", "stage"])["outstanding"].sum().reset_index().equals(flat))
+flat.head()
+```
+
+[`reset_index()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) after the grouping gives the same table - `equals` compares two tables:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+flat = loans.groupby(["currency", "stage"], as_index=False)["outstanding"].sum()
+loans.groupby(["currency", "stage"])["outstanding"].sum().reset_index().equals(flat)
 ```
 
 **Share in the segment.** The share of each stage **in its segment** - a group total of a group result
@@ -549,17 +714,24 @@ table
 ### 4.4. `size`, `count` and `HAVING` {#size-and-count}
 
 [`size()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.size.html) counts the rows of each group (SQL `COUNT(*)`); [`count()`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.count.html) counts the values
-that are not missing (SQL `COUNT(col)`):
+that are not missing (SQL `COUNT(col)`). The clients of each segment:
 
 ```python run
 import pandas as pd
 
 clients = pd.read_csv("data/clients.csv")
-print(clients.groupby("segment").size())
-print(clients.groupby("segment")["industry"].count())     # retail clients have no industry
+clients.groupby("segment").size()
 ```
 
-**`HAVING`: filter after the grouping.**
+The clients of each segment that have an industry:
+
+```python run
+clients = pd.read_csv("data/clients.csv")
+clients.groupby("segment")["industry"].count()     # retail clients have no industry
+```
+
+**`HAVING`: filter after the grouping.** A mask on the grouped table - here the clients
+with 6 loans or more:
 
 ```python run
 import pandas as pd
@@ -567,8 +739,16 @@ import pandas as pd
 loans = pd.read_csv("data/loans.csv")
 per_client = loans.groupby("client_id").agg(loans=("loan_id", "count"),
                                              outstanding=("outstanding", "sum"))
-print(per_client[per_client["loans"] >= 6])                         # HAVING COUNT(*) >= 6
-print(per_client.query("outstanding > 5_000_000").round(2))         # HAVING SUM(...) > 5m
+per_client[per_client["loans"] >= 6]                         # HAVING COUNT(*) >= 6
+```
+
+[`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) works too - the clients with more than 5 million outstanding:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+per_client = loans.groupby("client_id").agg(loans=("loan_id", "count"),
+                                             outstanding=("outstanding", "sum"))
+per_client.query("outstanding > 5_000_000").round(2)         # HAVING SUM(...) > 5m
 ```
 
 ### 4.5. `PROC FREQ` with two variables {#proc-freq-with-two-variables}
@@ -579,8 +759,15 @@ print(per_client.query("outstanding > 5_000_000").round(2))         # HAVING SUM
 import pandas as pd
 
 clients = pd.read_csv("data/clients.csv")
-print(clients.value_counts(["segment", "region"]).head(6))
-print(clients.groupby("segment")["region"].value_counts(normalize=True).round(3).head(7))
+clients.value_counts(["segment", "region"]).head(6)
+```
+
+After [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html), `normalize=True` gives the share of each region inside its segment
+instead of the count:
+
+```python run
+clients = pd.read_csv("data/clients.csv")
+clients.groupby("segment")["region"].value_counts(normalize=True).round(3).head(7)
 ```
 
 ([`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) - the two-way table with rows and columns - is [lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares).)
@@ -646,7 +833,8 @@ more than 20 loans.
 
 ### 5.1. The kinds of join {#the-kinds-of-join}
 
-A small example first - two tables, one key:
+A small example first - two tables, one key. By default `merge` is an `INNER JOIN`: only
+the ids that are in both tables:
 
 ```python run
 import pandas as pd
@@ -654,9 +842,25 @@ import pandas as pd
 left = pd.DataFrame({"client_id": ["C1", "C2", "C3"], "segment": ["retail", "sme", "retail"]})
 right = pd.DataFrame({"client_id": ["C2", "C3", "C4"], "rating": [5, 3, 7]})
 
-print(left.merge(right, on="client_id"))                  # INNER JOIN (the default)
-print(left.merge(right, on="client_id", how="left"))      # LEFT JOIN: all of left, NaN where no match
-print(left.merge(right, on="client_id", how="outer"))     # FULL OUTER JOIN
+left.merge(right, on="client_id")                  # INNER JOIN (the default)
+```
+
+`how="left"` is a `LEFT JOIN`: all rows of `left`:
+
+```python run
+left = pd.DataFrame({"client_id": ["C1", "C2", "C3"], "segment": ["retail", "sme", "retail"]})
+right = pd.DataFrame({"client_id": ["C2", "C3", "C4"], "rating": [5, 3, 7]})
+
+left.merge(right, on="client_id", how="left")      # LEFT JOIN: all of left, NaN where no match
+```
+
+`how="outer"` is a `FULL OUTER JOIN`: all rows of both tables:
+
+```python run
+left = pd.DataFrame({"client_id": ["C1", "C2", "C3"], "segment": ["retail", "sme", "retail"]})
+right = pd.DataFrame({"client_id": ["C2", "C3", "C4"], "rating": [5, 3, 7]})
+
+left.merge(right, on="client_id", how="outer")     # FULL OUTER JOIN
 ```
 
 `how="right"` exists too. The rows without a partner get `NaN` - and an int column
@@ -665,7 +869,8 @@ with `NaN` becomes float ([lecture 13](./13-numpy-pandas-intro.md#whole-numbers-
 ### 5.2. `IN=` of SAS: `indicator=True` {#in-of-sas-indicator-true}
 
 In SAS, the DATA step `MERGE a(in=a) b(in=b); BY id;` tells where each row came from.
-`indicator=True` adds the column `_merge` with `both`, `left_only`, `right_only`:
+`indicator=True` adds the column `_merge` with `both`, `left_only`, `right_only`. How
+many rows of each kind:
 
 ```python run
 import pandas as pd
@@ -674,9 +879,18 @@ loans = pd.read_csv("data/loans.csv")
 clients = pd.read_csv("data/clients.csv")
 
 check = clients.merge(loans[["client_id", "loan_id"]], on="client_id", how="left", indicator=True)
-print(check["_merge"].value_counts())
+check["_merge"].value_counts()
+```
+
+The `left_only` rows are the clients without a loan:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+clients = pd.read_csv("data/clients.csv")
+
+check = clients.merge(loans[["client_id", "loan_id"]], on="client_id", how="left", indicator=True)
 no_loans = check.loc[check["_merge"] == "left_only", "client_id"]
-print(no_loans.tolist())                                  # IF a AND NOT b
+no_loans.tolist()                                  # IF a AND NOT b
 ```
 
 The 7 clients without loans - the anti-join (in SQL: `WHERE l.client_id IS NULL`). Simpler,
@@ -685,7 +899,8 @@ when you need only the ids: `~clients["client_id"].isin(loans["client_id"])`.
 ### 5.3. The portfolio join and the EL {#the-portfolio-join-and-the-el}
 
 Loans + clients + the rating scale - the join of homework 4 ([session 4](./04-functions.md), with loops;
-[session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), later in the course, in SQL). Now in pandas:
+[session 6](./06-dictionaries.md#a-chain-of-lookups-loan-client-rating-pd), with dicts; [lecture 12](./12-databases.md#a-join-in-sql), later in the course, in SQL). Now in pandas.
+The joined table has one row per loan, as `loans`:
 
 ```python run
 import pandas as pd
@@ -697,11 +912,39 @@ scale = pd.read_csv("data/rating_scale.csv")
 full = (loans
         .merge(clients[["client_id", "segment", "region", "rating"]], on="client_id", how="left")
         .merge(scale[["rating", "grade", "pd_min", "pd_max"]], on="rating", how="left"))
+full.shape
+```
+
+The PD is the middle of the PD band of the grade, and the EL is PD x LGD (0.45) x
+outstanding. The EL of the whole portfolio:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+clients = pd.read_csv("data/clients.csv")
+scale = pd.read_csv("data/rating_scale.csv")
+
+full = (loans
+        .merge(clients[["client_id", "segment", "region", "rating"]], on="client_id", how="left")
+        .merge(scale[["rating", "grade", "pd_min", "pd_max"]], on="rating", how="left"))
 full["pd"] = (full["pd_min"] + full["pd_max"]) / 2
 full["el"] = full["pd"] * 0.45 * full["outstanding"]
 
-print(full.shape)
-print(round(full["el"].sum(), 2))                          # 1140106.56 - the fifth time
+round(full["el"].sum(), 2)                          # 1140106.56 - the fifth time
+```
+
+And the EL per segment:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+clients = pd.read_csv("data/clients.csv")
+scale = pd.read_csv("data/rating_scale.csv")
+
+full = (loans
+        .merge(clients[["client_id", "segment", "region", "rating"]], on="client_id", how="left")
+        .merge(scale[["rating", "grade", "pd_min", "pd_max"]], on="rating", how="left"))
+full["pd"] = (full["pd_min"] + full["pd_max"]) / 2
+full["el"] = full["pd"] * 0.45 * full["outstanding"]
+
 full.groupby("segment")["el"].sum().round(2)
 ```
 
@@ -711,7 +954,9 @@ The same number as with loops, dicts and SQL: the tools agree.
 
 `left_on` / `right_on` when the key has another name; `suffixes` when both tables have
 a column with the same name. The rating of each client in August and September from
-`ratings_history.csv` (a self join; in SQL in [lecture 12](./12-databases.md#the-rating-migration-a-self-join), later in the course):
+`ratings_history.csv` (a self join; in SQL in [lecture 12](./12-databases.md#the-rating-migration-a-self-join), later in the course).
+Both months have the columns `month_end` and `rating`, so they get the endings of
+`suffixes`:
 
 ```python run
 import pandas as pd
@@ -721,9 +966,30 @@ aug = history[history["month_end"] == "2026-08-31"]
 sep = history[history["month_end"] == "2026-09-30"]
 
 both = aug.merge(sep, on="client_id", suffixes=("_aug", "_sep"))
-print(both.columns.tolist())
+both.columns.tolist()
+```
+
+The number of clients whose rating got worse (a higher number) in September:
+
+```python run
+history = pd.read_csv("data/ratings_history.csv")
+aug = history[history["month_end"] == "2026-08-31"]
+sep = history[history["month_end"] == "2026-09-30"]
+
+both = aug.merge(sep, on="client_id", suffixes=("_aug", "_sep"))
 worse = both[both["rating_sep"] > both["rating_aug"]]
-print(len(worse), "clients got a worse rating")
+len(worse)                                   # clients got a worse rating
+```
+
+The first of them:
+
+```python run
+history = pd.read_csv("data/ratings_history.csv")
+aug = history[history["month_end"] == "2026-08-31"]
+sep = history[history["month_end"] == "2026-09-30"]
+
+both = aug.merge(sep, on="client_id", suffixes=("_aug", "_sep"))
+worse = both[both["rating_sep"] > both["rating_aug"]]
 worse.head()
 ```
 
@@ -750,14 +1016,38 @@ owner = pd.read_csv("data/loans.csv")[["loan_id", "client_id"]]
 
 monthly = (balances.merge(owner, on="loan_id", validate="many_to_one")
                    .merge(history, on=["client_id", "month_end"], how="left", validate="many_to_one"))
-print(monthly.shape, monthly["rating"].isna().sum(), "without a rating")
 monthly[monthly["loan_id"] == "L000002"].tail(3)
+```
+
+The size of the joined table:
+
+```python run
+balances = pd.read_csv("data/balances_monthly.csv")
+history = pd.read_csv("data/ratings_history.csv")
+owner = pd.read_csv("data/loans.csv")[["loan_id", "client_id"]]
+
+monthly = (balances.merge(owner, on="loan_id", validate="many_to_one")
+                   .merge(history, on=["client_id", "month_end"], how="left", validate="many_to_one"))
+monthly.shape
+```
+
+How many rows found no rating (the left join keeps them, with `NaN`):
+
+```python run
+balances = pd.read_csv("data/balances_monthly.csv")
+history = pd.read_csv("data/ratings_history.csv")
+owner = pd.read_csv("data/loans.csv")[["loan_id", "client_id"]]
+
+monthly = (balances.merge(owner, on="loan_id", validate="many_to_one")
+                   .merge(history, on=["client_id", "month_end"], how="left", validate="many_to_one"))
+monthly["rating"].isna().sum()                     # without a rating
 ```
 
 ### 5.5. The trap: a duplicated key {#the-trap-a-duplicated-key}
 
 If the key is not unique on the "one" side, every match is a row: the table grows and
-the totals double - the many-to-many join. `validate` stops it with an error:
+the totals double - the many-to-many join. Here 3 clients appear twice. The number of
+rows before and after the join:
 
 ```python run
 import pandas as pd
@@ -767,13 +1057,33 @@ clients = pd.read_csv("data/clients.csv")
 clients_twice = pd.concat([clients, clients.head(3)])          # 3 clients appear twice
 
 joined = loans.merge(clients_twice, on="client_id")
-print(len(loans), "->", len(joined), "rows")
-print(round(loans["outstanding"].sum(), 2), "->", round(joined["outstanding"].sum(), 2))
+len(loans), len(joined)                                         # rows
+```
+
+The total outstanding before and after the join - it grew, but there is no new money:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+clients = pd.read_csv("data/clients.csv")
+clients_twice = pd.concat([clients, clients.head(3)])
+
+joined = loans.merge(clients_twice, on="client_id")
+round(loans["outstanding"].sum(), 2), round(joined["outstanding"].sum(), 2)
+```
+
+`validate="many_to_one"` stops it with an error: many loans may have the same client,
+but each client must be in `clients` only once. `try` / `except` catches the error and
+prints it:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+clients = pd.read_csv("data/clients.csv")
+clients_twice = pd.concat([clients, clients.head(3)])
 
 try:
     loans.merge(clients_twice, on="client_id", validate="many_to_one")
 except Exception as error:
-    print(type(error).__name__, ":", error)
+    print(f"{type(error).__name__}: {error}")
 ```
 
 Rule: on a lookup join, write `validate="many_to_one"` (or check
@@ -782,7 +1092,8 @@ Rule: on a lookup join, write `validate="many_to_one"` (or check
 ### 5.6. `concat`: one table under another {#concat-one-table-under-another}
 
 [`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) puts tables under each other - SAS `SET a b;`, SQL `UNION ALL`. The
-columns are matched by name:
+columns are matched by name. Here three months of ratings, one under another - the size
+of the result:
 
 ```python run
 import pandas as pd
@@ -790,8 +1101,16 @@ import pandas as pd
 history = pd.read_csv("data/ratings_history.csv")
 q3 = [history[history["month_end"] == m] for m in ["2026-07-31", "2026-08-31", "2026-09-30"]]
 together = pd.concat(q3, ignore_index=True)
-print(together.shape)
-print(together["month_end"].value_counts().sort_index())
+together.shape
+```
+
+The rows of each month in the new table:
+
+```python run
+history = pd.read_csv("data/ratings_history.csv")
+q3 = [history[history["month_end"] == m] for m in ["2026-07-31", "2026-08-31", "2026-09-30"]]
+together = pd.concat(q3, ignore_index=True)
+together["month_end"].value_counts().sort_index()
 ```
 
 **Where each part came from.** `keys=` labels where each part came from (like `INDSNAME=` in SAS), and a missing
@@ -802,7 +1121,7 @@ import pandas as pd
 
 old = pd.DataFrame({"loan_id": ["L1", "L2"], "outstanding": [100.0, 200.0]})
 new = pd.DataFrame({"loan_id": ["L3"], "outstanding": [50.0], "stage": [2]})
-print(pd.concat([old, new], keys=["old_system", "new_system"]))
+pd.concat([old, new], keys=["old_system", "new_system"])
 ```
 
 (SQL `UNION` without `ALL` = [`concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) + [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html).)
@@ -826,24 +1145,58 @@ import pandas as pd
 import numpy as np
 
 s = pd.Series([1.5, np.nan, None, 4.0])
-print(s)
-print(s.isna().tolist(), s.notna().sum())
-print(s == np.nan)                         # all False: NaN is not equal to anything
+s
+```
+
+`None` became `NaN` too. [`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) is `True` where a value is missing:
+
+```python run
+s = pd.Series([1.5, np.nan, None, 4.0])
+s.isna().tolist()
+```
+
+[`notna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.notna.html) is `True` where a value is there - its `sum()` counts them:
+
+```python run
+s = pd.Series([1.5, np.nan, None, 4.0])
+s.notna().sum()
+```
+
+A comparison with `np.nan` finds nothing:
+
+```python run
+s = pd.Series([1.5, np.nan, None, 4.0])
+s == np.nan                         # all False: NaN is not equal to anything
 ```
 
 ### 6.2. Aggregates skip them {#aggregates-skip-them}
 
 Unlike NumPy ([lecture 13](./13-numpy-pandas-intro.md#missing-values-in-numpy-nan)), pandas skips `NaN` in [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html), [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html), [`min`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.min.html), [`max`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html) - like
-SQL and SAS `PROC MEANS`:
+SQL and SAS `PROC MEANS`. First the counts: all rows, the values that are there, and
+the missing ones - SAS `N` and `NMISS`:
 
 ```python run
 import pandas as pd
 
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 amounts = export["Outstanding"]
-print(len(amounts), amounts.count(), amounts.isna().sum())     # N, N without missing, NMISS
-print(round(amounts.sum(), 2), round(amounts.mean(), 2))
-print(round(amounts.sum(skipna=False), 2))                     # NaN: what NumPy would give
+len(amounts), amounts.count(), amounts.isna().sum()     # N, N without missing, NMISS
+```
+
+The sum and the mean skip the missing values:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+amounts = export["Outstanding"]
+round(amounts.sum(), 2), round(amounts.mean(), 2)
+```
+
+`skipna=False` does not skip them, so the sum is `NaN`:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+amounts = export["Outstanding"]
+round(amounts.sum(skipna=False), 2)                     # NaN: what NumPy would give
 ```
 
 ::: warning A mean that skips is a different mean
@@ -854,16 +1207,22 @@ value means before you aggregate.
 
 ### 6.3. Fill: `fillna` {#fill-fillna}
 
-With one value, with a value per column, or from another column - SQL `COALESCE`:
+With one value, with a value per column, or from another column - SQL `COALESCE`.
+One value for one column - the missing products become `"unknown"`:
 
 ```python run
 import pandas as pd
 
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
-print(export["Product"].fillna("unknown").value_counts().tail(3))
+export["Product"].fillna("unknown").value_counts().tail(3)
+```
 
+A dictionary gives a value per column. After it, these columns have no missing values:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 filled = export.fillna({"Product": "unknown", "Interest rate %": 0.0})
-print(filled[["Product", "Interest rate %"]].isna().sum().to_dict())
+filled[["Product", "Interest rate %"]].isna().sum().to_dict()
 ```
 
 **From another column.** Fill the gaps of one column with the values of another:
@@ -880,15 +1239,28 @@ df
 
 ### 6.4. Drop: `dropna` {#drop-dropna}
 
+The rows of the export:
+
 ```python run
 import pandas as pd
 
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
-print(len(export), len(export.dropna()), len(export.dropna(subset=["Outstanding"])))
+len(export)
 ```
 
-[`dropna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html) without `subset` drops a row with **any** missing value - often too much.
-Name the columns that matter.
+[`dropna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html) without `subset` drops a row with **any** missing value - often too much:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+len(export.dropna())
+```
+
+Name the columns that matter with `subset` - here only the rows without an amount go:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+len(export.dropna(subset=["Outstanding"]))
+```
 
 **Missing values per column.** How complete is each column? [`isna().mean()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) is the share of missing values - the
 first table of a data quality report:
@@ -903,18 +1275,32 @@ quality.sort_values("missing", ascending=False)
 
 ### 6.5. NaN in comparisons, groups and joins {#nan-in-comparisons-groups-and-joins}
 
+**`NaN` traps.** `!=` is `True` for `NaN` (SQL would give `NULL`, and drop the row). So
+the rows that are not `credit_card` include the 3 rows without a product:
+
 ```python run
 import pandas as pd
 
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 not_card = export["Product"] != "credit_card"
-print(not_card.sum(), "rows are not credit_card - including the 3 without a product")
-print(export.groupby("Product")["Outstanding"].size().sum(), "rows in the groups (NaN dropped)")
-print(export.groupby("Product", dropna=False)["Outstanding"].size().tail(2))
+not_card.sum()                      # rows are not credit_card - including the 3 without a product
 ```
 
-**`NaN` traps.** `!=` is `True` for `NaN` (SQL would give `NULL`, and drop the row); [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) drops
-the `NaN` key unless `dropna=False`. In [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html), `NaN` keys **match each other** -
+[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) drops the `NaN` key. The rows in all the groups together:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export.groupby("Product")["Outstanding"].size().sum()     # rows in the groups (NaN dropped)
+```
+
+`dropna=False` keeps the `NaN` key as a group of its own:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export.groupby("Product", dropna=False)["Outstanding"].size().tail(2)
+```
+
+In [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html), `NaN` keys **match each other** -
 unlike SQL, where `NULL = NULL` is not true:
 
 ```python run
@@ -922,7 +1308,7 @@ import pandas as pd
 
 a = pd.DataFrame({"key": ["K1", None], "x": [1, 2]})
 b = pd.DataFrame({"key": ["K1", None], "y": [10, 20]})
-print(a.merge(b, on="key"))            # the None rows are joined - drop them first if not wanted
+a.merge(b, on="key")            # the None rows are joined - drop them first if not wanted
 ```
 
 ### 6.6. Repair the export from a trusted source {#repair-the-export-from-a-trusted-source}
@@ -939,8 +1325,19 @@ reference = pd.read_csv("data/loans.csv")[["loan_id", "outstanding"]]
 
 repaired = export.merge(reference, left_on="Loan ID", right_on="loan_id", how="left", validate="one_to_one")
 repaired["Outstanding"] = repaired["Outstanding"].fillna(repaired["outstanding"])
-print(repaired["Outstanding"].isna().sum(), "missing now")
-print(round(repaired["Outstanding"].sum(), 2), round(reference["outstanding"].sum(), 2))
+repaired["Outstanding"].isna().sum()                    # missing now
+```
+
+The total of the repaired export, and the total of `loans.csv`:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = export.drop_duplicates()
+reference = pd.read_csv("data/loans.csv")[["loan_id", "outstanding"]]
+
+repaired = export.merge(reference, left_on="Loan ID", right_on="loan_id", how="left", validate="one_to_one")
+repaired["Outstanding"] = repaired["Outstanding"].fillna(repaired["outstanding"])
+round(repaired["Outstanding"].sum(), 2), round(reference["outstanding"].sum(), 2)
 ```
 
 The totals agree: 131,370,708.60.
@@ -966,9 +1363,40 @@ import pandas as pd
 with sqlite3.connect("data/portfolio.db") as con:
     df = pd.read_sql("SELECT loan_id, product, outstanding, stage FROM loans", con)
 
-print(type(df), df.shape)          # rows, columns
-print(list(df.columns))
 df.head()
+```
+
+It is a normal DataFrame:
+
+```python run
+import sqlite3
+
+with sqlite3.connect("data/portfolio.db") as con:
+    df = pd.read_sql("SELECT loan_id, product, outstanding, stage FROM loans", con)
+
+type(df)
+```
+
+Its `shape`, as for a table read from a file:
+
+```python run
+import sqlite3
+
+with sqlite3.connect("data/portfolio.db") as con:
+    df = pd.read_sql("SELECT loan_id, product, outstanding, stage FROM loans", con)
+
+df.shape          # rows, columns
+```
+
+Its columns are the columns of the `SELECT`:
+
+```python run
+import sqlite3
+
+with sqlite3.connect("data/portfolio.db") as con:
+    df = pd.read_sql("SELECT loan_id, product, outstanding, stage FROM loans", con)
+
+list(df.columns)
 ```
 
 **`?` parameters.** Parameters work the same way as in lecture 12 - a `?` in the SQL and the values in
@@ -987,7 +1415,8 @@ with sqlite3.connect("data/portfolio.db") as con:
 df
 ```
 
-**Real dates.** `parse_dates` turns the text dates of SQLite into real dates:
+**Real dates.** `parse_dates` turns the text dates of SQLite into real dates - the type
+of the two columns is `datetime64`:
 
 ```python run
 import sqlite3
@@ -996,8 +1425,18 @@ import pandas as pd
 with sqlite3.connect("data/portfolio.db") as con:
     df = pd.read_sql("SELECT loan_id, start_date, maturity_date FROM loans", con,
                      parse_dates=["start_date", "maturity_date"])
-print(df.dtypes)
-print(df["maturity_date"].max())
+df.dtypes
+```
+
+So `max()` gives the latest date:
+
+```python run
+import sqlite3
+
+with sqlite3.connect("data/portfolio.db") as con:
+    df = pd.read_sql("SELECT loan_id, start_date, maturity_date FROM loans", con,
+                     parse_dates=["start_date", "maturity_date"])
+df["maturity_date"].max()
 ```
 
 ::: details Advanced: a DataFrame back to Python rows
@@ -1010,7 +1449,7 @@ import pandas as pd
 
 with sqlite3.connect("data/portfolio.db") as con:
     df = pd.read_sql("SELECT grade, pd_min, pd_max FROM rating_scale WHERE rating <= 3", con)
-print(df.to_dict("records"))
+df.to_dict("records")
 ```
 :::
 
@@ -1027,12 +1466,23 @@ from sqlalchemy import create_engine, text
 engine = create_engine("sqlite:///data/portfolio.db")      # the URL: dialect:///file
 
 df = pd.read_sql(text("SELECT segment, COUNT(*) AS clients FROM clients GROUP BY segment"), engine)
-print(df)
+engine.dispose()
+df
+```
+
+The engine works also without pandas. `engine.connect()` opens a connection,
+`con.execute` runs the query, and `scalar()` gives the one value of its result:
+
+```python run
+from sqlalchemy import create_engine, text
+
+engine = create_engine("sqlite:///data/portfolio.db")
 
 with engine.connect() as con:                               # also without pandas
     result = con.execute(text("SELECT COUNT(*) FROM loans WHERE stage = :stage"), {"stage": 2})
-    print(result.scalar())
+    loans_in_stage_2 = result.scalar()
 engine.dispose()
+loans_in_stage_2
 ```
 
 **Named parameters.** A DataFrame from the engine with **named** parameters - `text()` and a dictionary:
@@ -1066,17 +1516,42 @@ df
 
 ::: details Advanced: look into a database; read a whole table
 SQLAlchemy can also **look into** a database - the tables and their columns, for any
-database kind:
+database kind. `inspect(engine)` gives an inspector. Its `get_table_names()` gives the
+tables:
 
 ```python run
 from sqlalchemy import create_engine, inspect
 
 engine = create_engine("sqlite:///data/portfolio.db")
 inspector = inspect(engine)
-print(inspector.get_table_names())
-print([c["name"] for c in inspector.get_columns("ratings_history")])
-print(inspector.get_pk_constraint("ratings_history")["constrained_columns"])
+tables = inspector.get_table_names()
 engine.dispose()
+tables
+```
+
+`get_columns` gives the columns of one table, each as a dictionary - here only their
+names:
+
+```python run
+from sqlalchemy import create_engine, inspect
+
+engine = create_engine("sqlite:///data/portfolio.db")
+inspector = inspect(engine)
+columns = [c["name"] for c in inspector.get_columns("ratings_history")]
+engine.dispose()
+columns
+```
+
+`get_pk_constraint` gives the primary key of a table:
+
+```python run
+from sqlalchemy import create_engine, inspect
+
+engine = create_engine("sqlite:///data/portfolio.db")
+inspector = inspect(engine)
+key = inspector.get_pk_constraint("ratings_history")["constrained_columns"]
+engine.dispose()
+key
 ```
 
 **A whole table.** With an engine, pandas reads a whole table by its name:
@@ -1087,13 +1562,26 @@ from sqlalchemy import create_engine
 
 engine = create_engine("sqlite:///data/portfolio.db")
 scale = pd.read_sql_table("rating_scale", engine)
-print(scale.shape)
-print(scale[["grade", "pd_max"]].tail(3))
 engine.dispose()
+scale.shape
+```
+
+Its last rows:
+
+```python run
+from sqlalchemy import create_engine
+
+engine = create_engine("sqlite:///data/portfolio.db")
+scale = pd.read_sql_table("rating_scale", engine)
+engine.dispose()
+scale[["grade", "pd_max"]].tail(3)
 ```
 :::
 
 ### 7.3. Write a DataFrame to a table: `to_sql` {#write-a-dataframe-to-a-table-to-sql}
+
+`to_sql` writes the rows of a DataFrame into a table. Here into a database in memory,
+then a `SELECT` reads them back:
 
 ```python run
 import sqlite3
@@ -1102,8 +1590,9 @@ import pandas as pd
 work = sqlite3.connect(":memory:")
 regions = pd.DataFrame({"code": ["SOF", "VAR"], "name_en": ["Sofia", "Varna"]})
 regions.to_sql("regions", work, index=False, if_exists="replace")
-print(work.execute("SELECT * FROM regions").fetchall())
+rows = work.execute("SELECT * FROM regions").fetchall()
 work.close()
+rows
 ```
 
 `if_exists="replace"` drops and recreates the table; `"append"` adds rows; `"fail"`
@@ -1111,7 +1600,7 @@ work.close()
 
 ::: details Advanced: the trap of `"append"`
 The trap of `"append"`: run the load twice - the second run of the same month - and
-every row is there twice. Delete the month first (one transaction), then append:
+every row is there twice:
 
 ```python run
 import sqlite3
@@ -1122,13 +1611,28 @@ month = pd.DataFrame({"month_end": ["2026-09-30"] * 2, "loan_id": ["L1", "L2"], 
 
 for run in (1, 2):                                       # the script runs twice
     month.to_sql("balances", work, index=False, if_exists="append")
-print(work.execute("SELECT COUNT(*) FROM balances").fetchone())       # 4 rows - doubled
+count = work.execute("SELECT COUNT(*) FROM balances").fetchone()       # 4 rows - doubled
+work.close()
+count
+```
+
+Delete the month first (one transaction), then append:
+
+```python run
+import sqlite3
+
+work = sqlite3.connect(":memory:")
+month = pd.DataFrame({"month_end": ["2026-09-30"] * 2, "loan_id": ["L1", "L2"], "outstanding": [100.0, 50.0]})
+
+for run in (1, 2):                                       # the script runs twice
+    month.to_sql("balances", work, index=False, if_exists="append")
 
 with work:
     work.execute("DELETE FROM balances WHERE month_end = ?", ("2026-09-30",))
 month.to_sql("balances", work, index=False, if_exists="append")
-print(work.execute("SELECT COUNT(*) FROM balances").fetchone())       # 2 rows
+count = work.execute("SELECT COUNT(*) FROM balances").fetchone()       # 2 rows
 work.close()
+count
 ```
 :::
 
@@ -1172,30 +1676,41 @@ to start.
 
 ## Practice
 Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework)
-in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the
-terminal, in the repository root (with the virtual environment active):
+in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)).
+As in lecture 13, the tasks are **Jupyter notebooks**, in
+`14-pandas-select-aggregate-join/practice/`. Open one and choose the kernel: **Select
+Kernel** (top right) > **Python Environments** > the `.venv` of the repository.
 
-```bash
-python 14-pandas-select-aggregate-join/practice/task1-select.py
-```
+Each notebook starts with a **Setup** cell: run it first. Then each part has:
 
-| Task | File | What you do |
+- a Markdown cell with the task: what to compute, the name of the result and its
+  type, a hint, and the SQL / SAS equivalent;
+- a cell for **your code**: replace each `None` with your code;
+- a **check** cell: run it after your cell. It prints `OK`, `FAIL` (with what
+  you got and what is expected) or `TODO` (not done yet).
+
+The last cell prints how many checks are OK. Before you trust it, **Restart** the
+kernel and **Run All**: is everything still `OK`?
+
+| Task | Notebook | What you do |
 |------|------|-------------|
-| 1 | `task1-select.py` | Rows and columns: masks, `loc`, `iloc`, [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html), [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html), [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) |
-| 2 | `task2-predict-pandas.py` | Predict: masks, groups, joins, missing values |
-| 3 | `task3-new-columns.py` | New columns with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) and [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html) |
-| 4 | `task4-groupby.py` | Totals by group, named aggregation, `HAVING`, shares with [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html) |
-| 5 | `task5-merge.py` | Joins with clients and the rating scale, the anti-join, the EL |
-| 6 | `task6-missing.py` (Optional) | Missing values in the export: count, fill, drop, repair |
-| 7 | `task7-read-sql.py` | [`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) with parameters; shape, columns, a total |
+| 1 | `task1-select.ipynb` | Rows and columns: masks, `loc`, `iloc`, [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html), [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html), [`query`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html) |
+| 2 | `task2-predict-pandas.ipynb` | Predict masks, groups, joins, missing values: replace each `"?"` with your prediction (`OK` / `WRONG`, never the real value) |
+| 3 | `task3-new-columns.ipynb` | New columns with [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html), [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html), [`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) and [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html) |
+| 4 | `task4-groupby.ipynb` | Totals by group, named aggregation, `HAVING`, shares with [`transform`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.transform.html) |
+| 5 | `task5-merge.ipynb` | Joins with clients and the rating scale, the anti-join, the EL |
+| 6 | `task6-missing.ipynb` (Optional) | Missing values in the export: count, fill, repair |
+| 7 | `task7-read-sql.ipynb` | [`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) with parameters and dates, through `sqlite3` and SQLAlchemy; a DataFrame into a table |
 
 ## Homework
 
-1. `14-pandas-select-aggregate-join/homework.py` (in the homework repository): **the
-   portfolio report in pandas** - one function per table: exposure and EL by segment
-   and stage, the top 10 clients with their region and grade, the concentration of
-   the top 10, the clients without loans, the loans of defaulted clients. The checks
-   compare with the numbers of lectures 4, 6 and 12. Every check must print `OK`.
+1. `14-pandas-select-aggregate-join/homework.ipynb` (in the homework repository):
+   **the portfolio report in pandas**, step by step - join the loans with the clients
+   and the rating scale, add the PD and the EL, then the tables: exposure and EL by
+   segment and stage, the top 10 clients with their region and grade, the
+   concentration of the top 10, the loans of defaulted clients, the EL by segment and
+   by region. The checks compare with the numbers of lectures 4, 6 and 12. Every check
+   must print `OK`.
 2. The practice tasks you did not finish in class.
 3. Read the [final project](../project) brief and choose your report date and the
    tables you want in your report.
@@ -1218,22 +1733,37 @@ loans = pd.read_csv("data/loans.csv")
 # proc sort; by client_id descending outstanding; data first; set; by client_id; if first.client_id;
 largest = (loans.sort_values(["client_id", "outstanding"], ascending=[True, False])
                 .drop_duplicates("client_id", keep="first"))
-print(len(largest), "clients")
 largest[["client_id", "loan_id", "outstanding"]].head()
 ```
 
-[`groupby("client_id").head(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.head.html) does the same, and [`.head(2)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) keeps the first two of each
+One row is left for each client, so the number of rows is the number of clients:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+largest = (loans.sort_values(["client_id", "outstanding"], ascending=[True, False])
+                .drop_duplicates("client_id", keep="first"))
+len(largest)                                     # clients
+```
+
+[`groupby("client_id").head(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.head.html) does the same as the sort and `drop_duplicates`, and [`.head(2)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) keeps the first two of each
 group - not possible with SAS `FIRST.` alone. `keep="last"` is SAS `LAST.`.
 
 **`NODUPKEY`** - [`drop_duplicates(subset=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) ([lecture 13](./13-numpy-pandas-intro.md#distinct-values-missing-values-duplicates)); [`duplicated(keep=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html)
-marks **all** copies, to look at them:
+marks **all** copies. The number of rows whose id is there more than once:
 
 ```python run
 import pandas as pd
 
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
 copies = export[export.duplicated("Loan ID", keep=False)]
-print(len(copies), "rows belong to duplicated ids")
+len(copies)                                      # rows belong to duplicated ids
+```
+
+Sorted by the id, the copies are next to each other, to look at them:
+
+```python run
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+copies = export[export.duplicated("Loan ID", keep=False)]
 copies.sort_values("Loan ID").head(4)[["Loan ID", "Product", "Outstanding"]]
 ```
 
@@ -1281,13 +1811,19 @@ history = pd.read_csv("data/ratings_history.csv")
 # 1. sort so that the wanted row is LAST in each group, then keep="last"
 worst = (history.sort_values(["client_id", "rating", "month_end"])
                 .drop_duplicates("client_id", keep="last"))
-print(worst.head())
+worst.head()
+```
+
+```python
+import pandas as pd
+
+history = pd.read_csv("data/ratings_history.csv")
 
 # 2. LAG by group, then count the changes
 history = history.sort_values(["client_id", "month_end"])
 history["changed"] = history.groupby("client_id")["rating"].diff().fillna(0) != 0
 changes = history.groupby("client_id")["changed"].sum()
-print(changes.sort_values(ascending=False).head(3))
+changes.sort_values(ascending=False).head(3)
 ```
 :::
 

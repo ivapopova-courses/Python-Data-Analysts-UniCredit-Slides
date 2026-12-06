@@ -155,8 +155,9 @@ in short:
 Try the examples of this lecture there, one cell each. Before you trust a result,
 **Restart** the kernel and **Run All**.
 
-::: info The examples of this lecture are notebook cells
-Each example of this lecture is written like a cell of a Jupyter notebook:
+::: info The pandas examples are notebook cells
+Each example of this lecture and of lectures 14 and 15 is written like a cell of a
+Jupyter notebook:
 
 - **No `print`.** A cell shows the value of its **last line** under it: a table as a
   table, a column or a number as text. A line in the middle of a cell shows nothing,

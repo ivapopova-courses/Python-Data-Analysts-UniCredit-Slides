@@ -41,6 +41,8 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | NumPy, pandas, array, ndarray, broadcasting | |
 | Series, DataFrame, index, column | the pandas objects; "колона" is fine for column in plain text |
 | groupby, merge, join, pivot table | as in pandas / SQL |
+| window function, anti-join, self join, many-to-many join | "window функция"; the joins as in SQL (lecture 14, 2026-12-06) |
+| method chaining | the heading stays in English (lecture 14) |
 | regular expression, regex, pattern, group | |
 | repository, commit, push, pull, branch, merge, pull request | verbs: "направете commit", "качете с push" |
 | SQL, SAS, DATA step, PROC | terms of the tools the readers know |
@@ -133,3 +135,7 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | mask (a `True` / `False` array) | маска |
 | alignment (pandas) | подравняване (alignment) at first use |
 | sheet (Excel), sample / population (statistics) | лист; извадка / генерална съвкупност |
+| named aggregation | именувано агрегиране (named aggregation) at first use (lecture 14) |
+| default rate | делът на неизпълнение (default rate) at first use (lecture 15) |
+| band (of `pd.cut`) | интервал |
+| upgrades, downgrades (rating migration) | повишения, понижения |
