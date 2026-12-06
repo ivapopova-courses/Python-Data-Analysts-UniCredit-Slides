@@ -1249,6 +1249,10 @@ rates.tail(3)
 Other useful options: `skiprows` (a title above the table), `usecols="A:C"`,
 `dtype`, `na_values` - the same as for CSV.
 
+::: tip Try it
+Read all sheets of `fx_rates.xlsx`, and show the mean `GBP` rate of each month.
+:::
+
 ### 6.2. SAS datasets {#sas-datasets}
 
 pandas reads `.sas7bdat` and `.xpt` files directly - useful while SAS and Python live
@@ -1263,10 +1267,6 @@ SAS dates arrive as dates (pandas converts them), SAS missing values as `NaN`. T
 the **labels** and **formats** of the variables as well, the package `pyreadstat`
 (`pip install pyreadstat`) reads them: `df, meta = pyreadstat.read_sas7bdat(path)`,
 then `meta.column_labels`.
-
-::: tip Try it
-Read all sheets of `fx_rates.xlsx`, and show the mean `GBP` rate of each month.
-:::
 
 ## 7. A first look at the data
 

@@ -774,7 +774,7 @@ msgid "`normalize=True` gives the shares instead of the counts:"
 msgstr "`normalize=True` дава дяловете вместо броя:"
 
 #. box title
-#: site/lectures/13-numpy-pandas-intro.md:819 site/lectures/13-numpy-pandas-intro.md:984 site/lectures/13-numpy-pandas-intro.md:1267 site/lectures/13-numpy-pandas-intro.md:1464 site/lectures/13-numpy-pandas-intro.md:1625
+#: site/lectures/13-numpy-pandas-intro.md:819 site/lectures/13-numpy-pandas-intro.md:984 site/lectures/13-numpy-pandas-intro.md:1252 site/lectures/13-numpy-pandas-intro.md:1464 site/lectures/13-numpy-pandas-intro.md:1625
 msgid "Try it"
 msgstr "Пробвайте"
 
@@ -1128,25 +1128,25 @@ msgstr "Последните ѝ редове идват от последния 
 msgid "Other useful options: `skiprows` (a title above the table), `usecols=\"A:C\"`, `dtype`, `na_values` - the same as for CSV."
 msgstr "Други полезни опции: `skiprows` (заглавие над таблицата), `usecols=\"A:C\"`, `dtype`, `na_values` - същите като за CSV."
 
+#. paragraph
+#: site/lectures/13-numpy-pandas-intro.md:1253
+msgid "Read all sheets of `fx_rates.xlsx`, and show the mean `GBP` rate of each month."
+msgstr "Прочетете всички листове на `fx_rates.xlsx` и покажете средния курс на `GBP` за всеки месец."
+
 #. heading 3
-#: site/lectures/13-numpy-pandas-intro.md:1252
+#: site/lectures/13-numpy-pandas-intro.md:1256
 msgid "6.2. SAS datasets"
 msgstr "6.2. SAS datasets"
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1254
+#: site/lectures/13-numpy-pandas-intro.md:1258
 msgid "pandas reads `.sas7bdat` and `.xpt` files directly - useful while SAS and Python live side by side:"
 msgstr "pandas чете `.sas7bdat` и `.xpt` файлове директно - полезно, докато SAS и Python се използват едновременно:"
 
 #. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1262
+#: site/lectures/13-numpy-pandas-intro.md:1266
 msgid "SAS dates arrive as dates (pandas converts them), SAS missing values as `NaN`. To get the **labels** and **formats** of the variables as well, the package `pyreadstat` (`pip install pyreadstat`) reads them: `df, meta = pyreadstat.read_sas7bdat(path)`, then `meta.column_labels`."
 msgstr "SAS датите пристигат като дати (pandas ги преобразува), липсващите стойности на SAS - като `NaN`. За да получите и **labels** и **formats** на променливите, пакетът `pyreadstat` (`pip install pyreadstat`) ги чете: `df, meta = pyreadstat.read_sas7bdat(path)`, после `meta.column_labels`."
-
-#. paragraph
-#: site/lectures/13-numpy-pandas-intro.md:1268
-msgid "Read all sheets of `fx_rates.xlsx`, and show the mean `GBP` rate of each month."
-msgstr "Прочетете всички листове на `fx_rates.xlsx` и покажете средния курс на `GBP` за всеки месец."
 
 #. heading 2
 #: site/lectures/13-numpy-pandas-intro.md:1271
