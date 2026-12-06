@@ -1688,12 +1688,14 @@ stage = pd.Series([1, 2, None, 3])
 stage                                          # float64: 1.0, 2.0, NaN, 3.0
 ```
 
+::: details Advanced: the nullable type `Int64`
 The **nullable** type `Int64` keeps it whole; the missing value is shown as `<NA>`:
 
 ```python run
 stage = pd.Series([1, 2, None, 3])
 stage.astype("Int64")                          # 1, 2, <NA>, 3
 ```
+:::
 
 ### 8.5. Save memory with the right types {#memory}
 
