@@ -754,7 +754,7 @@ outstanding = pd.read_csv("data/loans.csv")["outstanding"]
 outstanding.head(3)
 ```
 
-`describe()` gives its count, mean, min, max and more (section 7):
+[`describe()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.describe.html) gives its count, mean, min, max and more (section 7):
 
 ```python run
 outstanding = pd.read_csv("data/loans.csv")["outstanding"]
@@ -1131,7 +1131,7 @@ df = pd.read_csv(io.StringIO(text), na_values=[".", "n/a", "NR"])
 df
 ```
 
-`isna().sum()` counts the missing values (more in section 7.3):
+[`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html)`.sum()` counts the missing values (more in section 7.3):
 
 ```python run
 import io
@@ -1291,92 +1291,142 @@ subsections after it run each method on the loan portfolio.
 
 | Question | SAS | pandas |
 |---|---|---|
-| how big? | `PROC CONTENTS` | `df.shape`, [`len(df)`](https://docs.python.org/3/builtins/functions.html#len) |
-| which columns, which types? | `PROC CONTENTS` | `df.dtypes`, [`df.info()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.info.html) |
+| how big? | `PROC CONTENTS` | [`df.shape`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.shape.html), [`len(df)`](https://docs.python.org/3/builtins/functions.html#len) |
+| which columns, which types? | `PROC CONTENTS` | [`df.dtypes`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dtypes.html), [`df.info()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.info.html) |
 | what do rows look like? | `PROC PRINT (OBS=10)` | [`df.head(10)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html), [`df.sample(5)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sample.html) |
 | numbers: n, mean, min, max? | `PROC MEANS` | [`df.describe()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) |
 | categories: how many of each? | `PROC FREQ` | [`df["col"].value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) |
 | missing values? | `PROC MEANS NMISS` | [`df.isna().sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) |
 | duplicates? | `PROC SORT NODUPKEY` + the log | [`df.duplicated().sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html) |
 
-### 7.1. `info()` and `describe()`: `PROC CONTENTS` and `PROC MEANS` {#info-proc-contents}
+### 7.1. `info()` and `describe()` {#info-proc-contents}
 
-**`info()`: `PROC CONTENTS`.**
+Two methods give you the big picture of a whole DataFrame: `info()` shows its
+structure (the columns and their types), and `describe()` gives the basic statistics
+of its values.
+
+**`info()`: the columns and their types.** [`info()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.info.html)
+prints a short report about the DataFrame. The first line gives the number of rows
+(`RangeIndex: 400 entries`). Then, for every column, it shows its name, how many of
+its values are not missing (`Non-Null Count`) and its type (`Dtype`). The last lines
+count the columns of each type and show how much memory the table takes.
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans.info()
 ```
 
-The columns, their non-missing counts, their types, and the memory. A column whose
-non-null count is lower than the number of rows has missing values.
+Compare the `Non-Null Count` of each column with the number of rows. If a column has
+fewer non-null values than there are rows, some of its values are missing. Here all
+columns have 400 values, so nothing is missing. `info()` prints its report itself, so
+you do not need `print()` around it.
 
-**`describe()`: `PROC MEANS`.**
+**`describe()`: statistics of the number columns.** [`describe()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html)
+computes summary statistics for every number column and returns them as a new
+DataFrame: one column for each number column of `loans`, one row for each statistic.
+The text columns are left out. `.round(2)` only rounds the result to 2 decimals, so
+that it is easier to read:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans.describe().round(2)
 ```
 
-For every number column: `count` (the non-missing values), `mean`, `std`, `min`, the
-percentiles `25%`, `50%` (the median) and `75%`, and `max`.
+The rows of the result are:
 
-**Text columns.** For the text columns: [`describe(include="object")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html) in pandas 2.2, `include="str"` in
-pandas 3 - or simply `include="all"` (works in both):
+- `count` - how many values are not missing;
+- `mean` - the average;
+- `std` - the standard deviation: how far the values are spread around the mean;
+- `min` and `max` - the smallest and the largest value;
+- `25%`, `50%` and `75%` - the percentiles: a quarter of the values are below the
+  `25%` value, half of them below the `50%` value (the median), and three quarters
+  below the `75%` value.
+
+A quick check: when the mean is much larger than the median, a few very large values
+pull the mean up. This is typical for loan amounts.
+
+**Text columns.** By default `describe()` looks only at the number columns. The
+parameter `include` chooses which columns to describe; `include="all"` takes all of
+them, numbers and text:
 
 ```python run
 clients = pd.read_csv("data/clients.csv")
 clients.describe(include="all")
 ```
 
-For text columns: `count`, `unique` (the distinct values), `top` (the most frequent
-value) and `freq` (how often `top` appears); for numbers, the statistics above.
+A text column has no mean and no minimum, so it gets other statistics: `count` (the
+values that are not missing), `unique` (how many distinct values it has), `top` (the
+most frequent value) and `freq` (how many times `top` appears). Where a statistic does
+not apply to a column, the cell shows `NaN`. To describe only the text columns, write
+`include="object"` in pandas 2.2 and `include="str"` in pandas 3; `include="all"` works
+the same in both versions.
 
-**Other percentiles.** `percentiles=` asks for other percentiles than 25%, 50% and
-75% - the tails matter in risk:
+**Other percentiles.** `describe()` works on a single column too. Its parameter
+`percentiles` sets which percentiles to show instead of 25%, 50% and 75%, as numbers
+between 0 and 1 (the median is always shown). In risk work the tails often matter
+more than the middle: below, `1%` is the amount under which the smallest 1% of the
+loans lie, and `99%` the amount under which 99% of them lie - only the largest 1% are
+above it.
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans["outstanding"].describe(percentiles=[0.01, 0.5, 0.99]).round(2)
 ```
 
-### 7.2. `value_counts()`: `PROC FREQ` {#value-counts-proc-freq}
+### 7.2. `value_counts()`: how many of each value {#value-counts-proc-freq}
 
-In section 3.3, [`value_counts`](#counting-value-counts) counted the values of a small
-Series. On the columns of a file it is your `PROC FREQ`:
+In section 3.3, [`value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
+counted the values of a small Series. It works the same way on a column of a file: for
+each distinct value it gives the number of rows that have it, the most frequent value
+first.
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans["product"].value_counts()
 ```
 
-The shares of the stages, sorted by the stage (section 3.3):
+**Shares instead of counts.** With `normalize=True` (section 3.3) you get the share of
+each value instead of its count; the shares add up to 1. `value_counts()` sorts the
+result by the count. To see the stages in their natural order 1, 2, 3, add
+[`sort_index()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.sort_index.html):
+it sorts the result by its index, here the stage numbers.
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans["stage"].value_counts(normalize=True).sort_index().round(3)
 ```
 
-By default `value_counts` leaves out the missing values, like `PROC FREQ`;
-`dropna=False` counts them too, like the `MISSING` option:
+**Missing values.** By default `value_counts()` leaves out the missing values, so the
+counts can add up to less than the number of rows. With `dropna=False` the missing
+values are counted too, in a row of their own (`NaN`). The export of section 5 has
+products that are missing:
 
 ```python run
-loans = pd.read_csv("data/loans.csv")
-loans["currency"].value_counts(dropna=False)      # also count the missing ones
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
+export["Product"].value_counts(dropna=False)      # also count the missing ones
 ```
 
-**Counts by range.** [`value_counts(bins=[0, 4, 8, 12, 16])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
-puts each number into a range and counts the rows in each one - a first histogram as a
-table. `(4.0, 8.0]` means "above 4, up to 8":
+**Counts by range.** For a column with many different numbers, like an interest rate,
+counting each value tells you little. The parameter `bins` gives the limits of ranges
+instead: [`value_counts(bins=[0, 4, 8, 12, 16])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
+puts each number into one of the ranges 0 - 4, 4 - 8, 8 - 12 and 12 - 16 and counts
+the rows in each one - a first histogram, as a table. In the result, `(4.0, 8.0]`
+means "above 4, up to and including 8": a round bracket leaves the limit out, a square
+bracket includes it. The first range starts a little below 0 (`-0.001`), so that a
+rate of exactly 0 is counted too.
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans["interest_rate"].value_counts(bins=[0, 4, 8, 12, 16]).sort_index()
 ```
 
-**A two-way table.** Two variables - `TABLES stage * currency` - is [`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) ([lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares)).
-It counts the rows for each pair of values: the stages in the rows, the currencies in
-the columns; `margins=True` adds the totals (`All`):
+**Two columns at once.** `value_counts()` counts the values of one column. To count
+the pairs of values of two columns - for example, how many loans of each stage there
+are in each currency - use [`pd.crosstab()`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html).
+Its first argument gives the rows of the result, the second its columns, and each cell
+is the number of loans with that pair of values. `margins=True` adds a row and a
+column of totals, named `All`. [Lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares)
+shows more of it.
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -1387,40 +1437,57 @@ pd.crosstab(loans["stage"], loans["currency"], margins=True)
 
 Before you trust a new file, check four more things: how many distinct values each
 column has, where values are missing, whether rows repeat, and which period the dates
-cover. Here on the export of section 5, which has all these problems.
-[`nunique()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nunique.html)
-counts the distinct values of each column:
+cover. The examples use the export file of section 5 (`loans_export.csv`), which has
+all these problems.
+
+**Distinct values.** [`nunique()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nunique.html)
+counts the distinct values of each column (the missing values are not counted). A
+column with as many distinct values as there are rows, like an id, has no repeated
+values; a column with only a few, like the stage, holds categories.
 
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.nunique()                                # distinct values per column
 ```
 
-[`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html) gives a DataFrame of `True` / `False`; [`.sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html) counts the `True` per column -
-the masks of section 2, for a whole table:
+Notice that `Loan ID` has fewer distinct values than the file has rows: some ids
+appear more than once. We come back to them below.
+
+**Missing values.** [`isna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html)
+checks every cell of the table. It returns a DataFrame of the same size, with `True`
+where the value is missing and `False` everywhere else. [`.sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html)
+then adds up each column. `True` counts as 1 and `False` as 0, so the result is the
+number of missing values in each column - the same idea as the sum of a mask in
+section 2.6, for a whole table:
 
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.isna().sum()                             # missing values per column
 ```
 
-[`duplicated()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html)
-marks with `True` each row that is an exact copy of an earlier row:
+**Repeated rows.** [`duplicated()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html)
+goes through the rows from top to bottom and marks with `True` each row that is an
+exact copy of a row above it: all its values are the same. The first row of a group
+of copies gets `False`; only the repeats get `True`. `.sum()` counts them:
 
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.duplicated().sum()                       # rows that are exact copies of an earlier row
 ```
 
-On one column, it marks each value that already appeared above - here the loan ids:
+On a single column, `duplicated()` compares only the values of that column: it marks
+each value that already appeared higher up. On the loan ids, it counts the ids that
+appear more than once, even when the rows differ in the other columns:
 
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export["Loan ID"].duplicated().sum()            # loan ids that appear more than once
 ```
 
-**Remove copies.** To remove the exact copies, [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) - like SAS `PROC SORT NODUPRECS`, but it
-keeps the order of the rows (the first copy stays). The rows before and after:
+**Remove the copies.** [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html)
+returns a new DataFrame without the exact copies. Of each group of identical rows it
+keeps the first one, and the rows stay in their order. The original DataFrame does
+not change. The number of rows before and after:
 
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
@@ -1428,7 +1495,9 @@ unique_rows = export.drop_duplicates()
 len(export), len(unique_rows)                  # the rows before and after
 ```
 
-Do some loan ids still appear more than once?
+Do some loan ids still appear more than once? If they do, the file has rows with the
+same id but different values in other columns, and you have to find out which of them
+is right.
 
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
@@ -1436,20 +1505,28 @@ unique_rows = export.drop_duplicates()
 unique_rows["Loan ID"].duplicated().sum()      # loan ids that still appear more than once
 ```
 
-[`drop_duplicates(subset=["Loan ID"])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) compares only that column (`NODUPKEY`). A new
-DataFrame comes back; the old one does not change.
+Here none do: all the repeated ids were exact copies. To keep only one row for each
+id whatever the other columns contain, give the column in `subset`:
+`drop_duplicates(subset=["Loan ID"])` compares only that column and keeps the first
+row of each id.
 
 **The range of the dates.** The first and the last date show which period the file
-covers - is it the month you expected? `parse_dates` (section 5.1) makes the columns
-dates, so `min()` and `max()` work on them:
+covers - is it the month you expected? The parameter `parse_dates` of `read_csv`
+(section 5.1) reads the columns as dates, so [`min()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.min.html)
+and [`max()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.max.html)
+give the earliest and the latest date:
 
 ```python run
 loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
 loans["start_date"].min(), loans["start_date"].max()       # the first and the last date
 ```
 
-[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the date parts of a whole column ([lecture 15](./15-pandas-reports.md#_3-dates-and-month-ends) uses it a lot).
-`.dt.year` is the year of each date - here, how many loans mature in each year:
+For a column of dates, [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html)
+gives the parts of each date, for the whole column at once: `.dt.year` is the year,
+`.dt.month` the month, `.dt.day` the day ([lecture 15](./15-pandas-reports.md#_3-dates-and-month-ends)
+uses it a lot). Below, `.dt.year` takes the year of each maturity date,
+`value_counts()` counts how many loans mature in each year, and `head()` shows only
+the first five years:
 
 ```python run
 loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
@@ -1458,10 +1535,24 @@ loans["maturity_date"].dt.year.value_counts().sort_index().head()
 
 ### 7.4. A function that profiles every column {#a-profile-function}
 
-The same questions for every new file - write them once, as a function ([session 4](./04-functions.md)).
-It returns a new DataFrame with one row for each column of `df`: the four Series below
-have the column names as their index, so they fit side by side.
-`df.iloc[0]` is the first row of `df` (`iloc` takes rows by position, [lecture 3](./03-lists-tuples-sets.md#slices-of-strings-sas-sql-substr)):
+You ask the same questions about every new file, so it pays to write them once, as a
+function ([session 4](./04-functions.md)), and call it on each new file. The function
+`profile` below returns a new DataFrame with one row for each column of `df`, and
+four facts about that column:
+
+- `type` - the type of the column, from `df.dtypes`.
+  [`astype(str)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.astype.html)
+  turns each type into its name as text (section 8.2 shows more of `astype`);
+- `missing` - the number of missing values, from `df.isna().sum()`;
+- `distinct` - the number of distinct values, from `df.nunique()`;
+- `example` - the value in the first row.
+  [`df.iloc[0]`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html)
+  takes a row by its position, and positions start at 0, as in
+  [lecture 3](./03-lists-tuples-sets.md#slices-of-strings-sas-sql-substr).
+
+Each of the four is a Series whose index holds the column names of `df`. When you
+build a DataFrame from a dictionary of such Series, pandas lines them up by their
+index (the alignment of section 3.2), so each row of the result describes one column:
 
 ```python run
 def profile(df):
