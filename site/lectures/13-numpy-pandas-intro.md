@@ -112,7 +112,13 @@ variables. pandas code looks like the second.
 `pip install -r requirements.txt` installs pandas 3 today ([session 1](./01-intro-syntax-types.md#packages-and-pip)); this site runs
 pandas 3 too. Where pandas 2.2 behaves differently, these pages say so - mostly the
 type of text columns (`str` in 3, `object` in 2.2) and copies of a DataFrame (lecture
-14). Check your version: `pd.__version__`.
+14). Check which version you have - in your notebook it may differ from the site:
+
+```python run
+import pandas as pd
+
+print(pd.__version__)
+```
 :::
 
 ### 1.3. The alternatives to pandas {#the-alternatives-to-pandas}
