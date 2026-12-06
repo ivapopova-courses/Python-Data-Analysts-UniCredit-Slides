@@ -565,14 +565,14 @@ last 3 rows after the sort:
 ```python run
 import pandas as pd
 
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.sort_values("Outstanding")[["Loan ID", "Outstanding"]].tail(3)
 ```
 
 `na_position="first"` puts them first, as in SAS:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.sort_values("Outstanding", na_position="first")[["Loan ID", "Outstanding"]].head(3)
 ```
 
@@ -1178,7 +1178,7 @@ the missing ones - SAS `N` and `NMISS`:
 ```python run
 import pandas as pd
 
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 amounts = export["Outstanding"]
 len(amounts), amounts.count(), amounts.isna().sum()     # N, N without missing, NMISS
 ```
@@ -1186,7 +1186,7 @@ len(amounts), amounts.count(), amounts.isna().sum()     # N, N without missing, 
 The sum and the mean skip the missing values:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 amounts = export["Outstanding"]
 round(amounts.sum(), 2), round(amounts.mean(), 2)
 ```
@@ -1194,7 +1194,7 @@ round(amounts.sum(), 2), round(amounts.mean(), 2)
 `skipna=False` does not skip them, so the sum is `NaN`:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 amounts = export["Outstanding"]
 round(amounts.sum(skipna=False), 2)                     # NaN: what NumPy would give
 ```
@@ -1213,14 +1213,14 @@ One value for one column - the missing products become `"unknown"`:
 ```python run
 import pandas as pd
 
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export["Product"].fillna("unknown").value_counts().tail(3)
 ```
 
 A dictionary gives a value per column. After it, these columns have no missing values:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 filled = export.fillna({"Product": "unknown", "Interest rate %": 0.0})
 filled[["Product", "Interest rate %"]].isna().sum().to_dict()
 ```
@@ -1244,21 +1244,21 @@ The rows of the export:
 ```python run
 import pandas as pd
 
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 len(export)
 ```
 
 [`dropna()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html) without `subset` drops a row with **any** missing value - often too much:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 len(export.dropna())
 ```
 
 Name the columns that matter with `subset` - here only the rows without an amount go:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 len(export.dropna(subset=["Outstanding"]))
 ```
 
@@ -1281,7 +1281,7 @@ the rows that are not `credit_card` include the 3 rows without a product:
 ```python run
 import pandas as pd
 
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 not_card = export["Product"] != "credit_card"
 not_card.sum()                      # rows are not credit_card - including the 3 without a product
 ```
@@ -1289,14 +1289,14 @@ not_card.sum()                      # rows are not credit_card - including the 3
 [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) drops the `NaN` key. The rows in all the groups together:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.groupby("Product")["Outstanding"].size().sum()     # rows in the groups (NaN dropped)
 ```
 
 `dropna=False` keeps the `NaN` key as a group of its own:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.groupby("Product", dropna=False)["Outstanding"].size().tail(2)
 ```
 
@@ -1319,7 +1319,7 @@ reference value next to each row, [`fillna`](https://pandas.pydata.org/docs/refe
 ```python run
 import pandas as pd
 
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export = export.drop_duplicates()
 reference = pd.read_csv("data/loans.csv")[["loan_id", "outstanding"]]
 
@@ -1331,7 +1331,7 @@ repaired["Outstanding"].isna().sum()                    # missing now
 The total of the repaired export, and the total of `loans.csv`:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export = export.drop_duplicates()
 reference = pd.read_csv("data/loans.csv")[["loan_id", "outstanding"]]
 
@@ -1754,7 +1754,7 @@ marks **all** copies. The number of rows whose id is there more than once:
 ```python run
 import pandas as pd
 
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 copies = export[export.duplicated("Loan ID", keep=False)]
 len(copies)                                      # rows belong to duplicated ids
 ```
@@ -1762,7 +1762,7 @@ len(copies)                                      # rows belong to duplicated ids
 Sorted by the id, the copies are next to each other, to look at them:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 copies = export[export.duplicated("Loan ID", keep=False)]
 copies.sort_values("Loan ID").head(4)[["Loan ID", "Product", "Outstanding"]]
 ```
