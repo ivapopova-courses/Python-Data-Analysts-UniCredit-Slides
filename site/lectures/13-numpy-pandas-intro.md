@@ -1131,7 +1131,7 @@ df = pd.read_csv(io.StringIO(text), na_values=[".", "n/a", "NR"])
 df
 ```
 
-`isna().sum()` counts the missing values (section 5.6):
+`isna().sum()` counts the missing values (section 5.7):
 
 ```python run
 import io
@@ -1175,7 +1175,7 @@ text = """branch,eik,limit
 pd.read_csv(io.StringIO(text), dtype={"branch": str, "eik": str})
 ```
 
-### 5.5. Only some columns and rows; a `cp1251` file {#some-columns-some-rows-another-encoding}
+### 5.5. Only some columns and rows {#some-columns-some-rows}
 
 `usecols` reads only the listed columns, `nrows` only the first rows - useful for a
 first look at a big file (SAS `KEEP=` and `OBS=`):
@@ -1184,15 +1184,17 @@ first look at a big file (SAS `KEEP=` and `OBS=`):
 pd.read_csv("data/loans.csv", usecols=["loan_id", "product", "outstanding"], nrows=5)
 ```
 
-A file from an old Windows system with Cyrillic text is often in `cp1251`: give its
-`encoding`, or the letters come out wrong
+### 5.6. Cyrillic text: the file's encoding {#cyrillic-text-the-files-encoding}
+
+`read_csv` expects UTF-8. A file from an old Windows system with Cyrillic text is often
+in `cp1251`: give its `encoding`, or the letters come out wrong
 ([lecture 8](./08-errors-and-files.md#encodings-utf-8-cp1251-and-cyrillic)):
 
 ```python run
-pd.read_csv("data/regions_bg.csv", encoding="cp1251")     # lecture 7: cp1251
+pd.read_csv("data/regions_bg.csv", encoding="cp1251")     # lecture 8: cp1251
 ```
 
-### 5.6. Check the result against a trusted source {#check-the-result-against-a-trusted-source}
+### 5.7. Check the result against a trusted source {#check-the-result-against-a-trusted-source}
 
 The export and `loans.csv` should hold the same loans. After reading a file, compare
 it with a source you trust - the habit of [lecture 7](./07-text-and-regex.md): the
