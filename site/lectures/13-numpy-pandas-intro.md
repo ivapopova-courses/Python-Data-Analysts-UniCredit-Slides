@@ -1131,7 +1131,7 @@ df = pd.read_csv(io.StringIO(text), na_values=[".", "n/a", "NR"])
 df
 ```
 
-`isna().sum()` counts the missing values (section 5.7):
+`isna().sum()` counts the missing values (more in section 7.3):
 
 ```python run
 import io
@@ -1193,48 +1193,6 @@ in `cp1251`: give its `encoding`, or the letters come out wrong
 ```python run
 pd.read_csv("data/regions_bg.csv", encoding="cp1251")     # lecture 8: cp1251
 ```
-
-### 5.7. Check the result against a trusted source {#check-the-result-against-a-trusted-source}
-
-The export and `loans.csv` should hold the same loans. After reading a file, compare
-it with a source you trust - the habit of [lecture 7](./07-text-and-regex.md): the
-number of rows, the total amount, duplicates, missing values.
-
-First the number of rows and the total, side by side in a small table: a DataFrame from
-a dictionary (section 4.1), with the names of the files as its index. The totals are in
-EUR million (`1e6` is 1,000,000):
-
-```python run
-clean = pd.read_csv("data/loans.csv")
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
-
-pd.DataFrame({"rows": [len(clean), len(export)],
-              "total_mln": [clean["outstanding"].sum() / 1e6,
-                            export["Outstanding"].sum() / 1e6]},
-             index=["loans.csv", "export"]).round(2)
-```
-
-Now the duplicates of the export: `duplicated()` marks with `True` each id that
-already appeared above, and `.sum()` counts the `True` values (more in section 7.3):
-
-```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
-export["Loan ID"].duplicated().sum()          # duplicated ids
-```
-
-And the missing amounts: `isna()` marks each missing value with `True`:
-
-```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
-export["Outstanding"].isna().sum()            # missing amounts
-```
-
-The export has 6 rows more (duplicates) and 8 missing amounts - [lecture 14](./14-pandas-select-aggregate-join.md#_6-missing-values) cleans them.
-
-::: tip Try it
-Read only the columns `Loan ID`, `Product` and `Outstanding` of the export (`usecols`),
-with the right options. How many rows have no product?
-:::
 
 ## 6. Reading Excel (and SAS) files
 
