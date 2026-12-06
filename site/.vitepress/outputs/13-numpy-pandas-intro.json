@@ -96,7 +96,7 @@
  "ae623e67": [
   {
    "kind": "log",
-   "text": "8"
+   "text": "9"
   }
  ],
  "25ee645a": [
@@ -1043,44 +1043,6 @@
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>client_id</th>\n      <th>segment</th>\n      <th>region</th>\n      <th>industry</th>\n      <th>rating</th>\n      <th>client_since</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>count</th>\n      <td>150</td>\n      <td>150</td>\n      <td>150</td>\n      <td>59</td>\n      <td>150.000000</td>\n      <td>150</td>\n    </tr>\n    <tr>\n      <th>unique</th>\n      <td>150</td>\n      <td>3</td>\n      <td>7</td>\n      <td>9</td>\n      <td>NaN</td>\n      <td>149</td>\n    </tr>\n    <tr>\n      <th>top</th>\n      <td>C0001</td>\n      <td>retail</td>\n      <td>Ruse</td>\n      <td>M</td>\n      <td>NaN</td>\n      <td>2007-04-21</td>\n    </tr>\n    <tr>\n      <th>freq</th>\n      <td>1</td>\n      <td>91</td>\n      <td>28</td>\n      <td>12</td>\n      <td>NaN</td>\n      <td>2</td>\n    </tr>\n    <tr>\n      <th>mean</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>5.126667</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>std</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>1.684101</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>min</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>1.000000</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>25%</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>4.000000</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>50%</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>5.000000</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>75%</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>6.000000</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>max</th>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>NaN</td>\n      <td>10.000000</td>\n      <td>NaN</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "1b8edd3e": [
-  {
-   "kind": "log",
-   "text": "count        400.00"
-  },
-  {
-   "kind": "log",
-   "text": "mean      328426.77"
-  },
-  {
-   "kind": "log",
-   "text": "std      1051459.97"
-  },
-  {
-   "kind": "log",
-   "text": "min          105.66"
-  },
-  {
-   "kind": "log",
-   "text": "1%           224.74"
-  },
-  {
-   "kind": "log",
-   "text": "50%        21430.36"
-  },
-  {
-   "kind": "log",
-   "text": "99%      6136040.58"
-  },
-  {
-   "kind": "log",
-   "text": "max      8999760.03"
-  },
-  {
-   "kind": "log",
-   "text": "Name: outstanding, dtype: float64"
-  }
- ],
  "23ea55d7": [
   {
    "kind": "log",
@@ -1203,12 +1165,6 @@
   {
    "kind": "log",
    "text": "Name: count, dtype: int64"
-  }
- ],
- "92570df9": [
-  {
-   "kind": "html",
-   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>currency</th>\n      <th>EUR</th>\n      <th>USD</th>\n      <th>All</th>\n    </tr>\n    <tr>\n      <th>stage</th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>1</th>\n      <td>289</td>\n      <td>34</td>\n      <td>323</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>54</td>\n      <td>4</td>\n      <td>58</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>18</td>\n      <td>1</td>\n      <td>19</td>\n    </tr>\n    <tr>\n      <th>All</th>\n      <td>361</td>\n      <td>39</td>\n      <td>400</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
  "5683a595": [

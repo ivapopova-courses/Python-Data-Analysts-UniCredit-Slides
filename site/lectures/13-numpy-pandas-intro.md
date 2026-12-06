@@ -1361,17 +1361,6 @@ not apply to a column, the cell shows `NaN`. To describe only the text columns, 
 `include="object"` in pandas 2.2 and `include="str"` in pandas 3; `include="all"` works
 the same in both versions.
 
-**Other percentiles.** `describe()` works on a single column too. Its parameter
-`percentiles` sets which percentiles to show instead of 25%, 50% and 75%, as numbers
-between 0 and 1 (the median is always shown). In risk work the tails often matter
-more than the middle: below, `1%` is the amount under which the smallest 1% of the
-loans lie, and `99%` the amount under which 99% of them lie - only the largest 1% are
-above it.
-
-```python run
-loans = pd.read_csv("data/loans.csv")
-loans["outstanding"].describe(percentiles=[0.01, 0.5, 0.99]).round(2)
-```
 
 ### 7.2. `value_counts()`: how many of each value {#value-counts-proc-freq}
 
@@ -1418,19 +1407,6 @@ rate of exactly 0 is counted too.
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans["interest_rate"].value_counts(bins=[0, 4, 8, 12, 16]).sort_index()
-```
-
-**Two columns at once.** `value_counts()` counts the values of one column. To count
-the pairs of values of two columns - for example, how many loans of each stage there
-are in each currency - use [`pd.crosstab()`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html).
-Its first argument gives the rows of the result, the second its columns, and each cell
-is the number of loans with that pair of values. `margins=True` adds a row and a
-column of totals, named `All`. [Lecture 15](./15-pandas-reports.md#pd-crosstab-counts-and-shares)
-shows more of it.
-
-```python run
-loans = pd.read_csv("data/loans.csv")
-pd.crosstab(loans["stage"], loans["currency"], margins=True)
 ```
 
 ### 7.3. Distinct values, missing values, duplicates, dates {#distinct-values-missing-values-duplicates}
