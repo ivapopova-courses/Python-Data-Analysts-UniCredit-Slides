@@ -1,16 +1,4 @@
 {
- "63215961": [
-  {
-   "kind": "log",
-   "text": "<class 'pandas.DataFrame'>"
-  }
- ],
- "99776728": [
-  {
-   "kind": "html",
-   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>rows</th>\n      <th>total_mln</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>loans.csv</th>\n      <td>400</td>\n      <td>131.37</td>\n    </tr>\n    <tr>\n      <th>export</th>\n      <td>406</td>\n      <td>130.29</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
-  }
- ],
  "fbdce7a2": [
   {
    "kind": "log",
@@ -393,12 +381,6 @@
    "text": "array([False,  True, False])"
   }
  ],
- "a7aedd2b": [
-  {
-   "kind": "log",
-   "text": "dtype('int32')"
-  }
- ],
  "c6d9ec30": [
   {
    "kind": "log",
@@ -677,24 +659,6 @@
    "text": "Name: proportion, dtype: float64"
   }
  ],
- "f881847a": [
-  {
-   "kind": "log",
-   "text": "1    4"
-  },
-  {
-   "kind": "log",
-   "text": "2    2"
-  },
-  {
-   "kind": "log",
-   "text": "3    1"
-  },
-  {
-   "kind": "log",
-   "text": "Name: count, dtype: int64"
-  }
- ],
  "86f26a0b": [
   {
    "kind": "html",
@@ -713,16 +677,16 @@
    "text": "['loan_id', 'product', 'outstanding', 'stage']"
   }
  ],
- "5f6faeaa": [
-  {
-   "kind": "html",
-   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>client_id</th>\n      <th>segment</th>\n      <th>rating</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>C0001</td>\n      <td>retail</td>\n      <td>3</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>C0002</td>\n      <td>sme</td>\n      <td>5</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
-  }
- ],
- "2731999b": [
+ "a1d00cdf": [
   {
    "kind": "log",
    "text": "<class 'pandas.Series'>"
+  }
+ ],
+ "d3d88918": [
+  {
+   "kind": "log",
+   "text": "<class 'pandas.DataFrame'>"
   }
  ],
  "c780a3f3": [
@@ -817,7 +781,7 @@
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th></th>\n      <th></th>\n      <th>Loan ID;Client ID;Product;Currency;Start date;Maturity date;Amount;Outstanding;Interest rate %;Days past due;Stage</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>L000001;C0080;investment;EUR;22.01.2026;22.01.2031;1156900</th>\n      <th>00;1044231</th>\n      <th>30;8</th>\n      <td>83;0;1</td>\n    </tr>\n    <tr>\n      <th>L000002;C0132;investment;EUR;16.04.2019;16.04.2029;1977400</th>\n      <th>00;651927</th>\n      <th>30;5</th>\n      <td>44;35;2</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "db9a41dd": [
+ "804659f5": [
   {
    "kind": "log",
    "text": "Loan ID                       str"
@@ -867,19 +831,19 @@
    "text": "dtype: object"
   }
  ],
- "63f10d36": [
+ "9cb05a2d": [
   {
    "kind": "html",
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Loan ID</th>\n      <th>Client ID</th>\n      <th>Product</th>\n      <th>Currency</th>\n      <th>Start date</th>\n      <th>Maturity date</th>\n      <th>Amount</th>\n      <th>Outstanding</th>\n      <th>Interest rate %</th>\n      <th>Days past due</th>\n      <th>Stage</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>C0080</td>\n      <td>investment</td>\n      <td>EUR</td>\n      <td>2026-01-22</td>\n      <td>2031-01-22</td>\n      <td>1156900.0</td>\n      <td>1044231.30</td>\n      <td>8.83</td>\n      <td>0</td>\n      <td>1</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>C0132</td>\n      <td>investment</td>\n      <td>EUR</td>\n      <td>2019-04-16</td>\n      <td>2029-04-16</td>\n      <td>1977400.0</td>\n      <td>651927.30</td>\n      <td>5.44</td>\n      <td>35</td>\n      <td>2</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>C0084</td>\n      <td>credit_card</td>\n      <td>EUR</td>\n      <td>2025-12-02</td>\n      <td>2028-12-02</td>\n      <td>800.0</td>\n      <td>644.25</td>\n      <td>4.79</td>\n      <td>0</td>\n      <td>2</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "732b538f": [
+ "69afe6a5": [
   {
    "kind": "log",
    "text": "['loan_id', 'client_id', 'product', 'currency', 'start_date', 'maturity_date', 'amount', 'outstanding', 'interest_rate_pct', 'days_past_due', 'stage']"
   }
  ],
- "505ef947": [
+ "608ce6d9": [
   {
    "kind": "log",
    "text": "['interest_rate', 'days_past_due', 'stage']"
@@ -897,25 +861,25 @@
    "text": "np.float64(1696158.6)"
   }
  ],
- "103863f6": [
+ "73b46722": [
   {
    "kind": "html",
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>rating</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L1</td>\n      <td>5.0</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L2</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L3</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>L4</td>\n      <td>NaN</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>L5</td>\n      <td>NaN</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "d725e275": [
+ "823b138a": [
   {
    "kind": "log",
    "text": "np.int64(4)"
   }
  ],
- "3df3efa8": [
+ "babb1807": [
   {
    "kind": "html",
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>branch</th>\n      <th>eik</th>\n      <th>limit</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>42</td>\n      <td>131234567</td>\n      <td>1000</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>107</td>\n      <td>123456</td>\n      <td>2500</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "379cd0ec": [
+ "52dfbcea": [
   {
    "kind": "html",
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>branch</th>\n      <th>eik</th>\n      <th>limit</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>0042</td>\n      <td>131234567</td>\n      <td>1000</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>0107</td>\n      <td>000123456</td>\n      <td>2500</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
@@ -933,13 +897,19 @@
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>code</th>\n      <th>name_bg</th>\n      <th>name_en</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>SOF</td>\n      <td>София</td>\n      <td>Sofia</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>PDV</td>\n      <td>Пловдив</td>\n      <td>Plovdiv</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>VAR</td>\n      <td>Варна</td>\n      <td>Varna</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>BGS</td>\n      <td>Бургас</td>\n      <td>Burgas</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>RSE</td>\n      <td>Русе</td>\n      <td>Ruse</td>\n    </tr>\n    <tr>\n      <th>5</th>\n      <td>SZR</td>\n      <td>Стара Загора</td>\n      <td>Stara Zagora</td>\n    </tr>\n    <tr>\n      <th>6</th>\n      <td>PVN</td>\n      <td>Плевен</td>\n      <td>Pleven</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "b4789af6": [
+ "f61ac820": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>rows</th>\n      <th>total_mln</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>loans.csv</th>\n      <td>400</td>\n      <td>131.37</td>\n    </tr>\n    <tr>\n      <th>export</th>\n      <td>406</td>\n      <td>130.29</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "3b2b40b3": [
   {
    "kind": "log",
    "text": "np.int64(6)"
   }
  ],
- "1a47df16": [
+ "e52448af": [
   {
    "kind": "log",
    "text": "np.int64(8)"
@@ -1235,7 +1205,7 @@
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>currency</th>\n      <th>EUR</th>\n      <th>USD</th>\n      <th>All</th>\n    </tr>\n    <tr>\n      <th>stage</th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>1</th>\n      <td>289</td>\n      <td>34</td>\n      <td>323</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>54</td>\n      <td>4</td>\n      <td>58</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>18</td>\n      <td>1</td>\n      <td>19</td>\n    </tr>\n    <tr>\n      <th>All</th>\n      <td>361</td>\n      <td>39</td>\n      <td>400</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "694c5c8f": [
+ "5683a595": [
   {
    "kind": "log",
    "text": "Loan ID            400"
@@ -1285,7 +1255,7 @@
    "text": "dtype: int64"
   }
  ],
- "b96ac97e": [
+ "449f0408": [
   {
    "kind": "log",
    "text": "Loan ID            0"
@@ -1335,25 +1305,25 @@
    "text": "dtype: int64"
   }
  ],
- "4319bd90": [
+ "4086e7f3": [
   {
    "kind": "log",
    "text": "np.int64(6)"
   }
  ],
- "76a0a812": [
+ "5cbf5877": [
   {
    "kind": "log",
    "text": "np.int64(6)"
   }
  ],
- "b1750e92": [
+ "c78ef325": [
   {
    "kind": "log",
    "text": "(406, 400)"
   }
  ],
- "ee58a387": [
+ "3f8c1434": [
   {
    "kind": "log",
    "text": "np.int64(0)"

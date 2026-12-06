@@ -234,8 +234,8 @@ outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
 outstanding.dtype
 ```
 
-`float64` is a number with decimals (`64` is its size in bits). Whole numbers give
-`int64`:
+`float` is a number with decimals (`64` is its size in bits). Whole numbers give
+`int`:
 
 ```python run
 stages = np.array([1, 2, 2, 1, 1])
@@ -548,7 +548,7 @@ To sort a whole table by one column, pandas has `sort_values` (section 4.3).
 ### 2.8. `CASE WHEN`: `np.where` and `np.select` {#np-where-case-when-with-two-branches}
 
 **`np.where`: two branches.** [`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
-takes a mask (section 2.6) and two values. It goes through the mask element by
+takes a mask and two values. It goes through the mask element by
 element: where the mask is `True`, it takes the first value; where it is `False`, the
 second one. The result has the same length as the mask. It is SQL
 `CASE WHEN condition THEN a ELSE b END`, or SAS `IF ... THEN ...; ELSE ...;`, for a
@@ -631,17 +631,9 @@ values = np.array([100.0, np.nan, 250.0])
 np.isnan(values)
 ```
 
-And an array of whole numbers:
-
-```python run
-np.array([1, 2, 3]).dtype
-```
-
 `np.nan` is a float, so only a float array can hold it. An array of whole numbers
 (`int64`) has no place for a missing value - remember this for pandas (section 8.4).
 
-(SAS missing values sort first and are skipped by `PROC MEANS`; SQL `NULL`s are skipped
-by `SUM`. In NumPy, `nan` is not skipped - in pandas it is, section 7.)
 
 ## 3. `Series`
 
@@ -824,13 +816,6 @@ stages = pd.Series([1, 2, 2, 1, 3, 1, 1])
 stages.value_counts(normalize=True).round(3)
 ```
 
-`sort_index()` sorts by the value (here the stage) instead of the count:
-
-```python run
-stages = pd.Series([1, 2, 2, 1, 3, 1, 1])
-stages.value_counts().sort_index()
-```
-
 ::: tip Try it
 Make a Series of the outstanding of the three stages, in EUR million, with the index
 `1, 2, 3` - for example `pd.Series([95.0, 30.0, 6.0], index=[1, 2, 3])`. Compute the
@@ -844,7 +829,13 @@ example `pd.Series([1.5], index=[3])`. Predict first: what happens to stages 1 a
 
 A **DataFrame** is a table: several Series side by side, with **one** index for all of
 them (the row labels), each column with its own type - like a SAS dataset or an SQL
-table. You can create one from a dictionary: each key is the name of a column, each
+table. 
+
+The parts of a DataFrame:
+
+![A DataFrame: the index on the left, the column names on top, and each column is a Series](/diagrams/pandas-dataframe.svg){.diagram width=680 height=330}
+
+You can create a DataFrame from a dictionary: each key is the name of a column, each
 value the list of its values (all lists of the same length):
 
 ```python run
@@ -882,18 +873,6 @@ loans = pd.DataFrame({
 list(loans.columns)
 ```
 
-The parts of a DataFrame:
-
-![A DataFrame: the index on the left, the column names on top, and each column is a Series](/diagrams/pandas-dataframe.svg){.diagram width=680 height=330}
-
-**Rows as dictionaries.** From a list of dictionaries (the rows of [session 6](./06-dictionaries.md#a-row-as-a-dictionary)):
-
-```python run
-rows = [{"client_id": "C0001", "segment": "retail", "rating": 3},
-        {"client_id": "C0002", "segment": "sme", "rating": 5}]
-pd.DataFrame(rows)
-```
-
 ### 4.2. Columns: select, add, drop, rename {#columns}
 
 From here on, the examples read the whole loan portfolio from `data/loans.csv` (as in
@@ -901,16 +880,16 @@ section 3.1). `df` stands for any DataFrame. `df["name"]` gives one column as a
 **Series**:
 
 ```python run
-loans = pd.read_csv("data/loans.csv")
-type(loans["outstanding"])                    # one name: a Series
+df = pd.read_csv("data/loans.csv")
+type(df["outstanding"])                    # one name: a Series
 ```
 
 `df[["a", "b"]]` (a list inside) gives a **DataFrame** with those columns - SQL
 `SELECT a, b`:
 
 ```python run
-loans = pd.read_csv("data/loans.csv")
-type(loans[["loan_id", "outstanding"]])       # a list of names: a DataFrame
+df = pd.read_csv("data/loans.csv")
+type(df[["loan_id", "outstanding"]])       # a list of names: a DataFrame
 ```
 
 Here three columns, the first 3 rows:
@@ -1021,7 +1000,7 @@ that is right. For files from other systems, the options tell pandas how to read
 | `sep=";"` | the separator | `DLM=';'` |
 | `decimal=","` | the decimal comma | `COMMAX.` |
 | `thousands=" "` | the thousands separator | `COMMA.` |
-| `encoding="utf-8-sig"` / `"cp1251"` | the encoding ([lecture 8](./08-errors-and-files.md#encodings-utf-8-cp1251-and-cyrillic)) | `ENCODING=` |
+| `encoding="cp1251"` | the encoding ([lecture 8](./08-errors-and-files.md#encodings-utf-8-cp1251-and-cyrillic)) | `ENCODING=` |
 | `dtype={"client_id": str}` | the type of a column | `$` / an informat |
 | `parse_dates=[...]`, `dayfirst=True` | dates | `DDMMYY10.` |
 | `na_values=["."]` | texts that mean "missing" | `.` is missing in SAS |
@@ -1032,10 +1011,9 @@ that is right. For files from other systems, the options tell pandas how to read
 
 Files from other systems are rarely as clean as `loans.csv`. `loans_export.csv` holds
 the same loans, as an export of a local system ([the sample data page](../sample-data.md#loans-export-csv)):
-`;` between the values, a decimal comma, `dd.mm.yyyy` dates, a BOM (the invisible bytes
-at the start of the file, [lecture 8](./08-errors-and-files.md#encodings-utf-8-cp1251-and-cyrillic)),
-column names with spaces, and a SAS-style `.` for missing values. Read it with the
-defaults first, and see what goes wrong. How many rows and columns:
+`;` between the values, a decimal comma, `dd.mm.yyyy` dates, column names with spaces,
+and a SAS-style `.` for missing values. Read it with the defaults first, and see what
+goes wrong. How many rows and columns:
 
 ```python run
 raw = pd.read_csv("data/loans_export.csv")
@@ -1056,7 +1034,7 @@ the table in section 5.1) - first the types of the columns:
 ```python run
 loans = pd.read_csv(
     "data/loans_export.csv",
-    sep=";", decimal=",", encoding="utf-8-sig",
+    sep=";", decimal=",",
     na_values=["."],
     parse_dates=["Start date", "Maturity date"], dayfirst=True,
 )
@@ -1068,15 +1046,14 @@ Then the first rows:
 ```python run
 loans = pd.read_csv(
     "data/loans_export.csv",
-    sep=";", decimal=",", encoding="utf-8-sig",
+    sep=";", decimal=",",
     na_values=["."],
     parse_dates=["Start date", "Maturity date"], dayfirst=True,
 )
 loans.head(3)
 ```
 
-Now `Outstanding` is a number (the `.` became `NaN`), the dates are dates, and the BOM
-is gone from the first column name.
+Now `Outstanding` is a number (the `.` became `NaN`), and the dates are dates.
 
 ### 5.3. Clean column names {#clean-column-names}
 
@@ -1084,7 +1061,7 @@ Names with spaces and capitals are awkward in code. Rename them to `snake_case` 
 right after reading:
 
 ```python run
-loans = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+loans = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 loans.columns = (loans.columns.str.strip().str.lower()
                  .str.replace("%", "pct").str.replace(" ", "_"))
 loans.columns.tolist()
@@ -1093,7 +1070,7 @@ loans.columns.tolist()
 One name is still not what we want: rename it by hand.
 
 ```python run
-loans = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+loans = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 loans.columns = (loans.columns.str.strip().str.lower()
                  .str.replace("%", "pct").str.replace(" ", "_"))
 loans = loans.rename(columns={"interest_rate_pct": "interest_rate"})
@@ -1143,7 +1120,13 @@ df["outstanding"].sum()                  # numbers: they add up
 ```python run
 import io
 
-text = "loan_id,rating\nL1,5\nL2,.\nL3,n/a\nL4,\nL5,NR\n"
+text = """loan_id,rating
+L1,5
+L2,.
+L3,n/a
+L4,
+L5,NR
+"""
 df = pd.read_csv(io.StringIO(text), na_values=[".", "n/a", "NR"])
 df
 ```
@@ -1153,7 +1136,13 @@ df
 ```python run
 import io
 
-text = "loan_id,rating\nL1,5\nL2,.\nL3,n/a\nL4,\nL5,NR\n"
+text = """loan_id,rating
+L1,5
+L2,.
+L3,n/a
+L4,
+L5,NR
+"""
 df = pd.read_csv(io.StringIO(text), na_values=[".", "n/a", "NR"])
 df["rating"].isna().sum()                 # how many are missing
 ```
@@ -1167,7 +1156,10 @@ With the defaults, pandas reads such ids as numbers:
 ```python run
 import io
 
-text = "branch,eik,limit\n0042,131234567,1000\n0107,000123456,2500\n"
+text = """branch,eik,limit
+0042,131234567,1000
+0107,000123456,2500
+"""
 pd.read_csv(io.StringIO(text))       # 42, 123456: zeros lost
 ```
 
@@ -1176,7 +1168,10 @@ pd.read_csv(io.StringIO(text))       # 42, 123456: zeros lost
 ```python run
 import io
 
-text = "branch,eik,limit\n0042,131234567,1000\n0107,000123456,2500\n"
+text = """branch,eik,limit
+0042,131234567,1000
+0107,000123456,2500
+"""
 pd.read_csv(io.StringIO(text), dtype={"branch": str, "eik": str})
 ```
 
@@ -1209,7 +1204,7 @@ EUR million (`1e6` is 1,000,000):
 
 ```python run
 clean = pd.read_csv("data/loans.csv")
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 
 pd.DataFrame({"rows": [len(clean), len(export)],
               "total_mln": [clean["outstanding"].sum() / 1e6,
@@ -1221,14 +1216,14 @@ Now the duplicates of the export: `duplicated()` marks with `True` each id that
 already appeared above, and `.sum()` counts the `True` values (more in section 7.3):
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export["Loan ID"].duplicated().sum()          # duplicated ids
 ```
 
 And the missing amounts: `isna()` marks each missing value with `True`:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export["Outstanding"].isna().sum()            # missing amounts
 ```
 
@@ -1421,7 +1416,7 @@ cover. Here on the export of section 5, which has all these problems.
 counts the distinct values of each column:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.nunique()                                # distinct values per column
 ```
 
@@ -1429,7 +1424,7 @@ export.nunique()                                # distinct values per column
 the masks of section 2, for a whole table:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.isna().sum()                             # missing values per column
 ```
 
@@ -1437,14 +1432,14 @@ export.isna().sum()                             # missing values per column
 marks with `True` each row that is an exact copy of an earlier row:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export.duplicated().sum()                       # rows that are exact copies of an earlier row
 ```
 
 On one column, it marks each value that already appeared above - here the loan ids:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 export["Loan ID"].duplicated().sum()            # loan ids that appear more than once
 ```
 
@@ -1452,7 +1447,7 @@ export["Loan ID"].duplicated().sum()            # loan ids that appear more than
 keeps the order of the rows (the first copy stays). The rows before and after:
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 unique_rows = export.drop_duplicates()
 len(export), len(unique_rows)                  # the rows before and after
 ```
@@ -1460,7 +1455,7 @@ len(export), len(unique_rows)                  # the rows before and after
 Do some loan ids still appear more than once?
 
 ```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", encoding="utf-8-sig", na_values=["."])
+export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
 unique_rows = export.drop_duplicates()
 unique_rows["Loan ID"].duplicated().sum()      # loan ids that still appear more than once
 ```
