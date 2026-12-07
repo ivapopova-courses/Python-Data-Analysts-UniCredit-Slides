@@ -1337,7 +1337,7 @@ line, and the Git commands that undo things.
 
 ### `datetime` and `calendar`: report dates
 
-For a whole column of dates you will use pandas ([lecture 15](./15-pandas-reports.md#_4-dates-and-month-ends)): it has month ends,
+For a whole column of dates you will use pandas ([lecture 15](./15-pandas-reports.md#_1-dates-and-month-ends)): it has month ends,
 months between and periods built in. This topic shows the same with one `date` at a
 time - for a script that has only a report date, or for code without pandas.
 [Lecture 7](./07-text-and-regex.md#from-text-to-a-date) read a `date` from text.
@@ -1430,7 +1430,7 @@ import calendar
 print(calendar.month(2026, 9))
 ```
 
-(pandas has all of this built in - [`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html), `Period` - [lecture 15](./15-pandas-reports.md#_4-dates-and-month-ends).)
+(pandas has all of this built in - [`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html), `Period` - [lecture 15](./15-pandas-reports.md#_1-dates-and-month-ends).)
 
 The practice file `task7-report-dates.py` has month ends, add months, quarter ends
 and months between two dates.

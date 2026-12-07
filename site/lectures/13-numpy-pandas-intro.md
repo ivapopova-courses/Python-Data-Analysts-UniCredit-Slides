@@ -86,9 +86,9 @@ the internet use it.
 ### 1.2. Why they are fast {#why-they-are-fast}
 
 A loop handles one value at a time, in Python. A NumPy operation handles the whole
-column at once, in compiled C code - often 50 to 100 times faster:
+column at once, in compiled C code - many times faster:
 
-```python run
+```python run varies
 import time
 import numpy as np
 
@@ -704,6 +704,16 @@ outstanding = pd.Series([1044231.30, 651927.30, 644.25], index=["L000001", "L000
 outstanding.values
 ```
 
+[`.to_numpy()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.to_numpy.html)
+gives the same array. The pandas documentation prefers it, so you will see both in
+code:
+
+```python run
+outstanding = pd.Series([1044231.30, 651927.30, 644.25], index=["L000001", "L000002", "L000003"],
+                        name="outstanding")
+outstanding.to_numpy()
+```
+
 Arithmetic works on all values, as in NumPy:
 
 ```python run
@@ -741,6 +751,18 @@ Dividing by the sum gives the share of each segment:
 ```python run
 by_segment = pd.Series({"corporate": 93087049.89, "retail": 6837600.42, "sme": 31446058.29})
 (by_segment / by_segment.sum()).round(4)
+```
+
+**Back to a dictionary.** As for a dictionary,
+[`.items()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.items.html)
+gives the pairs label, value ([lecture 6](./06-dictionaries.md#keys-values-and-items)).
+So a dict comprehension ([lecture 6](./06-dictionaries.md#key-value-for)) turns a
+Series into a dictionary; `float(...)` makes each NumPy number a plain Python number:
+
+```python run
+by_segment = pd.Series({"corporate": 93087049.89, "retail": 6837600.42, "sme": 31446058.29})
+shares = by_segment / by_segment.sum()
+{segment: round(float(share), 3) for segment, share in shares.items()}
 ```
 
 **A Series from a file.** In real work you do not type the values: you read a file.
@@ -1060,6 +1082,9 @@ loans.head(3)
 ```
 
 Now `Outstanding` is a number (the `.` became `NaN`), and the dates are dates.
+A CSV file is only text, so `read_csv` needs `parse_dates` to read dates. An Excel
+file keeps the type of each cell: [`read_excel`](#read-excel) reads the dates as
+`datetime64` without `parse_dates`.
 
 ### 5.3. Clean column names {#clean-column-names}
 
@@ -1205,25 +1230,36 @@ pd.read_csv("data/regions_bg.csv", encoding="cp1251")     # lecture 8: cp1251
 ### 6.1. `read_excel` {#read-excel}
 
 [`pd.read_excel`](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html) reads a sheet of an `.xlsx` file (with openpyxl underneath, [lecture 8, Self-study](./08-errors-and-files.md#excel-files-with-openpyxl)).
-The types of the columns:
+Here we read the sheet `2026-09` of `fx_rates.xlsx` and look at the types of its columns:
 
 ```python run
 september = pd.read_excel("data/fx_rates.xlsx", sheet_name="2026-09")
 september.dtypes
 ```
 
-And the first rows:
+And here are its first rows:
 
 ```python run
 september = pd.read_excel("data/fx_rates.xlsx", sheet_name="2026-09")
 september.head(3)
 ```
 
-**All sheets.** `sheet_name=None` reads **all** sheets into a dictionary `name -> DataFrame`:
+**All sheets.** With `sheet_name=None`, `read_excel` reads all sheets of the file at
+once. The result is not one DataFrame, but a dictionary
+([lecture 6](./06-dictionaries.md)): its keys are the names of the sheets, and the
+value of each key is the DataFrame of that sheet. Printing the whole dictionary would
+show all the tables, so here we show only its keys:
 
 ```python run
 sheets = pd.read_excel("data/fx_rates.xlsx", sheet_name=None)
-list(sheets)                                   # the names of the sheets
+sheets.keys()
+```
+
+To get one sheet, use its name as the key. This is the same table as `september` above:
+
+```python run
+sheets = pd.read_excel("data/fx_rates.xlsx", sheet_name=None)
+sheets["2026-09"].head(3)
 ```
 
 A loop goes through the sheets. Inside a loop, `print` is needed to see each value
@@ -1242,14 +1278,6 @@ The new table has the rows of all sheets:
 sheets = pd.read_excel("data/fx_rates.xlsx", sheet_name=None)
 rates = pd.concat(sheets.values(), ignore_index=True)
 rates.shape
-```
-
-Its last rows come from the last sheet, `2026-09`:
-
-```python run
-sheets = pd.read_excel("data/fx_rates.xlsx", sheet_name=None)
-rates = pd.concat(sheets.values(), ignore_index=True)
-rates.tail(3)
 ```
 
 Other useful options: `skiprows` (a title above the table), `usecols="A:C"`,
@@ -1382,9 +1410,10 @@ loans["product"].value_counts()
 
 **Shares instead of counts.** With `normalize=True` (section 3.3) you get the share of
 each value instead of its count; the shares add up to 1. `value_counts()` sorts the
-result by the count. To see the stages in their natural order 1, 2, 3, add
+result by the count. To see the values of the column `stage` in their natural order
+1, 2, 3, add
 [`sort_index()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.sort_index.html):
-it sorts the result by its index, here the stage numbers.
+it sorts the result by its index, here the values of `stage`.
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -1393,8 +1422,8 @@ loans["stage"].value_counts(normalize=True).sort_index().round(3)
 
 **Missing values.** By default `value_counts()` leaves out the missing values, so the
 counts can add up to less than the number of rows. With `dropna=False` the missing
-values are counted too, in a row of their own (`NaN`). The export of section 5 has
-products that are missing:
+values are counted too, in a row of their own (`NaN`). In the export of section 5,
+some values of the column `Product` are missing:
 
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
@@ -1425,7 +1454,7 @@ all these problems.
 **Distinct values.** [`nunique()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nunique.html)
 counts the distinct values of each column (the missing values are not counted). A
 column with as many distinct values as there are rows, like an id, has no repeated
-values; a column with only a few, like the stage, holds categories.
+values; a column with only a few, like `Stage`, holds categories.
 
 ```python run
 export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
@@ -1477,21 +1506,6 @@ unique_rows = export.drop_duplicates()
 len(export), len(unique_rows)                  # the rows before and after
 ```
 
-Do some loan ids still appear more than once? If they do, the file has rows with the
-same id but different values in other columns, and you have to find out which of them
-is right.
-
-```python run
-export = pd.read_csv("data/loans_export.csv", sep=";", decimal=",", na_values=["."])
-unique_rows = export.drop_duplicates()
-unique_rows["Loan ID"].duplicated().sum()      # loan ids that still appear more than once
-```
-
-Here none do: all the repeated ids were exact copies. To keep only one row for each
-id whatever the other columns contain, give the column in `subset`:
-`drop_duplicates(subset=["Loan ID"])` compares only that column and keeps the first
-row of each id.
-
 **The range of the dates.** The first and the last date show which period the file
 covers - is it the month you expected? The parameter `parse_dates` of `read_csv`
 (section 5.1) reads the columns as dates, so [`min()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.min.html)
@@ -1505,8 +1519,8 @@ loans["start_date"].min(), loans["start_date"].max()       # the first and the l
 
 For a column of dates, [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html)
 gives the parts of each date, for the whole column at once: `.dt.year` is the year,
-`.dt.month` the month, `.dt.day` the day ([lecture 15](./15-pandas-reports.md#_4-dates-and-month-ends)
-uses it a lot). Below, `.dt.year` takes the year of each maturity date,
+`.dt.month` the month, `.dt.day` the day ([lecture 15](./15-pandas-reports.md#_1-dates-and-month-ends)
+uses it a lot). Below, `.dt.year` takes the year of each date in `maturity_date`,
 `value_counts()` counts how many loans mature in each year, and `head()` shows only
 the first five years:
 
@@ -1569,51 +1583,21 @@ and how many distinct cities does it see (compare with [lecture 7](./07-text-and
 | `category` | a few repeated values (codes) | a character variable with a format |
 | `Int64` (capital I) | whole numbers **with** missing values | - |
 
-How many columns of each type `loans.csv` has:
+[`select_dtypes`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.select_dtypes.html)
+keeps only the columns of some types. `"number"` means all the number types (`int`
+and `float`) - like the `_NUMERIC_` list of variables in SAS:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
-loans.dtypes.value_counts()                    # how many columns of each type
-```
-
-The types of the first three columns - a text column is `str` in pandas 3 and `object`
-in pandas 2.2:
-
-```python run
-loans = pd.read_csv("data/loans.csv")
-loans.dtypes.head(3)                           # text: str in pandas 3, object in pandas 2.2
-```
-
-**Count with `True`.** A comparison gives a `bool` column:
-
-```python run
-loans = pd.read_csv("data/loans.csv")
-late = loans["days_past_due"] > 30
-late.dtype
-```
-
-`True` counts as 1, so [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html) counts the `True` values:
-
-```python run
-loans = pd.read_csv("data/loans.csv")
-late = loans["days_past_due"] > 30
-late.sum()                                     # how many are late
-```
-
-And [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html) gives their share:
-
-```python run
-loans = pd.read_csv("data/loans.csv")
-late = loans["days_past_due"] > 30
-late.mean().round(4)                           # the share of late loans
+loans.select_dtypes("number").dtypes
 ```
 
 ### 8.2. Change a type: `astype` {#change-a-type-astype}
 
 [`astype`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html)
 converts a column to another type and returns a new column - assign it back to keep
-it (in SAS, `PUT` / `INPUT` into a new variable). Below, the stage becomes text (a
-code, not a number to add), and `product` becomes a `category`:
+it (in SAS, `PUT` / `INPUT` into a new variable). Below, the column `stage` becomes
+text (a code, not a number to add), and `product` becomes a `category`:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -1632,11 +1616,12 @@ loans["product"] = loans["product"].astype("category")   # few distinct values
 loans["product"].cat.categories.tolist()     # the distinct texts, stored once
 ```
 
-### 8.3. Text to numbers and dates: `to_numeric`, `to_datetime` {#text-to-numbers-and-dates-to-numeric-to-datetime}
+### 8.3. Text to numbers: `to_numeric` {#text-to-numbers-to-numeric}
 
 [`astype(float)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html) stops at the first bad value. [`pd.to_numeric(..., errors="coerce")`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html)
-turns bad values into `NaN` - the `??` informat of SAS ([lecture 8](./08-errors-and-files.md)) - so you can count
-them:
+turns bad values into `NaN`, so you can count them. Look closely at `"12O.50"` below: it has
+the letter `O` in place of the digit `0` - a typing error that is easy to miss, and
+pandas cannot read it as a number:
 
 ```python run
 raw = pd.Series(["125.50", "12O.50", "", "n/a", "7"])
@@ -1660,23 +1645,8 @@ numbers = pd.to_numeric(raw, errors="coerce")
 raw[numbers.isna()].tolist()           # the texts that could not be read
 ```
 
-**Read dates.** [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) with a `format` reads dates - for a whole column, much faster than
-[`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) in a loop ([lecture 7](./07-text-and-regex.md#from-text-to-a-date)).
-`31.09.2026` does not exist, so `errors="coerce"` turns it into `NaT` (a missing date):
-
-```python run
-raw = pd.Series(["30.09.2026", "15.01.2026", "31.09.2026"])
-dates = pd.to_datetime(raw, format="%d.%m.%Y", errors="coerce")
-dates
-```
-
-Dates can be subtracted; `.dt.days` gives the difference in days:
-
-```python run
-raw = pd.Series(["30.09.2026", "15.01.2026", "31.09.2026"])
-dates = pd.to_datetime(raw, format="%d.%m.%Y", errors="coerce")
-(pd.Timestamp("2026-09-30") - dates).dt.days     # days until 30.09.2026
-```
+Dates from text, in any format, with [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html): [lecture 15](./15-pandas-reports.md#text-to-dates),
+together with everything else about dates.
 
 ### 8.4. Whole numbers with missing values: `Int64` {#whole-numbers-with-missing-values-int64}
 
@@ -1713,25 +1683,19 @@ after = history.memory_usage(deep=True).sum()
 round(before / 1024), round(after / 1024)          # KB: before, after
 ```
 
-::: tip Try it
-Read `payments_2026-09.csv` and convert `amount` with `pd.to_numeric(...,
-errors="coerce")` and `pay_date` with `pd.to_datetime(..., format="%Y-%m-%d",
-errors="coerce")`. How many values of each could not be read?
-:::
-
 ## 9. Summary
 | Topic | Remember |
 |-------|----------|
-| NumPy | [`np.array`](https://numpy.org/doc/stable/reference/generated/numpy.array.html); one `dtype`; operations on whole arrays; masks `a[a > 90]`; `&`, `\|`, `~` with brackets |
+| NumPy | [`np.array`](https://numpy.org/doc/stable/reference/generated/numpy.array.html); one `dtype`; operations on whole arrays; masks `a[a > 90]`; `&` - logical AND, `\|` - logical OR, `~` - logical NOT; each condition in brackets: `(a > 0) & (a < 90)` |
 | Aggregates | [`sum`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.sum.html), [`mean`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.mean.html), [`min`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.min.html), [`max`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.max.html), [`argmax`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.argmax.html), [`np.percentile`](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html); [`std(ddof=1)`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.std.html) for the sample |
 | `CASE WHEN` | [`np.where(cond, a, b)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html); [`np.select([conds], [choices], default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) - the first true wins |
 | `NaN` | spreads in NumPy ([`np.nansum`](https://numpy.org/doc/stable/reference/generated/numpy.nansum.html)); not equal to itself; ints cannot hold it |
-| Series | values + index; operations match labels (alignment); [`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) |
+| Series | values + index; operations match labels (alignment); [`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html); `.values` / `.to_numpy()` - the NumPy array; `.items()` - the pairs label, value |
 | DataFrame | columns of Series with one index; `df["a"]` a Series, `df[["a", "b"]]` a DataFrame; new columns from others |
 | [`read_csv`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) | `sep`, `decimal`, `thousands`, `encoding`, `dtype`, `parse_dates` + `dayfirst`, `na_values`, `usecols`, `nrows` |
 | [`read_excel`](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html) | `sheet_name=...`; `None` for all sheets (a dict); [`read_sas`](https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html) for SAS datasets |
 | First look | `shape`, [`info()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.info.html), [`head()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html), [`describe()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html), [`value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html), [`nunique()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nunique.html), [`isna().sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html), [`duplicated().sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html) |
-| Types | int64, float64, str / object, bool, datetime64, category, Int64; [`astype`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html); [`to_numeric`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) / [`to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) with `errors="coerce"` |
+| Types | int64, float64, str / object, bool, datetime64, category, Int64; [`astype`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html); [`select_dtypes("number")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.select_dtypes.html); [`to_numeric`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) with `errors="coerce"`; dates: [lecture 15](./15-pandas-reports.md#text-to-dates) |
 
 ## Practice
 Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework)

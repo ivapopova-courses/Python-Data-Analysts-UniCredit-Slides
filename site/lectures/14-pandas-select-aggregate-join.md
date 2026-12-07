@@ -470,18 +470,17 @@ clients["grade"] = clients["rating"].map(grade_of)
 clients[["client_id", "rating", "grade"]].head()
 ```
 
-### 2.5. Text and dates in a column {#text-and-dates-in-a-column}
+### 2.5. Text in a column {#text-in-a-column}
 
-The [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html) methods of [lecture 7](./07-text-and-regex.md) and the [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) date parts work on a whole column:
+The [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html) methods of [lecture 7](./07-text-and-regex.md) work on a whole column. Dates have
+[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) in the same way: [lecture 15](./15-pandas-reports.md#text-to-dates).
 
 ```python run
 import pandas as pd
 
-loans = pd.read_csv("data/loans.csv", parse_dates=["start_date", "maturity_date"])
+loans = pd.read_csv("data/loans.csv")
 loans["product_name"] = loans["product"].str.replace("_", " ").str.title()
-loans["start_year"] = loans["start_date"].dt.year
-loans["years"] = ((loans["maturity_date"] - loans["start_date"]).dt.days / 365.25).round(1)
-loans[["product_name", "start_year", "years"]].head()
+loans[["product", "product_name"]].drop_duplicates()
 ```
 
 ### 2.6. `apply`: the last resort {#apply-the-last-resort}
@@ -709,7 +708,7 @@ table["share_in_segment"] = (table["outstanding"] / table.groupby("segment")["ou
 table
 ```
 
-(The same table with the stages as columns is a **pivot** - [lecture 15](./15-pandas-reports.md#_1-pivot-tables).)
+(The same table with the stages as columns is a **pivot** - [lecture 15](./15-pandas-reports.md#_2-pivot-tables).)
 
 ### 4.4. `size`, `count` and `HAVING` {#size-and-count}
 
@@ -1659,7 +1658,7 @@ to start.
 | SQL / SAS | pandas |
 |-----------|--------|
 | `SELECT a, b` / `KEEP=` | `df[["a", "b"]]`; [`df.drop(columns=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) |
-| `WHERE` | `df[mask]`, `df.loc[mask, cols]`, [`df.query("...")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html); `&`, `\|`, `~` with brackets |
+| `WHERE` | `df[mask]`, `df.loc[mask, cols]`, [`df.query("...")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html); `&` - logical AND, `\|` - logical OR, `~` - logical NOT; each condition in brackets: `(a > 0) & (a < 90)` |
 | `IN`, `BETWEEN`, `LIKE 'x%'` | [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html), [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html), [`.str.startswith`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) |
 | `UPDATE ... SET ... WHERE` | `df.loc[mask, "col"] = value` (one `loc`, never two brackets) |
 | derived column, `CASE WHEN` | `df["new"] = ...`, [`assign`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html), [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html), [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) |

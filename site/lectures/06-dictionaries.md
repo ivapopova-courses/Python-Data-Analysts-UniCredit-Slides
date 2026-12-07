@@ -779,7 +779,7 @@ missing key by itself: [`defaultdict(int)`](https://docs.python.org/3/library/co
 [`defaultdict(int)`](https://docs.python.org/3/library/collections.html#collections.defaultdict) - so `table[region][segment] += 1` works for any new pair.
 
 **Back to rows.** From the cross table to rows (`region, segment, count`), the job of
-SAS `PROC TRANSPOSE`, or of `melt` in pandas ([lecture 15](./15-pandas-reports.md#_3-from-wide-to-long-melt)):
+SAS `PROC TRANSPOSE`, or of `melt` in pandas ([lecture 15](./15-pandas-reports.md#_5-from-wide-to-long-melt)):
 
 ```python run
 table = {"Ruse": {"retail": 18, "sme": 7}, "Varna": {"retail": 13, "corporate": 3}}

@@ -5,4 +5,4 @@
 // add its number, commit, push (trainer/tools/release-session.sh NN does it).
 // `npm run dev` and TRAINER=1 builds show all lectures. See README.md,
 // "Releasing a lecture".
-export const released = [1, 2, 3, 4, 5, 6, 7, 8, 13]
+export const released = [1, 2, 3, 4, 5, 6, 7, 13]

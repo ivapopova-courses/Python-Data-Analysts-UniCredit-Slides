@@ -209,8 +209,12 @@ after the line before them):
 "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true
-}
+},
+"notebook.formatOnSave.enabled": true
 ```
+
+The last line turns it on for Jupyter notebooks (`.ipynb`) too: there VS Code runs
+**Format Notebook** when you save.
 
 ::: warning Format on save changes the given code too
 Format on save rewrites the whole file, also the code that came with the task. Then

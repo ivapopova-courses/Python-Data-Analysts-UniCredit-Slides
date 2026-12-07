@@ -96,7 +96,8 @@ no Run needed; Run replaces it, Reset brings it back. The file is written by
 the output is found by a hash of the block's code. After changing an example, run
 `--save` again: until then the changed block shows no output, and `npm run check`
 reports it. ` ```python run hidden `: the block keeps its output for Run (a question
-whose answer is the output).
+whose answer is the output). ` ```python run varies `: the output changes on every run
+(a timing): the page shows the saved one, and `npm run check` does not compare it.
 
 The Pyodide version is set in `site/.vitepress/theme/pyRunner.js`
 (`PYODIDE_VERSION`). Pyodide runs Python 3.14; the students may have any Python

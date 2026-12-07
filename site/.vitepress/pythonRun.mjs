@@ -6,7 +6,8 @@
 // The saved output: when outputs/NN-topic.json exists (written by
 // trainer/tools/run-examples.mjs NN --save), each block gets its output from it, by a
 // hash of its code, and the page shows it without a Run. ```python run hidden: no
-// saved output (the output answers a question). A block whose code changed after the
+// saved output (the output answers a question). ```python run varies: its output
+// changes on every run (a timing); npm run check does not compare it. A block whose code changed after the
 // --save has no entry: it shows no output until Run (npm run check reports it).
 import fs from 'node:fs'
 import path from 'node:path'
@@ -42,7 +43,7 @@ export function pythonRun(config) {
       const info = token.info.trim().split(/\s+/)
       const lang = info[0].split('{')[0]   // python{2,4} run: lines 2 and 4 highlighted
       if ((lang === 'python' || lang === 'py') && info.includes('run')) {
-        token.info = info.filter(word => word !== 'run' && word !== 'hidden').join(' ')
+        token.info = info.filter(word => !['run', 'hidden', 'varies'].includes(word)).join(' ')
         const code = Buffer.from(token.content, 'utf8').toString('base64')
         const saved = info.includes('hidden') ? null : savedOutputs(env.relativePath)?.[blockId(token.content)]
         const output = saved ? ` output="${Buffer.from(JSON.stringify(saved), 'utf8').toString('base64')}"` : ''

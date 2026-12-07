@@ -423,6 +423,12 @@
    "text": "array([1.0442313e+06, 6.5192730e+05, 6.4425000e+02])"
   }
  ],
+ "5fc32863": [
+  {
+   "kind": "log",
+   "text": "array([1.0442313e+06, 6.5192730e+05, 6.4425000e+02])"
+  }
+ ],
  "fd27028c": [
   {
    "kind": "log",
@@ -487,6 +493,12 @@
   {
    "kind": "log",
    "text": "dtype: float64"
+  }
+ ],
+ "525cd6f1": [
+  {
+   "kind": "log",
+   "text": "{'corporate': 0.709, 'retail': 0.052, 'sme': 0.239}"
   }
  ],
  "d0b8ee92": [
@@ -931,10 +943,16 @@
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>date</th>\n      <th>USD</th>\n      <th>GBP</th>\n      <th>CHF</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>2026-09-01</td>\n      <td>1.1620</td>\n      <td>0.8760</td>\n      <td>0.9307</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>2026-09-02</td>\n      <td>1.1552</td>\n      <td>0.8768</td>\n      <td>0.9358</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>2026-09-03</td>\n      <td>1.1602</td>\n      <td>0.8761</td>\n      <td>0.9375</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "2c113215": [
+ "c0495622": [
   {
    "kind": "log",
-   "text": "['2026-07', '2026-08', '2026-09']"
+   "text": "dict_keys(['2026-07', '2026-08', '2026-09'])"
+  }
+ ],
+ "3d9c83d6": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>date</th>\n      <th>USD</th>\n      <th>GBP</th>\n      <th>CHF</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>2026-09-01</td>\n      <td>1.1620</td>\n      <td>0.8760</td>\n      <td>0.9307</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>2026-09-02</td>\n      <td>1.1552</td>\n      <td>0.8768</td>\n      <td>0.9358</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>2026-09-03</td>\n      <td>1.1602</td>\n      <td>0.8761</td>\n      <td>0.9375</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
  "bfb5aae4": [
@@ -955,12 +973,6 @@
   {
    "kind": "log",
    "text": "(66, 4)"
-  }
- ],
- "00fd255e": [
-  {
-   "kind": "html",
-   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>date</th>\n      <th>USD</th>\n      <th>GBP</th>\n      <th>CHF</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>63</th>\n      <td>2026-09-28</td>\n      <td>1.1517</td>\n      <td>0.8668</td>\n      <td>0.9415</td>\n    </tr>\n    <tr>\n      <th>64</th>\n      <td>2026-09-29</td>\n      <td>1.1482</td>\n      <td>0.8666</td>\n      <td>0.9466</td>\n    </tr>\n    <tr>\n      <th>65</th>\n      <td>2026-09-30</td>\n      <td>1.1551</td>\n      <td>0.8665</td>\n      <td>0.9457</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
  "6171a6d7": [
@@ -1291,12 +1303,6 @@
    "text": "(406, 400)"
   }
  ],
- "3f8c1434": [
-  {
-   "kind": "log",
-   "text": "np.int64(0)"
-  }
- ],
  "6846e241": [
   {
    "kind": "log",
@@ -1339,58 +1345,30 @@
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>type</th>\n      <th>missing</th>\n      <th>distinct</th>\n      <th>example</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>loan_id</th>\n      <td>str</td>\n      <td>0</td>\n      <td>400</td>\n      <td>L000001</td>\n    </tr>\n    <tr>\n      <th>client_id</th>\n      <td>str</td>\n      <td>0</td>\n      <td>143</td>\n      <td>C0080</td>\n    </tr>\n    <tr>\n      <th>product</th>\n      <td>str</td>\n      <td>0</td>\n      <td>7</td>\n      <td>investment</td>\n    </tr>\n    <tr>\n      <th>currency</th>\n      <td>str</td>\n      <td>0</td>\n      <td>2</td>\n      <td>EUR</td>\n    </tr>\n    <tr>\n      <th>start_date</th>\n      <td>str</td>\n      <td>0</td>\n      <td>360</td>\n      <td>2026-01-22</td>\n    </tr>\n    <tr>\n      <th>maturity_date</th>\n      <td>str</td>\n      <td>0</td>\n      <td>372</td>\n      <td>2031-01-22</td>\n    </tr>\n    <tr>\n      <th>amount</th>\n      <td>float64</td>\n      <td>0</td>\n      <td>338</td>\n      <td>1156900.0</td>\n    </tr>\n    <tr>\n      <th>outstanding</th>\n      <td>float64</td>\n      <td>0</td>\n      <td>400</td>\n      <td>1044231.3</td>\n    </tr>\n    <tr>\n      <th>interest_rate</th>\n      <td>float64</td>\n      <td>0</td>\n      <td>323</td>\n      <td>8.83</td>\n    </tr>\n    <tr>\n      <th>days_past_due</th>\n      <td>int64</td>\n      <td>0</td>\n      <td>11</td>\n      <td>0</td>\n    </tr>\n    <tr>\n      <th>stage</th>\n      <td>int64</td>\n      <td>0</td>\n      <td>3</td>\n      <td>1</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "e7ca2360": [
+ "815d2245": [
   {
    "kind": "log",
-   "text": "str        6"
+   "text": "amount           float64"
   },
   {
    "kind": "log",
-   "text": "float64    3"
+   "text": "outstanding      float64"
   },
   {
    "kind": "log",
-   "text": "int64      2"
+   "text": "interest_rate    float64"
   },
   {
    "kind": "log",
-   "text": "Name: count, dtype: int64"
-  }
- ],
- "6fc0dd1c": [
-  {
-   "kind": "log",
-   "text": "loan_id      str"
+   "text": "days_past_due      int64"
   },
   {
    "kind": "log",
-   "text": "client_id    str"
-  },
-  {
-   "kind": "log",
-   "text": "product      str"
+   "text": "stage              int64"
   },
   {
    "kind": "log",
    "text": "dtype: object"
-  }
- ],
- "b8219311": [
-  {
-   "kind": "log",
-   "text": "dtype('bool')"
-  }
- ],
- "83cdeb97": [
-  {
-   "kind": "log",
-   "text": "np.int64(26)"
-  }
- ],
- "87b8bcbb": [
-  {
-   "kind": "log",
-   "text": "np.float64(0.065)"
   }
  ],
  "11ae2458": [
@@ -1449,42 +1427,6 @@
   {
    "kind": "log",
    "text": "['12O.50', '', 'n/a']"
-  }
- ],
- "076e20ce": [
-  {
-   "kind": "log",
-   "text": "0   2026-09-30"
-  },
-  {
-   "kind": "log",
-   "text": "1   2026-01-15"
-  },
-  {
-   "kind": "log",
-   "text": "2          NaT"
-  },
-  {
-   "kind": "log",
-   "text": "dtype: datetime64[us]"
-  }
- ],
- "b02dd9b6": [
-  {
-   "kind": "log",
-   "text": "0      0.0"
-  },
-  {
-   "kind": "log",
-   "text": "1    258.0"
-  },
-  {
-   "kind": "log",
-   "text": "2      NaN"
-  },
-  {
-   "kind": "log",
-   "text": "dtype: float64"
   }
  ],
  "e9218747": [

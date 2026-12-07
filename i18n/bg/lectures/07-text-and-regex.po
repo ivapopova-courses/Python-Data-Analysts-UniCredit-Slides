@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
-"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
-"PO-Revision-Date: 2026-12-05\n"
+"Last-Translator: Claude Opus 5.5\n"
+"PO-Revision-Date: 2026-12-08\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -474,8 +474,8 @@ msgstr "Същото в pandas"
 
 #. paragraph
 #: site/lectures/07-text-and-regex.md:426
-msgid "In pandas, every string method works on a whole column with [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html): [`loans[\"product\"].str.upper()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.upper.html), [`names.str.split()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.split.html), [`ids.str.startswith(\"L\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) ([lecture 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)):"
-msgstr "В pandas всеки метод на string работи върху цяла колона чрез [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html): [`loans[\"product\"].str.upper()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.upper.html), [`names.str.split()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.split.html), [`ids.str.startswith(\"L\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) ([лекция 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)):"
+msgid "In pandas, every string method works on a whole column with [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html): [`loans[\"product\"].str.upper()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.upper.html), [`names.str.split()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.split.html), [`ids.str.startswith(\"L\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) ([lecture 14](./14-pandas-select-aggregate-join.md#text-in-a-column)):"
+msgstr "В pandas всеки метод на string работи върху цяла колона чрез [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html): [`loans[\"product\"].str.upper()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.upper.html), [`names.str.split()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.split.html), [`ids.str.startswith(\"L\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) ([лекция 14](./14-pandas-select-aggregate-join.md#text-in-a-column)):"
 
 #. paragraph
 #: site/lectures/07-text-and-regex.md:439
@@ -1494,8 +1494,8 @@ msgstr "Същото в pandas и SQL"
 
 #. paragraph
 #: site/lectures/07-text-and-regex.md:1646
-msgid "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) gives a column of `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) and [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) use patterns too ([lecture 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)). Most databases have regex functions: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server only since version 2025."
-msgstr "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) дава колона от `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) и [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) също използват patterns ([лекция 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)). Повечето бази данни имат regex функции: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server - едва от версия 2025."
+msgid "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) gives a column of `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) and [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) use patterns too ([lecture 14](./14-pandas-select-aggregate-join.md#text-in-a-column)). Most databases have regex functions: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server only since version 2025."
+msgstr "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) дава колона от `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) и [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) също използват patterns ([лекция 14](./14-pandas-select-aggregate-join.md#text-in-a-column)). Повечето бази данни имат regex функции: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server - едва от версия 2025."
 
 #. box title
 #: site/lectures/07-text-and-regex.md:1660
@@ -2161,6 +2161,12 @@ msgstr "Real Python: [Strings and character data](https://realpython.com/python-
 #: site/lectures/07-text-and-regex.md:2330
 msgid "**Next session:** NumPy and pandas - arrays that calculate a whole column at once, and the DataFrame: read CSV and Excel files, and look at a dataset the way SAS `PROC CONTENTS`, `PROC MEANS` and `PROC FREQ` do."
 msgstr "**Следващото занятие:** NumPy и pandas - масиви, които изчисляват цяла колона наведнъж, и DataFrame: четене на CSV и Excel файлове и преглед на набор от данни, както го правят `PROC CONTENTS`, `PROC MEANS` и `PROC FREQ` в SAS."
+
+#~ msgid "In pandas, every string method works on a whole column with [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html): [`loans[\"product\"].str.upper()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.upper.html), [`names.str.split()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.split.html), [`ids.str.startswith(\"L\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) ([lecture 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)):"
+#~ msgstr "В pandas всеки метод на string работи върху цяла колона чрез [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html): [`loans[\"product\"].str.upper()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.upper.html), [`names.str.split()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.split.html), [`ids.str.startswith(\"L\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) ([лекция 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)):"
+
+#~ msgid "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) gives a column of `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) and [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) use patterns too ([lecture 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)). Most databases have regex functions: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server only since version 2025."
+#~ msgstr "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) дава колона от `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) и [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) също използват patterns ([лекция 14](./14-pandas-select-aggregate-join.md#text-and-dates-in-a-column)). Повечето бази данни имат regex функции: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server - едва от версия 2025."
 
 #~ msgid "The data of today"
 #~ msgstr "Данните за днес"
