@@ -1036,7 +1036,7 @@ print(moves)
 print(worse, "clients downgraded,", better, "upgraded")
 ```
 
-([Lecture 15](./15-pandas-reports.md#_5-the-rating-migration-matrix) turns this into a full **migration matrix** with pandas.)
+([Lecture 15](./15-pandas-reports.md#_6-the-rating-migration-matrix) turns this into a full **migration matrix** with pandas.)
 
 #### Step by step: `WITH`
 

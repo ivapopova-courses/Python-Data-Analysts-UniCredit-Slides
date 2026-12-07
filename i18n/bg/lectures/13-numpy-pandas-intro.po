@@ -1375,8 +1375,8 @@ msgstr "**Обхватът на датите.** Първата и последн
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:1506
-msgid "For a column of dates, [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the parts of each date, for the whole column at once: `.dt.year` is the year, `.dt.month` the month, `.dt.day` the day ([lecture 15](./15-pandas-reports.md#_3-dates-and-month-ends) uses it a lot). Below, `.dt.year` takes the year of each maturity date, `value_counts()` counts how many loans mature in each year, and `head()` shows only the first five years:"
-msgstr "За колона с дати [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) дава частите на всяка дата, за цялата колона наведнъж: `.dt.year` е годината, `.dt.month` - месецът, `.dt.day` - денят ([лекция 15](./15-pandas-reports.md#_3-dates-and-month-ends) го използва много). По-долу `.dt.year` взема годината на всяка дата на падеж, `value_counts()` брои колко кредита имат падеж във всяка година, а `head()` показва само първите пет години:"
+msgid "For a column of dates, [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the parts of each date, for the whole column at once: `.dt.year` is the year, `.dt.month` the month, `.dt.day` the day ([lecture 15](./15-pandas-reports.md#_4-dates-and-month-ends) uses it a lot). Below, `.dt.year` takes the year of each maturity date, `value_counts()` counts how many loans mature in each year, and `head()` shows only the first five years:"
+msgstr "За колона с дати [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) дава частите на всяка дата, за цялата колона наведнъж: `.dt.year` е годината, `.dt.month` - месецът, `.dt.day` - денят ([лекция 15](./15-pandas-reports.md#_4-dates-and-month-ends) го използва много). По-долу `.dt.year` взема годината на всяка дата на падеж, `value_counts()` брои колко кредита имат падеж във всяка година, а `head()` показва само първите пет години:"
 
 #. heading 3
 #: site/lectures/13-numpy-pandas-intro.md:1518
@@ -1850,8 +1850,8 @@ msgstr "Средната стойност от симулацията е бли�
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:1825
-msgid "**The scenarios as a histogram.** A histogram (charts: [lecture 15](./15-pandas-reports.md#_7-charts)):"
-msgstr "**Сценариите като хистограма.** Хистограма (графики: [лекция 15](./15-pandas-reports.md#_7-charts)):"
+msgid "**The scenarios as a histogram.** A histogram (charts: [lecture 15](./15-pandas-reports.md#_8-charts)):"
+msgstr "**Сценариите като хистограма.** Хистограма (графики: [лекция 15](./15-pandas-reports.md#_8-charts)):"
 
 #. paragraph
 #: site/lectures/13-numpy-pandas-intro.md:1845
@@ -2035,8 +2035,8 @@ msgstr "**Следваща лекция:** pandas - избиране с `loc` и
 #~ msgid "**The range of the dates.** The first and the last date show which period the file covers - is it the month you expected? `parse_dates` (section 5.1) makes the columns dates, so `min()` and `max()` work on them:"
 #~ msgstr "**Обхватът на датите.** Първата и последната дата показват какъв период обхваща файлът - дали е месецът, който очаквате? `parse_dates` (раздел 5.1) прави колоните дати, затова `min()` и `max()` работят върху тях:"
 
-#~ msgid "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the date parts of a whole column ([lecture 15](./15-pandas-reports.md#_3-dates-and-month-ends) uses it a lot). `.dt.year` is the year of each date - here, how many loans mature in each year:"
-#~ msgstr "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) дава частите на датата за цяла колона ([лекция 15](./15-pandas-reports.md#_3-dates-and-month-ends) го използва много). `.dt.year` е годината на всяка дата - тук колко кредита имат падеж във всяка година:"
+#~ msgid "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the date parts of a whole column ([lecture 15](./15-pandas-reports.md#_4-dates-and-month-ends) uses it a lot). `.dt.year` is the year of each date - here, how many loans mature in each year:"
+#~ msgstr "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) дава частите на датата за цяла колона ([лекция 15](./15-pandas-reports.md#_4-dates-and-month-ends) го използва много). `.dt.year` е годината на всяка дата - тук колко кредита имат падеж във всяка година:"
 
 #~ msgid "The same questions for every new file - write them once, as a function ([session 4](./04-functions.md)). It returns a new DataFrame with one row for each column of `df`: the four Series below have the column names as their index, so they fit side by side. `df.iloc[0]` is the first row of `df` (`iloc` takes rows by position, [lecture 3](./03-lists-tuples-sets.md#slices-of-strings-sas-sql-substr)):"
 #~ msgstr "Едни и същи въпроси за всеки нов файл - напишете ги веднъж, като функция ([сесия 4](./04-functions.md)). Тя връща нов DataFrame с по един ред за всяка колона на `df`: четирите Series по-долу имат за index имената на колоните, затова застават една до друга. `df.iloc[0]` е първият ред на `df` (`iloc` взима редове по позиция, [лекция 3](./03-lists-tuples-sets.md#slices-of-strings-sas-sql-substr)):"
@@ -2239,8 +2239,8 @@ msgstr "**Следваща лекция:** pandas - избиране с `loc` и
 #~ msgid "**Remove copies.** To remove the exact copies, [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) - like SAS `PROC SORT NODUPRECS`, but it keeps the order of the rows (the first copy stays):"
 #~ msgstr "**Премахване на копията.** За да премахнете точните копия - [`drop_duplicates()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html) - като SAS `PROC SORT NODUPRECS`, но запазва реда на редовете (първото копие остава):"
 
-#~ msgid "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the date parts of a whole column ([lecture 15](./15-pandas-reports.md#_3-dates-and-month-ends) uses it a lot)."
-#~ msgstr "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) дава частите на датата за цяла колона ([лекция 15](./15-pandas-reports.md#_3-dates-and-month-ends) го използва много)."
+#~ msgid "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) gives the date parts of a whole column ([lecture 15](./15-pandas-reports.md#_4-dates-and-month-ends) uses it a lot)."
+#~ msgstr "[`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) дава частите на датата за цяла колона ([лекция 15](./15-pandas-reports.md#_4-dates-and-month-ends) го използва много)."
 
 #~ msgid "**Count with `True`.** A comparison gives a `bool` column - and `True` counts as 1, so [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html) counts and [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html) gives the share:"
 #~ msgstr "**Броене с `True`.** Сравнението дава колона от тип `bool` - а `True` се брои като 1, така че [`sum`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html) брои, а [`mean`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html) дава дела:"

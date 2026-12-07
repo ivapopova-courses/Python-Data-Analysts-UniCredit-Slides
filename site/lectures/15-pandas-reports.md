@@ -5,7 +5,7 @@ title: "15. pandas: reports"
 # 15. pandas: reports
 
 <div class="lecture-meta">
-  <span>Session 12 (section 8: session 16)</span><span>practice: <code>15-pandas-reports/</code> in the homework repository</span>
+  <span>Session 12 (section 9: session 16)</span><span>practice: <code>15-pandas-reports/</code> in the homework repository</span>
   <span><a href="../sample-data">the sample data</a></span>
 </div>
 
@@ -13,6 +13,8 @@ title: "15. pandas: reports"
 
 - turn a long table into a report table with [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) and [`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) - and
   back with [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html);
+- show the numbers of a table in a readable format - `106,021,058` or `29.5%` - without
+  changing the values;
 - work with dates: month ends, months between two dates, periods;
 - compare each month with the previous one - the `LAG` and `RETAIN` of a SAS DATA step;
 - build a rating migration matrix;
@@ -99,36 +101,15 @@ table = loans.pivot_table(index="stage", columns="currency",
 table["outstanding"].round(2)         # one block of columns
 ```
 
-**A display format.** Large numbers come out as `1.101848e+08`. A display format for the whole session -
-only the display changes, not the values:
-
-```python run
-import pandas as pd
-
-pd.options.display.float_format = "{:,.2f}".format          # 110,184,825.28
-loans = pd.read_csv("data/loans.csv")
-loans.pivot_table(index="currency", columns="stage", values="outstanding", aggfunc="sum")
-```
-
-The format stays until you reset it - in a notebook, and on this page too:
-
-```python run
-pd.reset_option("display.float_format")                      # back to the default
-```
-
 **Count and sum.** A list of functions - the count and the sum side by side (`N` and `SUM` in SAS
-`PROC TABULATE`). `pd.option_context` sets a display format only inside its `with`
-block. Inside `with`, a value on its own line shows nothing, so here `print` shows the
-table:
+`PROC TABULATE`):
 
 ```python run
 import pandas as pd
 
 loans = pd.read_csv("data/loans.csv")
-table = loans.pivot_table(index="product", columns="stage", values="outstanding",
-                          aggfunc=["count", "sum"], fill_value=0)
-with pd.option_context("display.float_format", "{:,.0f}".format):   # this format only here
-    print(table)
+loans.pivot_table(index="product", columns="stage", values="outstanding",
+                  aggfunc=["count", "sum"], fill_value=0)
 ```
 
 **The order of the rows.** `pivot_table` sorts the rows alphabetically:
@@ -293,7 +274,170 @@ of clients (`clients.csv`), with totals. Then the same as shares of each region.
 Which region has the most corporate clients?
 :::
 
-## 2. From wide to long: `melt`
+## 2. Display formats
+
+The tables of section 1 have large sums and shares with many decimals. So far,
+`round` made them readable. But `round` changes the values: the rounded numbers are
+what you sum or compare later. A **display format** changes only how a number is
+shown - the value stays exact. This is the idea of a SAS format (`COMMA15.2`,
+`PERCENT8.1`) and of the f-string formats of [lecture 1](./01-intro-syntax-types.md#formatting-the-values).
+pandas has two ways: one format for all tables (2.1), and a format for each column of
+one table (2.2).
+
+### 2.1. One format for all tables: `pd.options` {#one-format-for-all-tables-pd-options}
+
+Without a format, large numbers come out as `1.060211e+08`:
+
+```python run
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+loans.pivot_table(index="currency", columns="stage", values="outstanding", aggfunc="sum")
+```
+
+`1.060211e+08` means 1.060211 x 10<sup>8</sup> = 106,021,100 - the scientific
+notation. pandas uses it when a column has both very large and small numbers.
+
+`pd.options.display.float_format` sets one format for every float that pandas shows,
+for the whole session:
+
+```python run
+import pandas as pd
+
+pd.options.display.float_format = "{:,.2f}".format          # 106,021,058.13
+loans = pd.read_csv("data/loans.csv")
+loans.pivot_table(index="currency", columns="stage", values="outstanding", aggfunc="sum")
+```
+
+`"{:,.2f}"` is the format of `f"{x:,.2f}"`. `.format` without `()` gives it to pandas as
+a function, and pandas calls it for every float it shows. Whole numbers (a count) are
+not changed. In SAS, it is like `format _numeric_ comma15.2;` - but for every table
+of the session.
+
+The format stays until you reset it - in a notebook, and on this page too:
+
+```python run
+pd.reset_option("display.float_format")                      # back to the default
+```
+
+**One table only: `option_context`.** `pd.option_context` sets a display format only
+inside its `with` block. Inside `with`, a value on its own line shows nothing, so
+`print` shows the table:
+
+```python run
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+table = loans.pivot_table(index="product", columns="stage", values="outstanding",
+                          aggfunc=["count", "sum"], fill_value=0)
+with pd.option_context("display.float_format", "{:,.0f}".format):   # this format only here
+    print(table)
+```
+
+**The trap: one format for every column.** A table with sums **and** shares needs two
+formats. With one percent format, the sums become percents too:
+
+```python run
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+table = loans.groupby("product").agg(outstanding=("outstanding", "sum"))
+table["share"] = table["outstanding"] / table["outstanding"].sum()
+with pd.option_context("display.float_format", "{:.1%}".format):
+    print(table)
+```
+
+### 2.2. A format for each column: `df.style.format` {#a-format-for-each-column-df-style-format}
+
+[`df.style`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.style.html) gives a
+**Styler**: the table, prepared to be shown as HTML - in a notebook, and on this page.
+Its [`format`](https://pandas.pydata.org/docs/reference/api/pandas.io.formats.style.Styler.format.html)
+takes one format for all cells. The shares of section 1.5, as percents:
+
+```python run
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+clients = pd.read_csv("data/clients.csv")
+portfolio = loans.merge(clients[["client_id", "segment"]], on="client_id")
+table = portfolio.pivot_table(index="segment", columns="stage", values="outstanding", aggfunc="sum")
+shares = table.div(table.sum(axis=1), axis=0)
+shares.style.format("{:.1%}")             # only the display; shares keeps all the decimals
+```
+
+**A format for each column.** A dict gives each column its own format - as the
+`FORMAT` statement of SAS:
+
+```sas
+proc print data=by_product;
+  format outstanding comma15. avg_rate 8.2 share percent8.1;
+run;
+```
+
+```python run
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+table = loans.groupby("product").agg(loans=("loan_id", "count"),
+                                     outstanding=("outstanding", "sum"),
+                                     avg_rate=("interest_rate", "mean"))
+table["share"] = table["outstanding"] / table["outstanding"].sum()
+table.style.format({"outstanding": "{:,.0f}", "avg_rate": "{:.2f}", "share": "{:.1%}"})
+```
+
+The columns that are not in the dict (`loans`) keep their usual display.
+
+**Separators and missing cells.** Without a format string, `precision` is the number
+of digits after the point. `thousands` and `decimal` set the separators - here the
+Bulgarian way, `1 044 231,30`. `na_rep` is the text for the missing cells:
+
+```python run
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+table = loans.pivot_table(index="product", columns="stage", values="outstanding", aggfunc="sum")
+table.style.format(precision=2, thousands=" ", decimal=",", na_rep="-")
+```
+
+**The trap: a Styler is not a table.** You cannot select, sum or join a Styler:
+
+```python run
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+table = loans.groupby("product").agg(outstanding=("outstanding", "sum"))
+shown = table.style.format("{:,.0f}")
+shown["outstanding"].sum()                # a Styler has no columns
+```
+
+Keep the DataFrame in its variable and compute with it. Add `.style.format(...)` only
+at the end, on the last line - to show the result. (`shown.data` gives the DataFrame
+back.)
+
+::: info Where a Styler shows
+- A Styler is HTML. It shows in a notebook and on this page. In a script,
+  `print(shown)` shows only `<pandas.io.formats.style.Styler object at ...>` - there,
+  use `option_context` and `print` (section 2.1).
+- It needs the package `jinja2`. JupyterLab installs it (the `requirements.txt` of the
+  homework repository has JupyterLab).
+- The formats do not go into an Excel file. In Excel, the cells need an Excel number
+  format ([section 7.2](#a-title-above-the-table-widths-and-number-formats)).
+:::
+
+::: tip Try it
+In the per-column example, show `avg_rate` with one decimal place and the share with
+two. Then add `thousands=" "` to `format`: which column changes?
+:::
+
+**Check yourself.** `round(2)`, `float_format` and `style.format`: which of them
+changes the values?
+
+::: details Answer
+Only `round(2)`: the table it returns has new, rounded values. `float_format` and
+`style.format` change only how the numbers are shown; the values stay exact.
+:::
+
+## 3. From wide to long: `melt`
 
 [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) is the opposite of [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html): columns become rows - SAS `PROC TRANSPOSE` back, or
 SQL `UNPIVOT`. A budget in Excel often comes wide, one column per month:
@@ -358,9 +502,9 @@ q3.sort_values(["client_id", "month_end"]).head(4)
 `variable` (the month) and `value`. That is the shape of `ratings_history.csv`.
 :::
 
-## 3. Dates and month ends
+## 4. Dates and month ends
 
-### 3.1. Text to dates {#text-to-dates}
+### 4.1. Text to dates {#text-to-dates}
 
 [Lecture 7](./07-text-and-regex.md#from-text-to-a-date) parsed dates one by one with [`datetime.strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime). [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) does the
 whole column; `format=` says how, `errors="coerce"` turns a bad date into `NaT` (the
@@ -425,7 +569,7 @@ for fmt in ["%d.%m.%Y", "%d/%m/%Y", "%Y%m%d"]:
 pd.DataFrame({"raw": raw, "parsed": parsed}).drop_duplicates("raw").head(6)
 ```
 
-### 3.2. Month ends: `INTNX` {#month-ends-intnx}
+### 4.2. Month ends: `INTNX` {#month-ends-intnx}
 
 [`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) moves a date to a month end - SAS `INTNX('month', date, n, 'end')`.
 `pd.Timestamp` is one date (and time). `MonthEnd(0)` gives the end of its month:
@@ -542,7 +686,7 @@ due_soon = loans[loans["maturity_date"].between(report_date, report_date + pd.Da
 len(due_soon)                              # loans mature in the next 3 months
 ```
 
-### 3.3. Months between: `INTCK` {#months-between-intck}
+### 4.3. Months between: `INTCK` {#months-between-intck}
 
 The number of month boundaries between two dates - `INTCK('month', a, b)`:
 
@@ -592,7 +736,7 @@ term = loans["maturity_date"] - loans["start_date"]
 (term.dt.days / 365.25).round(1).head(3).tolist()       # years
 ```
 
-### 3.4. Periods: a month as a value {#periods-a-month-as-a-value}
+### 4.4. Periods: a month as a value {#periods-a-month-as-a-value}
 
 [`to_period("M")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html) turns a date into its month - good for grouping and for labels
 (`2026-09`). Here the amount of the new loans of each month of 2026:
@@ -641,12 +785,12 @@ For each loan: the month end of its start date, and the number of months until t
 report date 30.09.2026. How many loans are younger than 6 months?
 :::
 
-## 4. Monthly history: LAG, changes, running totals
+## 5. Monthly history: LAG, changes, running totals
 
 `balances_monthly.csv` has the outstanding and the days past due of every loan at 12
 month ends - the kind of table a monthly risk report is built from.
 
-### 4.1. The portfolio over time {#the-portfolio-over-time}
+### 5.1. The portfolio over time {#the-portfolio-over-time}
 
 The number of loans and the total outstanding at each month end, and the change from
 the month before:
@@ -666,7 +810,7 @@ monthly[["loans", "outstanding_m", "change_m", "change_pct"]]
 [`diff()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html) is the value minus the previous row (`DIF`), [`pct_change()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pct_change.html) the relative
 change. The first month has no previous one: `NaN`.
 
-### 4.2. LAG by loan {#lag-by-loan}
+### 5.2. LAG by loan {#lag-by-loan}
 
 For each loan, the value of the previous month: sort, then [`shift`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) inside the group -
 SAS `LAG` with `BY loan_id`, or SQL `LAG() OVER (PARTITION BY loan_id ORDER BY month_end)`:
@@ -729,7 +873,7 @@ first_month = balances.groupby("loan_id")["month_end"].min()       # the first a
 first_month.value_counts().sort_index().tail(4)
 ```
 
-### 4.3. Running totals: `RETAIN` {#running-totals-retain}
+### 5.3. Running totals: `RETAIN` {#running-totals-retain}
 
 [`cumsum`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cumsum.html), [`cummax`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cummax.html), `cumcount` inside a group - a SAS `RETAIN` variable that restarts
 with each `BY` group:
@@ -769,7 +913,7 @@ bucket = pd.cut(balances["days_past_due"], bins=[-1, 0, 30, 90, float("inf")],
 pd.crosstab(balances["month_end"].dt.strftime("%Y-%m"), bucket).tail(6)
 ```
 
-### 4.4. Moving averages and a date index {#moving-averages-and-a-date-index}
+### 5.4. Moving averages and a date index {#moving-averages-and-a-date-index}
 
 [`rolling(3)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html) looks at the last 3 rows - a 3-month average smooths the monthly
 noise:
@@ -799,7 +943,7 @@ For each month end: the number of loans more than 30 days past due and their sha
 of the outstanding. In which month was the share the highest?
 :::
 
-## 5. The rating migration matrix
+## 6. The rating migration matrix
 
 How did the ratings of the clients move over the year? The rating at the start of the
 history in the rows, the rating now in the columns - a **migration matrix**, a
@@ -910,9 +1054,9 @@ Make the matrix between 31.08.2026 and 30.09.2026 (one month). Is the diagonal
 stronger than for the whole year? Why would it be?
 :::
 
-## 6. An Excel report with several sheets
+## 7. An Excel report with several sheets
 
-### 6.1. `ExcelWriter` {#excelwriter}
+### 7.1. `ExcelWriter` {#excelwriter}
 
 One [`to_excel`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html) writes one sheet. For several sheets in one file, open a
 [`pd.ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html) and write each table with its `sheet_name` - `ODS EXCEL` with
@@ -945,7 +1089,7 @@ check = pd.read_excel("out/portfolio_2026-09.xlsx", sheet_name=None)     # read 
 `index=False` leaves out the row numbers; keep the index when it holds the labels
 (the segments of the pivot).
 
-### 6.2. A title above the table, widths and number formats {#a-title-above-the-table-widths-and-number-formats}
+### 7.2. A title above the table, widths and number formats {#a-title-above-the-table-widths-and-number-formats}
 
 `startrow` leaves room for a title; then `writer.sheets[...]` gives the sheet as an
 object of openpyxl - the library that pandas uses for Excel files (more: the
@@ -1055,11 +1199,11 @@ and round the final table (or use the number format).
 :::
 
 ::: tip Try it
-Add a third sheet "migration" with the migration matrix of section 5 to
+Add a third sheet "migration" with the migration matrix of section 6 to
 `portfolio_2026-09.xlsx`, and read the file back to check the sheet names.
 :::
 
-## 7. Charts
+## 8. Charts
 
 pandas draws with **matplotlib**: [`df.plot(...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.plot.html) makes the chart, `plt.savefig`
 writes it to a file. Import `matplotlib.pyplot` yourself (on the site, that also loads
@@ -1083,7 +1227,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-**A line chart.** A line over time - the monthly total of section 4:
+**A line chart.** A line over time - the monthly total of section 5:
 
 ```python run
 import matplotlib.pyplot as plt
@@ -1166,10 +1310,10 @@ In a script (not a notebook), `plt.show()` opens a window and waits; for a repor
 only `savefig` - and `plt.close()` after it, so that the next chart starts empty.
 
 ::: tip Try it
-A bar chart of the migration summary of section 5 (upgrades, stable, downgrades).
+A bar chart of the migration summary of section 6 (upgrades, stable, downgrades).
 :::
 
-## 8. The final project: from script to process
+## 9. The final project: from script to process
 
 The [final project](../project) brings all lectures together: a monthly report that
 runs again for every new month. The brief is on the project page; here is the shape of
@@ -1288,12 +1432,13 @@ Rules that make a report reliable:
 - **Run it twice**: the second run gives the same file. Then run it for 31.08.2026.
 - **Commit** after each step that works ([lecture 9](./09-modules-and-git.md#good-commits)).
 
-## 9. Summary
+## 10. Summary
 | SQL / SAS | pandas |
 |-----------|--------|
 | `PROC TABULATE`, `PIVOT` | [`pivot_table(index, columns, values, aggfunc, margins=True, fill_value=0)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) |
 | `PROC TRANSPOSE` | [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) (no aggregation), [`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html); back: [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) |
 | `PROC FREQ; TABLES a * b` | [`pd.crosstab(a, b, normalize="index", margins=True)`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) |
+| SAS formats (`COMMA15.2`, `PERCENT8.1`) | `pd.options.display.float_format = "{:,.2f}".format` (all tables), [`df.style.format({col: "{:.1%}"})`](https://pandas.pydata.org/docs/reference/api/pandas.io.formats.style.Styler.format.html) (one table) |
 | SAS dates, `INPUT(x, ddmmyy10.)` | [`pd.to_datetime(format=..., errors="coerce")`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html), [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) |
 | `INTNX('month', d, 0, 'end')` | `d + pd.offsets.MonthEnd(0)`; [`pd.date_range(freq="ME")`](https://pandas.pydata.org/docs/reference/api/pandas.date_range.html) |
 | `INTCK('month', a, b)` | `(b.year - a.year) * 12 + (b.month - a.month)` |
@@ -1400,7 +1545,7 @@ needs the Pillow package.)
 
 **Exercises**
 
-1. Write the migration matrix (section 5) to a sheet and colour it with a
+1. Write the migration matrix (section 6) to a sheet and colour it with a
    `ColorScaleRule` from white (0) to red (the maximum). Freeze the first row and the
    first column (`freeze_panes = "B2"`).
 2. Write the segment x stage pivot with `margins=True` and make the "total" row
@@ -1473,7 +1618,7 @@ for a presentation.
 
 **Exercise**
 
-Draw the share of loans more than 30 days past due per month end (section 4, Try it)
+Draw the share of loans more than 30 days past due per month end (section 5, Try it)
 as a line, with the y axis in percent (`FuncFormatter(lambda v, _: f"{v:.1%}")`), next
 to a bar chart of the number of such loans.
 

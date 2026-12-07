@@ -1316,7 +1316,7 @@ print(ws["B2"].value, type(ws["B2"].value).__name__, ws["B2"].number_format)
 
 In SAS: `PROC IMPORT DBMS=XLSX`, `LIBNAME x XLSX`, `ODS EXCEL`. pandas reads and
 writes whole sheets in one line (`read_excel`, lectures 13 and 15; `to_excel` with
-several sheets, [lecture 15](./15-pandas-reports.md#_6-an-excel-report-with-several-sheets)) - with openpyxl working inside. Use openpyxl
+several sheets, [lecture 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)) - with openpyxl working inside. Use openpyxl
 alone when you need single cells, or the formatting of a sheet.
 
 ::: info Excel on this site

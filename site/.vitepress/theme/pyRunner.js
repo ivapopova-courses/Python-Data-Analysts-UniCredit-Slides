@@ -195,7 +195,8 @@ _COURSE_ALIASES = {"np": "numpy", "pd": "pandas", "plt": "matplotlib.pyplot"}
 def _course_auto_imports(source):
     """The imports an example needs but does not write: the usual short names
     (np, pd, plt) used without their import line, as in a notebook whose first cell
-    has the imports. Returns the import lines (runPython loads their packages)."""
+    has the imports, and jinja2 for df.style. Returns the import lines (runPython
+    loads their packages)."""
     import re   # no backslashes here: run-examples.mjs reads this text as it is in the file
     lines = []
     for alias, module in _COURSE_ALIASES.items():
@@ -203,6 +204,8 @@ def _course_auto_imports(source):
         imported = re.search("as[ ]+" + alias + "($|[^A-Za-z0-9_])", source, re.M)
         if used and not imported:
             lines.append(f"import {module} as {alias}")
+    if re.search("[.]style([.]|$|[^A-Za-z0-9_])", source, re.M):
+        lines.append("import jinja2")   # df.style (a Styler) needs it; Pyodide has no such dependency
     return chr(10).join(lines)
 
 async def _course_run(source):

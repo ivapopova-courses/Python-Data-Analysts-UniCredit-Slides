@@ -1651,7 +1651,7 @@ its `shape`. Then count the clients per rating with [`df["rating"].value_counts(
 
 The [final project](../project) is a monthly portfolio report from end to end: load
 (files and the database), validate (the nomenclatures of [lecture 11](./11-oop-nomenclatures.md)), clean,
-aggregate, report (Excel and a chart - [lecture 15](./15-pandas-reports.md#_6-an-excel-report-with-several-sheets)), and keep it in Git. Read the brief
+aggregate, report (Excel and a chart - [lecture 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)), and keep it in Git. Read the brief
 today; [lecture 15](./15-pandas-reports.md) adds the last tools (pivot tables, dates, Excel output) and the time
 to start.
 

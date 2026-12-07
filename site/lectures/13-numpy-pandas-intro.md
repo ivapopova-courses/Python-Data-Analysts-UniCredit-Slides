@@ -1505,7 +1505,7 @@ loans["start_date"].min(), loans["start_date"].max()       # the first and the l
 
 For a column of dates, [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html)
 gives the parts of each date, for the whole column at once: `.dt.year` is the year,
-`.dt.month` the month, `.dt.day` the day ([lecture 15](./15-pandas-reports.md#_3-dates-and-month-ends)
+`.dt.month` the month, `.dt.day` the day ([lecture 15](./15-pandas-reports.md#_4-dates-and-month-ends)
 uses it a lot). Below, `.dt.year` takes the year of each maturity date,
 `value_counts()` counts how many loans mature in each year, and `head()` shows only
 the first five years:
@@ -1822,7 +1822,7 @@ two large project finance loans that default together make a bad year. (This sim
 model treats the defaults as independent; real credit portfolio models add a common
 factor for the economy.)
 
-**The scenarios as a histogram.** A histogram (charts: [lecture 15](./15-pandas-reports.md#_7-charts)):
+**The scenarios as a histogram.** A histogram (charts: [lecture 15](./15-pandas-reports.md#_8-charts)):
 
 ```python run
 import matplotlib.pyplot as plt

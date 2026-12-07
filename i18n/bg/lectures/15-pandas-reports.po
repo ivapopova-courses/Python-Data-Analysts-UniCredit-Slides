@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
 "Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
-"PO-Revision-Date: 2026-12-06\n"
+"PO-Revision-Date: 2026-12-07\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,8 +20,8 @@ msgstr "15. pandas: отчети"
 
 #. html
 #: site/lectures/15-pandas-reports.md:8
-msgid "<span>Session 12 (section 8: session 16)</span><span>practice: <code>15-pandas-reports/</code> in the homework repository</span>"
-msgstr "<span>Занятие 12 (раздел 8: занятие 16)</span><span>упражнения: <code>15-pandas-reports/</code> в Homework repository</span>"
+msgid "<span>Session 12 (section 9: session 16)</span><span>practice: <code>15-pandas-reports/</code> in the homework repository</span>"
+msgstr "<span>Занятие 12 (раздел 9: занятие 16)</span><span>упражнения: <code>15-pandas-reports/</code> в Homework repository</span>"
 
 #. html
 #: site/lectures/15-pandas-reports.md:9
@@ -40,1028 +40,1228 @@ msgstr "превръщате дълга таблица в таблица за о
 
 #. paragraph
 #: site/lectures/15-pandas-reports.md:16
+msgid "show the numbers of a table in a readable format - `106,021,058` or `29.5%` - without changing the values;"
+msgstr "да показвате числата на таблица в четим формат - `106,021,058` или `29.5%` - без да променяте стойностите;"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:18
 msgid "work with dates: month ends, months between two dates, periods;"
 msgstr "работите с дати: краища на месеци, месеци между две дати, периоди;"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:17
+#: site/lectures/15-pandas-reports.md:19
 msgid "compare each month with the previous one - the `LAG` and `RETAIN` of a SAS DATA step;"
 msgstr "сравнявате всеки месец с предишния - `LAG` и `RETAIN` от SAS DATA step;"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:18
+#: site/lectures/15-pandas-reports.md:20
 msgid "build a rating migration matrix;"
 msgstr "построите матрица на миграцията на рейтингите;"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:19
+#: site/lectures/15-pandas-reports.md:21
 msgid "write a report into one Excel file with several sheets, and draw charts;"
 msgstr "запишете отчет в един Excel файл с няколко листа и да рисувате графики;"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:20
+#: site/lectures/15-pandas-reports.md:22
 msgid "organise the final project as a script that runs again every month."
 msgstr "организирате финалния проект като скрипт, който се пуска отново всеки месец."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:22
+#: site/lectures/15-pandas-reports.md:24
 msgid "From SAS to pandas - a two-way report table:"
 msgstr "От SAS към pandas - двумерна таблица за отчет:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:43
+#: site/lectures/15-pandas-reports.md:45
 msgid "Lectures 13 and 14 gave you the data and the numbers. Today they become a report."
 msgstr "Лекции 13 и 14 ви дадоха данните и числата. Днес те стават отчет."
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:45
+#: site/lectures/15-pandas-reports.md:47
 msgid "1. Pivot tables"
 msgstr "1. Pivot tables"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:47
+#: site/lectures/15-pandas-reports.md:49
 msgid "1.1. `pivot_table`: groups in rows and columns"
 msgstr "1.1. `pivot_table`: групи в редовете и колоните"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:49
+#: site/lectures/15-pandas-reports.md:51
 msgid "[`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) is a [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) with two keys, where the second key goes into the columns - SAS `PROC TABULATE`, or Excel's pivot table:"
 msgstr "[`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) е [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) с два ключа, при който вторият ключ отива в колоните - SAS `PROC TABULATE` или pivot table в Excel:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:59
+#: site/lectures/15-pandas-reports.md:61
 msgid "**Zeros and totals.** Where a combination has no rows, the cell is `NaN`. `fill_value=0` writes 0 instead, and `margins=True` adds the totals (the `ALL` of SAS `PROC TABULATE`):"
 msgstr "**Нули и суми.** Където за дадена комбинация няма редове, клетката е `NaN`. `fill_value=0` записва 0 вместо това, а `margins=True` добавя сумите (`ALL` от SAS `PROC TABULATE`):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:70
+#: site/lectures/15-pandas-reports.md:72
 msgid "**Two-level headers.** Several values and several functions give a column header with two levels:"
 msgstr "**Заглавия на две нива.** Няколко стойности и няколко функции дават заглавие на колоните с две нива:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:82
+#: site/lectures/15-pandas-reports.md:84
 msgid "Each column name is now a pair: (value, currency). The first three:"
 msgstr "Сега името на всяка колона е двойка: (стойност, валута). Първите три:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:92
+#: site/lectures/15-pandas-reports.md:94
 msgid "The first level alone gives one block of columns:"
 msgstr "Само първото ниво дава един блок от колони:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:102
-msgid "**A display format.** Large numbers come out as `1.101848e+08`. A display format for the whole session - only the display changes, not the values:"
-msgstr "**Формат за показване.** Големите числа излизат като `1.101848e+08`. Формат за показване за цялата сесия - променя се само показването, не стойностите:"
+#: site/lectures/15-pandas-reports.md:104
+msgid "**Count and sum.** A list of functions - the count and the sum side by side (`N` and `SUM` in SAS `PROC TABULATE`):"
+msgstr "**Брой и сума.** Списък от функции - броят и сумата една до друга (`N` и `SUM` в SAS `PROC TABULATE`):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:113
-msgid "The format stays until you reset it - in a notebook, and on this page too:"
-msgstr "Форматът остава, докато не го нулирате - в notebook, а и на тази страница:"
-
-#. paragraph
-#: site/lectures/15-pandas-reports.md:119
-msgid "**Count and sum.** A list of functions - the count and the sum side by side (`N` and `SUM` in SAS `PROC TABULATE`). `pd.option_context` sets a display format only inside its `with` block. Inside `with`, a value on its own line shows nothing, so here `print` shows the table:"
-msgstr "**Брой и сума.** Списък от функции - броят и сумата една до друга (`N` и `SUM` в SAS `PROC TABULATE`). `pd.option_context` задава формат за показване само вътре в своя блок `with`. Вътре в `with` стойност на отделен ред не показва нищо, затова тук `print` показва таблицата:"
-
-#. paragraph
-#: site/lectures/15-pandas-reports.md:134
+#: site/lectures/15-pandas-reports.md:115
 msgid "**The order of the rows.** `pivot_table` sorts the rows alphabetically:"
 msgstr "**Редът на редовете.** `pivot_table` сортира редовете по азбучен ред:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:146
+#: site/lectures/15-pandas-reports.md:127
 msgid "For the order of the report, use [`reindex`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reindex.html) with the list of labels:"
 msgstr "За реда на отчета използвайте [`reindex`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reindex.html) със списъка от етикети:"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:156
+#: site/lectures/15-pandas-reports.md:137
 msgid "1.2. `unstack`: a pivot from a `groupby`"
 msgstr "1.2. `unstack`: pivot от `groupby`"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:158
+#: site/lectures/15-pandas-reports.md:139
 msgid "A [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) with two keys ([lecture 14](./14-pandas-select-aggregate-join.md#several-keys)) gives a long Series; [`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html) moves the last key into the columns - the same table. First the long Series, one row per (product, stage):"
 msgstr "[`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) с два ключа ([лекция 14](./14-pandas-select-aggregate-join.md#several-keys)) дава дълъг Series; [`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html) премества последния ключ в колоните - същата таблица. Първо дългият Series, по един ред за всяка двойка (продукт, етап):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:170
+#: site/lectures/15-pandas-reports.md:151
 msgid "[`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html) makes it wide - the stages become columns:"
 msgstr "[`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html) го прави широк - етапите стават колони:"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:179
+#: site/lectures/15-pandas-reports.md:160
 msgid "1.3. `pivot` without aggregation"
 msgstr "1.3. `pivot` без агрегиране"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:181
+#: site/lectures/15-pandas-reports.md:162
 msgid "[`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) only reshapes: every (row, column) pair must appear **once**. It is the right tool for a monthly history - one row per client, one column per month (SAS `PROC TRANSPOSE`). The wide table has one row per client and one column per month:"
 msgstr "[`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) само преподрежда: всяка двойка (ред, колона) трябва да се среща **веднъж**. Това е правилният инструмент за месечна история - по един ред за клиент, по една колона за месец (SAS `PROC TRANSPOSE`). Широката таблица има по един ред за всеки клиент и по една колона за всеки месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:193
+#: site/lectures/15-pandas-reports.md:174
 msgid "A corner of it:"
 msgstr "Един ъгъл от нея:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:201
+#: site/lectures/15-pandas-reports.md:182
 msgid "If a pair appears twice, [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) stops with `ValueError: Index contains duplicate entries` - a good check. `pivot_table` would aggregate them silently (the mean, by default)."
 msgstr "Ако двойка се среща два пъти, [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) спира с `ValueError: Index contains duplicate entries` - добра проверка. `pivot_table` би ги агрегирал без предупреждение (със средната стойност по подразбиране)."
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:205
+#: site/lectures/15-pandas-reports.md:186
 msgid "1.4. `pd.crosstab`: counts and shares"
 msgstr "1.4. `pd.crosstab`: бройки и дялове"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:207
+#: site/lectures/15-pandas-reports.md:188
 msgid "[`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) counts the combinations of two columns - SAS `PROC FREQ; TABLES a * b;`. `margins=True` adds the totals:"
 msgstr "[`pd.crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) брои комбинациите на две колони - SAS `PROC FREQ; TABLES a * b;`. `margins=True` добавя сумите:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:219
+#: site/lectures/15-pandas-reports.md:200
 msgid "`normalize=\"index\"` gives the share of each row (each row sums to 1) - the row percent of SAS `PROC FREQ`:"
 msgstr "`normalize=\"index\"` дава дела на всеки ред (всеки ред има сума 1) - процентът по редове на SAS `PROC FREQ`:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:229
+#: site/lectures/15-pandas-reports.md:210
 msgid "`normalize=\"columns\"` gives the share of each column, `True` of the whole table. With `values=` and `aggfunc=`, [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) sums amounts instead of counting rows."
 msgstr "`normalize=\"columns\"` дава дела във всяка колона, `True` - в цялата таблица. С `values=` и `aggfunc=` [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) сумира суми, вместо да брои редове."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:232
+#: site/lectures/15-pandas-reports.md:213
 msgid "**Amounts in a crosstab.** [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) with amounts - the outstanding by product and DPD bucket, in EUR thousands:"
 msgstr "**Суми в crosstab.** [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) със суми - непогасената сума по продукт и група по дни просрочие, в хиляди EUR:"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:246
+#: site/lectures/15-pandas-reports.md:227
 msgid "1.5. Percentages of the total"
 msgstr "1.5. Проценти от общата сума"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:248
+#: site/lectures/15-pandas-reports.md:229
 msgid "Divide a table by its row totals with [`div(..., axis=0)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.div.html):"
 msgstr "Разделете таблица на сумите на редовете ѝ с [`div(..., axis=0)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.div.html):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:261
+#: site/lectures/15-pandas-reports.md:242
 msgid "`table.sum(axis=1)` adds **across** each row - one total for each segment (`axis=0`, the default, adds **down** each column). `div(..., axis=0)` then divides each row by its own total."
 msgstr "`table.sum(axis=1)` събира **по хоризонтала** всеки ред - по една сума за всеки сегмент (`axis=0`, по подразбиране, събира **надолу** всяка колона). След това `div(..., axis=0)` дели всеки ред на собствената му сума."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:265
+#: site/lectures/15-pandas-reports.md:246
 msgid "**One level of names.** Two-level column names (a [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) with several values) are awkward in Excel and in later code. Join them into one level:"
 msgstr "**Едно ниво на имената.** Имената на колони на две нива ([`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) с няколко стойности) са неудобни в Excel и в по-нататъшния код. Слейте ги в едно ниво:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:279
+#: site/lectures/15-pandas-reports.md:260
 msgid "The table with the new names:"
 msgstr "Таблицата с новите имена:"
 
 #. box title
-#: site/lectures/15-pandas-reports.md:290 site/lectures/15-pandas-reports.md:639 site/lectures/15-pandas-reports.md:797 site/lectures/15-pandas-reports.md:908 site/lectures/15-pandas-reports.md:1057 site/lectures/15-pandas-reports.md:1168
+#: site/lectures/15-pandas-reports.md:271 site/lectures/15-pandas-reports.md:427 site/lectures/15-pandas-reports.md:783 site/lectures/15-pandas-reports.md:941 site/lectures/15-pandas-reports.md:1052 site/lectures/15-pandas-reports.md:1201 site/lectures/15-pandas-reports.md:1312
 msgid "Try it"
 msgstr "Пробвайте"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:291
+#: site/lectures/15-pandas-reports.md:272
 msgid "A table with the regions in the rows and the segments in the columns: the **number** of clients (`clients.csv`), with totals. Then the same as shares of each region. Which region has the most corporate clients?"
 msgstr "Таблица с регионите в редовете и сегментите в колоните: **броят** на клиентите (`clients.csv`), със суми. После същото като дялове на всеки регион. Кой регион има най-много корпоративни клиенти?"
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:296
-msgid "2. From wide to long: `melt`"
-msgstr "2. От широка към дълга таблица: `melt`"
+#: site/lectures/15-pandas-reports.md:277
+msgid "2. Display formats"
+msgstr "2. Формати за показване"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:279
+msgid "The tables of section 1 have large sums and shares with many decimals. So far, `round` made them readable. But `round` changes the values: the rounded numbers are what you sum or compare later. A **display format** changes only how a number is shown - the value stays exact. This is the idea of a SAS format (`COMMA15.2`, `PERCENT8.1`) and of the f-string formats of [lecture 1](./01-intro-syntax-types.md#formatting-the-values). pandas has two ways: one format for all tables (2.1), and a format for each column of one table (2.2)."
+msgstr "Таблиците от раздел 1 имат големи суми и дялове с много знаци след точката. Досега `round` ги правеше четими. Но `round` променя стойностите: после сумирате или сравнявате закръглените числа. **Форматът за показване** променя само как се показва числото - стойността остава точна. Това е идеята на SAS формат (`COMMA15.2`, `PERCENT8.1`) и на форматите в f-string от [лекция 1](./01-intro-syntax-types.md#formatting-the-values). pandas има два начина: един формат за всички таблици (2.1) и формат за всяка колона на една таблица (2.2)."
+
+#. heading 3
+#: site/lectures/15-pandas-reports.md:287
+msgid "2.1. One format for all tables: `pd.options`"
+msgstr "2.1. Един формат за всички таблици: `pd.options`"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:289
+msgid "Without a format, large numbers come out as `1.060211e+08`:"
+msgstr "Без формат големите числа излизат като `1.060211e+08`:"
 
 #. paragraph
 #: site/lectures/15-pandas-reports.md:298
+msgid "`1.060211e+08` means 1.060211 x 10<sup>8</sup> = 106,021,100 - the scientific notation. pandas uses it when a column has both very large and small numbers."
+msgstr "`1.060211e+08` означава 1.060211 x 10<sup>8</sup> = 106,021,100 - това е научният запис. pandas го използва, когато в една колона има и много големи, и малки числа."
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:301
+msgid "`pd.options.display.float_format` sets one format for every float that pandas shows, for the whole session:"
+msgstr "`pd.options.display.float_format` задава един формат за всяко float число, което pandas показва, за цялата сесия:"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:312
+msgid "`\"{:,.2f}\"` is the format of `f\"{x:,.2f}\"`. `.format` without `()` gives it to pandas as a function, and pandas calls it for every float it shows. Whole numbers (a count) are not changed. In SAS, it is like `format _numeric_ comma15.2;` - but for every table of the session."
+msgstr "`\"{:,.2f}\"` е форматът от `f\"{x:,.2f}\"`. `.format` без `()` го дава на pandas като функция и pandas я извиква за всяко float число, което показва. Целите числа (един брой) не се променят. В SAS това е като `format _numeric_ comma15.2;` - но за всяка таблица в сесията."
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:317
+msgid "The format stays until you reset it - in a notebook, and on this page too:"
+msgstr "Форматът остава, докато не го нулирате - в notebook, а и на тази страница:"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:323
+msgid "**One table only: `option_context`.** `pd.option_context` sets a display format only inside its `with` block. Inside `with`, a value on its own line shows nothing, so `print` shows the table:"
+msgstr "**Само за една таблица: `option_context`.** `pd.option_context` задава формат за показване само вътре в своя блок `with`. Вътре в `with` стойност на отделен ред не показва нищо, затова `print` показва таблицата:"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:337
+msgid "**The trap: one format for every column.** A table with sums **and** shares needs two formats. With one percent format, the sums become percents too:"
+msgstr "**Капанът: един формат за всички колони.** Таблица със суми **и** дялове има нужда от два формата. С един процентен формат и сумите стават проценти:"
+
+#. heading 3
+#: site/lectures/15-pandas-reports.md:350
+msgid "2.2. A format for each column: `df.style.format`"
+msgstr "2.2. Формат за всяка колона: `df.style.format`"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:352
+msgid "[`df.style`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.style.html) gives a **Styler**: the table, prepared to be shown as HTML - in a notebook, and on this page. Its [`format`](https://pandas.pydata.org/docs/reference/api/pandas.io.formats.style.Styler.format.html) takes one format for all cells. The shares of section 1.5, as percents:"
+msgstr "[`df.style`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.style.html) връща **Styler**: таблицата, подготвена за показване като HTML - в notebook и на тази страница. Неговият [`format`](https://pandas.pydata.org/docs/reference/api/pandas.io.formats.style.Styler.format.html) приема един формат за всички клетки. Дяловете от раздел 1.5, като проценти:"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:368
+msgid "**A format for each column.** A dict gives each column its own format - as the `FORMAT` statement of SAS:"
+msgstr "**Формат за всяка колона.** Един dict дава на всяка колона собствен формат - като statement-а `FORMAT` в SAS:"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:388
+msgid "The columns that are not in the dict (`loans`) keep their usual display."
+msgstr "Колоните, които не са в dict-а (`loans`), се показват както обикновено."
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:390
+msgid "**Separators and missing cells.** Without a format string, `precision` is the number of digits after the point. `thousands` and `decimal` set the separators - here the Bulgarian way, `1 044 231,30`. `na_rep` is the text for the missing cells:"
+msgstr "**Разделители и липсващи клетки.** Без низ за формат `precision` е броят на цифрите след точката. `thousands` и `decimal` задават разделителите - тук по българския начин, `1 044 231,30`. `na_rep` е текстът за липсващите клетки:"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:402
+msgid "**The trap: a Styler is not a table.** You cannot select, sum or join a Styler:"
+msgstr "**Капанът: Styler не е таблица.** Не можете да избирате, сумирате или съединявате Styler:"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:413
+msgid "Keep the DataFrame in its variable and compute with it. Add `.style.format(...)` only at the end, on the last line - to show the result. (`shown.data` gives the DataFrame back.)"
+msgstr "Пазете DataFrame-а в неговата променлива и смятайте с него. Добавете `.style.format(...)` само накрая, на последния ред - за да покажете резултата. (`shown.data` връща DataFrame-а.)"
+
+#. box title
+#: site/lectures/15-pandas-reports.md:417
+msgid "Where a Styler shows"
+msgstr "Къде се показва Styler"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:418
+msgid "A Styler is HTML. It shows in a notebook and on this page. In a script, `print(shown)` shows only `<pandas.io.formats.style.Styler object at ...>` - there, use `option_context` and `print` (section 2.1)."
+msgstr "Styler е HTML. Той се показва в notebook и на тази страница. В скрипт `print(shown)` показва само `<pandas.io.formats.style.Styler object at ...>` - там използвайте `option_context` и `print` (раздел 2.1)."
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:421
+msgid "It needs the package `jinja2`. JupyterLab installs it (the `requirements.txt` of the homework repository has JupyterLab)."
+msgstr "Нужен му е package-ът `jinja2`. JupyterLab го инсталира (`requirements.txt` на Homework repository съдържа JupyterLab)."
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:423
+msgid "The formats do not go into an Excel file. In Excel, the cells need an Excel number format ([section 7.2](#a-title-above-the-table-widths-and-number-formats))."
+msgstr "Форматите не отиват в Excel файл. В Excel клетките имат нужда от числов формат на Excel ([раздел 7.2](#a-title-above-the-table-widths-and-number-formats))."
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:428
+msgid "In the per-column example, show `avg_rate` with one decimal place and the share with two. Then add `thousands=\" \"` to `format`: which column changes?"
+msgstr "В примера с формат за всяка колона покажете `avg_rate` с един знак след точката, а дела - с два. После добавете `thousands=\" \"` към `format`: коя колона се променя?"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:432
+msgid "**Check yourself.** `round(2)`, `float_format` and `style.format`: which of them changes the values?"
+msgstr "**Проверете се.** `round(2)`, `float_format` и `style.format`: кое от тях променя стойностите?"
+
+#. box title
+#: site/lectures/15-pandas-reports.md:435 site/lectures/15-pandas-reports.md:1554 site/lectures/15-pandas-reports.md:1625
+msgid "Answer"
+msgstr "Отговор"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:436
+msgid "Only `round(2)`: the table it returns has new, rounded values. `float_format` and `style.format` change only how the numbers are shown; the values stay exact."
+msgstr "Само `round(2)`: таблицата, която връща, има нови, закръглени стойности. `float_format` и `style.format` променят само как се показват числата; стойностите остават точни."
+
+#. heading 2
+#: site/lectures/15-pandas-reports.md:440
+msgid "3. From wide to long: `melt`"
+msgstr "3. От широка към дълга таблица: `melt`"
+
+#. paragraph
+#: site/lectures/15-pandas-reports.md:442
 msgid "[`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) is the opposite of [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html): columns become rows - SAS `PROC TRANSPOSE` back, or SQL `UNPIVOT`. A budget in Excel often comes wide, one column per month:"
 msgstr "[`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) е обратното на [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html): колоните стават редове - обратният SAS `PROC TRANSPOSE` или SQL `UNPIVOT`. Бюджет в Excel често идва широк, по една колона за месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:314
+#: site/lectures/15-pandas-reports.md:458
 msgid "**Back to wide: [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html).** Long data is what [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html), [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) and charts want: one row per fact. The way back is [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html). First, a total per month - easy in the long form:"
 msgstr "**Обратно към широка таблица: [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html).** Дългите данни са това, което искат [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html), [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) и графиките: по един ред за всеки факт. Пътят обратно е [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html). Първо сума за всеки месец - лесно в дългата форма:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:325
+#: site/lectures/15-pandas-reports.md:469
 msgid "Then [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) makes the long table wide again:"
 msgstr "После [`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) прави дългата таблица отново широка:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:333
+#: site/lectures/15-pandas-reports.md:477
 msgid "**Melt some columns.** `value_vars` melts only some of the columns. The monthly ratings, wide (section 1), back to long - the same table as the file. Three months of all clients:"
 msgstr "**Melt на някои колони.** `value_vars` прави melt само на някои от колоните. Месечните рейтинги, широки (раздел 1), обратно към дълги - същата таблица като файла. Три месеца на всички клиенти:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:346
+#: site/lectures/15-pandas-reports.md:490
 msgid "Sorted by client and month, the rows look like the rows of the file:"
 msgstr "Сортирани по клиент и месец, редовете изглеждат като редовете на файла:"
 
 #. box title
-#: site/lectures/15-pandas-reports.md:356
+#: site/lectures/15-pandas-reports.md:500
 msgid "Check yourself: a table has 150 clients and 12 month columns. How many rows does `melt(id_vars=\"client_id\")` give?"
 msgstr "Проверете се: таблица има 150 клиенти и 12 колони за месеци. Колко реда дава `melt(id_vars=\"client_id\")`?"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:357
+#: site/lectures/15-pandas-reports.md:501
 msgid "150 x 12 = 1800 rows - one per client and month, with three columns: `client_id`, `variable` (the month) and `value`. That is the shape of `ratings_history.csv`."
 msgstr "150 x 12 = 1800 реда - по един за клиент и месец, с три колони: `client_id`, `variable` (месецът) и `value`. Това е формата на `ratings_history.csv`."
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:361
-msgid "3. Dates and month ends"
-msgstr "3. Дати и краища на месеци"
+#: site/lectures/15-pandas-reports.md:505
+msgid "4. Dates and month ends"
+msgstr "4. Дати и краища на месеци"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:363
-msgid "3.1. Text to dates"
-msgstr "3.1. От текст към дати"
+#: site/lectures/15-pandas-reports.md:507
+msgid "4.1. Text to dates"
+msgstr "4.1. От текст към дати"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:365
+#: site/lectures/15-pandas-reports.md:509
 msgid "[Lecture 7](./07-text-and-regex.md#from-text-to-a-date) parsed dates one by one with [`datetime.strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime). [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) does the whole column; `format=` says how, `errors=\"coerce\"` turns a bad date into `NaT` (the `NaN` of dates):"
 msgstr "[Лекция 7](./07-text-and-regex.md#from-text-to-a-date) разчиташе датите една по една с [`datetime.strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime). [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) обработва цялата колона; `format=` казва как, `errors=\"coerce\"` превръща грешна дата в `NaT` (`NaN` за датите):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:377
+#: site/lectures/15-pandas-reports.md:521
 msgid "`isna()` finds the `NaT` values too - the dates that were bad or missing:"
 msgstr "`isna()` намира и стойностите `NaT` - датите, които са били грешни или липсващи:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:385
+#: site/lectures/15-pandas-reports.md:529
 msgid "**The [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) methods.** [`read_csv(parse_dates=...)`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) ([lecture 13](./13-numpy-pandas-intro.md)) does the same while reading. A date column has the [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html) methods:"
 msgstr "**Методите [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html).** [`read_csv(parse_dates=...)`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html) ([лекция 13](./13-numpy-pandas-intro.md)) прави същото при четенето. Колона с дати има методите [`.dt`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.html):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:402
+#: site/lectures/15-pandas-reports.md:546
 msgid "**Several date formats.** Real files mix formats. `client_register.csv` has the registration date in four formats ([lecture 7](./07-text-and-regex.md#several-date-formats)). Try one format after another, and keep the first that works - a SQL `COALESCE` of the parsing attempts. How many dates are still not parsed:"
 msgstr "**Няколко формата на датата.** Истинските файлове смесват формати. `client_register.csv` има датата на регистрация в четири формата ([лекция 7](./07-text-and-regex.md#several-date-formats)). Пробвайте един формат след друг и запазете първия, който работи - SQL `COALESCE` на опитите за разчитане. Колко дати все още не са разчетени:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:417
+#: site/lectures/15-pandas-reports.md:561
 msgid "The text and the date side by side, for a few different texts:"
 msgstr "Текстът и датата един до друг, за няколко различни текста:"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:428
-msgid "3.2. Month ends: `INTNX`"
-msgstr "3.2. Краища на месеци: `INTNX`"
+#: site/lectures/15-pandas-reports.md:572
+msgid "4.2. Month ends: `INTNX`"
+msgstr "4.2. Краища на месеци: `INTNX`"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:430
+#: site/lectures/15-pandas-reports.md:574
 msgid "[`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) moves a date to a month end - SAS `INTNX('month', date, n, 'end')`. `pd.Timestamp` is one date (and time). `MonthEnd(0)` gives the end of its month:"
 msgstr "[`pd.offsets.MonthEnd`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) премества дата към края на месец - SAS `INTNX('month', date, n, 'end')`. `pd.Timestamp` е една дата (и час). `MonthEnd(0)` дава края на нейния месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:440
+#: site/lectures/15-pandas-reports.md:584
 msgid "`MonthEnd(1)` gives the next month end - from the 15th, that is the end of the same month:"
 msgstr "`MonthEnd(1)` дава следващия край на месец - от 15-о число това е краят на същия месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:448
+#: site/lectures/15-pandas-reports.md:592
 msgid "Minus `MonthEnd(1)` gives the previous month end:"
 msgstr "Минус `MonthEnd(1)` дава предишния край на месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:455
+#: site/lectures/15-pandas-reports.md:599
 msgid "From a month end, `MonthEnd(1)` goes to the end of the next month:"
 msgstr "От края на месец `MonthEnd(1)` отива в края на следващия месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:461
+#: site/lectures/15-pandas-reports.md:605
 msgid "`pd.DateOffset(months=1)` adds one calendar month. February has no 31st, so the result is its last day:"
 msgstr "`pd.DateOffset(months=1)` добавя един календарен месец. Февруари няма 31-во число, затова резултатът е последният му ден:"
 
 #. box title
-#: site/lectures/15-pandas-reports.md:468
+#: site/lectures/15-pandas-reports.md:612
 msgid "`MonthEnd(1)` means \"the next month end\""
 msgstr "`MonthEnd(1)` означава \"следващият край на месец\""
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:469
+#: site/lectures/15-pandas-reports.md:613
 msgid "From the 15th, the next month end is the end of **this** month; from the 30th of September, it is the end of October. To get the end of the month of any date, use [`MonthEnd(0)`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html)."
 msgstr "От 15-о число следващият край на месец е краят на **този** месец; от 30 септември - краят на октомври. За края на месеца на която и да е дата използвайте [`MonthEnd(0)`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html)."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:474
+#: site/lectures/15-pandas-reports.md:618
 msgid "**Dates around the report date.** The usual report dates from one report date - the start of the year, the end of the previous month, the same day one year ago. `YearBegin` gives the start of the year:"
 msgstr "**Дати около датата на отчета.** Обичайните дати на отчета от една дата на отчета - началото на годината, краят на предишния месец, същият ден преди една година. `YearBegin` дава началото на годината:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:484
+#: site/lectures/15-pandas-reports.md:628
 msgid "The end of the previous month:"
 msgstr "Краят на предишния месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:491
+#: site/lectures/15-pandas-reports.md:635
 msgid "The same day one year ago:"
 msgstr "Същият ден преди една година:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:498
+#: site/lectures/15-pandas-reports.md:642
 msgid "`QuarterEnd(0)` gives the end of the quarter:"
 msgstr "`QuarterEnd(0)` дава края на тримесечието:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:505
+#: site/lectures/15-pandas-reports.md:649
 msgid "**Report dates of a year.** All the month ends of a period - the report dates of a year. `pd.date_range` makes them; there are 12:"
 msgstr "**Датите на отчетите за една година.** Всички краища на месеци за даден период - датите на отчетите за една година. `pd.date_range` ги създава; те са 12:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:515
+#: site/lectures/15-pandas-reports.md:659
 msgid "`strftime` turns them into texts, to look at them:"
 msgstr "`strftime` ги превръща в текстове, за да ги видим:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:522
+#: site/lectures/15-pandas-reports.md:666
 msgid "(`freq=\"ME\"` is \"month end\" since pandas 2.2; older code writes `\"M\"`, which now gives a warning.)"
 msgstr "(`freq=\"ME\"` е \"month end\" от pandas 2.2; по-старият код пише `\"M\"`, което сега дава предупреждение.)"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:525
+#: site/lectures/15-pandas-reports.md:669
 msgid "**A date range.** Filter rows by a date range - [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html) works with dates too (both ends included). The loans that started in the third quarter of 2026:"
 msgstr "**Интервал от дати.** Филтрирайте редове по интервал от дати - [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html) работи и с дати (двата края са включени). Кредитите, започнали през третото тримесечие на 2026:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:536
+#: site/lectures/15-pandas-reports.md:680
 msgid "The ends of the range can be computed - the loans that mature in the next 3 months:"
 msgstr "Краищата на интервала може да се изчисляват - кредитите с падеж през следващите 3 месеца:"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:545
-msgid "3.3. Months between: `INTCK`"
-msgstr "3.3. Месеци между две дати: `INTCK`"
+#: site/lectures/15-pandas-reports.md:689
+msgid "4.3. Months between: `INTCK`"
+msgstr "4.3. Месеци между две дати: `INTCK`"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:547
+#: site/lectures/15-pandas-reports.md:691
 msgid "The number of month boundaries between two dates - `INTCK('month', a, b)`:"
 msgstr "Броят на границите на месеци между две дати - `INTCK('month', a, b)`:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:564
+#: site/lectures/15-pandas-reports.md:708
 msgid "**Age bands.** Bands of the loan age - [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) ([lecture 14](./14-pandas-select-aggregate-join.md#bands-pd-cut)) on the months:"
 msgstr "**Интервали по възраст.** Интервали по възрастта на кредита - [`pd.cut`](https://pandas.pydata.org/docs/reference/api/pandas.cut.html) ([лекция 14](./14-pandas-select-aggregate-join.md#bands-pd-cut)) върху месеците:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:577
+#: site/lectures/15-pandas-reports.md:721
 msgid "**Days, not months.** The difference of two dates is a [`Timedelta`](https://pandas.pydata.org/docs/reference/api/pandas.Timedelta.html) - days, not months:"
 msgstr "**Дни, не месеци.** Разликата на две дати е [`Timedelta`](https://pandas.pydata.org/docs/reference/api/pandas.Timedelta.html) - дни, не месеци:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:587
+#: site/lectures/15-pandas-reports.md:731
 msgid "`.dt.days` gives the days as a number; divided by 365.25, they are years:"
 msgstr "`.dt.days` дава дните като число; разделени на 365.25, те са години:"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:595
-msgid "3.4. Periods: a month as a value"
-msgstr "3.4. Периоди: месецът като стойност"
+#: site/lectures/15-pandas-reports.md:739
+msgid "4.4. Periods: a month as a value"
+msgstr "4.4. Периоди: месецът като стойност"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:597
+#: site/lectures/15-pandas-reports.md:741
 msgid "[`to_period(\"M\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html) turns a date into its month - good for grouping and for labels (`2026-09`). Here the amount of the new loans of each month of 2026:"
 msgstr "[`to_period(\"M\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.to_period.html) превръща дата в нейния месец - удобно за групиране и за етикети (`2026-09`). Тук сумата на новите кредити за всеки месец на 2026:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:609
+#: site/lectures/15-pandas-reports.md:753
 msgid "`pd.Period` is one month as a value. `end_time.date()` goes back to its last day:"
 msgstr "`pd.Period` е един месец като стойност. `end_time.date()` връща към последния му ден:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:615
+#: site/lectures/15-pandas-reports.md:759
 msgid "**Period arithmetic.** Periods can be added and subtracted. A month plus one, and a month minus 12:"
 msgstr "**Аритметика с периоди.** Периодите може да се събират и изваждат. Месец плюс едно и месец минус 12:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:625
+#: site/lectures/15-pandas-reports.md:769
 msgid "The months between two periods - `.n` gives the number:"
 msgstr "Месеците между два периода - `.n` дава броя:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:632
+#: site/lectures/15-pandas-reports.md:776
 msgid "`strftime` gives a label for a report title:"
 msgstr "`strftime` дава етикет за заглавие на отчет:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:640
+#: site/lectures/15-pandas-reports.md:784
 msgid "For each loan: the month end of its start date, and the number of months until the report date 30.09.2026. How many loans are younger than 6 months?"
 msgstr "За всеки кредит: краят на месеца на началната му дата и броят на месеците до датата на отчета 30.09.2026. Колко кредита са на по-малко от 6 месеца?"
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:644
-msgid "4. Monthly history: LAG, changes, running totals"
-msgstr "4. Месечна история: LAG, промени, натрупани суми"
+#: site/lectures/15-pandas-reports.md:788
+msgid "5. Monthly history: LAG, changes, running totals"
+msgstr "5. Месечна история: LAG, промени, натрупани суми"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:646
+#: site/lectures/15-pandas-reports.md:790
 msgid "`balances_monthly.csv` has the outstanding and the days past due of every loan at 12 month ends - the kind of table a monthly risk report is built from."
 msgstr "`balances_monthly.csv` има непогасената сума и дните просрочие на всеки кредит в края на 12 месеца - таблицата, от която се прави месечен отчет за риска."
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:649
-msgid "4.1. The portfolio over time"
-msgstr "4.1. Портфейлът във времето"
+#: site/lectures/15-pandas-reports.md:793
+msgid "5.1. The portfolio over time"
+msgstr "5.1. Портфейлът във времето"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:651
+#: site/lectures/15-pandas-reports.md:795
 msgid "The number of loans and the total outstanding at each month end, and the change from the month before:"
 msgstr "Броят на кредитите и общата непогасена сума в края на всеки месец и промяната спрямо предишния месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:666
+#: site/lectures/15-pandas-reports.md:810
 msgid "[`diff()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html) is the value minus the previous row (`DIF`), [`pct_change()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pct_change.html) the relative change. The first month has no previous one: `NaN`."
 msgstr "[`diff()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html) е стойността минус предишния ред (`DIF`), [`pct_change()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pct_change.html) - относителната промяна. Първият месец няма предишен: `NaN`."
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:669
-msgid "4.2. LAG by loan"
-msgstr "4.2. LAG по кредит"
+#: site/lectures/15-pandas-reports.md:813
+msgid "5.2. LAG by loan"
+msgstr "5.2. LAG по кредит"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:671
+#: site/lectures/15-pandas-reports.md:815
 msgid "For each loan, the value of the previous month: sort, then [`shift`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) inside the group - SAS `LAG` with `BY loan_id`, or SQL `LAG() OVER (PARTITION BY loan_id ORDER BY month_end)`:"
 msgstr "За всеки кредит - стойността от предишния месец: сортирайте, после [`shift`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) в групата - SAS `LAG` с `BY loan_id` или SQL `LAG() OVER (PARTITION BY loan_id ORDER BY month_end)`:"
 
 #. box title
-#: site/lectures/15-pandas-reports.md:686
+#: site/lectures/15-pandas-reports.md:830
 msgid "Sort first"
 msgstr "Първо сортирайте"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:687
+#: site/lectures/15-pandas-reports.md:831
 msgid "[`shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) takes the previous **row**. If the rows are not in month order inside each loan, it takes a wrong month - and nothing warns you. Always `sort_values([key, date])` first (in SAS, `PROC SORT` before `BY`)."
 msgstr "[`shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) взема предишния **ред**. Ако редовете на всеки кредит не са подредени по месеци, той взема грешен месец - и нищо не ви предупреждава. Винаги първо `sort_values([key, date])` (в SAS - `PROC SORT` преди `BY`)."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:692
+#: site/lectures/15-pandas-reports.md:836
 msgid "**The flow into arrears.** A loan that **crossed** 30 days past due this month - the flow into arrears. How many times it happened in the whole history:"
 msgstr "**Потокът към просрочие.** Кредит, който този месец **е преминал** 30 дни просрочие - потокът към просрочие. Колко пъти се е случило за цялата история:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:704
+#: site/lectures/15-pandas-reports.md:848
 msgid "And in each month:"
 msgstr "И във всеки месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:713
+#: site/lectures/15-pandas-reports.md:857
 msgid "**Last and first month.** The last month of each loan - SAS `LAST.loan_id`. `tail(1)` keeps the last row of each group; then count the loans per last month:"
 msgstr "**Последен и първи месец.** Последният месец на всеки кредит - SAS `LAST.loan_id`. `tail(1)` запазва последния ред на всяка група; после пребройте кредитите по последен месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:724
+#: site/lectures/15-pandas-reports.md:868
 msgid "The month a loan first appears in the history - the new loans per month:"
 msgstr "Месецът, в който кредитът се появява за първи път в историята - новите кредити по месеци:"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:732
-msgid "4.3. Running totals: `RETAIN`"
-msgstr "4.3. Натрупани суми: `RETAIN`"
+#: site/lectures/15-pandas-reports.md:876
+msgid "5.3. Running totals: `RETAIN`"
+msgstr "5.3. Натрупани суми: `RETAIN`"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:734
+#: site/lectures/15-pandas-reports.md:878
 msgid "[`cumsum`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cumsum.html), [`cummax`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cummax.html), `cumcount` inside a group - a SAS `RETAIN` variable that restarts with each `BY` group:"
 msgstr "[`cumsum`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cumsum.html), [`cummax`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.cummax.html), `cumcount` в група - SAS `RETAIN` променлива, която започва отначало с всяка `BY` група:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:747
+#: site/lectures/15-pandas-reports.md:891
 msgid "**By month and segment.** The portfolio by month and segment - a pivot with the months in the rows, the shape for a chart:"
 msgstr "**По месец и сегмент.** Портфейлът по месец и сегмент - pivot с месеците в редовете, формата за графика:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:761
+#: site/lectures/15-pandas-reports.md:905
 msgid "**Buckets per month.** The DPD buckets per month - how the arrears move over the year:"
 msgstr "**Групи по месеци.** Групите по дни просрочие за всеки месец - как се движи просрочието през годината:"
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:772
-msgid "4.4. Moving averages and a date index"
-msgstr "4.4. Плъзгащи се средни и index от дати"
+#: site/lectures/15-pandas-reports.md:916
+msgid "5.4. Moving averages and a date index"
+msgstr "5.4. Плъзгащи се средни и index от дати"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:774
+#: site/lectures/15-pandas-reports.md:918
 msgid "[`rolling(3)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html) looks at the last 3 rows - a 3-month average smooths the monthly noise:"
 msgstr "[`rolling(3)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html) гледа последните 3 реда - средното за 3 месеца изглажда месечния шум:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:786
+#: site/lectures/15-pandas-reports.md:930
 msgid "**By quarter.** With dates in the index, [`resample`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.resample.html) groups by calendar periods - here, quarters (`QE` = quarter end):"
 msgstr "**По тримесечия.** С дати в index-а [`resample`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.resample.html) групира по календарни периоди - тук тримесечия (`QE` = край на тримесечие):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:798
+#: site/lectures/15-pandas-reports.md:942
 msgid "For each month end: the number of loans more than 30 days past due and their share of the outstanding. In which month was the share the highest?"
 msgstr "За всеки край на месец: броят на кредитите с повече от 30 дни просрочие и техният дял от непогасената сума. В кой месец делът е бил най-голям?"
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:802
-msgid "5. The rating migration matrix"
-msgstr "5. Матрицата на миграцията на рейтингите"
+#: site/lectures/15-pandas-reports.md:946
+msgid "6. The rating migration matrix"
+msgstr "6. Матрицата на миграцията на рейтингите"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:804
+#: site/lectures/15-pandas-reports.md:948
 msgid "How did the ratings of the clients move over the year? The rating at the start of the history in the rows, the rating now in the columns - a **migration matrix**, a standard table of credit risk:"
 msgstr "Как са се движили рейтингите на клиентите през годината? Рейтингът в началото на историята в редовете, рейтингът сега в колоните - **матрица на миграцията**, стандартна таблица на кредитния риск:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:820
+#: site/lectures/15-pandas-reports.md:964
 msgid "**Shares per row.** The diagonal is \"no change\"; above it, the client got a worse rating (a higher number); below it, a better one. As shares of each row - the probability of moving from one rating to another:"
 msgstr "**Дялове по редове.** Диагоналът е \"без промяна\"; над него клиентът е получил по-лош рейтинг (по-голямо число); под него - по-добър. Като дялове от всеки ред - вероятността за преминаване от един рейтинг в друг:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:836
+#: site/lectures/15-pandas-reports.md:980
 msgid "**Upgrades and downgrades.** The summary - upgrades, downgrades, stable - is a comparison of the two columns, no matrix needed:"
 msgstr "**Повишения и понижения.** Обобщението - повишения, понижения, без промяна - е сравнение на двете колони, не е нужна матрица:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:854
+#: site/lectures/15-pandas-reports.md:998
 msgid "The default rate: the share of the clients that have rating 10 at the end:"
 msgstr "Делът на неизпълнение (default rate): делът на клиентите, които имат рейтинг 10 в края:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:865
+#: site/lectures/15-pandas-reports.md:1009
 msgid "**A full square matrix.** With the grades as labels, and all ratings in the rows and columns even when a rating has no client ([`reindex`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reindex.html), `fill_value=0`) - the matrix keeps its square shape every month:"
 msgstr "**Пълна квадратна матрица.** С оценките като етикети и с всички рейтинги в редовете и колоните, дори когато даден рейтинг няма клиент ([`reindex`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reindex.html), `fill_value=0`) - матрицата запазва квадратната си форма всеки месец:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:885
+#: site/lectures/15-pandas-reports.md:1029
 msgid "**Weighted by exposure.** The same matrix weighted by **exposure** - how much money moved, not how many clients:"
 msgstr "**Претеглена с експозицията.** Същата матрица, претеглена с **експозицията** - колко пари са се преместили, а не колко клиенти:"
 
 #. box title
-#: site/lectures/15-pandas-reports.md:902
+#: site/lectures/15-pandas-reports.md:1046
 msgid "The same in SQL (lecture 12)"
 msgstr "Същото в SQL (лекция 12)"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:903
+#: site/lectures/15-pandas-reports.md:1047
 msgid "In SQL, `SELECT s.rating, e.rating, COUNT(*) FROM history s JOIN history e ON ... GROUP BY 1, 2` gives the long form; `crosstab` gives the matrix directly. In SAS: `PROC FREQ; TABLES rating_start * rating_end / NOCOL NOPERCENT;`."
 msgstr "В SQL `SELECT s.rating, e.rating, COUNT(*) FROM history s JOIN history e ON ... GROUP BY 1, 2` дава дългата форма; `crosstab` дава матрицата направо. В SAS: `PROC FREQ; TABLES rating_start * rating_end / NOCOL NOPERCENT;`."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:909
+#: site/lectures/15-pandas-reports.md:1053
 msgid "Make the matrix between 31.08.2026 and 30.09.2026 (one month). Is the diagonal stronger than for the whole year? Why would it be?"
 msgstr "Направете матрицата между 31.08.2026 и 30.09.2026 (един месец). По-силен ли е диагоналът, отколкото за цялата година? Защо би бил?"
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:913
-msgid "6. An Excel report with several sheets"
-msgstr "6. Excel отчет с няколко листа"
+#: site/lectures/15-pandas-reports.md:1057
+msgid "7. An Excel report with several sheets"
+msgstr "7. Excel отчет с няколко листа"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:917
+#: site/lectures/15-pandas-reports.md:1061
 msgid "One [`to_excel`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html) writes one sheet. For several sheets in one file, open a [`pd.ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html) and write each table with its `sheet_name` - `ODS EXCEL` with `SHEET_NAME=`:"
 msgstr "Един [`to_excel`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html) записва един лист. За няколко листа в един файл отворете [`pd.ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html) и запишете всяка таблица със своя `sheet_name` - `ODS EXCEL` със `SHEET_NAME=`:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:944
+#: site/lectures/15-pandas-reports.md:1088
 msgid "`with` closes the file at the end ([lecture 8](./08-errors-and-files.md#open-read-close-with)) - only then is it a valid Excel file. `index=False` leaves out the row numbers; keep the index when it holds the labels (the segments of the pivot)."
 msgstr "`with` затваря файла накрая ([лекция 8](./08-errors-and-files.md#open-read-close-with)) - едва тогава той е валиден Excel файл. `index=False` пропуска номерата на редовете; запазете index-а, когато в него са етикетите (сегментите на pivot-а)."
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:948
-msgid "6.2. A title above the table, widths and number formats"
-msgstr "6.2. Заглавие над таблицата, ширини и формати на числата"
+#: site/lectures/15-pandas-reports.md:1092
+msgid "7.2. A title above the table, widths and number formats"
+msgstr "7.2. Заглавие над таблицата, ширини и формати на числата"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:950
+#: site/lectures/15-pandas-reports.md:1094
 msgid "`startrow` leaves room for a title; then `writer.sheets[...]` gives the sheet as an object of openpyxl - the library that pandas uses for Excel files (more: the [Self-study of lecture 8](./08-errors-and-files.md#excel-files-with-openpyxl)). `sheet[\"A1\"]` is a cell, `column_dimensions[\"A\"].width` the width of a column, and `number_format` how a number is shown:"
 msgstr "`startrow` оставя място за заглавие; после `writer.sheets[...]` дава листа като обект на openpyxl - библиотеката, която pandas използва за Excel файлове (повече: [Самостоятелно изучаване в лекция 8](./08-errors-and-files.md#excel-files-with-openpyxl)). `sheet[\"A1\"]` е клетка, `column_dimensions[\"A\"].width` - ширината на колона, а `number_format` - как се показва числото:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:978
+#: site/lectures/15-pandas-reports.md:1122
 msgid "The numbers stay numbers in Excel (they can be summed); only their display changes. (More formatting - bold headers, frozen panes, colours, a chart inside the file - in Self-study.)"
 msgstr "Числата остават числа в Excel (може да се сумират); променя се само как се показват. (Още форматиране - удебелени заглавия, замразени редове, цветове, графика във файла - в Самостоятелно изучаване.)"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:982
+#: site/lectures/15-pandas-reports.md:1126
 msgid "**One sheet, many tables.** Several tables on **one** sheet - each with its `startrow`, one under another:"
 msgstr "**Един лист, много таблици.** Няколко таблици на **един** лист - всяка със своя `startrow`, една под друга:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1000
+#: site/lectures/15-pandas-reports.md:1144
 msgid "**Add a sheet.** Add or replace one sheet of an existing file - `mode=\"a\"` with `if_sheet_exists`:"
 msgstr "**Добавяне на лист.** Добавете или заменете един лист на съществуващ файл - `mode=\"a\"` с `if_sheet_exists`:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1016
+#: site/lectures/15-pandas-reports.md:1160
 msgid "**A dictionary of tables.** A report is often a dictionary of tables - one loop writes them all, in order:"
 msgstr "**Речник от таблици.** Отчетът често е речник от таблици - един цикъл ги записва всички, по ред:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1036
+#: site/lectures/15-pandas-reports.md:1180
 msgid "**A CSV for another system.** For a system that wants CSV - the export side of [lecture 13](./13-numpy-pandas-intro.md): `;`, decimal comma, a BOM so that Excel shows the Cyrillic right. The last line reads the file back; `splitlines()` shows it as a list of its lines:"
 msgstr "**CSV за друга система.** За система, която иска CSV - страната на експорта от [лекция 13](./13-numpy-pandas-intro.md): `;`, десетична запетая, BOM, за да показва Excel кирилицата правилно. Последният ред чете файла обратно; `splitlines()` го показва като list от редовете му:"
 
 #. box title
-#: site/lectures/15-pandas-reports.md:1051
+#: site/lectures/15-pandas-reports.md:1195
 msgid "Do not round before you sum"
 msgstr "Не закръгляйте, преди да сумирате"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1052
+#: site/lectures/15-pandas-reports.md:1196
 msgid "Round only the numbers you **show**. If you round every loan and then sum, the total in the report is not the total of the data. Keep full precision in the calculations, and round the final table (or use the number format)."
 msgstr "Закръглявайте само числата, които **показвате**. Ако закръглите всеки кредит и после сумирате, сумата в отчета не е сумата на данните. Пазете пълната точност в изчисленията и закръглете крайната таблица (или използвайте формата на числата)."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1058
-msgid "Add a third sheet \"migration\" with the migration matrix of section 5 to `portfolio_2026-09.xlsx`, and read the file back to check the sheet names."
-msgstr "Добавете трети лист \"migration\" с матрицата на миграцията от раздел 5 към `portfolio_2026-09.xlsx` и прочетете файла обратно, за да проверите имената на листовете."
+#: site/lectures/15-pandas-reports.md:1202
+msgid "Add a third sheet \"migration\" with the migration matrix of section 6 to `portfolio_2026-09.xlsx`, and read the file back to check the sheet names."
+msgstr "Добавете трети лист \"migration\" с матрицата на миграцията от раздел 6 към `portfolio_2026-09.xlsx` и прочетете файла обратно, за да проверите имената на листовете."
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1062
-msgid "7. Charts"
-msgstr "7. Графики"
+#: site/lectures/15-pandas-reports.md:1206
+msgid "8. Charts"
+msgstr "8. Графики"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1064
+#: site/lectures/15-pandas-reports.md:1208
 msgid "pandas draws with **matplotlib**: [`df.plot(...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.plot.html) makes the chart, `plt.savefig` writes it to a file. Import `matplotlib.pyplot` yourself (on the site, that also loads it):"
 msgstr "pandas рисува с **matplotlib**: [`df.plot(...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.plot.html) прави графиката, `plt.savefig` я записва във файл. Импортирайте `matplotlib.pyplot` сами (на сайта това и го зарежда):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1086
-msgid "**A line chart.** A line over time - the monthly total of section 4:"
-msgstr "**Линейна графика.** Линия във времето - месечната сума от раздел 4:"
+#: site/lectures/15-pandas-reports.md:1230
+msgid "**A line chart.** A line over time - the monthly total of section 5:"
+msgstr "**Линейна графика.** Линия във времето - месечната сума от раздел 5:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1104
+#: site/lectures/15-pandas-reports.md:1248
 msgid "**A chart as a file.** Save the chart as a file for the report or a presentation:"
 msgstr "**Графика като файл.** Запишете графиката като файл за отчета или за презентация:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1121
+#: site/lectures/15-pandas-reports.md:1265
 msgid "**One distribution.** The distribution of one column - a histogram (SAS `PROC UNIVARIATE` with `HISTOGRAM`):"
 msgstr "**Едно разпределение.** Разпределението на една колона - хистограма (SAS `PROC UNIVARIATE` с `HISTOGRAM`):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1135
+#: site/lectures/15-pandas-reports.md:1279
 msgid "**A scatter plot.** Two columns against each other - a scatter plot:"
 msgstr "**Точкова графика.** Две колони една срещу друга - точкова графика (scatter plot):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1148
+#: site/lectures/15-pandas-reports.md:1292
 msgid "**Charts in a loop.** Several charts in a loop - `plt.close()` after each saved file:"
 msgstr "**Графики в цикъл.** Няколко графики в цикъл - `plt.close()` след всеки записан файл:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1165
+#: site/lectures/15-pandas-reports.md:1309
 msgid "In a script (not a notebook), `plt.show()` opens a window and waits; for a report, only `savefig` - and `plt.close()` after it, so that the next chart starts empty."
 msgstr "В скрипт (не в notebook) `plt.show()` отваря прозорец и чака; за отчет - само `savefig`, и `plt.close()` след него, за да започне следващата графика празна."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1169
-msgid "A bar chart of the migration summary of section 5 (upgrades, stable, downgrades)."
-msgstr "Стълбовидна графика на обобщението на миграцията от раздел 5 (повишения, без промяна, понижения)."
+#: site/lectures/15-pandas-reports.md:1313
+msgid "A bar chart of the migration summary of section 6 (upgrades, stable, downgrades)."
+msgstr "Стълбовидна графика на обобщението на миграцията от раздел 6 (повишения, без промяна, понижения)."
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1172
-msgid "8. The final project: from script to process"
-msgstr "8. Финалният проект: от скрипт към процес"
+#: site/lectures/15-pandas-reports.md:1316
+msgid "9. The final project: from script to process"
+msgstr "9. Финалният проект: от скрипт към процес"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1174
+#: site/lectures/15-pandas-reports.md:1318
 msgid "The [final project](../project) brings all lectures together: a monthly report that runs again for every new month. The brief is on the project page; here is the shape of the code."
 msgstr "[Финалният проект](../project) събира всички лекции: месечен отчет, който се пуска отново за всеки нов месец. Заданието е на страницата на проекта; тук е формата на кода."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1178
+#: site/lectures/15-pandas-reports.md:1322
 msgid "A folder with the modules of the course and one main script:"
 msgstr "Папка с модулите от курса и един главен скрипт:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1191
+#: site/lectures/15-pandas-reports.md:1335
 msgid "`report.py` - every step a function that can be tested alone, the report date as a parameter ([lecture 9](./09-modules-and-git.md)):"
 msgstr "`report.py` - всяка стъпка е функция, която може да се тества самостоятелно, датата на отчета е параметър ([лекция 9](./09-modules-and-git.md)):"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1242
+#: site/lectures/15-pandas-reports.md:1386
 msgid "**A small version.** The same shape, small enough to run here - every step a function, the date a parameter:"
 msgstr "**Малка версия.** Същата форма, достатъчно малка, за да се пусне тук - всяка стъпка е функция, датата е параметър:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1281
+#: site/lectures/15-pandas-reports.md:1425
 msgid "Rules that make a report reliable:"
 msgstr "Правила, които правят отчета надежден:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1283
+#: site/lectures/15-pandas-reports.md:1427
 msgid "**No hard-coded dates or paths** in the functions: the report date is a parameter."
 msgstr "**Без твърдо зададени дати или пътища** във функциите: датата на отчета е параметър."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1284
+#: site/lectures/15-pandas-reports.md:1428
 msgid "**Check the totals**: the total outstanding of the report = the total of the input; the EL = 1,140,106.56 for 30.09.2026."
 msgstr "**Проверявайте сумите**: общата непогасена сума в отчета = общата сума на входа; EL = 1,140,106.56 за 30.09.2026."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1286
+#: site/lectures/15-pandas-reports.md:1430
 msgid "**Rejects are part of the output**: the rows that failed the validation, with the reason, in their own sheet - never silently dropped."
 msgstr "**Отхвърлените редове са част от изхода**: редовете, които не са минали валидирането, с причината, в отделен лист - никога не се изпускат без следа."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1288
+#: site/lectures/15-pandas-reports.md:1432
 msgid "**Run it twice**: the second run gives the same file. Then run it for 31.08.2026."
 msgstr "**Пуснете го два пъти**: второто пускане дава същия файл. После го пуснете за 31.08.2026."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1289
+#: site/lectures/15-pandas-reports.md:1433
 msgid "**Commit** after each step that works ([lecture 9](./09-modules-and-git.md#good-commits))."
 msgstr "**Направете commit** след всяка стъпка, която работи ([лекция 9](./09-modules-and-git.md#good-commits))."
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1291
-msgid "9. Summary"
-msgstr "9. Обобщение"
+#: site/lectures/15-pandas-reports.md:1435
+msgid "10. Summary"
+msgstr "10. Обобщение"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1292
+#: site/lectures/15-pandas-reports.md:1436
 msgid "SQL / SAS"
 msgstr "SQL / SAS"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1292
+#: site/lectures/15-pandas-reports.md:1436
 msgid "pandas"
 msgstr "pandas"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1295
+#: site/lectures/15-pandas-reports.md:1439
 msgid "[`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) (no aggregation), [`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html); back: [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html)"
 msgstr "[`pivot`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html) (без агрегиране), [`unstack`](https://pandas.pydata.org/docs/reference/api/pandas.Series.unstack.html); обратно: [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html)"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1297
+#: site/lectures/15-pandas-reports.md:1441
+msgid "SAS formats (`COMMA15.2`, `PERCENT8.1`)"
+msgstr "SAS формати (`COMMA15.2`, `PERCENT8.1`)"
+
+#. table cell
+#: site/lectures/15-pandas-reports.md:1441
+msgid "`pd.options.display.float_format = \"{:,.2f}\".format` (all tables), [`df.style.format({col: \"{:.1%}\"})`](https://pandas.pydata.org/docs/reference/api/pandas.io.formats.style.Styler.format.html) (one table)"
+msgstr "`pd.options.display.float_format = \"{:,.2f}\".format` (всички таблици), [`df.style.format({col: \"{:.1%}\"})`](https://pandas.pydata.org/docs/reference/api/pandas.io.formats.style.Styler.format.html) (една таблица)"
+
+#. table cell
+#: site/lectures/15-pandas-reports.md:1442
 msgid "SAS dates, `INPUT(x, ddmmyy10.)`"
 msgstr "SAS дати, `INPUT(x, ddmmyy10.)`"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1301
+#: site/lectures/15-pandas-reports.md:1446
 msgid "`LAG`, `DIF` by group"
 msgstr "`LAG`, `DIF` по групи"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1301
+#: site/lectures/15-pandas-reports.md:1446
 msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html), then [`groupby(key)[col].shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) / [`diff()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html)"
 msgstr "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html), после [`groupby(key)[col].shift(1)`](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.shift.html) / [`diff()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html)"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1303
+#: site/lectures/15-pandas-reports.md:1448
 msgid "migration matrix"
 msgstr "матрица на миграцията"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1303
+#: site/lectures/15-pandas-reports.md:1448
 msgid "merge two month ends, [`pd.crosstab(start, end)`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html)"
 msgstr "merge на два края на месец, [`pd.crosstab(start, end)`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html)"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1304
+#: site/lectures/15-pandas-reports.md:1449
 msgid "[`pd.ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html) + [`to_excel(writer, sheet_name=...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html); openpyxl for formats"
 msgstr "[`pd.ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html) + [`to_excel(writer, sheet_name=...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html); openpyxl за форматите"
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1307
+#: site/lectures/15-pandas-reports.md:1452
 msgid "Practice"
 msgstr "Упражнения"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1308
+#: site/lectures/15-pandas-reports.md:1453
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). As in lectures 13 and 14, the tasks are **Jupyter notebooks**, in `15-pandas-reports/practice/`. Open one and choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository."
 msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Както в лекции 13 и 14, задачите са **Jupyter notebooks**, в `15-pandas-reports/practice/`. Отворете един и изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1314
+#: site/lectures/15-pandas-reports.md:1459
 msgid "Each notebook starts with a **Setup** cell: run it first. Then each part has:"
 msgstr "Всеки notebook започва с клетка **Setup**: пуснете я първа. След това всяка част има:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1316
+#: site/lectures/15-pandas-reports.md:1461
 msgid "a Markdown cell with the task: what to compute, the name of the result and its type, a hint, and the SQL / SAS equivalent;"
 msgstr "Markdown клетка със задачата: какво да изчислите, името на резултата и неговия тип, подсказка и съответствието в SQL / SAS;"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1318
+#: site/lectures/15-pandas-reports.md:1463
 msgid "a cell for **your code**: replace each `None` with your code;"
 msgstr "клетка за **вашия код**: заменете всяко `None` с вашия код;"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1319
+#: site/lectures/15-pandas-reports.md:1464
 msgid "a **check** cell: run it after your cell. It prints `OK`, `FAIL` (with what you got and what is expected) or `TODO` (not done yet)."
 msgstr "клетка с **проверки**: пуснете я след вашата клетка. Тя отпечатва `OK`, `FAIL` (с това, което сте получили, и това, което се очаква) или `TODO` (още не е направено)."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1322
+#: site/lectures/15-pandas-reports.md:1467
 msgid "The last cell prints how many checks are OK. Before you trust it, **Restart** the kernel and **Run All**: is everything still `OK`?"
 msgstr "Последната клетка отпечатва колко проверки са OK. Преди да ѝ се доверите, направете **Restart** на kernel-а и **Run All**: всичко ли е още `OK`?"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1325
+#: site/lectures/15-pandas-reports.md:1470
 msgid "The tasks that write files (the Excel report, the charts) write them into `out/` of the repository (ignored by Git); the check cell reads the file back."
 msgstr "Задачите, които записват файлове (отчетът в Excel, графиките), ги записват в `out/` на repository-то (Git го пренебрегва); клетката с проверки чете файла обратно."
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1328
+#: site/lectures/15-pandas-reports.md:1473
 msgid "Task"
 msgstr "Задача"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1328
+#: site/lectures/15-pandas-reports.md:1473
 msgid "Notebook"
 msgstr "Notebook"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1328
+#: site/lectures/15-pandas-reports.md:1473
 msgid "What you do"
 msgstr "Какво правите"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1330
+#: site/lectures/15-pandas-reports.md:1475
 msgid "[`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) with totals, [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) with shares, [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) back"
 msgstr "[`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) със суми, [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) с дялове, [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html) обратно"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1331
+#: site/lectures/15-pandas-reports.md:1476
 msgid "Parse dates, month ends, months between, periods"
 msgstr "Разчитане на дати, краища на месеци, месеци между дати, периоди"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1332
+#: site/lectures/15-pandas-reports.md:1477
 msgid "LAG by loan, monthly totals, months in arrears"
 msgstr "LAG по кредит, месечни суми, месеци в просрочие"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1333
+#: site/lectures/15-pandas-reports.md:1478
 msgid "The migration matrix, upgrades and downgrades, the default rate"
 msgstr "Матрицата на миграцията, повишения и понижения, делът на неизпълнение"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1334
+#: site/lectures/15-pandas-reports.md:1479
 msgid "A three-sheet Excel report, read back and checked"
 msgstr "Excel отчет с три листа, прочетен обратно и проверен"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1335
+#: site/lectures/15-pandas-reports.md:1480
 msgid "`task6-chart.ipynb` (Optional)"
 msgstr "`task6-chart.ipynb` (по желание)"
 
 #. table cell
-#: site/lectures/15-pandas-reports.md:1335
+#: site/lectures/15-pandas-reports.md:1480
 msgid "A bar chart and a line chart, shown in the notebook and saved as PNG files"
 msgstr "Стълбовидна и линейна графика, показани в notebook-а и записани като PNG файлове"
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1337
+#: site/lectures/15-pandas-reports.md:1482
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1339
+#: site/lectures/15-pandas-reports.md:1484
 msgid "`15-pandas-reports/homework.ipynb` (in the homework repository): **the monthly report, part 1 of the project**, step by step for one report date - the loans of the month with their client, rating, PD and EL, then the tables (summary, segment x grade, DPD buckets, migration, monthly trend, top clients), all written into one Excel file. The last step makes numbers of other months with functions that take the report date. Every check must print `OK`."
 msgstr "`15-pandas-reports/homework.ipynb` (в homework repository-то): **месечният отчет, част 1 от проекта**, стъпка по стъпка за една дата на отчета - кредитите за месеца с техния клиент, рейтинг, PD и EL, после таблиците (обобщение, сегмент x оценка, DPD групи, миграция, месечен тренд, топ клиенти), всички записани в един Excel файл. Последната стъпка изчислява числа за други месеци с функции, които приемат датата на отчета. Всяка проверка трябва да отпечата `OK`."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1345
+#: site/lectures/15-pandas-reports.md:1490
 msgid "The practice tasks you did not finish in class."
 msgstr "Задачите за упражнение, които не сте довършили в клас."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1346
+#: site/lectures/15-pandas-reports.md:1491
 msgid "The [final project](../project): start from the code of the homework, add the loading from the database, the validation with your nomenclatures, a chart, and Git."
 msgstr "[Финалният проект](../project): започнете от кода на домашното, добавете зареждането от базата данни, валидирането с вашите номенклатури, графика и Git."
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1350
+#: site/lectures/15-pandas-reports.md:1495
 msgid "Self-study"
 msgstr "Самостоятелно изучаване"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1352
+#: site/lectures/15-pandas-reports.md:1497
 msgid "This part is not covered in class. It is for reading at home: a report that looks finished, charts with more control, and where to go after the course."
 msgstr "Тази част не се разглежда в клас. Тя е за четене у дома: отчет, който изглежда завършен, графики с повече контрол и накъде след курса."
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:1355
+#: site/lectures/15-pandas-reports.md:1500
 msgid "A formatted Excel report"
 msgstr "Форматиран Excel отчет"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1357
+#: site/lectures/15-pandas-reports.md:1502
 msgid "openpyxl ([lecture 8, Self-study](./08-errors-and-files.md#excel-files-with-openpyxl)) can style everything after pandas has written the data: fonts, fills, number formats, frozen panes, filters, conditional colours - and a native Excel chart:"
 msgstr "openpyxl ([лекция 8, Самостоятелно изучаване](./08-errors-and-files.md#excel-files-with-openpyxl)) може да оформи всичко, след като pandas е записал данните: шрифтове, запълване, формати на числата, замразени редове, филтри, условни цветове - и истинска Excel графика:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1397
+#: site/lectures/15-pandas-reports.md:1542
 msgid "The chart is an Excel chart: it changes when somebody edits the numbers in the file. (A PNG from matplotlib can be put in with `openpyxl.drawing.image.Image`; it needs the Pillow package.)"
 msgstr "Графиката е Excel графика: тя се променя, когато някой промени числата във файла. (PNG от matplotlib може да се вмъкне с `openpyxl.drawing.image.Image`; за това трябва пакетът Pillow.)"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1401
+#: site/lectures/15-pandas-reports.md:1546
 msgid "**Exercises**"
 msgstr "**Упражнения**"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1403
-msgid "Write the migration matrix (section 5) to a sheet and colour it with a `ColorScaleRule` from white (0) to red (the maximum). Freeze the first row and the first column (`freeze_panes = \"B2\"`)."
-msgstr "Запишете матрицата на миграцията (раздел 5) в лист и я оцветете с `ColorScaleRule` от бяло (0) до червено (максимума). Замразете първия ред и първата колона (`freeze_panes = \"B2\"`)."
+#: site/lectures/15-pandas-reports.md:1548
+msgid "Write the migration matrix (section 6) to a sheet and colour it with a `ColorScaleRule` from white (0) to red (the maximum). Freeze the first row and the first column (`freeze_panes = \"B2\"`)."
+msgstr "Запишете матрицата на миграцията (раздел 6) в лист и я оцветете с `ColorScaleRule` от бяло (0) до червено (максимума). Замразете първия ред и първата колона (`freeze_panes = \"B2\"`)."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1406
+#: site/lectures/15-pandas-reports.md:1551
 msgid "Write the segment x stage pivot with `margins=True` and make the \"total\" row bold."
 msgstr "Запишете pivot-а сегмент x етап с `margins=True` и направете реда \"total\" удебелен."
 
-#. box title
-#: site/lectures/15-pandas-reports.md:1409 site/lectures/15-pandas-reports.md:1480
-msgid "Answer"
-msgstr "Отговор"
-
 #. heading 3
-#: site/lectures/15-pandas-reports.md:1442
+#: site/lectures/15-pandas-reports.md:1587
 msgid "Charts in more depth"
 msgstr "Графики в повече дълбочина"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1444
+#: site/lectures/15-pandas-reports.md:1589
 msgid "For full control, create the figure and its axes yourself and give each chart its axes - here two charts side by side:"
 msgstr "За пълен контрол създайте сами фигурата и осите ѝ и дайте на всяка графика нейните оси - тук две графики една до друга:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1471
+#: site/lectures/15-pandas-reports.md:1616
 msgid "`fig.savefig(\"chart.png\", dpi=200)` saves the whole figure - 200 dpi is sharp enough for a presentation."
 msgstr "`fig.savefig(\"chart.png\", dpi=200)` записва цялата фигура - 200 dpi е достатъчно ясно за презентация."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1474
+#: site/lectures/15-pandas-reports.md:1619
 msgid "**Exercise**"
 msgstr "**Упражнение**"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1476
-msgid "Draw the share of loans more than 30 days past due per month end (section 4, Try it) as a line, with the y axis in percent (`FuncFormatter(lambda v, _: f\"{v:.1%}\")`), next to a bar chart of the number of such loans."
-msgstr "Начертайте дела на кредитите с повече от 30 дни просрочие за всеки край на месец (раздел 4, Пробвайте) като линия, с оста y в проценти (`FuncFormatter(lambda v, _: f\"{v:.1%}\")`), до стълбовидна графика на броя на тези кредити."
+#: site/lectures/15-pandas-reports.md:1621
+msgid "Draw the share of loans more than 30 days past due per month end (section 5, Try it) as a line, with the y axis in percent (`FuncFormatter(lambda v, _: f\"{v:.1%}\")`), next to a bar chart of the number of such loans."
+msgstr "Начертайте дела на кредитите с повече от 30 дни просрочие за всеки край на месец (раздел 5, Пробвайте) като линия, с оста y в проценти (`FuncFormatter(lambda v, _: f\"{v:.1%}\")`), до стълбовидна графика на броя на тези кредити."
 
 #. heading 3
-#: site/lectures/15-pandas-reports.md:1501
+#: site/lectures/15-pandas-reports.md:1646
 msgid "What next"
 msgstr "Накъде след това"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1503
+#: site/lectures/15-pandas-reports.md:1648
 msgid "You now have the tools for most of the daily work. Where to go from here, when you need it:"
 msgstr "Сега имате инструментите за по-голямата част от ежедневната работа. Накъде да продължите, когато ви потрябва:"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1506
+#: site/lectures/15-pandas-reports.md:1651
 msgid "**Jupyter** (installed with `requirements.txt`): for exploring a new dataset step by step, with tables and charts under the code. Keep the final, repeatable report as a `.py` script."
 msgstr "**Jupyter** (инсталира се с `requirements.txt`): за разглеждане на нов набор от данни стъпка по стъпка, с таблици и графики под кода. Пазете крайния, повторяем отчет като `.py` скрипт."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1509
+#: site/lectures/15-pandas-reports.md:1654
 msgid "**The pandas documentation**: the [user guide](https://pandas.pydata.org/docs/user_guide/index.html) and the comparisons with [SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html) and [SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html)."
 msgstr "**Документацията на pandas**: [ръководството](https://pandas.pydata.org/docs/user_guide/index.html) и сравненията със [SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html) и [SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html)."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1512
+#: site/lectures/15-pandas-reports.md:1657
 msgid "**DuckDB**: SQL directly on DataFrames, CSV and Parquet files - your SQL, inside Python, very fast on large files."
 msgstr "**DuckDB**: SQL направо върху DataFrames, CSV и Parquet файлове - вашият SQL, в Python, много бърз при големи файлове."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1514
+#: site/lectures/15-pandas-reports.md:1659
 msgid "**polars**: a newer DataFrame library, faster than pandas on large data, with a different (expression-based) API."
 msgstr "**polars**: по-нова библиотека за DataFrame, по-бърза от pandas при големи данни, с различен API (базиран на изрази)."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1516
+#: site/lectures/15-pandas-reports.md:1661
 msgid "**statsmodels** and **scikit-learn**: regression, scorecards, model validation - the modelling side."
 msgstr "**statsmodels** и **scikit-learn**: регресия, скоркарти, валидиране на модели - моделиращата страна."
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1518
+#: site/lectures/15-pandas-reports.md:1663
 msgid "**Scheduling**: a script with a report-date argument can run every month by itself (Windows Task Scheduler, cron on Linux)."
 msgstr "**Планиране**: скрипт с аргумент за датата на отчета може да се пуска сам всеки месец (Windows Task Scheduler, cron в Linux)."
 
 #. heading 2
-#: site/lectures/15-pandas-reports.md:1521
+#: site/lectures/15-pandas-reports.md:1666
 msgid "Read more"
 msgstr "Още за четене"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1523
+#: site/lectures/15-pandas-reports.md:1668
 msgid "pandas: [Reshaping and pivot tables](https://pandas.pydata.org/docs/user_guide/reshaping.html), [Time series / date functionality](https://pandas.pydata.org/docs/user_guide/timeseries.html), [Windowing operations](https://pandas.pydata.org/docs/user_guide/window.html), [Chart visualization](https://pandas.pydata.org/docs/user_guide/visualization.html), [`ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html)"
 msgstr "pandas: [Reshaping and pivot tables](https://pandas.pydata.org/docs/user_guide/reshaping.html), [Time series / date functionality](https://pandas.pydata.org/docs/user_guide/timeseries.html), [Windowing operations](https://pandas.pydata.org/docs/user_guide/window.html), [Chart visualization](https://pandas.pydata.org/docs/user_guide/visualization.html), [`ExcelWriter`](https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html)"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1528
+#: site/lectures/15-pandas-reports.md:1673
 msgid "openpyxl: [Styling cells](https://openpyxl.readthedocs.io/en/stable/styles.html), [Charts](https://openpyxl.readthedocs.io/en/stable/charts/introduction.html)"
 msgstr "openpyxl: [Styling cells](https://openpyxl.readthedocs.io/en/stable/styles.html), [Charts](https://openpyxl.readthedocs.io/en/stable/charts/introduction.html)"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1530
+#: site/lectures/15-pandas-reports.md:1675
 msgid "matplotlib: [Quick start guide](https://matplotlib.org/stable/users/explain/quick_start.html)"
 msgstr "matplotlib: [Quick start guide](https://matplotlib.org/stable/users/explain/quick_start.html)"
 
 #. paragraph
-#: site/lectures/15-pandas-reports.md:1532
+#: site/lectures/15-pandas-reports.md:1677
 msgid "**This was the last lecture.** Session 16 is for the [final project](../project): one report of your own work, in Python, from the data to the Excel file."
 msgstr "**Това беше последната лекция.** Занятие 16 е за [финалния проект](../project): един отчет от вашата собствена работа, на Python, от данните до Excel файла."
+
+#~ msgid "<span>Session 12 (section 8: session 16)</span><span>practice: <code>15-pandas-reports/</code> in the homework repository</span>"
+#~ msgstr "<span>Занятие 12 (раздел 8: занятие 16)</span><span>упражнения: <code>15-pandas-reports/</code> в Homework repository</span>"
+
+#~ msgid "**A display format.** Large numbers come out as `1.101848e+08`. A display format for the whole session - only the display changes, not the values:"
+#~ msgstr "**Формат за показване.** Големите числа излизат като `1.101848e+08`. Формат за показване за цялата сесия - променя се само показването, не стойностите:"
+
+#~ msgid "**Count and sum.** A list of functions - the count and the sum side by side (`N` and `SUM` in SAS `PROC TABULATE`). `pd.option_context` sets a display format only inside its `with` block. Inside `with`, a value on its own line shows nothing, so here `print` shows the table:"
+#~ msgstr "**Брой и сума.** Списък от функции - броят и сумата една до друга (`N` и `SUM` в SAS `PROC TABULATE`). `pd.option_context` задава формат за показване само вътре в своя блок `with`. Вътре в `with` стойност на отделен ред не показва нищо, затова тук `print` показва таблицата:"
+
+#~ msgid "2. From wide to long: `melt`"
+#~ msgstr "2. От широка към дълга таблица: `melt`"
+
+#~ msgid "3. Dates and month ends"
+#~ msgstr "3. Дати и краища на месеци"
+
+#~ msgid "3.1. Text to dates"
+#~ msgstr "3.1. От текст към дати"
+
+#~ msgid "3.2. Month ends: `INTNX`"
+#~ msgstr "3.2. Краища на месеци: `INTNX`"
+
+#~ msgid "3.3. Months between: `INTCK`"
+#~ msgstr "3.3. Месеци между две дати: `INTCK`"
+
+#~ msgid "3.4. Periods: a month as a value"
+#~ msgstr "3.4. Периоди: месецът като стойност"
+
+#~ msgid "4. Monthly history: LAG, changes, running totals"
+#~ msgstr "4. Месечна история: LAG, промени, натрупани суми"
+
+#~ msgid "4.1. The portfolio over time"
+#~ msgstr "4.1. Портфейлът във времето"
+
+#~ msgid "4.2. LAG by loan"
+#~ msgstr "4.2. LAG по кредит"
+
+#~ msgid "4.3. Running totals: `RETAIN`"
+#~ msgstr "4.3. Натрупани суми: `RETAIN`"
+
+#~ msgid "4.4. Moving averages and a date index"
+#~ msgstr "4.4. Плъзгащи се средни и index от дати"
+
+#~ msgid "5. The rating migration matrix"
+#~ msgstr "5. Матрицата на миграцията на рейтингите"
+
+#~ msgid "6. An Excel report with several sheets"
+#~ msgstr "6. Excel отчет с няколко листа"
+
+#~ msgid "6.2. A title above the table, widths and number formats"
+#~ msgstr "6.2. Заглавие над таблицата, ширини и формати на числата"
+
+#~ msgid "Add a third sheet \"migration\" with the migration matrix of section 5 to `portfolio_2026-09.xlsx`, and read the file back to check the sheet names."
+#~ msgstr "Добавете трети лист \"migration\" с матрицата на миграцията от раздел 5 към `portfolio_2026-09.xlsx` и прочетете файла обратно, за да проверите имената на листовете."
+
+#~ msgid "7. Charts"
+#~ msgstr "7. Графики"
+
+#~ msgid "**A line chart.** A line over time - the monthly total of section 4:"
+#~ msgstr "**Линейна графика.** Линия във времето - месечната сума от раздел 4:"
+
+#~ msgid "A bar chart of the migration summary of section 5 (upgrades, stable, downgrades)."
+#~ msgstr "Стълбовидна графика на обобщението на миграцията от раздел 5 (повишения, без промяна, понижения)."
+
+#~ msgid "8. The final project: from script to process"
+#~ msgstr "8. Финалният проект: от скрипт към процес"
+
+#~ msgid "9. Summary"
+#~ msgstr "9. Обобщение"
+
+#~ msgid "Write the migration matrix (section 5) to a sheet and colour it with a `ColorScaleRule` from white (0) to red (the maximum). Freeze the first row and the first column (`freeze_panes = \"B2\"`)."
+#~ msgstr "Запишете матрицата на миграцията (раздел 5) в лист и я оцветете с `ColorScaleRule` от бяло (0) до червено (максимума). Замразете първия ред и първата колона (`freeze_panes = \"B2\"`)."
+
+#~ msgid "Draw the share of loans more than 30 days past due per month end (section 4, Try it) as a line, with the y axis in percent (`FuncFormatter(lambda v, _: f\"{v:.1%}\")`), next to a bar chart of the number of such loans."
+#~ msgstr "Начертайте дела на кредитите с повече от 30 дни просрочие за всеки край на месец (раздел 4, Пробвайте) като линия, с оста y в проценти (`FuncFormatter(lambda v, _: f\"{v:.1%}\")`), до стълбовидна графика на броя на тези кредити."
 
 #~ msgid "**A display format.** Large numbers come out as `1.101848e+08`. A display format for the whole session - only the display changes, not the values. The table must be shown before the format is reset, so here it is not the last line: `display(...)` shows it in the middle of the cell, as the last line would (Jupyter has `display` without an import):"
 #~ msgstr "**Формат за показване.** Големите числа излизат като `1.101848e+08`. Формат за показване за цялата сесия - променя се само показването, не стойностите. Таблицата трябва да се покаже, преди форматът да се върне, затова тук тя не е последният ред: `display(...)` я показва по средата на клетката, както би я показал последният ред (в Jupyter `display` е достъпна без import):"
