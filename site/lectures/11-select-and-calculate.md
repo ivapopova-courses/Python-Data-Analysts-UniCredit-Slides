@@ -250,7 +250,8 @@ Each case is one process in steps. Each step has its description, a cell for
 **your code** (replace each `None`) and a **check** cell (`OK`, `FAIL` or `TODO`).
 Stuck in a step? Run the cell **"If the step before did not work, run this
 cell"** at the start of the next step: it loads the right result of the step
-before, and you go on.
+before, and you go on. These results are the CSV files in
+`practice/steps/`: do not change them.
 
 **Case 1** - `case1-watch-list.ipynb`, **40 min**: the watch list for the risk
 committee. The loans of stage 2 or 3 with one `loc`; how many and how much in
