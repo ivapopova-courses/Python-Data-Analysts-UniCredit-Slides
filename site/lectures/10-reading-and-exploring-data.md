@@ -220,6 +220,8 @@ df = pd.read_csv(io.StringIO(text), na_values=[".", "n/a", "NR"])
 df["rating"].isna().sum()                 # how many are missing
 ```
 
+To keep codes like `NR` (not rated) as text, and not as missing: [section 4.3](#text-to-numbers-to-numeric), "Advanced".
+
 ### 1.4. Ids are text {#ids-are-text}
 
 An id that looks like a number - an EIK, an account, a branch code `0042` - must stay
@@ -685,6 +687,176 @@ raw = pd.Series(["125.50", "12O.50", "", "n/a", "7"])
 numbers = pd.to_numeric(raw, errors="coerce")
 raw[numbers.isna()].tolist()           # the texts that could not be read
 ```
+
+::: details Advanced: which texts are not numbers, and codes like `NA` and `NR`
+In a rating column, "no number" can mean two different things:
+
+- **a missing value**: an empty cell, or `.` from SAS;
+- **a code with a meaning**: `NR` (not rated), `NA` (not applicable).
+
+The codes must not be lost: a loan that is not rated is not the same as a loan
+whose rating is missing. Here is a small file with both kinds:
+
+```python run
+import io
+
+text = """loan_id,rating
+L1,5
+L2,.
+L3,NA
+L4,
+L5,NR
+L6,7
+L7,NR
+"""
+df = pd.read_csv(io.StringIO(text), na_values=["."])
+df
+```
+
+`NR` stays text, but `NA` became `NaN`, like the empty cell and `.`: `read_csv`
+treats `NA`, `N/A`, `NULL`, `nan` and an empty cell as missing by default. We come
+back to this in step 5. First, we find the texts that are not numbers, step by step.
+
+**Step 1.** `to_numeric` with `errors="coerce"`: every value that is not a number
+becomes `NaN`. The codes too, and the values that were already missing stay `NaN`:
+
+```python run
+import io
+
+text = """loan_id,rating
+L1,5
+L2,.
+L3,NA
+L4,
+L5,NR
+L6,7
+L7,NR
+"""
+df = pd.read_csv(io.StringIO(text), na_values=["."])
+s = df["rating"]
+
+numbers = pd.to_numeric(s, errors="coerce")    # not a number -> NaN
+numbers
+```
+
+**Step 2.** Two masks: `not_numbers` - the rows where no number came out;
+`missing` - the rows that were already missing in the file:
+
+```python run
+import io
+
+text = """loan_id,rating
+L1,5
+L2,.
+L3,NA
+L4,
+L5,NR
+L6,7
+L7,NR
+"""
+df = pd.read_csv(io.StringIO(text), na_values=["."])
+s = df["rating"]
+
+numbers = pd.to_numeric(s, errors="coerce")
+not_numbers = numbers.isna()       # True: no number came out
+missing = s.isna()                 # True: missing already in the file
+pd.DataFrame({"rating": s, "not_numbers": not_numbers, "missing": missing})
+```
+
+**Step 3.** The codes are the rows that are **not numbers** and **not missing**:
+`not_numbers & ~missing`. `~missing` is the same as `s.notna()`:
+
+```python run
+import io
+
+text = """loan_id,rating
+L1,5
+L2,.
+L3,NA
+L4,
+L5,NR
+L6,7
+L7,NR
+"""
+df = pd.read_csv(io.StringIO(text), na_values=["."])
+s = df["rating"]
+
+not_numbers = pd.to_numeric(s, errors="coerce").isna()
+codes = not_numbers & s.notna()    # not a number, and not missing
+df.loc[codes]                      # the rows with a code
+```
+
+**Step 4.** Which codes, and how many of each - `value_counts` on the chosen values:
+
+```python run
+import io
+
+text = """loan_id,rating
+L1,5
+L2,.
+L3,NA
+L4,
+L5,NR
+L6,7
+L7,NR
+"""
+df = pd.read_csv(io.StringIO(text), na_values=["."])
+s = df["rating"]
+
+not_numbers = pd.to_numeric(s, errors="coerce").isna()
+codes = not_numbers & s.notna()
+s[codes].value_counts()
+```
+
+`NA` is not in the list: it was lost when the file was read.
+
+**Step 5.** To keep `NA` as a code, turn off the default list with
+`keep_default_na=False`. Then only the values in `na_values` are missing. Put the
+empty text `""` in the list too - without it an empty cell stays an empty text
+and counts as a code:
+
+```python run
+import io
+
+text = """loan_id,rating
+L1,5
+L2,.
+L3,NA
+L4,
+L5,NR
+L6,7
+L7,NR
+"""
+df = pd.read_csv(io.StringIO(text), keep_default_na=False, na_values=[".", ""])
+s = df["rating"]
+
+not_numbers = pd.to_numeric(s, errors="coerce").isna()
+codes = not_numbers & s.notna()
+s[codes].value_counts()            # now NA is here too
+```
+
+For one column only: `na_values={"rating": [".", ""]}`.
+
+**Step 6.** Calculate with a new numeric column; the old column keeps the codes, so
+each code can be handled in its own way (for example `df.loc[df["rating"] == "NR", ...]`):
+
+```python run
+import io
+
+text = """loan_id,rating
+L1,5
+L2,.
+L3,NA
+L4,
+L5,NR
+L6,7
+L7,NR
+"""
+df = pd.read_csv(io.StringIO(text), keep_default_na=False, na_values=[".", ""])
+df["rating_num"] = pd.to_numeric(df["rating"], errors="coerce")
+df
+```
+:::
 
 Dates from text, in any format, with [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html): lecture 12,
 together with everything else about dates.
