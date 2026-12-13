@@ -14,7 +14,7 @@ title: 11. Selecting and calculating
 - select rows and columns together with [`loc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html), and rows by position with [`iloc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html);
 - avoid the traps of the row labels, of `and` / `or`, and of changing a filtered table;
 - add calculated columns: amounts in EUR, shares, bands (SQL `CASE WHEN`);
-- calculate totals and averages on a column, and the **weighted** average;
+- calculate totals and averages on a column, and across a row;
 - sort by several columns and take the top N.
 
 Today is a **workshop** in two parts. Each part is a short demo on this page,
@@ -169,8 +169,10 @@ Which one to use:
 `reset_index()` does not change `watch` - it gives a new table. To keep the
 result, assign it: `watch = watch.reset_index(drop=True)`.
 
-A sort keeps the labels too: after `sort_values()` the labels are in a new
-order, not `0, 1, 2`. The largest loans first:
+A sort keeps the labels too. `sort_values("outstanding", ascending=False)`
+puts the rows in order by `outstanding`, the largest first (SQL `ORDER BY
+outstanding DESC`; more in [2.6](#sorting-sort-values-and-the-top-n)). After it
+the labels are in a new order, not `0, 1, 2`:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -230,12 +232,6 @@ loans["on_watch"].sum()                      # 77 rows changed
 `loans` stays as it was. pandas 2.2 warns with `SettingWithCopyWarning`; pandas 3
 (the site) warns with `ChainedAssignmentError`. `.copy()` and one `loc` work
 the same in both versions.
-:::
-
-::: details Check yourself: `watch = loans[loans["stage"] == 3]`, then `watch["flag"] = 1`. Does `loans` get the column `flag`?
-No. `watch` is a new table (in pandas 3 always a copy); only `watch` gets the
-column. pandas 2.2 still shows a `SettingWithCopyWarning`, because it cannot know
-whether you wanted to change `loans` too. Write `.copy()` and the warning is gone.
 :::
 
 ## Practice 1: case 1, the watch list {#practice-1}
@@ -301,10 +297,6 @@ loans["outstanding_eur"] = np.where(usd, loans["outstanding"] / USD_PER_EUR, loa
 loans["outstanding_eur"].sum().round(2)     # the total in EUR
 ```
 
-The rate is a variable with a name in capitals: a constant (SAS: `%let
-usd_per_eur = 1.1620;`). In your daily work it comes from a table of rates -
-joining tables is session 14.
-
 ### 2.3. Bands: `np.select` {#bands-np-select}
 
 The days-past-due bands 0 / 1-30 / 31-90 / 90+, as SQL `CASE WHEN` with several
@@ -336,10 +328,6 @@ pd.Series(wrong).value_counts()
 Without `default`, the rows that meet no condition get `0` - with text choices,
 NumPy stops with a `TypeError`. Always give the `default` (SQL `ELSE`).
 
-::: tip Try it
-Add the band `"1-7"` for 1 - 7 days past due, before `"1-30"` (which then
-means 8 - 30). How many loans has each band now?
-:::
 
 ### 2.4. Totals on a column {#totals-on-a-column}
 
@@ -353,12 +341,72 @@ loans["interest_rate"].agg(["count", "sum", "mean", "min", "max"])
 ```
 
 `count` counts the values that are not missing; `len(loans)` counts all rows.
-The sum of a mask counts the rows where it is `True` (session 10): `(loans["days_past_due"] > 0).sum()`.
+
+The same totals on `outstanding`. Now the numbers look strange:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["outstanding"].agg(["count", "sum", "mean", "min", "max"])
+```
+
+`1.313707e+08` is the **scientific notation**: `e+08` means "times 10 to the
+power 8", so `1.313707e+08` = 1.313707 x 100,000,000 = 131,370,700. pandas
+switches to it by itself when the numbers are too long to show (here the sum,
+131 million, with its decimals). The numbers are right; only the way they are shown
+is hard to read.
+
+::: tip No more `1.3e+08`
+One line at the top of your notebook shows all floats with a thousands separator
+and 2 decimals:
+
+```python
+pd.options.display.float_format = "{:,.2f}".format
+```
+
+With it, the same totals show as:
+
+```text
+count           400.00
+sum     131,370,708.60
+mean        328,426.77
+min             105.66
+max       8,999,760.03
+Name: outstanding, dtype: float64
+```
+
+It changes only how numbers are shown, not the numbers.
+:::
 
 ### 2.5. Across a row: `axis=1` {#across-a-row-axis-1}
 
-The same methods work **across** a row, over several columns, with `axis=1`
-("across the columns"). Here, for each loan, the outstanding plus one year of
+The methods from 2.4, such as `sum`, `mean`, `min` and `max`, can also work
+**across** a row: with `axis=1` they take the values of several columns in the
+same row and give one result for each row.
+
+A small example first: three loans and what each one paid in January and
+February (EUR). The totals of `sum()` are in the last row; the totals of
+`sum(axis=1)` in the last column:
+
+| | jan | feb | `sum(axis=1)` |
+|---|---|---|---|
+| L1 | 100 | 10 | **110** |
+| L2 | 200 | 20 | **220** |
+| L3 | 300 | 30 | **330** |
+| `sum()` | **600** | **60** | |
+
+- `sum()`, the same as `sum(axis=0)`, goes **down** each column: one total for each
+  column (SQL: `SUM(jan)`, `SUM(feb)`).
+- `sum(axis=1)` goes **across** each row: one total for each row, that is for each
+  loan (SQL: `jan + feb`).
+
+```python run
+paid = pd.DataFrame({"jan": [100, 200, 300], "feb": [10, 20, 30]},
+                    index=["L1", "L2", "L3"])
+print(paid.sum())            # down each column: jan 600, feb 60
+paid.sum(axis=1)             # across each row: L1 110, L2 220, L3 330
+```
+
+Now on the loan portfolio: for each loan, the outstanding plus one year of
 interest:
 
 ```python run
@@ -368,41 +416,79 @@ loans["owed_in_a_year"] = loans[["outstanding", "yearly_interest"]].sum(axis=1)
 loans[["loan_id", "outstanding", "yearly_interest", "owed_in_a_year"]].head(3)
 ```
 
-`axis=0` (the default) is down a column; `axis=1` across a row. SAS:
-`sum(of outstanding yearly_interest)` in a DATA step.
+SAS: `sum(of outstanding yearly_interest)` in a DATA step.
 
-### 2.6. The trap: the plain and the weighted average {#the-plain-and-the-weighted-average}
+### 2.6. Sorting: `sort_values` and the top N {#sorting-sort-values-and-the-top-n}
 
-`mean()` counts a loan of 500 EUR as much as a loan of 5 million. The committee
-expects the rate that the portfolio really earns: the average **weighted** by the
-outstanding, `sum(rate x outstanding) / sum(outstanding)`. SQL:
-`SUM(interest_rate * outstanding_eur) / SUM(outstanding_eur)`; SAS: `PROC MEANS`
-with `WEIGHT outstanding_eur;`. The weights in EUR, so that one currency is used:
+A report is easier to read when its rows are in a useful order: the largest
+loans first, or the loans of each stage together. [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) puts the
+**rows** of a table in order by the values of one or more columns - SQL
+`ORDER BY`, SAS `PROC SORT`.
+
+A small example first: a table of four loans, in the order they were read.
+
+| label | loan_id | stage | outstanding |
+|---|---|---|---|
+| 0 | L1 | 2 | 500 |
+| 1 | L2 | 1 | 3000 |
+| 2 | L3 | 2 | 1200 |
+| 3 | L4 | 1 | 800 |
+
+We sort this table in three ways. Each code block makes the table again, so
+that every sort starts from the same order.
+
+**1. By one column, from the smallest.** Give the name of the column. The
+default order is ascending: from the smallest value to the largest (for text:
+from A to Z). Here L1 (500) comes first and L2 (3000) last. SQL
+`ORDER BY outstanding`; SAS `PROC SORT; BY outstanding;`.
 
 ```python run
-import numpy as np
-
-loans = pd.read_csv("data/loans.csv")
-eur = np.where(loans["currency"] == "USD", loans["outstanding"] / 1.1620, loans["outstanding"])
-plain = loans["interest_rate"].mean()
-weighted = (loans["interest_rate"] * eur).sum() / eur.sum()
-round(plain, 3), round(weighted, 3)
+small = pd.DataFrame({"loan_id": ["L1", "L2", "L3", "L4"],
+                      "stage": [2, 1, 2, 1],
+                      "outstanding": [500, 3000, 1200, 800]})
+small.sort_values("outstanding")
 ```
 
-The weighted rate is lower: the large loans have lower rates.
+**2. By one column, from the largest.** Add `ascending=False`: the order is
+turned around, from the largest value to the smallest. Now L2 (3000) comes
+first and L1 (500) last. SQL `ORDER BY outstanding DESC`; SAS
+`PROC SORT; BY DESCENDING outstanding;`.
 
-::: details Check yourself: the plain average of the days past due is 8.35. When is the average weighted by the outstanding smaller?
-When the large loans are late less often than the small ones: they weigh more,
-and they bring the average down. If the large loans are the late ones, it is
-larger. Which one is true for our portfolio? Step 5 of the homework calculates
-it.
-:::
+```python run
+small = pd.DataFrame({"loan_id": ["L1", "L2", "L3", "L4"],
+                      "stage": [2, 1, 2, 1],
+                      "outstanding": [500, 3000, 1200, 800]})
+small.sort_values("outstanding", ascending=False)
+```
 
-### 2.7. Sorting: `sort_values` and the top N {#sorting-sort-values-and-the-top-n}
+**3. By several columns.** Give a list of columns. The rows are sorted by the
+first column, `stage`. When two rows have the same `stage`, the second column,
+`outstanding`, decides which one comes first. `ascending` can be a list too:
+one direction for each column, in the same order. Here `[True, False]` means
+`stage` from the smallest and `outstanding` from the largest. So the loans of
+stage 1 come first (L2 with 3000, then L4 with 800), then the loans of stage 2
+(L3 with 1200, then L1 with 500). SQL `ORDER BY stage, outstanding DESC`; SAS
+`PROC SORT; BY stage DESCENDING outstanding;`.
 
-[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY
-stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;`
-(tip: the first sort, [lecture 9, section 4.3](./09-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):
+```python run
+small = pd.DataFrame({"loan_id": ["L1", "L2", "L3", "L4"],
+                      "stage": [2, 1, 2, 1],
+                      "outstanding": [500, 3000, 1200, 800]})
+small.sort_values(["stage", "outstanding"], ascending=[True, False])
+```
+
+Two things to notice:
+
+- Each row keeps its label. After sort 3 the labels on the left are
+  `1, 3, 2, 0`, not `0, 1, 2, 3` - the same as after a filter
+  ([1.4](#the-labels-stay-after-a-filter)).
+- `sort_values` does not change `small`: it gives a **new**, sorted table. In
+  SAS, `PROC SORT` without `OUT=` changes the data set itself; `sort_values`
+  works like `PROC SORT` with `OUT=`. To keep the sorted table, assign it to a
+  name: `small = small.sort_values("outstanding")`.
+
+Now the same on the loan portfolio: the loans by stage, and in each stage the
+largest loans first. `head()` shows the first 5 rows:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -410,8 +496,10 @@ ordered = loans.sort_values(["stage", "outstanding"], ascending=[True, False])
 ordered[["loan_id", "stage", "outstanding"]].head()
 ```
 
-**The top N** = sort, then [`head(n)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) - SQL `FETCH FIRST 5 ROWS ONLY`, SAS
-`OBS=5`. The 5 largest loans of stage 3:
+**The top N.** To get the N largest loans, sort from the largest, then take the
+first N rows with [`head(n)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html). SQL: `ORDER BY outstanding DESC FETCH FIRST 5 ROWS
+ONLY`; SAS: `PROC SORT; BY DESCENDING outstanding;`, then `OBS=5`. The 5
+largest loans of stage 3:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -419,22 +507,11 @@ stage3 = loans.loc[loans["stage"] == 3, ["loan_id", "product", "outstanding"]]
 stage3.sort_values("outstanding", ascending=False).head(5)
 ```
 
-::: tip No more `1.2e+06`
-Large numbers in a table can show as `1.2e+06`. One line at the top of your
-notebook shows all floats with a thousands separator and 2 decimals:
-
-```python
-pd.options.display.float_format = "{:,.2f}".format
-```
-
-It changes only how numbers are shown, not the numbers.
-:::
-
 ## Practice 2: case 2, the portfolio in EUR {#practice-2}
 
 **Case 2** - `case2-portfolio-in-eur.ipynb` (in the same folder as case 1),
 **42 min**: the portfolio in EUR. The amounts converted, the share repaid, the
-DPD bands, the totals and the weighted rate, the 10 largest problem loans, the
+DPD bands, the totals and the average rate, the 10 largest problem loans, the
 reconciliation of the bands (7 steps).
 
 Then we discuss the errors and the different solutions (about 10 min).
@@ -451,7 +528,6 @@ Then we discuss the errors and the different solutions (about 10 min).
 | New columns | formulas; [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) for two branches; [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) with `default` - the first true wins |
 | Currencies | convert first, then add |
 | Totals | `sum`, `mean`, `min`, `max`, `count`; [`agg([...])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html); `axis=1` across a row |
-| Weighted average | `(rate * outstanding).sum() / outstanding.sum()` |
 | Sorting | [`sort_values([...], ascending=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html); the top N = sort + `head(n)` |
 
 ## Homework
@@ -459,6 +535,6 @@ Then we discuss the errors and the different solutions (about 10 min).
 1. `11-select-and-calculate/homework.ipynb` (in the homework repository): **the
    month-end report** - the process of case 2, alone, on
    `data/balances_monthly.csv`: the last month end, the amounts in EUR, the DPD
-   bands, the totals and the weighted days past due, the top 10, and the
+   bands, the totals and the average days past due, the top 10, and the
    reconciliation with the whole month. Every check must print `OK`.
 2. The steps of the cases you did not finish in class.

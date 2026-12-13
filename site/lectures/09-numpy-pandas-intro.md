@@ -527,8 +527,6 @@ outstanding = np.array([1044231.30, 651927.30, 644.25, 5875.11, 225.06])
 np.sort(outstanding)[::-1][:3]                # the top 3
 ```
 
-To sort a whole table by one column, pandas has `sort_values` (section 4.3).
-
 ### 2.8. `CASE WHEN`: `np.where` and `np.select` {#np-where-case-when-with-two-branches}
 
 **`np.where`: two branches.** [`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
@@ -702,11 +700,11 @@ outstanding = pd.Series([1044231.30, 651927.30, 644.25], index=["L000001", "L000
 
 **Keys become the index.** A Series is like a dictionary with a fixed order: a label ->
 a value. So you can also make one from a dictionary - the keys become the index, the
-values the values. `sort_values(ascending=False)` sorts the values from the largest:
+values the values:
 
 ```python run
 by_segment = pd.Series({"corporate": 93087049.89, "retail": 6837600.42, "sme": 31446058.29})
-by_segment.sort_values(ascending=False)
+by_segment
 ```
 
 `sum()` adds all values:
@@ -941,7 +939,7 @@ small = small.rename(columns={"days_past_due": "dpd", "interest_rate": "rate"})
 loans.shape, small.shape                    # loans itself is unchanged
 ```
 
-### 4.3. Rows: `head`, `tail`, `sample`, a first sort {#rows-head-tail-sample-a-first-sort}
+### 4.3. Rows: `head`, `tail`, `sample` {#rows-head-tail-sample}
 
 `head(n)` and `tail(n)` show the first and the last `n` rows (5 by default) - SAS
 `PROC PRINT (OBS=5)`. Here the last 2 rows:
@@ -957,14 +955,6 @@ the same rows every time:
 ```python run
 loans = pd.read_csv("data/loans.csv")
 loans.sample(3, random_state=1)[["loan_id", "product"]]   # random rows, repeatable
-```
-
-[`sort_values("col", ascending=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)
-sorts from the largest - SAS `PROC SORT` / SQL `ORDER BY`. The 3 largest loans:
-
-```python run
-loans = pd.read_csv("data/loans.csv")
-loans.sort_values("outstanding", ascending=False).head(3)[["loan_id", "product", "outstanding"]]
 ```
 
 Selection with conditions (SQL `WHERE`) is [lecture 10](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where),
@@ -991,7 +981,7 @@ clients.index[:3].tolist()                      # the first 3 labels
 ::: tip Try it
 Read `clients.csv` and add a column `years_client`: 2026 minus the year of
 `client_since` (hint: `clients["client_since"].str[:4].astype(int)` takes the year from the
-text). Show the 3 oldest clients with [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html).
+text). Show the first 3 clients with `head(3)`.
 :::
 
 ## 5. Summary

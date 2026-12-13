@@ -533,605 +533,610 @@ msgstr "NumPy 2.5 и по-новите версии могат да сортир
 msgid "The first three of them are the top 3 of [session 5](./05-lists-advanced.md#the-top-n):"
 msgstr "Първите три от тях са първите 3 от [занятие 5](./05-lists-advanced.md#the-top-n):"
 
-#. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:530
-msgid "To sort a whole table by one column, pandas has `sort_values` (section 4.3)."
-msgstr "За да сортирате цяла таблица по една колона, pandas има `sort_values` (раздел 4.3)."
-
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:532
+#: site/lectures/09-numpy-pandas-intro.md:530
 msgid "2.8. `CASE WHEN`: `np.where` and `np.select`"
 msgstr "2.8. `CASE WHEN`: `np.where` и `np.select`"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:534
+#: site/lectures/09-numpy-pandas-intro.md:532
 msgid "**`np.where`: two branches.** [`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) takes a mask and two values. It goes through the mask element by element: where the mask is `True`, it takes the first value; where it is `False`, the second one. The result has the same length as the mask. It is SQL `CASE WHEN condition THEN a ELSE b END`, or SAS `IF ... THEN ...; ELSE ...;`, for a whole column at once:"
 msgstr "**`np.where`: два клона.** [`np.where(condition, value_if_true, value_if_false)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) приема маска и две стойности. Минава през маската елемент по елемент: където маската е `True`, взема първата стойност; където е `False` - втората. Резултатът има същата дължина като маската. Това е SQL `CASE WHEN condition THEN a ELSE b END` или SAS `IF ... THEN ...; ELSE ...;` - за цяла колона наведнъж:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:546
+#: site/lectures/09-numpy-pandas-intro.md:544
 msgid "`days > 30` is the mask `[False, True, False, True, False]`, so the result is `ok`, `late`, `ok`, `late`, `ok`. The two values can be numbers too:"
 msgstr "`days > 30` е маската `[False, True, False, True, False]`, затова резултатът е `ok`, `late`, `ok`, `late`, `ok`. Двете стойности могат да са и числа:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:554
+#: site/lectures/09-numpy-pandas-intro.md:552
 msgid "**`np.select`: many branches.** For more than two results, [`np.select(conditions, choices, default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) takes two lists of the same length: the conditions (masks) and the choices (one value for each condition). For each element, it checks the conditions in order and takes the choice of the **first** true one. If no condition is true, it takes `default`. The same in SQL:"
 msgstr "**`np.select`: много клонове.** За повече от два резултата [`np.select(conditions, choices, default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) приема два списъка с еднаква дължина: условията (маски) и изборите (по една стойност за всяко условие). За всеки елемент проверява условията по ред и взема избора на **първото** вярно условие. Ако никое условие не е вярно, взема `default`. Същото в SQL:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:577
+#: site/lectures/09-numpy-pandas-intro.md:575
 msgid "The order matters, as in SQL `CASE WHEN`: `0` also meets `days <= 30`, but `days == 0` is checked first, so `0` becomes `current`. `60` fails the first two conditions and meets the third: `31-90`. `120` meets none: `90+`, the default."
 msgstr "Редът е важен, както в SQL `CASE WHEN`: `0` изпълнява и `days <= 30`, но `days == 0` се проверява първо, затова `0` става `current`. `60` не изпълнява първите две условия и изпълнява третото: `31-90`. `120` не изпълнява нито едно: `90+`, стойността по подразбиране."
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:581
+#: site/lectures/09-numpy-pandas-intro.md:579
 msgid "2.9. Missing values in NumPy: `NaN`"
 msgstr "2.9. Липсващи стойности в NumPy: `NaN`"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:583
+#: site/lectures/09-numpy-pandas-intro.md:581
 msgid "A missing number is `np.nan` (\"not a number\", a float). It spreads: any calculation with `nan` gives `nan`:"
 msgstr "Липсващото число е `np.nan` (\"not a number\", не е число; от тип float). То се разпространява: всяко изчисление с `nan` дава `nan`:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:591
+#: site/lectures/09-numpy-pandas-intro.md:589
 msgid "The `nan...` functions skip the missing values. `np.nansum` adds the other values:"
 msgstr "Функциите `nan...` пропускат липсващите стойности. `np.nansum` събира останалите стойности:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:598
+#: site/lectures/09-numpy-pandas-intro.md:596
 msgid "`np.nanmean` gives their mean:"
 msgstr "`np.nanmean` дава тяхното средно:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:605
+#: site/lectures/09-numpy-pandas-intro.md:603
 msgid "`nan` is not equal to anything, not even to itself:"
 msgstr "`nan` не е равно на нищо, дори на себе си:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:611
+#: site/lectures/09-numpy-pandas-intro.md:609
 msgid "So `values == np.nan` finds nothing; `np.isnan` finds the missing values:"
 msgstr "Затова `values == np.nan` не намира нищо; `np.isnan` намира липсващите стойности:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:618
+#: site/lectures/09-numpy-pandas-intro.md:616
 msgid "`np.nan` is a float, so only a float array can hold it. An array of whole numbers (`int64`) has no place for a missing value - remember this for pandas ([lecture 10, section 4.5](./10-reading-and-exploring-data.md#whole-numbers-with-missing-values-int64))."
 msgstr "`np.nan` е float, затова само array от float може да го съдържа. Array от цели числа (`int64`) няма място за липсваща стойност - запомнете това за pandas ([лекция 10, раздел 4.5](./10-reading-and-exploring-data.md#whole-numbers-with-missing-values-int64))."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:624
+#: site/lectures/09-numpy-pandas-intro.md:622
 msgid "A NumPy array is a column of values, but with no names: the values have only their positions `0, 1, 2, ...`. In a report we need more - the loan id of each value, the name of the column, and many columns side by side. This is what **pandas** adds. It has two main types of objects (section 1.1):"
 msgstr "NumPy array е колона от стойности, но без имена: стойностите имат само позициите си `0, 1, 2, ...`. В един отчет ни трябва повече - id-то на кредита за всяка стойност, името на колоната и много колони една до друга. Това добавя **pandas**. Той има два основни вида обекти (раздел 1.1):"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:629
+#: site/lectures/09-numpy-pandas-intro.md:627
 msgid "a **`Series`** - one column: the values (a NumPy array inside) and a **label** for each value;"
 msgstr "**`Series`** - една колона: стойностите (с NumPy array вътре) и **етикет** (label) за всяка стойност;"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:631
+#: site/lectures/09-numpy-pandas-intro.md:629
 msgid "a **`DataFrame`** - a table: several `Series` side by side (section 4)."
 msgstr "**`DataFrame`** - таблица: няколко `Series` една до друга (раздел 4)."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:633
+#: site/lectures/09-numpy-pandas-intro.md:631
 msgid "![A NumPy array has only the positions 0, 1, 2; a pandas Series has the same values, plus a label for each value (the index), a name and a dtype](/diagrams/pandas-series.svg){.diagram width=680 height=300}"
 msgstr "![NumPy array има само позициите 0, 1, 2; Series в pandas има същите стойности, плюс етикет за всяка стойност (index), име и dtype](/diagrams/pandas-series.svg){.diagram width=680 height=300}"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:635
+#: site/lectures/09-numpy-pandas-intro.md:633
 msgid "We start with the `Series`, because a `DataFrame` is made of them: what you learn here works for every column of a table."
 msgstr "Започваме със `Series`, защото `DataFrame` е съставен от тях: наученото тук важи за всяка колона на таблица."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:638
+#: site/lectures/09-numpy-pandas-intro.md:636
 msgid "pandas is a separate library. Import it once, like NumPy - in the first cell of the notebook, under the short name `pd`:"
 msgstr "pandas е отделна библиотека. Импортирайте я веднъж, като NumPy - в първата клетка на notebook-а, с краткото име `pd`:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:645
+#: site/lectures/09-numpy-pandas-intro.md:643
 msgid "The examples below do not repeat this line (nor `import numpy as np`)."
 msgstr "Примерите по-долу не повтарят този ред (нито `import numpy as np`)."
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:647
+#: site/lectures/09-numpy-pandas-intro.md:645
 msgid "3.1. What a Series is"
 msgstr "3.1. Какво е Series"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:649
+#: site/lectures/09-numpy-pandas-intro.md:647
 msgid "You make a Series with `pd.Series(...)`: the first argument is the list of values, `index=` gives the labels (one for each value, here the loan ids), and `name=` the name of the column. All the labels together are the **index** of the Series:"
 msgstr "Series се създава с `pd.Series(...)`: първият аргумент е list от стойностите, `index=` дава етикетите (по един за всяка стойност, тук id-тата на кредитите), а `name=` - името на колоната. Всички етикети заедно са **index** на Series:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:659
+#: site/lectures/09-numpy-pandas-intro.md:657
 msgid "A Series shows the labels on the left, the values on the right, and below them the name and the `dtype` (the same `dtype` as in NumPy). `outstanding[\"L000002\"]` finds a value by its label, like a key in a dictionary:"
 msgstr "Series показва етикетите вляво, стойностите вдясно, а под тях името и `dtype` (същият `dtype` като в NumPy). `outstanding[\"L000002\"]` намира стойност по етикета ѝ, като ключ в dictionary:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:669
+#: site/lectures/09-numpy-pandas-intro.md:667
 msgid "`.index` gives the labels (`.tolist()` turns them into a list):"
 msgstr "`.index` дава етикетите (`.tolist()` ги превръща в list):"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:677
+#: site/lectures/09-numpy-pandas-intro.md:675
 msgid "`.values` gives the NumPy array inside:"
 msgstr "`.values` дава NumPy array вътре:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:685
+#: site/lectures/09-numpy-pandas-intro.md:683
 msgid "[`.to_numpy()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.to_numpy.html) gives the same array. The pandas documentation prefers it, so you will see both in code:"
 msgstr "[`.to_numpy()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.to_numpy.html) дава същия масив. Документацията на pandas препоръчва него, затова в кода ще срещате и двата:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:695
+#: site/lectures/09-numpy-pandas-intro.md:693
 msgid "Arithmetic works on all values, as in NumPy:"
 msgstr "Аритметиката работи върху всички стойности, като в NumPy:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:703
-msgid "**Keys become the index.** A Series is like a dictionary with a fixed order: a label -> a value. So you can also make one from a dictionary - the keys become the index, the values the values. `sort_values(ascending=False)` sorts the values from the largest:"
-msgstr "**Ключовете стават index.** Series прилича на dictionary с фиксиран ред: етикет -> стойност. Затова може да се създаде и от dictionary - ключовете стават index, а стойностите - стойности. `sort_values(ascending=False)` сортира стойностите от най-голямата:"
+#: site/lectures/09-numpy-pandas-intro.md:701
+msgid "**Keys become the index.** A Series is like a dictionary with a fixed order: a label -> a value. So you can also make one from a dictionary - the keys become the index, the values the values:"
+msgstr "**Ключовете стават index.** Series прилича на dictionary с фиксиран ред: етикет -> стойност. Затова може да се създаде и от dictionary - ключовете стават index, а стойностите - стойности:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:712
+#: site/lectures/09-numpy-pandas-intro.md:710
 msgid "`sum()` adds all values:"
 msgstr "`sum()` събира всички стойности:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:719
+#: site/lectures/09-numpy-pandas-intro.md:717
 msgid "`idxmax()` gives the **label** of the largest value (NumPy's `argmax` gives its position):"
 msgstr "`idxmax()` дава **етикета** на най-голямата стойност (`argmax` на NumPy дава позицията ѝ):"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:727
+#: site/lectures/09-numpy-pandas-intro.md:725
 msgid "Dividing by the sum gives the share of each segment:"
 msgstr "Делението на сумата дава дела на всеки сегмент:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:734
+#: site/lectures/09-numpy-pandas-intro.md:732
 msgid "**Back to a dictionary.** As for a dictionary, [`.items()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.items.html) gives the pairs label, value ([lecture 6](./06-dictionaries.md#keys-values-and-items)). So a dict comprehension ([lecture 6](./06-dictionaries.md#key-value-for)) turns a Series into a dictionary; `float(...)` makes each NumPy number a plain Python number:"
 msgstr "**Обратно към речник.** Както при речник, [`.items()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.items.html) дава двойките етикет, стойност ([лекция 6](./06-dictionaries.md#keys-values-and-items)). Затова един dict comprehension ([лекция 6](./06-dictionaries.md#key-value-for)) превръща Series в речник; `float(...)` превръща всяко NumPy число в обикновено число на Python:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:746
+#: site/lectures/09-numpy-pandas-intro.md:744
 msgid "**A Series from a file.** In real work you do not type the values: you read a file. `pd.read_csv(\"data/loans.csv\")` reads the whole file into a table (a DataFrame, section 4), and `[\"outstanding\"]` takes one column of it - a Series, with the same methods:"
 msgstr "**Series от файл.** В реалната работа не въвеждате стойностите на ръка: четете файл. `pd.read_csv(\"data/loans.csv\")` чете целия файл в таблица (DataFrame, раздел 4), а `[\"outstanding\"]` взима една колона от нея - Series, със същите методи:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:756
+#: site/lectures/09-numpy-pandas-intro.md:754
 msgid "Its index is the row numbers `0, 1, 2, ...`. `head(3)` shows its first 3 values:"
 msgstr "Неговият index са номерата на редовете `0, 1, 2, ...`. `head(3)` показва първите 3 стойности:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:763
+#: site/lectures/09-numpy-pandas-intro.md:761
 msgid "[`describe()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.describe.html) gives its count, mean, min, max and more ([lecture 10, section 3](./10-reading-and-exploring-data.md#_3-a-first-look-at-the-data)):"
 msgstr "[`describe()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.describe.html) дава броя, средното, min, max и още ([лекция 10, раздел 3](./10-reading-and-exploring-data.md#_3-a-first-look-at-the-data)):"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:770
+#: site/lectures/09-numpy-pandas-intro.md:768
 msgid "A mask works as in NumPy (section 2.6) - here the loans above 5 million:"
 msgstr "Маската работи като в NumPy (раздел 2.6) - тук кредитите над 5 милиона:"
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:777
+#: site/lectures/09-numpy-pandas-intro.md:775
 msgid "3.2. A trap: operations match the labels"
 msgstr "3.2. Капан: операциите съпоставят етикетите"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:779
+#: site/lectures/09-numpy-pandas-intro.md:777
 msgid "In NumPy, `a - b` pairs the values by their **position**: the first with the first. Two Series are paired by their **labels** (the index): `retail` with `retail`, whatever their order. A label that is in only one of them gives `NaN` (missing). Below, the outstanding of each segment in EUR million, at the end of August and of September - the order differs, and the segment `project` is new in September:"
 msgstr "В NumPy `a - b` съпоставя стойностите по **позиция**: първата с първата. Две Series се съпоставят по **етикетите** (index): `retail` с `retail`, независимо от реда. Етикет, който го има само в едната, дава `NaN` (липсваща стойност). По-долу е непогасената сума на всеки сегмент в милиони EUR, в края на август и на септември - редът е различен, а сегментът `project` е нов през септември:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:791
+#: site/lectures/09-numpy-pandas-intro.md:789
 msgid "![september - august: sme and corporate are in both Series and give a number; retail and project are only in one and give NaN](/diagrams/pandas-alignment.svg){.diagram width=680 height=300}"
 msgstr "![september - august: sme и corporate ги има и в двете Series и дават число; retail и project са само в едната и дават NaN](/diagrams/pandas-alignment.svg){.diagram width=680 height=300}"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:793
+#: site/lectures/09-numpy-pandas-intro.md:791
 msgid "`september.sub(august)` is the same as `september - august`, but its `fill_value=0` counts a missing label as 0:"
 msgstr "`september.sub(august)` е същото като `september - august`, но с `fill_value=0` липсващ етикет се брои като 0:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:802
+#: site/lectures/09-numpy-pandas-intro.md:800
 msgid "This pairing by labels is called **alignment**. It is a feature - you never subtract the wrong rows - but a surprise if you expect positions."
 msgstr "Това съпоставяне по етикети се нарича **подравняване (alignment)**. То е предимство - никога не изваждате грешните редове - но е изненада, ако очаквате позиции."
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:805
+#: site/lectures/09-numpy-pandas-intro.md:803
 msgid "3.3. Counting: `value_counts`"
 msgstr "3.3. Преброяване: `value_counts`"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:807
+#: site/lectures/09-numpy-pandas-intro.md:805
 msgid "The most common question about a column of codes (a stage, a product, a rating): how many rows have each value? [`value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) counts how many times each value appears, the most frequent first - SAS `PROC FREQ`, or SQL `SELECT stage, COUNT(*) ... GROUP BY stage`:"
 msgstr "Най-честият въпрос за колона с кодове (етап, продукт, рейтинг): колко реда имат всяка стойност? [`value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html) брои колко пъти се среща всяка стойност, като най-честата е първа - SAS `PROC FREQ` или SQL `SELECT stage, COUNT(*) ... GROUP BY stage`:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:818
+#: site/lectures/09-numpy-pandas-intro.md:816
 msgid "`normalize=True` gives the shares instead of the counts:"
 msgstr "`normalize=True` дава дяловете вместо броя:"
 
 #. box title
-#: site/lectures/09-numpy-pandas-intro.md:825 site/lectures/09-numpy-pandas-intro.md:991
+#: site/lectures/09-numpy-pandas-intro.md:823 site/lectures/09-numpy-pandas-intro.md:981
 msgid "Try it"
 msgstr "Пробвайте"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:826
+#: site/lectures/09-numpy-pandas-intro.md:824
 msgid "Make a Series of the outstanding of the three stages, in EUR million, with the index `1, 2, 3` - for example `pd.Series([95.0, 30.0, 6.0], index=[1, 2, 3])`. Compute the share of each stage. Then add to it (`+`) a Series that has only the label `3`, for example `pd.Series([1.5], index=[3])`. Predict first: what happens to stages 1 and 2?"
 msgstr "Създайте Series с непогасената сума на трите етапа, в милиони EUR, с index `1, 2, 3` - например `pd.Series([95.0, 30.0, 6.0], index=[1, 2, 3])`. Изчислете дела на всеки етап. След това прибавете към нея (`+`) Series, която има само етикета `3`, например `pd.Series([1.5], index=[3])`. Първо предвидете: какво става с етапи 1 и 2?"
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:834
+#: site/lectures/09-numpy-pandas-intro.md:832
 msgid "4.1. A table of Series"
 msgstr "4.1. Таблица от Series"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:836
+#: site/lectures/09-numpy-pandas-intro.md:834
 msgid "A **DataFrame** is a table: several Series side by side, with **one** index for all of them (the row labels), each column with its own type - like a SAS dataset or an SQL table."
 msgstr "**DataFrame** е таблица: няколко Series една до друга, с **един** index за всички (етикетите на редовете), всяка колона със свой тип - като SAS dataset или SQL таблица."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:840
+#: site/lectures/09-numpy-pandas-intro.md:838
 msgid "The parts of a DataFrame:"
 msgstr "Частите на един DataFrame:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:842
+#: site/lectures/09-numpy-pandas-intro.md:840
 msgid "![A DataFrame: the index on the left, the column names on top, and each column is a Series](/diagrams/pandas-dataframe.svg){.diagram width=680 height=330}"
 msgstr "![DataFrame: index вляво, имената на колоните отгоре, а всяка колона е Series](/diagrams/pandas-dataframe.svg){.diagram width=680 height=330}"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:844
+#: site/lectures/09-numpy-pandas-intro.md:842
 msgid "You can create a DataFrame from a dictionary: each key is the name of a column, each value the list of its values (all lists of the same length):"
 msgstr "Може да създадете DataFrame от dictionary: всеки ключ е името на колона, всяка стойност - list с нейните стойности (всички lists с еднаква дължина):"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:857
+#: site/lectures/09-numpy-pandas-intro.md:855
 msgid "The numbers `0` - `3` on the left are the index: pandas numbers the rows when you do not give labels. `shape` is `(rows, columns)`, as for a 2D array:"
 msgstr "Числата `0` - `3` вляво са index: pandas номерира редовете, когато не дадете етикети. `shape` е `(rows, columns)` - (редове, колони), като при 2D array:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:870
+#: site/lectures/09-numpy-pandas-intro.md:868
 msgid "`columns` holds the names of the columns:"
 msgstr "`columns` съдържа имената на колоните:"
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:882
+#: site/lectures/09-numpy-pandas-intro.md:880
 msgid "4.2. Columns: select, add, drop, rename"
 msgstr "4.2. Колони: избор, добавяне, премахване, преименуване"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:884
+#: site/lectures/09-numpy-pandas-intro.md:882
 msgid "From here on, the examples read the whole loan portfolio from `data/loans.csv` (as in section 3.1). `df` stands for any DataFrame. `df[\"name\"]` gives one column as a **Series**:"
 msgstr "Оттук нататък примерите четат целия кредитен портфейл от `data/loans.csv` (както в раздел 3.1). `df` означава произволен DataFrame. `df[\"name\"]` дава една колона като **Series**:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:893
+#: site/lectures/09-numpy-pandas-intro.md:891
 msgid "`df[[\"a\", \"b\"]]` (a list inside) gives a **DataFrame** with those columns - SQL `SELECT a, b`:"
 msgstr "`df[[\"a\", \"b\"]]` (с list вътре) дава **DataFrame** с тези колони - SQL `SELECT a, b`:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:901
+#: site/lectures/09-numpy-pandas-intro.md:899
 msgid "Here three columns, the first 3 rows:"
 msgstr "Тук три колони, първите 3 реда:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:908
+#: site/lectures/09-numpy-pandas-intro.md:906
 msgid "A column is a Series, so the methods of section 3 work on it - here its sum:"
 msgstr "Колоната е Series, затова методите от раздел 3 работят върху нея - тук нейната сума:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:915
+#: site/lectures/09-numpy-pandas-intro.md:913
 msgid "**A derived variable.** A new column from other columns - a derived variable of a SAS DATA step, for all rows at once:"
 msgstr "**Производна променлива.** Нова колона от други колони - производна променлива на SAS DATA step, за всички редове наведнъж:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:925
+#: site/lectures/09-numpy-pandas-intro.md:923
 msgid "**Fewer columns, new names.** `drop(columns=[...])` removes columns and `rename(columns={old: new})` renames them - `DROP=` and `RENAME=` of a SAS DATA step:"
 msgstr "**По-малко колони, нови имена.** `drop(columns=[...])` премахва колони, а `rename(columns={old: new})` ги преименува - `DROP=` и `RENAME=` на SAS DATA step:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:935
+#: site/lectures/09-numpy-pandas-intro.md:933
 msgid "Both return a new DataFrame - `loans` itself is unchanged:"
 msgstr "И двата метода връщат нов DataFrame - самият `loans` не се променя:"
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:944
-msgid "4.3. Rows: `head`, `tail`, `sample`, a first sort"
-msgstr "4.3. Редове: `head`, `tail`, `sample`, първо сортиране"
+#: site/lectures/09-numpy-pandas-intro.md:942
+msgid "4.3. Rows: `head`, `tail`, `sample`"
+msgstr "4.3. Редове: `head`, `tail`, `sample`"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:946
+#: site/lectures/09-numpy-pandas-intro.md:944
 msgid "`head(n)` and `tail(n)` show the first and the last `n` rows (5 by default) - SAS `PROC PRINT (OBS=5)`. Here the last 2 rows:"
 msgstr "`head(n)` и `tail(n)` показват първите и последните `n` реда (по подразбиране 5) - SAS `PROC PRINT (OBS=5)`. Тук последните 2 реда:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:954
+#: site/lectures/09-numpy-pandas-intro.md:952
 msgid "`sample(n)` takes `n` random rows; `random_state` fixes the random choice, so you get the same rows every time:"
 msgstr "`sample(n)` взема `n` случайни реда; `random_state` фиксира случайния избор, така че всеки път получавате същите редове:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:962
-msgid "[`sort_values(\"col\", ascending=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) sorts from the largest - SAS `PROC SORT` / SQL `ORDER BY`. The 3 largest loans:"
-msgstr "[`sort_values(\"col\", ascending=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) сортира от най-голямата стойност - SAS `PROC SORT` / SQL `ORDER BY`. Трите най-големи кредита:"
-
-#. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:970
+#: site/lectures/09-numpy-pandas-intro.md:960
 msgid "Selection with conditions (SQL `WHERE`) is [lecture 10](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where), `loc` is [lecture 11](./11-select-and-calculate.md#loc-rows-and-columns-together)."
 msgstr "Избирането с условия (`WHERE` в SQL) е в [лекция 10](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where), `loc` - в [лекция 11](./11-select-and-calculate.md#loc-rows-and-columns-together)."
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:973
+#: site/lectures/09-numpy-pandas-intro.md:963
 msgid "4.4. The index: labels for the rows"
 msgstr "4.4. Index-ът: етикети на редовете"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:975
+#: site/lectures/09-numpy-pandas-intro.md:965
 msgid "Every DataFrame has an index - by default the numbers `0, 1, 2, ...`. With `set_index(\"column\")`, a column can become the index - then rows are found by it, like values in a dictionary by their keys. `loc[label]` gives the row with that label:"
 msgstr "Всеки DataFrame има index - по подразбиране числата `0, 1, 2, ...`. Със `set_index(\"column\")` колона може да стане index - тогава редовете се намират по нея, като стойностите в dictionary по ключовете им. `loc[label]` дава реда с този етикет:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:984
+#: site/lectures/09-numpy-pandas-intro.md:974
 msgid "`.index` holds the labels - now the client ids:"
 msgstr "`.index` съдържа етикетите - сега това са номерата на клиентите:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:992
-msgid "Read `clients.csv` and add a column `years_client`: 2026 minus the year of `client_since` (hint: `clients[\"client_since\"].str[:4].astype(int)` takes the year from the text). Show the 3 oldest clients with [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
-msgstr "Прочетете `clients.csv` и добавете колона `years_client`: 2026 минус годината от `client_since` (подсказка: `clients[\"client_since\"].str[:4].astype(int)` взема годината от текста). Покажете 3-мата най-стари клиенти със [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
+#: site/lectures/09-numpy-pandas-intro.md:982
+msgid "Read `clients.csv` and add a column `years_client`: 2026 minus the year of `client_since` (hint: `clients[\"client_since\"].str[:4].astype(int)` takes the year from the text). Show the first 3 clients with `head(3)`."
+msgstr "Прочетете `clients.csv` и добавете колона `years_client`: 2026 минус годината от `client_since` (подсказка: `clients[\"client_since\"].str[:4].astype(int)` взема годината от текста). Покажете първите 3 клиента с `head(3)`."
 
 #. heading 2
-#: site/lectures/09-numpy-pandas-intro.md:997
+#: site/lectures/09-numpy-pandas-intro.md:987
 msgid "5. Summary"
 msgstr "5. Обобщение"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:999
+#: site/lectures/09-numpy-pandas-intro.md:989
 msgid "Topic"
 msgstr "Тема"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:999
+#: site/lectures/09-numpy-pandas-intro.md:989
 msgid "Remember"
 msgstr "Запомнете"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1001
+#: site/lectures/09-numpy-pandas-intro.md:991
 msgid "NumPy"
 msgstr "NumPy"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1001
+#: site/lectures/09-numpy-pandas-intro.md:991
 msgid "[`np.array`](https://numpy.org/doc/stable/reference/generated/numpy.array.html); one `dtype`; operations on whole arrays; masks `a[a > 90]`; `&` - logical AND, `\\|` - logical OR, `~` - logical NOT; each condition in brackets: `(a > 0) & (a < 90)`"
 msgstr "[`np.array`](https://numpy.org/doc/stable/reference/generated/numpy.array.html); един `dtype`; операции върху цели arrays; маски `a[a > 90]`; `&` - логическо И (AND), `\\|` - логическо ИЛИ (OR), `~` - логическо НЕ (NOT); всяко условие в скоби: `(a > 0) & (a < 90)`"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1002
+#: site/lectures/09-numpy-pandas-intro.md:992
 msgid "Aggregates"
 msgstr "Агрегати"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1002
+#: site/lectures/09-numpy-pandas-intro.md:992
 msgid "[`sum`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.sum.html), [`mean`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.mean.html), [`min`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.min.html), [`max`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.max.html), [`argmax`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.argmax.html), [`np.percentile`](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html); [`std(ddof=1)`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.std.html) for the sample"
 msgstr "[`sum`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.sum.html), [`mean`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.mean.html), [`min`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.min.html), [`max`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.max.html), [`argmax`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.argmax.html), [`np.percentile`](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html); [`std(ddof=1)`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.std.html) за извадка"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1003
+#: site/lectures/09-numpy-pandas-intro.md:993
 msgid "[`np.where(cond, a, b)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html); [`np.select([conds], [choices], default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) - the first true wins"
 msgstr "[`np.where(cond, a, b)`](https://numpy.org/doc/stable/reference/generated/numpy.where.html); [`np.select([conds], [choices], default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) - печели първото вярно"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1004
+#: site/lectures/09-numpy-pandas-intro.md:994
 msgid "spreads in NumPy ([`np.nansum`](https://numpy.org/doc/stable/reference/generated/numpy.nansum.html)); not equal to itself; ints cannot hold it"
 msgstr "разпространява се в NumPy ([`np.nansum`](https://numpy.org/doc/stable/reference/generated/numpy.nansum.html)); не е равно на себе си; int не може да го съдържа"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1005
+#: site/lectures/09-numpy-pandas-intro.md:995
 msgid "Series"
 msgstr "Series"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1005
+#: site/lectures/09-numpy-pandas-intro.md:995
 msgid "values + index; operations match labels (alignment); [`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html); `.values` / `.to_numpy()` - the NumPy array; `.items()` - the pairs label, value"
 msgstr "стойности + index; операциите съпоставят етикетите (alignment); [`value_counts`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html); `.values` / `.to_numpy()` - масивът на NumPy; `.items()` - двойките етикет, стойност"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1006
+#: site/lectures/09-numpy-pandas-intro.md:996
 msgid "DataFrame"
 msgstr "DataFrame"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1006
+#: site/lectures/09-numpy-pandas-intro.md:996
 msgid "columns of Series with one index; `df[\"a\"]` a Series, `df[[\"a\", \"b\"]]` a DataFrame; new columns from others"
 msgstr "колони от Series с един index; `df[\"a\"]` е Series, `df[[\"a\", \"b\"]]` е DataFrame; нови колони от други"
 
 #. heading 2
-#: site/lectures/09-numpy-pandas-intro.md:1008
+#: site/lectures/09-numpy-pandas-intro.md:998
 msgid "Practice"
 msgstr "Упражнения"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1010
+#: site/lectures/09-numpy-pandas-intro.md:1000
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). The tasks of this lecture are **Jupyter notebooks**, in `09-numpy-pandas-intro/practice/`. Open one and choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository (it has NumPy and pandas)."
 msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Задачите от тази лекция са **Jupyter notebooks**, в `09-numpy-pandas-intro/practice/`. Отворете един и изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то (в него има NumPy и pandas)."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1017
+#: site/lectures/09-numpy-pandas-intro.md:1007
 msgid "Each notebook starts with a **Setup** cell: run it first. Then each part has:"
 msgstr "Всеки notebook започва с клетка **Setup**: пуснете я първа. След това всяка част има:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1019
+#: site/lectures/09-numpy-pandas-intro.md:1009
 msgid "a Markdown cell with the task: what to compute, the name of the result and its type, a hint, and the SQL / SAS equivalent;"
 msgstr "Markdown клетка със задачата: какво да изчислите, името на резултата и неговия тип, подсказка и съответствието в SQL / SAS;"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1021
+#: site/lectures/09-numpy-pandas-intro.md:1011
 msgid "a cell for **your code**: replace each `None` with your code;"
 msgstr "клетка за **вашия код**: заменете всяко `None` с вашия код;"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1022
+#: site/lectures/09-numpy-pandas-intro.md:1012
 msgid "a **check** cell: run it after your cell. It prints `OK`, `FAIL` (with what you got and what is expected) or `TODO` (not done yet)."
 msgstr "клетка с **проверки**: пуснете я след вашата клетка. Тя отпечатва `OK`, `FAIL` (с това, което сте получили, и това, което се очаква) или `TODO` (още не е направено)."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1025
+#: site/lectures/09-numpy-pandas-intro.md:1015
 msgid "The last cell prints how many checks are OK. Before you trust it, **Restart** the kernel and **Run All**: is everything still `OK`?"
 msgstr "Последната клетка отпечатва колко проверки са OK. Преди да ѝ се доверите, направете **Restart** на kernel-а и **Run All**: всичко ли е още `OK`?"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1028
+#: site/lectures/09-numpy-pandas-intro.md:1018
 msgid "Task"
 msgstr "Задача"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1028
+#: site/lectures/09-numpy-pandas-intro.md:1018
 msgid "Notebook"
 msgstr "Notebook"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1028
+#: site/lectures/09-numpy-pandas-intro.md:1018
 msgid "What you do"
 msgstr "Какво правите"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1030
+#: site/lectures/09-numpy-pandas-intro.md:1020
 msgid "Arrays, masks and aggregates on the outstanding amounts"
 msgstr "Arrays, маски и агрегати върху непогасените суми"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1031
+#: site/lectures/09-numpy-pandas-intro.md:1021
 msgid "Predict shapes, types, `NaN`, alignment: replace each `\"?\"` with your prediction (`OK` / `WRONG`, never the real value)"
 msgstr "Предскажете размери, типове, `NaN`, подравняване: заменете всяко `\"?\"` с вашата прогноза (`OK` / `WRONG`, никога истинската стойност)"
 
 #. table cell
-#: site/lectures/09-numpy-pandas-intro.md:1032
+#: site/lectures/09-numpy-pandas-intro.md:1022
 msgid "[`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) and [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) for buckets, flags and PDs"
 msgstr "[`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) и [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) за групи, флагове и PD"
 
 #. heading 2
-#: site/lectures/09-numpy-pandas-intro.md:1034
+#: site/lectures/09-numpy-pandas-intro.md:1024
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1036
+#: site/lectures/09-numpy-pandas-intro.md:1026
 msgid "The practice tasks you did not finish in class."
 msgstr "Задачите за упражнение, които не сте довършили в клас."
 
 #. heading 2
-#: site/lectures/09-numpy-pandas-intro.md:1038
+#: site/lectures/09-numpy-pandas-intro.md:1028
 msgid "Self-study"
 msgstr "Самостоятелно изучаване"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1040
+#: site/lectures/09-numpy-pandas-intro.md:1030
 msgid "This part is not covered in class. It is for reading at home: a simulation of the portfolio loss with NumPy - the \"modelling\" side of the team's work."
 msgstr "Тази част не се разглежда в клас. Тя е за четене у дома: симулация на загубата на портфейла с NumPy - \"моделиращата\" страна на работата на екипа."
 
 #. heading 3
-#: site/lectures/09-numpy-pandas-intro.md:1043
+#: site/lectures/09-numpy-pandas-intro.md:1033
 msgid "Monte Carlo: the distribution of the portfolio loss"
 msgstr "Монте Карло: разпределението на загубата на портфейла"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1045
+#: site/lectures/09-numpy-pandas-intro.md:1035
 msgid "The expected loss (`PD x LGD x EAD`, summed) is one number. A risk manager also wants the **distribution** of the loss: how bad can a year be? A simple simulation:"
 msgstr "Очакваната загуба (`PD x LGD x EAD`, сумирано) е едно число. Риск мениджърът иска и **разпределението** на загубата: колко лоша може да бъде една година? Проста симулация:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1048
+#: site/lectures/09-numpy-pandas-intro.md:1038
 msgid "For each loan, draw a random number; the loan defaults if it is below its PD."
 msgstr "За всеки кредит изтеглете случайно число; кредитът изпада в неизпълнение, ако числото е под неговото PD."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1049
+#: site/lectures/09-numpy-pandas-intro.md:1039
 msgid "The loss of the year is the sum of `LGD x EAD` of the defaulted loans."
 msgstr "Загубата за годината е сумата от `LGD x EAD` на кредитите в неизпълнение."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1050
+#: site/lectures/09-numpy-pandas-intro.md:1040
 msgid "Repeat 10,000 times; look at the distribution of the 10,000 losses."
 msgstr "Повторете 10 000 пъти; разгледайте разпределението на 10 000-те загуби."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1052
+#: site/lectures/09-numpy-pandas-intro.md:1042
 msgid "**All scenarios at once.** NumPy does all scenarios at once - a 10,000 x 400 array of random numbers:"
 msgstr "**Всички сценарии наведнъж.** NumPy изпълнява всички сценарии наведнъж - array от 10 000 x 400 случайни числа:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1075
+#: site/lectures/09-numpy-pandas-intro.md:1065
 msgid "`rng.random((10_000, len(ead)))` is a table of random numbers: one row for each scenario, one column for each loan. `< pd_loan` compares every row with the PDs of the loans, column by column: NumPy uses the same row of PDs for all 10,000 scenarios (this is called *broadcasting*). `sum(axis=1)` adds up each row - the loss of one scenario."
 msgstr "`rng.random((10_000, len(ead)))` е таблица от случайни числа: по един ред за всеки сценарий, по една колона за всеки кредит. `< pd_loan` сравнява всеки ред с PD-тата на кредитите, колона по колона: NumPy използва един и същ ред PD-та за всичките 10 000 сценария (това се нарича *broadcasting*). `sum(axis=1)` събира всеки ред - загубата от един сценарий."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1080
+#: site/lectures/09-numpy-pandas-intro.md:1070
 msgid "The mean of the simulation is close to the expected loss of homework 4 (1,140,106.56) - the formula is the mean of this distribution. The 99.9% quantile is far higher: one or two large project finance loans that default together make a bad year. (This simple model treats the defaults as independent; real credit portfolio models add a common factor for the economy.)"
 msgstr "Средната стойност от симулацията е близо до очакваната загуба от домашно 4 (1,140,106.56) - формулата е средната стойност на това разпределение. Квантилът 99.9% е много по-висок: един или два големи кредита за проектно финансиране, които изпадат в неизпълнение заедно, правят лоша година. (Този прост модел приема, че неизпълненията са независими; истинските модели на кредитния портфейл добавят общ фактор за икономиката.)"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1086
+#: site/lectures/09-numpy-pandas-intro.md:1076
 msgid "**The scenarios as a histogram.** A histogram:"
 msgstr "**Сценариите като хистограма.** Хистограма:"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1106
+#: site/lectures/09-numpy-pandas-intro.md:1096
 msgid "**Exercises**"
 msgstr "**Упражнения**"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1108
+#: site/lectures/09-numpy-pandas-intro.md:1098
 msgid "Run the simulation with LGD 0.25 and 0.60. How do the mean and the 99.9% quantile change? Are they proportional to the LGD?"
 msgstr "Пуснете симулацията с LGD 0.25 и 0.60. Как се променят средната стойност и квантилът 99.9%? Пропорционални ли са на LGD?"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1110
+#: site/lectures/09-numpy-pandas-intro.md:1100
 msgid "Remove the 7 loans over EUR 5 million (`ead > 5e6`) and run it again. What happens to the 99.9% quantile - and why is that the concentration risk of homework 5?"
 msgstr "Премахнете 7-те кредита над 5 милиона EUR (`ead > 5e6`) и я пуснете отново. Какво става с квантила 99.9% - и защо това е концентрационният риск от домашно 5?"
 
 #. box title
-#: site/lectures/09-numpy-pandas-intro.md:1113
+#: site/lectures/09-numpy-pandas-intro.md:1103
 msgid "Answer"
 msgstr "Отговор"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1114
+#: site/lectures/09-numpy-pandas-intro.md:1104
 msgid "Both are proportional: the losses are `defaults x LGD x EAD`, so all of them scale with the LGD (with the same seed, exactly)."
 msgstr "И двете са пропорционални: загубите са `defaults x LGD x EAD`, така че всички се мащабират с LGD (при същия seed - точно)."
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1116
+#: site/lectures/09-numpy-pandas-intro.md:1106
 msgid "`keep = ead <= 5e6`, then use `pd_loan[keep]` and `ead[keep]`. The mean drops a little, the 99.9% quantile drops a lot: the tail of the distribution comes from the few very large loans - the concentration of the top 10 (47% of the portfolio, homework 5)."
 msgstr "`keep = ead <= 5e6`, след това използвайте `pd_loan[keep]` и `ead[keep]`. Средната стойност спада малко, квантилът 99.9% спада много: опашката на разпределението идва от малкото много големи кредити - концентрацията на първите 10 (47% от портфейла, домашно 5)."
 
 #. heading 2
-#: site/lectures/09-numpy-pandas-intro.md:1122
+#: site/lectures/09-numpy-pandas-intro.md:1112
 msgid "Read more"
 msgstr "Още за четене"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1124
+#: site/lectures/09-numpy-pandas-intro.md:1114
 msgid "NumPy: [the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html)"
 msgstr "NumPy: [the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html) (основите за начинаещи)"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1125
+#: site/lectures/09-numpy-pandas-intro.md:1115
 msgid "pandas: [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)"
 msgstr "pandas: [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1126
+#: site/lectures/09-numpy-pandas-intro.md:1116
 msgid "pandas 3: [What's new in 3.0](https://pandas.pydata.org/docs/whatsnew/v3.0.0.html) (the string type and copy-on-write)"
 msgstr "pandas 3: [What's new in 3.0](https://pandas.pydata.org/docs/whatsnew/v3.0.0.html) (типът за strings и copy-on-write)"
 
 #. paragraph
-#: site/lectures/09-numpy-pandas-intro.md:1129
+#: site/lectures/09-numpy-pandas-intro.md:1119
 msgid "**Next session:** real files - read CSV and Excel files with the options they need, and look at a new dataset the way SAS `PROC CONTENTS`, `PROC MEANS` and `PROC FREQ` do."
 msgstr "**Следващото занятие:** истински файлове - четене на CSV и Excel файлове с опциите, които им трябват, и преглед на нов набор от данни, както го правят `PROC CONTENTS`, `PROC MEANS` и `PROC FREQ` в SAS."
+
+#~ msgid "To sort a whole table by one column, pandas has `sort_values` (section 4.3)."
+#~ msgstr "За да сортирате цяла таблица по една колона, pandas има `sort_values` (раздел 4.3)."
+
+#~ msgid "**Keys become the index.** A Series is like a dictionary with a fixed order: a label -> a value. So you can also make one from a dictionary - the keys become the index, the values the values. `sort_values(ascending=False)` sorts the values from the largest:"
+#~ msgstr "**Ключовете стават index.** Series прилича на dictionary с фиксиран ред: етикет -> стойност. Затова може да се създаде и от dictionary - ключовете стават index, а стойностите - стойности. `sort_values(ascending=False)` сортира стойностите от най-голямата:"
+
+#~ msgid "4.3. Rows: `head`, `tail`, `sample`, a first sort"
+#~ msgstr "4.3. Редове: `head`, `tail`, `sample`, първо сортиране"
+
+#~ msgid "[`sort_values(\"col\", ascending=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) sorts from the largest - SAS `PROC SORT` / SQL `ORDER BY`. The 3 largest loans:"
+#~ msgstr "[`sort_values(\"col\", ascending=False)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) сортира от най-голямата стойност - SAS `PROC SORT` / SQL `ORDER BY`. Трите най-големи кредита:"
+
+#~ msgid "Read `clients.csv` and add a column `years_client`: 2026 minus the year of `client_since` (hint: `clients[\"client_since\"].str[:4].astype(int)` takes the year from the text). Show the 3 oldest clients with [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
+#~ msgstr "Прочетете `clients.csv` и добавете колона `years_client`: 2026 минус годината от `client_since` (подсказка: `clients[\"client_since\"].str[:4].astype(int)` взема годината от текста). Покажете 3-мата най-стари клиенти със [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)."
 
 #~ msgid "`np.nan` is a float, so only a float array can hold it. An array of whole numbers (`int64`) has no place for a missing value - remember this for pandas ([lecture 10, section 4.4](./10-reading-and-exploring-data.md#whole-numbers-with-missing-values-int64))."
 #~ msgstr "`np.nan` е float, затова само array от float може да го съдържа. Array от цели числа (`int64`) няма място за липсваща стойност - запомнете това за pandas ([лекция 10, раздел 4.4](./10-reading-and-exploring-data.md#whole-numbers-with-missing-values-int64))."
