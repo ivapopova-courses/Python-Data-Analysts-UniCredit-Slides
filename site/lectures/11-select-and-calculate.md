@@ -144,12 +144,33 @@ now. [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pan
 ```python run
 loans = pd.read_csv("data/loans.csv")
 watch = loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "stage", "outstanding"]]
-watch.loc[2, "loan_id"], watch.iloc[2]["loan_id"], watch.reset_index(drop=True).loc[2, "loan_id"]
+watch.reset_index(drop=True).head(3)
 ```
 
-A sort keeps the labels too. SAS has no such labels: `_N_` is always the
-position. Keep the old labels when they help you find a row in the original
-table; reset them when they mean nothing.
+The old labels `1, 2, 7` are gone: the rows are `0, 1, 2` again.
+
+Without `drop=True`, the old labels are not lost. The default is `drop=False`:
+the old labels move into a new first column, `index`, and the rows are
+numbered again from 0:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+watch = loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "stage", "outstanding"]]
+watch.reset_index().head(3)
+```
+
+Which one to use:
+
+- `reset_index()` (`drop=False`): when you need the old label later, for
+  example to find the same row in `loans` with `loans.loc[7]`.
+- `reset_index(drop=True)`: when the old labels mean nothing to you. This is
+  the usual case after a filter.
+
+`reset_index()` does not change `watch` - it gives a new table. To keep the
+result, assign it: `watch = watch.reset_index(drop=True)`.
+
+A sort keeps the labels too: after `sort_values()` the labels are in a new
+order, not `0, 1, 2`.
 
 ::: tip Try it
 In the last example, sort `watch` by `outstanding` from the largest first. Which
