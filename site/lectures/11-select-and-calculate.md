@@ -226,7 +226,7 @@ loans["on_watch"].sum()                      # 77 rows changed
 ```
 
 ::: danger Two brackets in a row change nothing
-`loans[loans["stage"] == 3]["outstanding"] = 0` changes a temporary table, and
+`loans[loans["stage"].isin([2, 3])]["on_watch"] = True` changes a temporary table, and
 `loans` stays as it was. pandas 2.2 warns with `SettingWithCopyWarning`; pandas 3
 (the site) warns with `ChainedAssignmentError`. `.copy()` and one `loc` work
 the same in both versions.

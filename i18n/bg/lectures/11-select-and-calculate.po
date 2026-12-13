@@ -260,8 +260,8 @@ msgstr "Две скоби една след друга не променят н�
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:229
-msgid "`loans[loans[\"stage\"] == 3][\"outstanding\"] = 0` changes a temporary table, and `loans` stays as it was. pandas 2.2 warns with `SettingWithCopyWarning`; pandas 3 (the site) warns with `ChainedAssignmentError`. `.copy()` and one `loc` work the same in both versions."
-msgstr "`loans[loans[\"stage\"] == 3][\"outstanding\"] = 0` променя временна таблица, а `loans` остава същата. pandas 2.2 предупреждава с `SettingWithCopyWarning`; pandas 3 (на сайта) предупреждава с `ChainedAssignmentError`. `.copy()` и един `loc` работят еднакво и в двете версии."
+msgid "`loans[loans[\"stage\"].isin([2, 3])][\"on_watch\"] = True` changes a temporary table, and `loans` stays as it was. pandas 2.2 warns with `SettingWithCopyWarning`; pandas 3 (the site) warns with `ChainedAssignmentError`. `.copy()` and one `loc` work the same in both versions."
+msgstr "`loans[loans[\"stage\"].isin([2, 3])][\"on_watch\"] = True` променя временна таблица, а `loans` остава същата. pandas 2.2 предупреждава с `SettingWithCopyWarning`; pandas 3 (на сайта) предупреждава с `ChainedAssignmentError`. `.copy()` и един `loc` работят еднакво и в двете версии."
 
 #. box title
 #: site/lectures/11-select-and-calculate.md:235
@@ -587,6 +587,9 @@ msgstr "`11-select-and-calculate/homework.ipynb` (в Homework repository): **о�
 #: site/lectures/11-select-and-calculate.md:467
 msgid "The steps of the cases you did not finish in class."
 msgstr "Стъпките от казусите, които не сте завършили в час."
+
+#~ msgid "`loans[loans[\"stage\"] == 3][\"outstanding\"] = 0` changes a temporary table, and `loans` stays as it was. pandas 2.2 warns with `SettingWithCopyWarning`; pandas 3 (the site) warns with `ChainedAssignmentError`. `.copy()` and one `loc` work the same in both versions."
+#~ msgstr "`loans[loans[\"stage\"] == 3][\"outstanding\"] = 0` променя временна таблица, а `loans` остава същата. pandas 2.2 предупреждава с `SettingWithCopyWarning`; pandas 3 (на сайта) предупреждава с `ChainedAssignmentError`. `.copy()` и един `loc` работят еднакво и в двете версии."
 
 #~ msgid "In SQL and SAS a filter always makes a **new table**: `CREATE TABLE marked AS SELECT * FROM loans WHERE stage IN (2, 3)` (SQL), or `data marked; set loans; where stage in (2, 3); run;` (SAS). You change `marked`, and `loans` stays as it was. In pandas this is not always so clear. There are two problems."
 #~ msgstr "В SQL и SAS филтърът винаги прави **нова таблица**: `CREATE TABLE marked AS SELECT * FROM loans WHERE stage IN (2, 3)` (SQL) или `data marked; set loans; where stage in (2, 3); run;` (SAS). Променяте `marked`, а `loans` остава същата. В pandas това не винаги е толкова ясно. Има два проблема."
