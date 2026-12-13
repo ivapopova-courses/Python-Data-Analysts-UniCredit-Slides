@@ -197,39 +197,14 @@ On masks, use `&` (and), `|` (or), `~` (not), with **each condition in brackets*
 
 ### 1.6. Change a filtered table: `.copy()`, or one `loc` {#change-a-filtered-table}
 
-In SQL and SAS a filter always makes a **new table**:
-`CREATE TABLE marked AS SELECT * FROM loans WHERE stage IN (2, 3)` (SQL), or
-`data marked; set loans; where stage in (2, 3); run;` (SAS). You change
-`marked`, and `loans` stays as it was. In pandas this is not always so clear.
-There are two problems.
-
-**Problem 1: `=` does not copy a table.** It is the same as with lists
-([lecture 3, section 7.1](./03-lists-tuples-sets.md#two-names-one-list)):
-`marked = loans` gives **the same table** a second name. A change through one
-name is seen through the other:
-
-```python run
-loans = pd.read_csv("data/loans.csv")
-marked = loans                     # not a copy: a second name for the same table
-marked["on_watch"] = True
-"on_watch" in loans.columns        # True - loans changed too
-```
-
-**Problem 2: a part of a table - a copy or not?** `loans[mask]` or
-`loans["outstanding"]` gives a new object. But in pandas 2.2 such a part can
-still **share its data** with `loans`, and you cannot see it from the code. For
-example, `s = loans["outstanding"]`, then `s[0] = 0`: in pandas 2.2 this also
-changes `loans`; in pandas 3 it does not. Because pandas 2.2 itself is not sure,
-it warns with `SettingWithCopyWarning` every time you change such a part:
-"you change something that may be a copy - did you want to change `loans` too?"
-pandas 3 has **copy-on-write**: a part of a table always behaves as a separate
-copy. Your laptop may have pandas 2.2, the site has pandas 3 - so write code that
-works the same in both.
-
-**The answer: [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html).**
-It makes a new, separate table with its own data - the same as
-`CREATE TABLE ... AS SELECT` in SQL or a new data set in a SAS DATA step. Then a
-change goes into the copy only, in every pandas version, and there is no warning:
+In SQL and SAS a filter always makes a new table: you change it, and the
+original stays as it was. In pandas this is not always sure: a filtered part of a
+table can still be linked to the original. Then a change in the part can also
+change the original, or pandas shows a warning (`SettingWithCopyWarning`),
+because it does not know what you want.
+[`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html)
+solves this: it makes a new, separate table, like `CREATE TABLE ... AS SELECT` in
+SQL. Use it when you keep a part of a table to change it later:
 
 ```python run
 loans = pd.read_csv("data/loans.csv")
@@ -237,11 +212,6 @@ marked = loans.loc[loans["stage"].isin([2, 3])].copy()
 marked["on_watch"] = True
 marked.shape, "on_watch" in loans.columns   # loans did not change
 ```
-
-When do you need it? When you keep a part of a table **to change it later** (add a
-column, change values), write `.copy()` at the end of the line that makes it. When
-you only read the part (sum, group, show), no copy is needed. A copy takes memory:
-filter first, then copy, so that you copy only the rows you need.
 
 To change rows **of the original** table - SQL `UPDATE loans SET ... WHERE ...` -
 use **one** `loc`, with the mask and the column:
