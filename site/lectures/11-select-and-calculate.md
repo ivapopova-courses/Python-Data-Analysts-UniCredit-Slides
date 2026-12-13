@@ -210,7 +210,9 @@ SQL. Use it when you keep a part of a table to change it later:
 loans = pd.read_csv("data/loans.csv")
 marked = loans.loc[loans["stage"].isin([2, 3])].copy()
 marked["on_watch"] = True
-marked.shape, "on_watch" in loans.columns   # loans did not change
+
+print(marked.columns.to_list()[-3:])
+print(loans.columns.to_list()[-3:])
 ```
 
 To change rows **of the original** table - SQL `UPDATE loans SET ... WHERE ...` -
