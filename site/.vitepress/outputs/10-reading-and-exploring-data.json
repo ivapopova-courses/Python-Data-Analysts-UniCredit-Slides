@@ -735,7 +735,7 @@
    "text": "['12O.50', '', 'n/a']"
   }
  ],
- "9a22aa99": [
+ "4c48cbb4": [
   {
    "kind": "log",
    "text": "  rating  not_numbers  missing  codes"
@@ -750,7 +750,7 @@
   },
   {
    "kind": "log",
-   "text": "2    NaN         True     True  False"
+   "text": "2     NA         True    False   True"
   },
   {
    "kind": "log",
@@ -770,18 +770,20 @@
   },
   {
    "kind": "log",
-   "text": "rating"
+   "text": "2    NA"
   },
   {
    "kind": "log",
-   "text": "NR    2"
+   "text": "4    NR"
   },
   {
    "kind": "log",
-   "text": "Name: count, dtype: int64"
-  }
- ],
- "190d6500": [
+   "text": "6    NR"
+  },
+  {
+   "kind": "log",
+   "text": "Name: rating, dtype: str"
+  },
   {
    "kind": "log",
    "text": "rating"

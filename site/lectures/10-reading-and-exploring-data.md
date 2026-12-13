@@ -715,89 +715,49 @@ L7,NR
 
 First the idea, step by step, as tables; the code that does it comes after.
 
-**Reading.** If we read this file with `pd.read_csv(..., na_values=["."])`, `NR`
-stays text, but `NA` becomes `NaN`, like `.` and the empty cell: by default
-`read_csv` treats `NA`, `N/A`, `NULL`, `nan` and an empty cell as missing.
+**Step 1. Read the file so that the codes stay text.** By default `read_csv`
+treats `NA`, `N/A`, `NULL`, `nan` and an empty cell as missing - so the code `NA`
+becomes `NaN` and is lost already when the file is read. `keep_default_na=False`
+turns off this default list: then only the values in `na_values` are missing. Put
+the empty text `""` in the list too - without it an empty cell stays an empty text
+and later counts as a code:
 
-| loan_id | in the file | `rating` after `read_csv` |
-|---|---|---|
-| L1 | `5` | `5` |
-| L2 | `.` | `NaN` |
-| L3 | `NA` | `NaN` |
-| L4 | (empty) | `NaN` |
-| L5 | `NR` | `NR` |
-| L6 | `7` | `7` |
-| L7 | `NR` | `NR` |
-
-**Step 1.** `pd.to_numeric(s, errors="coerce")` turns every value that is not a
-number into `NaN`. So `NaN` now means two things: "was missing" or "was a code".
-
-**Step 2.** Two masks tell them apart: `not_numbers` - no number came out;
-`missing` - the value was missing already in the file.
-
-**Step 3.** The codes are the rows that are **not numbers** and **not missing**:
-`codes = not_numbers & ~missing`.
-
-| `rating` | step 1: number | step 2: `not_numbers` | step 2: `missing` | step 3: `codes` |
-|---|---|---|---|---|
-| `5` | `5.0` | False | False | False |
-| `NaN` | `NaN` | True | True | False |
-| `NaN` | `NaN` | True | True | False |
-| `NaN` | `NaN` | True | True | False |
-| `NR` | `NaN` | True | False | **True** |
-| `7` | `7.0` | False | False | False |
-| `NR` | `NaN` | True | False | **True** |
-
-**Step 4.** `s[codes].value_counts()`: which codes, and how many of each - here
-`NR` twice. `NA` is not there: it was lost when the file was read.
-
-The code of steps 1 - 4:
-
-```python run
-import io
-
-text = """loan_id,rating
-L1,5
-L2,.
-L3,NA
-L4,
-L5,NR
-L6,7
-L7,NR
-"""
-df = pd.read_csv(io.StringIO(text), na_values=["."])
-s = df["rating"]
-
-numbers = pd.to_numeric(s, errors="coerce")   # step 1: not a number -> NaN
-not_numbers = numbers.isna()                  # step 2: True = no number came out
-missing = s.isna()                            # step 2: True = missing in the file
-codes = not_numbers & ~missing                # step 3: not a number, not missing
-
-print(pd.DataFrame({"rating": s, "not_numbers": not_numbers,
-                    "missing": missing, "codes": codes}))
-s[codes].value_counts()                       # step 4: which codes, how many
-```
-
-`~missing` is the same as `s.notna()`; `df.loc[codes]` gives the whole rows with a code.
-
-**Step 5. Keep `NA` as a code.** Turn off the default list with
-`keep_default_na=False`: then only the values in `na_values` are missing. Put the
-empty text `""` in the list too - without it an empty cell stays an empty text and
-counts as a code:
-
-| in the file | default | `keep_default_na=False`, `na_values=["."]` | `keep_default_na=False`, `na_values=[".", ""]` |
+| in the file | `na_values=["."]` (default list on) | `keep_default_na=False`, `na_values=["."]` | `keep_default_na=False`, `na_values=[".", ""]` |
 |---|---|---|---|
 | `.` | `NaN` | `NaN` | `NaN` |
-| `NA` | `NaN` | `NA` | `NA` |
+| `NA` | `NaN` - the code is lost | `NA` | `NA` |
 | (empty) | `NaN` | `""` - counts as a code | `NaN` |
 | `NR` | `NR` | `NR` | `NR` |
 
-For one column only: `na_values={"rating": [".", ""]}`.
+We use the last way. For one column only: `na_values={"rating": [".", ""]}`.
+
+**Step 2.** `pd.to_numeric(rating, errors="coerce")` turns every value that is not
+a number into `NaN`. So `NaN` now means two things: "was missing" or "was a code".
+
+**Step 3.** Two masks tell them apart: `not_numbers` - no number came out;
+`missing` - the value was missing already in the file.
+
+**Step 4.** The codes are the rows that are **not numbers** and **not missing**:
+`codes = not_numbers & ~missing`. `rating[codes]` keeps only these rows - the
+final result:
+
+| `rating` | step 2: number | step 3: `not_numbers` | step 3: `missing` | step 4: `codes` | `rating[codes]` |
+|---|---|---|---|---|---|
+| `5` | `5.0` | False | False | False | |
+| `NaN` | `NaN` | True | True | False | |
+| `NA` | `NaN` | True | False | **True** | `NA` |
+| `NaN` | `NaN` | True | True | False | |
+| `NR` | `NaN` | True | False | **True** | `NR` |
+| `7` | `7.0` | False | False | False | |
+| `NR` | `NaN` | True | False | **True** | `NR` |
+
+**Step 5.** `rating[codes].value_counts()`: which codes, and how many of each -
+here `NR` twice and `NA` once.
 
 **Step 6.** Calculate with a new numeric column. The old column keeps the codes, so
 each code can be handled in its own way (for example `df.loc[df["rating"] == "NR", ...]`).
 
-The code of steps 5 - 6:
+The code of all steps:
 
 ```python run
 import io
@@ -811,16 +771,26 @@ L5,NR
 L6,7
 L7,NR
 """
-# step 5: only "." and the empty cell are missing; NA and NR stay text
+# step 1: only "." and the empty cell are missing; NA and NR stay text
 df = pd.read_csv(io.StringIO(text), keep_default_na=False, na_values=[".", ""])
-s = df["rating"]
+rating = df["rating"]
 
-codes = pd.to_numeric(s, errors="coerce").isna() & s.notna()   # steps 1 - 3 in one line
-print(s[codes].value_counts())                # now NA is here too
+numbers = pd.to_numeric(rating, errors="coerce")   # step 2: not a number -> NaN
+not_numbers = numbers.isna()                       # step 3: True = no number came out
+missing = rating.isna()                            # step 3: True = missing in the file
+codes = not_numbers & ~missing                     # step 4: not a number, not missing
 
-df["rating_num"] = pd.to_numeric(s, errors="coerce")   # step 6: the numbers, to calculate
+print(pd.DataFrame({"rating": rating, "not_numbers": not_numbers,
+                    "missing": missing, "codes": codes}))
+print(rating[codes])                               # step 4: only the rows with a code
+print(rating[codes].value_counts())                # step 5: which codes, how many
+
+df["rating_num"] = numbers                         # step 6: the numbers, to calculate
 df
 ```
+
+`~missing` is the same as `rating.notna()`; `df.loc[codes]` gives the whole rows with
+a code.
 
 ### 4.5. Whole numbers with missing values: `Int64` {#whole-numbers-with-missing-values-int64}
 
