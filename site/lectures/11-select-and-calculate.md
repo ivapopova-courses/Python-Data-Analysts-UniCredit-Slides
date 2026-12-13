@@ -92,6 +92,13 @@ loans = pd.read_csv("data/loans.csv")
 loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "product", "currency", "outstanding"]].head()
 ```
 
+Step by step, with three columns: `loans["stage"].isin([2, 3])` gives a mask,
+`True` where the stage is 2 or 3. `loc` keeps the rows with `True` and the
+columns in the list. The rows keep their labels (1, 2, 7, ...): more on this in
+[section 1.4](#the-labels-stay-after-a-filter).
+
+![loans.loc with a mask and a list of columns: isin gives True where the stage is 2 or 3; loc keeps those rows and the three listed columns; the rows keep their labels 1, 2, 7, 11](/diagrams/pandas-loc-isin.svg){.diagram width=820 height=490}
+
 ### 1.2. One row, one value: `loc` with a label {#one-row-one-value}
 
 Every row has a **label**, its index ([lecture 9, section 4.4](./09-numpy-pandas-intro.md#the-index)): by default
