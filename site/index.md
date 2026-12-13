@@ -38,12 +38,12 @@ features:
 | 8 | Wed 18.11 | [Text processing and regular expressions](/lectures/07-text-and-regex) (end) |
 | 9 | Mon 07.12 | [NumPy and introduction to pandas](/lectures/13-numpy-pandas-intro) (start) |
 | 10 | Wed 09.12 | [Introduction to pandas](/lectures/13-numpy-pandas-intro) (end); [pandas: selection and new columns](/lectures/14-pandas-select-aggregate-join) |
-| 11 | Mon 14.12 | [pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join) |
-| 12 | Wed 16.12 | [pandas: reports](/lectures/15-pandas-reports) |
-| 13 | Mon 11.01 | [Error handling and file handling](/lectures/08-errors-and-files) |
-| 14 | Wed 13.01 | [Modules, packages, Git and GitHub](/lectures/09-modules-and-git) |
-| 15 | Mon 18.01 | [OOP: first steps, classes and objects](/lectures/10-oop-classes); [OOP in practice: nomenclatures](/lectures/11-oop-nomenclatures) |
-| 16 | Wed 20.01 | [Working with databases](/lectures/12-databases); [Final project](/project) |
+| 11 | Mon 14.12 | [Selecting and calculating](/lectures/11-select-and-calculate) |
+| 12 | Wed 16.12 | Cleaning columns |
+| 13 | Mon 11.01 | Grouping |
+| 14 | Wed 13.01 | Joining |
+| 15 | Mon 18.01 | From the database to the report |
+| 16 | Wed 20.01 | Final case |
 
 From session 9 on, pandas comes first, as the group asked. The lectures keep their
 numbers, so the lecture number is not the session number.

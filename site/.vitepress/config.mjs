@@ -27,7 +27,7 @@ const lectures = [
   { text: '8. Errors and files', link: '/lectures/08-errors-and-files' },
   { text: '9. Modules and Git', link: '/lectures/09-modules-and-git' },
   { text: '10. OOP: classes and objects', link: '/lectures/10-oop-classes' },
-  { text: '11. OOP: nomenclatures', link: '/lectures/11-oop-nomenclatures' },
+  { text: '11. Selecting and calculating', link: '/lectures/11-select-and-calculate' },
   { text: '12. Databases', link: '/lectures/12-databases' },
   { text: '13. NumPy and pandas', link: '/lectures/13-numpy-pandas-intro' },
   { text: '14. pandas: select, group, join', link: '/lectures/14-pandas-select-aggregate-join' },

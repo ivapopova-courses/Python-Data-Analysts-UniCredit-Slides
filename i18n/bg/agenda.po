@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
-"Last-Translator: Claude Opus 5.5\n"
-"PO-Revision-Date: 2026-12-05\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-13\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -160,8 +160,8 @@ msgstr "пон 14.12"
 
 #. table cell
 #: site/agenda.md:35
-msgid "[pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join)"
-msgstr "[pandas: агрегиране, съединяване (joins), липсващи стойности](/lectures/14-pandas-select-aggregate-join)"
+msgid "[Selecting and calculating](/lectures/11-select-and-calculate)"
+msgstr "[Избор и изчисления](/lectures/11-select-and-calculate)"
 
 #. table cell
 #: site/agenda.md:36
@@ -170,8 +170,8 @@ msgstr "ср 16.12"
 
 #. table cell
 #: site/agenda.md:36
-msgid "[pandas: reports](/lectures/15-pandas-reports)"
-msgstr "[pandas: отчети](/lectures/15-pandas-reports)"
+msgid "Cleaning columns"
+msgstr "Почистване на колони"
 
 #. table cell
 #: site/agenda.md:37
@@ -180,8 +180,8 @@ msgstr "пон 11.01"
 
 #. table cell
 #: site/agenda.md:37
-msgid "[Error handling and file handling](/lectures/08-errors-and-files)"
-msgstr "[Обработка на грешки и работа с файлове](/lectures/08-errors-and-files)"
+msgid "Grouping"
+msgstr "Групиране"
 
 #. table cell
 #: site/agenda.md:38
@@ -190,8 +190,8 @@ msgstr "ср 13.01"
 
 #. table cell
 #: site/agenda.md:38
-msgid "[Modules, packages, Git and GitHub](/lectures/09-modules-and-git)"
-msgstr "[Модули, пакети, Git и GitHub](/lectures/09-modules-and-git)"
+msgid "Joining"
+msgstr "Свързване на таблици"
 
 #. table cell
 #: site/agenda.md:39
@@ -200,8 +200,8 @@ msgstr "пон 18.01"
 
 #. table cell
 #: site/agenda.md:39
-msgid "[OOP: first steps, classes and objects](/lectures/10-oop-classes); [OOP in practice: nomenclatures](/lectures/11-oop-nomenclatures)"
-msgstr "[ООП: първи стъпки, класове и обекти](/lectures/10-oop-classes); [ООП на практика: номенклатури](/lectures/11-oop-nomenclatures)"
+msgid "From the database to the report"
+msgstr "От базата данни до отчета"
 
 #. table cell
 #: site/agenda.md:40
@@ -210,8 +210,8 @@ msgstr "ср 20.01"
 
 #. table cell
 #: site/agenda.md:40
-msgid "[Working with databases](/lectures/12-databases); [Final project](/project)"
-msgstr "[Работа с бази данни](/lectures/12-databases); [Финален проект](/project)"
+msgid "Final case"
+msgstr "Финален казус"
 
 #. paragraph
 #: site/agenda.md:42
@@ -415,118 +415,150 @@ msgstr "`loc` / `iloc`, булеви маски, `query`, нови колони;
 
 #. heading 3
 #: site/agenda.md:108
-msgid "11. pandas: aggregation, joins, missing values"
-msgstr "11. pandas: агрегиране, съединяване (joins), липсващи стойности"
+msgid "11. Selecting and calculating"
+msgstr "11. Избор и изчисления"
 
 #. paragraph
 #: site/agenda.md:110
-msgid "`groupby` / `agg` (like `GROUP BY` and `PROC MEANS`)."
-msgstr "`groupby` / `agg` (като `GROUP BY` и `PROC MEANS`)."
-
-#. paragraph
-#: site/agenda.md:111
-msgid "`merge` / `concat` (like `JOIN` and `MERGE` in a DATA step); missing values."
-msgstr "`merge` / `concat` (като `JOIN` и `MERGE` в DATA step); липсващи стойности."
+msgid "The pandas way of `SELECT ... WHERE ... ORDER BY` and `CASE WHEN`: calculations on columns, bands such as days past due 0 / 1-30 / 31-90 / 90+, and sorting."
+msgstr "`SELECT ... WHERE ... ORDER BY` и `CASE WHEN` в pandas: изчисления върху колони, интервали на дните просрочие като 0 / 1-30 / 31-90 / 90+, и сортиране."
 
 #. heading 3
 #: site/agenda.md:113
-msgid "12. pandas: reports"
-msgstr "12. pandas: отчети"
+msgid "12. Cleaning columns"
+msgstr "12. Почистване на колони"
 
 #. paragraph
 #: site/agenda.md:115
-msgid "`pivot_table`, `melt`, dates and time series, export to Excel with several sheets."
-msgstr "`pivot_table`, `melt`, дати и времеви редове, експорт в Excel с няколко листа."
-
-#. paragraph
-#: site/agenda.md:117
-msgid "Monthly history (like `LAG` in SAS), a rating migration matrix, charts."
-msgstr "Месечна история (като `LAG` в SAS), матрица на миграция на рейтингите, графики."
+msgid "Personal ID numbers (EGN) as text, checked, with the birth date and the sex; phone numbers in one format; dates in mixed formats, plus or minus a period, differences and month ends."
+msgstr "ЕГН като текст, проверено, с датата на раждане и пола; телефонни номера в един формат; дати в смесени формати, плюс или минус период, разлики и края на месеца."
 
 #. heading 3
 #: site/agenda.md:119
-msgid "13. Error handling and file handling"
-msgstr "13. Обработка на грешки и работа с файлове"
+msgid "13. Grouping"
+msgstr "13. Групиране"
 
 #. paragraph
 #: site/agenda.md:121
-msgid "`try` / `except` / `else` / `finally`, kinds of exceptions, `raise`."
-msgstr "`try` / `except` / `else` / `finally`, видове exceptions, `raise`."
-
-#. paragraph
-#: site/agenda.md:122
-msgid "`pathlib`, `with open`; text, CSV and JSON files, encodings."
-msgstr "`pathlib`, `with open`; текстови, CSV и JSON файлове, кодировки."
+msgid "`GROUP BY`, `PROC MEANS` and `HAVING` in pandas: the share inside a group, and report tables with totals (like `PROC TABULATE` and a two-way `PROC FREQ`)."
+msgstr "`GROUP BY`, `PROC MEANS` и `HAVING` в pandas: делът вътре в група, и отчетни таблици с общи суми (като `PROC TABULATE` и двумерен `PROC FREQ`)."
 
 #. heading 3
 #: site/agenda.md:124
-msgid "14. Modules, packages, Git and GitHub"
-msgstr "14. Модули, пакети, Git и GitHub"
+msgid "14. Joining"
+msgstr "14. Свързване на таблици"
 
 #. paragraph
 #: site/agenda.md:126
-msgid "`import`, your own modules, the standard library (`datetime`, `collections`, `statistics`, `os`)."
-msgstr "`import`, ваши собствени модули, стандартната библиотека (`datetime`, `collections`, `statistics`, `os`)."
-
-#. paragraph
-#: site/agenda.md:128
-msgid "`pip` and virtual environments; the structure of a project."
-msgstr "`pip` и виртуални среди; структурата на един проект."
-
-#. paragraph
-#: site/agenda.md:129
-msgid "Git: `commit`, `branch`, `merge`, `.gitignore`. GitHub: `clone`, `push`, `pull`, pull requests."
-msgstr "Git: `commit`, `branch`, `merge`, `.gitignore`. GitHub: `clone`, `push`, `pull`, pull requests."
+msgid "`JOIN` and the SAS `MERGE` with `IN=`: records without a match, a duplicated key that multiplies the sums, `UNION ALL` of monthly files, and checks that stop with a clear message."
+msgstr "`JOIN` и `MERGE` на SAS с `IN=`: записи без съответствие, повторен ключ, който умножава сумите, `UNION ALL` на месечни файлове, и проверки, които спират с ясно съобщение."
 
 #. heading 3
+#: site/agenda.md:130
+msgid "15. From the database to the report"
+msgstr "15. От базата данни до отчета"
+
+#. paragraph
 #: site/agenda.md:132
-msgid "15. OOP: classes and objects; nomenclatures"
-msgstr "15. ООП: класове и обекти; номенклатури"
-
-#. paragraph
-#: site/agenda.md:134
-msgid "Class and object, `__init__`, attributes, methods, `self`."
-msgstr "Клас и обект, `__init__`, атрибути, методи, `self`."
-
-#. paragraph
-#: site/agenda.md:135
-msgid "`__str__` / `__repr__`; dataclasses."
-msgstr "`__str__` / `__repr__`; dataclasses."
-
-#. paragraph
-#: site/agenda.md:136
-msgid "A nomenclature as a class: data, metadata, validation rules and processing methods, applied the same way to different datasets."
-msgstr "Номенклатура като клас: данни, метаданни, правила за валидиране и методи за обработка, приложени по един и същ начин към различни набори от данни."
-
-#. paragraph
-#: site/agenda.md:138
-msgid "For reading at home: `property`, `classmethod` and `staticmethod`, inheritance and composition."
-msgstr "За четене вкъщи: `property`, `classmethod` и `staticmethod`, наследяване и композиция."
+msgid "The whole process - a query, a DataFrame, the processing, Excel - with parameters instead of f-strings, and what to do in SQL and what in pandas."
+msgstr "Целият процес - заявка, DataFrame, обработка, Excel - с параметри вместо f-strings, и какво да правите в SQL и какво в pandas."
 
 #. heading 3
-#: site/agenda.md:141
-msgid "16. Working with databases; final project"
-msgstr "16. Работа с бази данни; финален проект"
+#: site/agenda.md:135
+msgid "16. Final case"
+msgstr "16. Финален казус"
 
 #. paragraph
-#: site/agenda.md:143
-msgid "DB-API and `sqlite3`: connection, cursor, parameterised queries, transactions."
-msgstr "DB-API и `sqlite3`: връзка (connection), cursor, параметризирани заявки, транзакции."
+#: site/agenda.md:137
+msgid "Each of you goes through the whole process alone, and we discuss the different approaches."
+msgstr "Всеки от вас минава сам през целия процес, а после обсъждаме различните подходи."
 
-#. paragraph
-#: site/agenda.md:144
-msgid "Drivers for Oracle / MS SQL / PostgreSQL (overview)."
-msgstr "Драйвери за Oracle / MS SQL / PostgreSQL (преглед)."
+#~ msgid "[pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join)"
+#~ msgstr "[pandas: агрегиране, съединяване (joins), липсващи стойности](/lectures/14-pandas-select-aggregate-join)"
 
-#. paragraph
-#: site/agenda.md:145
-msgid "SQLAlchemy engine; the result of a query straight into a DataFrame."
-msgstr "SQLAlchemy engine; резултатът от заявка направо в DataFrame."
+#~ msgid "[pandas: reports](/lectures/15-pandas-reports)"
+#~ msgstr "[pandas: отчети](/lectures/15-pandas-reports)"
 
-#. paragraph
-#: site/agenda.md:146
-msgid "[Final project](/project): load data from a file and a database, nomenclatures as classes, cleaning, aggregation and a finished report."
-msgstr "[Финален проект](/project): зареждане на данни от файл и от база данни, номенклатури като класове, почистване, агрегиране и готов отчет."
+#~ msgid "[Error handling and file handling](/lectures/08-errors-and-files)"
+#~ msgstr "[Обработка на грешки и работа с файлове](/lectures/08-errors-and-files)"
+
+#~ msgid "[Modules, packages, Git and GitHub](/lectures/09-modules-and-git)"
+#~ msgstr "[Модули, пакети, Git и GitHub](/lectures/09-modules-and-git)"
+
+#~ msgid "[OOP: first steps, classes and objects](/lectures/10-oop-classes); [OOP in practice: nomenclatures](/lectures/11-oop-nomenclatures)"
+#~ msgstr "[ООП: първи стъпки, класове и обекти](/lectures/10-oop-classes); [ООП на практика: номенклатури](/lectures/11-oop-nomenclatures)"
+
+#~ msgid "[Working with databases](/lectures/12-databases); [Final project](/project)"
+#~ msgstr "[Работа с бази данни](/lectures/12-databases); [Финален проект](/project)"
+
+#~ msgid "11. pandas: aggregation, joins, missing values"
+#~ msgstr "11. pandas: агрегиране, съединяване (joins), липсващи стойности"
+
+#~ msgid "`groupby` / `agg` (like `GROUP BY` and `PROC MEANS`)."
+#~ msgstr "`groupby` / `agg` (като `GROUP BY` и `PROC MEANS`)."
+
+#~ msgid "`merge` / `concat` (like `JOIN` and `MERGE` in a DATA step); missing values."
+#~ msgstr "`merge` / `concat` (като `JOIN` и `MERGE` в DATA step); липсващи стойности."
+
+#~ msgid "12. pandas: reports"
+#~ msgstr "12. pandas: отчети"
+
+#~ msgid "`pivot_table`, `melt`, dates and time series, export to Excel with several sheets."
+#~ msgstr "`pivot_table`, `melt`, дати и времеви редове, експорт в Excel с няколко листа."
+
+#~ msgid "Monthly history (like `LAG` in SAS), a rating migration matrix, charts."
+#~ msgstr "Месечна история (като `LAG` в SAS), матрица на миграция на рейтингите, графики."
+
+#~ msgid "13. Error handling and file handling"
+#~ msgstr "13. Обработка на грешки и работа с файлове"
+
+#~ msgid "`try` / `except` / `else` / `finally`, kinds of exceptions, `raise`."
+#~ msgstr "`try` / `except` / `else` / `finally`, видове exceptions, `raise`."
+
+#~ msgid "`pathlib`, `with open`; text, CSV and JSON files, encodings."
+#~ msgstr "`pathlib`, `with open`; текстови, CSV и JSON файлове, кодировки."
+
+#~ msgid "14. Modules, packages, Git and GitHub"
+#~ msgstr "14. Модули, пакети, Git и GitHub"
+
+#~ msgid "`import`, your own modules, the standard library (`datetime`, `collections`, `statistics`, `os`)."
+#~ msgstr "`import`, ваши собствени модули, стандартната библиотека (`datetime`, `collections`, `statistics`, `os`)."
+
+#~ msgid "`pip` and virtual environments; the structure of a project."
+#~ msgstr "`pip` и виртуални среди; структурата на един проект."
+
+#~ msgid "Git: `commit`, `branch`, `merge`, `.gitignore`. GitHub: `clone`, `push`, `pull`, pull requests."
+#~ msgstr "Git: `commit`, `branch`, `merge`, `.gitignore`. GitHub: `clone`, `push`, `pull`, pull requests."
+
+#~ msgid "15. OOP: classes and objects; nomenclatures"
+#~ msgstr "15. ООП: класове и обекти; номенклатури"
+
+#~ msgid "Class and object, `__init__`, attributes, methods, `self`."
+#~ msgstr "Клас и обект, `__init__`, атрибути, методи, `self`."
+
+#~ msgid "`__str__` / `__repr__`; dataclasses."
+#~ msgstr "`__str__` / `__repr__`; dataclasses."
+
+#~ msgid "A nomenclature as a class: data, metadata, validation rules and processing methods, applied the same way to different datasets."
+#~ msgstr "Номенклатура като клас: данни, метаданни, правила за валидиране и методи за обработка, приложени по един и същ начин към различни набори от данни."
+
+#~ msgid "For reading at home: `property`, `classmethod` and `staticmethod`, inheritance and composition."
+#~ msgstr "За четене вкъщи: `property`, `classmethod` и `staticmethod`, наследяване и композиция."
+
+#~ msgid "16. Working with databases; final project"
+#~ msgstr "16. Работа с бази данни; финален проект"
+
+#~ msgid "DB-API and `sqlite3`: connection, cursor, parameterised queries, transactions."
+#~ msgstr "DB-API и `sqlite3`: връзка (connection), cursor, параметризирани заявки, транзакции."
+
+#~ msgid "Drivers for Oracle / MS SQL / PostgreSQL (overview)."
+#~ msgstr "Драйвери за Oracle / MS SQL / PostgreSQL (преглед)."
+
+#~ msgid "SQLAlchemy engine; the result of a query straight into a DataFrame."
+#~ msgstr "SQLAlchemy engine; резултатът от заявка направо в DataFrame."
+
+#~ msgid "[Final project](/project): load data from a file and a database, nomenclatures as classes, cleaning, aggregation and a finished report."
+#~ msgstr "[Финален проект](/project): зареждане на данни от файл и от база данни, номенклатури като класове, почистване, агрегиране и готов отчет."
 
 #~ msgid "Why NumPy and pandas; `ndarray`, vector operations, broadcasting, aggregates, `np.where`."
 #~ msgstr "Защо NumPy и pandas; `ndarray`, векторни операции, broadcasting, агрегати, `np.where`."

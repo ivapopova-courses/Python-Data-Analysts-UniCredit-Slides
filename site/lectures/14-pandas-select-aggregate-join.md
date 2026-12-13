@@ -457,7 +457,7 @@ loans["group"].value_counts(dropna=False)     # working_capital is not in the di
 ```
 
 **A missing code.** A value that is not a key gives `NaN` - check for it, like the "unknown code" of a
-nomenclature ([lecture 11](./11-oop-nomenclatures.md), later in the course). The lookup can come from a table: a Series with the codes
+nomenclature. The lookup can come from a table: a Series with the codes
 as its index:
 
 ```python run
@@ -1649,7 +1649,7 @@ its `shape`. Then count the clients per rating with [`df["rating"].value_counts(
 ## 8. The final project
 
 The [final project](../project) is a monthly portfolio report from end to end: load
-(files and the database), validate (the nomenclatures of [lecture 11](./11-oop-nomenclatures.md)), clean,
+(files and the database), validate, clean,
 aggregate, report (Excel and a chart - [lecture 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)), and keep it in Git. Read the brief
 today; [lecture 15](./15-pandas-reports.md) adds the last tools (pivot tables, dates, Excel output) and the time
 to start.

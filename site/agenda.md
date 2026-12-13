@@ -32,12 +32,12 @@ The dates are planned and may change.
 | 8 | Wed 18.11 | [Text processing and regular expressions](/lectures/07-text-and-regex) (end) |
 | 9 | Mon 07.12 | [NumPy and introduction to pandas](/lectures/13-numpy-pandas-intro) (start) |
 | 10 | Wed 09.12 | [Introduction to pandas](/lectures/13-numpy-pandas-intro) (end); [pandas: selection and new columns](/lectures/14-pandas-select-aggregate-join) |
-| 11 | Mon 14.12 | [pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join) |
-| 12 | Wed 16.12 | [pandas: reports](/lectures/15-pandas-reports) |
-| 13 | Mon 11.01 | [Error handling and file handling](/lectures/08-errors-and-files) |
-| 14 | Wed 13.01 | [Modules, packages, Git and GitHub](/lectures/09-modules-and-git) |
-| 15 | Mon 18.01 | [OOP: first steps, classes and objects](/lectures/10-oop-classes); [OOP in practice: nomenclatures](/lectures/11-oop-nomenclatures) |
-| 16 | Wed 20.01 | [Working with databases](/lectures/12-databases); [Final project](/project) |
+| 11 | Mon 14.12 | [Selecting and calculating](/lectures/11-select-and-calculate) |
+| 12 | Wed 16.12 | Cleaning columns |
+| 13 | Mon 11.01 | Grouping |
+| 14 | Wed 13.01 | Joining |
+| 15 | Mon 18.01 | From the database to the report |
+| 16 | Wed 20.01 | Final case |
 
 From session 9 on, pandas comes first, as the group asked. The lectures keep their
 numbers, so the lecture number is not the session number.
@@ -105,43 +105,34 @@ numbers, so the lecture number is not the session number.
 - `head`, `info`, `describe`, the types of the columns.
 - `loc` / `iloc`, boolean masks, `query`, new columns; sorting and the top N.
 
-### 11. pandas: aggregation, joins, missing values
+### 11. Selecting and calculating
 
-- `groupby` / `agg` (like `GROUP BY` and `PROC MEANS`).
-- `merge` / `concat` (like `JOIN` and `MERGE` in a DATA step); missing values.
+- The pandas way of `SELECT ... WHERE ... ORDER BY` and `CASE WHEN`: calculations
+  on columns, bands such as days past due 0 / 1-30 / 31-90 / 90+, and sorting.
 
-### 12. pandas: reports
+### 12. Cleaning columns
 
-- `pivot_table`, `melt`, dates and time series, export to Excel with several
-  sheets.
-- Monthly history (like `LAG` in SAS), a rating migration matrix, charts.
+- Personal ID numbers (EGN) as text, checked, with the birth date and the sex;
+  phone numbers in one format; dates in mixed formats, plus or minus a period,
+  differences and month ends.
 
-### 13. Error handling and file handling
+### 13. Grouping
 
-- `try` / `except` / `else` / `finally`, kinds of exceptions, `raise`.
-- `pathlib`, `with open`; text, CSV and JSON files, encodings.
+- `GROUP BY`, `PROC MEANS` and `HAVING` in pandas: the share inside a group, and
+  report tables with totals (like `PROC TABULATE` and a two-way `PROC FREQ`).
 
-### 14. Modules, packages, Git and GitHub
+### 14. Joining
 
-- `import`, your own modules, the standard library (`datetime`, `collections`,
-  `statistics`, `os`).
-- `pip` and virtual environments; the structure of a project.
-- Git: `commit`, `branch`, `merge`, `.gitignore`. GitHub: `clone`, `push`, `pull`,
-  pull requests.
+- `JOIN` and the SAS `MERGE` with `IN=`: records without a match, a duplicated key
+  that multiplies the sums, `UNION ALL` of monthly files, and checks that stop with
+  a clear message.
 
-### 15. OOP: classes and objects; nomenclatures
+### 15. From the database to the report
 
-- Class and object, `__init__`, attributes, methods, `self`.
-- `__str__` / `__repr__`; dataclasses.
-- A nomenclature as a class: data, metadata, validation rules and processing
-  methods, applied the same way to different datasets.
-- For reading at home: `property`, `classmethod` and `staticmethod`, inheritance
-  and composition.
+- The whole process - a query, a DataFrame, the processing, Excel - with
+  parameters instead of f-strings, and what to do in SQL and what in pandas.
 
-### 16. Working with databases; final project
+### 16. Final case
 
-- DB-API and `sqlite3`: connection, cursor, parameterised queries, transactions.
-- Drivers for Oracle / MS SQL / PostgreSQL (overview).
-- SQLAlchemy engine; the result of a query straight into a DataFrame.
-- [Final project](/project): load data from a file and a database, nomenclatures
-  as classes, cleaning, aggregation and a finished report.
+- Each of you goes through the whole process alone, and we discuss the different
+  approaches.

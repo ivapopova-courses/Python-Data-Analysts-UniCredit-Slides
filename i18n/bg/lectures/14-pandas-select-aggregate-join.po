@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
 "Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
-"PO-Revision-Date: 2026-12-08\n"
+"PO-Revision-Date: 2026-12-13\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -385,8 +385,8 @@ msgstr "[`map`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.h
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:459
-msgid "**A missing code.** A value that is not a key gives `NaN` - check for it, like the \"unknown code\" of a nomenclature ([lecture 11](./11-oop-nomenclatures.md), later in the course). The lookup can come from a table: a Series with the codes as its index:"
-msgstr "**Липсващ код.** Стойност, която не е ключ, дава `NaN` - проверявайте за нея, като за \"непознат код\" на номенклатура ([лекция 11](./11-oop-nomenclatures.md), по-нататък в курса). Справочникът може да идва от таблица: Series с кодовете като index:"
+msgid "**A missing code.** A value that is not a key gives `NaN` - check for it, like the \"unknown code\" of a nomenclature. The lookup can come from a table: a Series with the codes as its index:"
+msgstr "**Липсващ код.** Стойност, която не е ключ, дава `NaN` - проверявайте за нея, като за \"непознат код\" на номенклатура. Справочникът може да идва от таблица: Series с кодовете като index:"
 
 #. heading 3
 #: site/lectures/14-pandas-select-aggregate-join.md:473
@@ -1175,8 +1175,8 @@ msgstr "8. Финалният проект"
 
 #. paragraph
 #: site/lectures/14-pandas-select-aggregate-join.md:1651
-msgid "The [final project](../project) is a monthly portfolio report from end to end: load (files and the database), validate (the nomenclatures of [lecture 11](./11-oop-nomenclatures.md)), clean, aggregate, report (Excel and a chart - [lecture 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)), and keep it in Git. Read the brief today; [lecture 15](./15-pandas-reports.md) adds the last tools (pivot tables, dates, Excel output) and the time to start."
-msgstr "[Финалният проект](../project) е месечен отчет за портфейла от край до край: зареждане (файлове и базата данни), валидиране (номенклатурите от [лекция 11](./11-oop-nomenclatures.md)), почистване, агрегиране, отчет (Excel и графика - [лекция 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)) и съхраняване в Git. Прочетете заданието днес; [лекция 15](./15-pandas-reports.md) добавя последните инструменти (pivot tables, дати, изход в Excel) и време да започнете."
+msgid "The [final project](../project) is a monthly portfolio report from end to end: load (files and the database), validate, clean, aggregate, report (Excel and a chart - [lecture 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)), and keep it in Git. Read the brief today; [lecture 15](./15-pandas-reports.md) adds the last tools (pivot tables, dates, Excel output) and the time to start."
+msgstr "[Финалният проект](../project) е месечен отчет за портфейла от край до край: зареждане (файлове и базата данни), валидиране, почистване, агрегиране, отчет (Excel и графика - [лекция 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)) и съхраняване в Git. Прочетете заданието днес; [лекция 15](./15-pandas-reports.md) добавя последните инструменти (pivot tables, дати, изход в Excel) и време да започнете."
 
 #. heading 2
 #: site/lectures/14-pandas-select-aggregate-join.md:1657
@@ -1472,6 +1472,12 @@ msgstr "[Сравнение със SAS](https://pandas.pydata.org/docs/getting_s
 #: site/lectures/14-pandas-select-aggregate-join.md:1895
 msgid "**Next lecture:** pandas for reports - pivot tables (SAS `PROC TABULATE` / `TRANSPOSE`), [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html), dates and month ends, a rating migration matrix, an Excel file with several sheets, charts - and the start of the final project."
 msgstr "**Следваща лекция:** pandas за отчети - pivot tables (SAS `PROC TABULATE` / `TRANSPOSE`), [`melt`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html), дати и краища на месеци, матрица на миграцията на рейтингите, Excel файл с няколко листа, графики - и началото на финалния проект."
+
+#~ msgid "**A missing code.** A value that is not a key gives `NaN` - check for it, like the \"unknown code\" of a nomenclature ([lecture 11](./11-oop-nomenclatures.md), later in the course). The lookup can come from a table: a Series with the codes as its index:"
+#~ msgstr "**Липсващ код.** Стойност, която не е ключ, дава `NaN` - проверявайте за нея, като за \"непознат код\" на номенклатура ([лекция 11](./11-oop-nomenclatures.md), по-нататък в курса). Справочникът може да идва от таблица: Series с кодовете като index:"
+
+#~ msgid "The [final project](../project) is a monthly portfolio report from end to end: load (files and the database), validate (the nomenclatures of [lecture 11](./11-oop-nomenclatures.md)), clean, aggregate, report (Excel and a chart - [lecture 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)), and keep it in Git. Read the brief today; [lecture 15](./15-pandas-reports.md) adds the last tools (pivot tables, dates, Excel output) and the time to start."
+#~ msgstr "[Финалният проект](../project) е месечен отчет за портфейла от край до край: зареждане (файлове и базата данни), валидиране (номенклатурите от [лекция 11](./11-oop-nomenclatures.md)), почистване, агрегиране, отчет (Excel и графика - [лекция 15](./15-pandas-reports.md#_7-an-excel-report-with-several-sheets)) и съхраняване в Git. Прочетете заданието днес; [лекция 15](./15-pandas-reports.md) добавя последните инструменти (pivot tables, дати, изход в Excel) и време да започнете."
 
 #~ msgid "`df[mask]`, `df.loc[mask, cols]`, [`df.query(\"...\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html); `&`, `\\|`, `~` with brackets"
 #~ msgstr "`df[mask]`, `df.loc[mask, cols]`, [`df.query(\"...\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.query.html); `&`, `\\|`, `~` със скоби"

@@ -45,7 +45,7 @@ print(loan.repaid_share())
 
 The client asked for this course with one idea in mind: *nomenclatures as structured
 entities that combine data, metadata, validation rules and processing methods*. That
-is exactly what a class is. Today: the building blocks. [Lecture 11](./11-oop-nomenclatures.md): the nomenclature.
+is exactly what a class is. Today: the building blocks.
 
 ## 1. Why classes; everything is an object
 
@@ -1364,7 +1364,7 @@ print(rejected)
 ```
 
 This is the shape of the final project: objects that hold the data and know their
-rules. In [lecture 11](./11-oop-nomenclatures.md) the rules themselves - the nomenclatures - become objects.
+rules.
 
 ::: info The same in pandas
 In pandas you do not create one object per row: the DataFrame is **one** object for

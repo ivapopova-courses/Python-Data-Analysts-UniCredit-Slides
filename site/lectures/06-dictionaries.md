@@ -516,8 +516,7 @@ print([stage_name(s) for s in [1, 3, 2, 4]])
 ```
 
 Keep the nomenclature (the dictionary) as a **constant** at the top of the script,
-in capitals: one place to change it. [Lecture 11](./11-oop-nomenclatures.md) turns such a nomenclature into a
-class with its own checks.
+in capitals: one place to change it.
 
 ### 5.3. A chain of lookups: loan -> client -> rating -> PD {#a-chain-of-lookups-loan-client-rating-pd}
 
