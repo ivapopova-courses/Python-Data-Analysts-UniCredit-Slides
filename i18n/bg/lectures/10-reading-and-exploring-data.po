@@ -749,386 +749,490 @@ msgid "The codes must not be lost: a loan that is not rated is not the same as a
 msgstr "Кодовете не бива да се губят: кредит без рейтинг не е същото като кредит, чийто рейтинг липсва. Ето малък файл с двата вида:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:716
-msgid "`NR` stays text, but `NA` became `NaN`, like the empty cell and `.`: `read_csv` treats `NA`, `N/A`, `NULL`, `nan` and an empty cell as missing by default. We come back to this in step 5. First, we find the texts that are not numbers, step by step."
-msgstr "`NR` остава текст, но `NA` стана `NaN`, както празната клетка и `.`: по подразбиране `read_csv` приема `NA`, `N/A`, `NULL`, `nan` и празната клетка за липсващи. Ще се върнем към това в стъпка 5. Първо намираме текстовете, които не са числа, стъпка по стъпка."
+#: site/lectures/10-reading-and-exploring-data.md:711
+msgid "First the idea, step by step, as tables; the code that does it comes after."
+msgstr "Първо идеята, стъпка по стъпка, в таблици; кодът, който я прави, е след тях."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:720
-msgid "**Step 1.** `to_numeric` with `errors=\"coerce\"`: every value that is not a number becomes `NaN`. The codes too, and the values that were already missing stay `NaN`:"
-msgstr "**Стъпка 1.** `to_numeric` с `errors=\"coerce\"`: всяка стойност, която не е число, става `NaN`. Кодовете също, а стойностите, които вече липсват, остават `NaN`:"
+#: site/lectures/10-reading-and-exploring-data.md:713
+msgid "**Reading.** We read it with `na_values=[\".\"]`, as in section 1.3. `NR` stays text, but `NA` becomes `NaN`, like `.` and the empty cell: by default `read_csv` treats `NA`, `N/A`, `NULL`, `nan` and an empty cell as missing."
+msgstr "**Четене.** Четем файла с `na_values=[\".\"]`, както в раздел 1.3. `NR` остава текст, но `NA` става `NaN`, както `.` и празната клетка: по подразбиране `read_csv` приема `NA`, `N/A`, `NULL`, `nan` и празната клетка за липсващи."
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:717
+msgid "loan_id"
+msgstr "loan_id"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:717 site/lectures/10-reading-and-exploring-data.md:783
+msgid "in the file"
+msgstr "във файла"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:717
+msgid "`rating` after `read_csv`"
+msgstr "`rating` след `read_csv`"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:722 site/lectures/10-reading-and-exploring-data.md:787
+msgid "(empty)"
+msgstr "(празно)"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:742
-msgid "**Step 2.** Two masks: `not_numbers` - the rows where no number came out; `missing` - the rows that were already missing in the file:"
-msgstr "**Стъпка 2.** Две маски: `not_numbers` - редовете, от които не е излязло число; `missing` - редовете, които липсват още във файла:"
+#: site/lectures/10-reading-and-exploring-data.md:727
+msgid "**Step 1.** `pd.to_numeric(s, errors=\"coerce\")` turns every value that is not a number into `NaN`. So `NaN` now means two things: \"was missing\" or \"was a code\"."
+msgstr "**Стъпка 1.** `pd.to_numeric(s, errors=\"coerce\")` превръща всяка стойност, която не е число, в `NaN`. Така `NaN` вече означава две неща: \"липсваше\" или \"беше код\"."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:766
-msgid "**Step 3.** The codes are the rows that are **not numbers** and **not missing**: `not_numbers & ~missing`. `~missing` is the same as `s.notna()`:"
-msgstr "**Стъпка 3.** Кодовете са редовете, които **не са числа** и **не липсват**: `not_numbers & ~missing`. `~missing` е същото като `s.notna()`:"
+#: site/lectures/10-reading-and-exploring-data.md:730
+msgid "**Step 2.** Two masks tell them apart: `not_numbers` - no number came out; `missing` - the value was missing already in the file."
+msgstr "**Стъпка 2.** Две маски ги различават: `not_numbers` - не е излязло число; `missing` - стойността липсва още във файла."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:789
-msgid "**Step 4.** Which codes, and how many of each - `value_counts` on the chosen values:"
-msgstr "**Стъпка 4.** Кои кодове и по колко от всеки - `value_counts` върху избраните стойности:"
+#: site/lectures/10-reading-and-exploring-data.md:733
+msgid "**Step 3.** The codes are the rows that are **not numbers** and **not missing**: `codes = not_numbers & ~missing`."
+msgstr "**Стъпка 3.** Кодовете са редовете, които **не са числа** и **не липсват**: `codes = not_numbers & ~missing`."
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:736
+msgid "step 1: number"
+msgstr "стъпка 1: число"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:736
+msgid "step 2: `not_numbers`"
+msgstr "стъпка 2: `not_numbers`"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:736
+msgid "step 2: `missing`"
+msgstr "стъпка 2: `missing`"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:736
+msgid "step 3: `codes`"
+msgstr "стъпка 3: `codes`"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:738 site/lectures/10-reading-and-exploring-data.md:738 site/lectures/10-reading-and-exploring-data.md:738 site/lectures/10-reading-and-exploring-data.md:739 site/lectures/10-reading-and-exploring-data.md:740 site/lectures/10-reading-and-exploring-data.md:741 site/lectures/10-reading-and-exploring-data.md:742 site/lectures/10-reading-and-exploring-data.md:743 site/lectures/10-reading-and-exploring-data.md:743 site/lectures/10-reading-and-exploring-data.md:743 site/lectures/10-reading-and-exploring-data.md:744
+msgid "False"
+msgstr "False"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:739 site/lectures/10-reading-and-exploring-data.md:739 site/lectures/10-reading-and-exploring-data.md:740 site/lectures/10-reading-and-exploring-data.md:740 site/lectures/10-reading-and-exploring-data.md:741 site/lectures/10-reading-and-exploring-data.md:741 site/lectures/10-reading-and-exploring-data.md:742 site/lectures/10-reading-and-exploring-data.md:744
+msgid "True"
+msgstr "True"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:742 site/lectures/10-reading-and-exploring-data.md:744
+msgid "**True**"
+msgstr "**True**"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:811
-msgid "`NA` is not in the list: it was lost when the file was read."
-msgstr "`NA` го няма в списъка: изгубен е още при четенето на файла."
+#: site/lectures/10-reading-and-exploring-data.md:746
+msgid "**Step 4.** `s[codes].value_counts()`: which codes, and how many of each - here `NR` twice. `NA` is not there: it was lost when the file was read."
+msgstr "**Стъпка 4.** `s[codes].value_counts()`: кои кодове и по колко от всеки - тук `NR` два пъти. `NA` го няма: изгубен е още при четенето на файла."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:813
-msgid "**Step 5.** To keep `NA` as a code, turn off the default list with `keep_default_na=False`. Then only the values in `na_values` are missing. Put the empty text `\"\"` in the list too - without it an empty cell stays an empty text and counts as a code:"
-msgstr "**Стъпка 5.** За да запазите `NA` като код, изключете списъка по подразбиране с `keep_default_na=False`. Тогава липсващи са само стойностите от `na_values`. Сложете в списъка и празния текст `\"\"` - без него празната клетка остава празен текст и се брои за код:"
+#: site/lectures/10-reading-and-exploring-data.md:749
+msgid "The code of steps 1 - 4:"
+msgstr "Кодът на стъпки 1 - 4:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:838
+#: site/lectures/10-reading-and-exploring-data.md:776
+msgid "`~missing` is the same as `s.notna()`; `df.loc[codes]` gives the whole rows with a code."
+msgstr "`~missing` е същото като `s.notna()`; `df.loc[codes]` дава целите редове с код."
+
+#. paragraph
+#: site/lectures/10-reading-and-exploring-data.md:778
+msgid "**Step 5. Keep `NA` as a code.** Turn off the default list with `keep_default_na=False`: then only the values in `na_values` are missing. Put the empty text `\"\"` in the list too - without it an empty cell stays an empty text and counts as a code:"
+msgstr "**Стъпка 5. Запазете `NA` като код.** Изключете списъка по подразбиране с `keep_default_na=False`: тогава липсващи са само стойностите от `na_values`. Сложете в списъка и празния текст `\"\"` - без него празната клетка остава празен текст и се брои за код:"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:783
+msgid "default"
+msgstr "по подразбиране"
+
+#. table cell
+#: site/lectures/10-reading-and-exploring-data.md:787
+msgid "`\"\"` - counts as a code"
+msgstr "`\"\"` - брои се за код"
+
+#. paragraph
+#: site/lectures/10-reading-and-exploring-data.md:790
 msgid "For one column only: `na_values={\"rating\": [\".\", \"\"]}`."
 msgstr "Само за една колона: `na_values={\"rating\": [\".\", \"\"]}`."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:840
-msgid "**Step 6.** Calculate with a new numeric column; the old column keeps the codes, so each code can be handled in its own way (for example `df.loc[df[\"rating\"] == \"NR\", ...]`):"
-msgstr "**Стъпка 6.** Смятайте с нова числова колона; старата колона пази кодовете, така че всеки код може да се обработи по свой начин (например `df.loc[df[\"rating\"] == \"NR\", ...]`):"
+#: site/lectures/10-reading-and-exploring-data.md:792
+msgid "**Step 6.** Calculate with a new numeric column. The old column keeps the codes, so each code can be handled in its own way (for example `df.loc[df[\"rating\"] == \"NR\", ...]`)."
+msgstr "**Стъпка 6.** Смятайте с нова числова колона. Старата колона пази кодовете, така че всеки код може да се обработи по свой начин (например `df.loc[df[\"rating\"] == \"NR\", ...]`)."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:861
+#: site/lectures/10-reading-and-exploring-data.md:795
+msgid "The code of steps 5 - 6:"
+msgstr "Кодът на стъпки 5 - 6:"
+
+#. paragraph
+#: site/lectures/10-reading-and-exploring-data.md:821
 msgid "Dates from text, in any format, with [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html): lecture 12, together with everything else about dates."
 msgstr "Дати от текст, във всякакъв формат, с [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html): лекция 12, заедно с всичко останало за датите."
 
 #. heading 3
-#: site/lectures/10-reading-and-exploring-data.md:864
+#: site/lectures/10-reading-and-exploring-data.md:824
 msgid "4.4. Whole numbers with missing values: `Int64`"
 msgstr "4.4. Цели числа с липсващи стойности: `Int64`"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:866
+#: site/lectures/10-reading-and-exploring-data.md:826
 msgid "A `float` can be `NaN`, an `int64` cannot - so a column of whole numbers with one missing value becomes `float64`:"
 msgstr "`float` може да бъде `NaN`, `int64` - не може. Затова колона с цели числа и една липсваща стойност става `float64`:"
 
 #. box title
-#: site/lectures/10-reading-and-exploring-data.md:874
+#: site/lectures/10-reading-and-exploring-data.md:834
 msgid "Advanced: the nullable type `Int64`"
 msgstr "За напреднали: типът `Int64`, който допуска липсващи стойности"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:875
+#: site/lectures/10-reading-and-exploring-data.md:835
 msgid "The **nullable** type `Int64` keeps it whole; the missing value is shown as `<NA>`:"
 msgstr "Типът `Int64`, който допуска липсващи стойности (**nullable**), я запазва цяла; липсващата стойност се показва като `<NA>`:"
 
 #. heading 3
-#: site/lectures/10-reading-and-exploring-data.md:883
+#: site/lectures/10-reading-and-exploring-data.md:843
 msgid "4.5. Save memory with the right types"
 msgstr "4.5. По-малко памет с правилните типове"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:885
+#: site/lectures/10-reading-and-exploring-data.md:845
 msgid "`category` and the right types save memory - it matters with millions of rows. `memory_usage(deep=True)` gives the bytes of each column (`deep=True` also counts the text itself); `.sum()` adds them up. Below, the same file before and after the two conversions:"
 msgstr "`category` и правилните типове пестят памет - това е важно при милиони редове. `memory_usage(deep=True)` дава байтовете на всяка колона (`deep=True` брои и самия текст); `.sum()` ги събира. По-долу е същият файл преди и след двете преобразувания:"
 
 #. heading 2
-#: site/lectures/10-reading-and-exploring-data.md:899
+#: site/lectures/10-reading-and-exploring-data.md:859
 msgid "5. Selecting rows and columns"
 msgstr "5. Избиране на редове и колони"
 
 #. heading 3
-#: site/lectures/10-reading-and-exploring-data.md:901
+#: site/lectures/10-reading-and-exploring-data.md:861
 msgid "5.1. Columns: `KEEP` and `DROP`"
 msgstr "5.1. Колони: `KEEP` и `DROP`"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:903
+#: site/lectures/10-reading-and-exploring-data.md:863
 msgid "You know `df[\"col\"]` (a Series) and `df[[\"a\", \"b\"]]` (a DataFrame) from [lecture 9](./09-numpy-pandas-intro.md#columns). A list of columns keeps only these columns - SAS `KEEP=`:"
 msgstr "Познавате `df[\"col\"]` (Series) и `df[[\"a\", \"b\"]]` (DataFrame) от [лекция 9](./09-numpy-pandas-intro.md#columns). Списък от колони запазва само тези колони - SAS `KEEP=`:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:913
+#: site/lectures/10-reading-and-exploring-data.md:873
 msgid "[`drop`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) removes columns - SAS `DROP=`. Here the names of the columns that are left:"
 msgstr "[`drop`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) премахва колони - SAS `DROP=`. Ето имената на колоните, които остават:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:920
+#: site/lectures/10-reading-and-exploring-data.md:880
 msgid "**By type, and new names.** `select_dtypes` chooses the columns by their type:"
 msgstr "**По тип и с нови имена.** `select_dtypes` избира колоните по техния тип:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:929
+#: site/lectures/10-reading-and-exploring-data.md:889
 msgid "`rename` gives columns new names - SAS `RENAME=`:"
 msgstr "`rename` дава нови имена на колони - SAS `RENAME=`:"
 
 #. heading 3
-#: site/lectures/10-reading-and-exploring-data.md:937
+#: site/lectures/10-reading-and-exploring-data.md:897
 msgid "5.2. Rows: a mask is the `WHERE`"
 msgstr "5.2. Редове: маската е `WHERE`"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:939
+#: site/lectures/10-reading-and-exploring-data.md:899
 msgid "A comparison on a column gives a Series of `True` / `False` (a mask, as in NumPy). `True` counts as 1, so the `sum()` of the mask is the number of rows where it is `True`:"
 msgstr "Сравнение върху колона дава Series от `True` / `False` (маска, както в NumPy). `True` се брои за 1, така че `sum()` на маската е броят на редовете, в които тя е `True`:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:950
+#: site/lectures/10-reading-and-exploring-data.md:910
 msgid "The mask in square brackets keeps the rows where it is `True`:"
 msgstr "Маската в квадратни скоби запазва редовете, в които е `True`:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:958
+#: site/lectures/10-reading-and-exploring-data.md:918
 msgid "**`&`, `|` and `~`.** Several conditions: `&` (and), `|` (or), `~` (not), each comparison in brackets - the rule of [lecture 9](./09-numpy-pandas-intro.md). The number of rows that meet all three:"
 msgstr "**`&`, `|` и `~`.** Няколко условия: `&` (и), `|` (или), `~` (не), всяко сравнение в скоби - правилото от [лекция 9](./09-numpy-pandas-intro.md). Броят на редовете, които отговарят и на трите:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:970
+#: site/lectures/10-reading-and-exploring-data.md:930
 msgid "And their total outstanding:"
 msgstr "И тяхната обща непогасена сума:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:978
+#: site/lectures/10-reading-and-exploring-data.md:938
 msgid "**`IN`, `BETWEEN`, `LIKE`.** SQL `IN (...)`, `BETWEEN` and `LIKE 'abc%'` have their own methods. `isin` is SQL `IN (...)` - here, how many loans are mortgages or investment loans:"
 msgstr "**`IN`, `BETWEEN`, `LIKE`.** SQL `IN (...)`, `BETWEEN` и `LIKE 'abc%'` имат свои методи. `isin` е SQL `IN (...)` - тук: колко кредита са ипотечни или инвестиционни:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:988
+#: site/lectures/10-reading-and-exploring-data.md:948
 msgid "`between` is SQL `BETWEEN`:"
 msgstr "`between` е SQL `BETWEEN`:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:995
+#: site/lectures/10-reading-and-exploring-data.md:955
 msgid "`str.startswith` is SQL `LIKE 'abc%'`:"
 msgstr "`str.startswith` е SQL `LIKE 'abc%'`:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1002
+#: site/lectures/10-reading-and-exploring-data.md:962
 msgid "`~` before `isin` is SQL `NOT IN`:"
 msgstr "`~` пред `isin` е SQL `NOT IN`:"
 
 #. box title
-#: site/lectures/10-reading-and-exploring-data.md:1009
+#: site/lectures/10-reading-and-exploring-data.md:969
 msgid "Compare with session 5"
 msgstr "Сравнете със занятие 5"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1010
+#: site/lectures/10-reading-and-exploring-data.md:970
 msgid "`[row for row in loans if row[\"days_past_due\"] > 90]` was the SQL `WHERE` with a list. The mask does the same for a whole column at once, and keeps the table a table."
 msgstr "`[row for row in loans if row[\"days_past_due\"] > 90]` беше SQL `WHERE` с list. Маската прави същото за цяла колона наведнъж и запазва таблицата като таблица."
 
 #. heading 2
-#: site/lectures/10-reading-and-exploring-data.md:1014
+#: site/lectures/10-reading-and-exploring-data.md:974
 msgid "6. Summary"
 msgstr "6. Обобщение"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1016
+#: site/lectures/10-reading-and-exploring-data.md:976
 msgid "Topic"
 msgstr "Тема"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1016
+#: site/lectures/10-reading-and-exploring-data.md:976
 msgid "Remember"
 msgstr "Запомнете"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1019
+#: site/lectures/10-reading-and-exploring-data.md:979
 msgid "`sheet_name=...`; `None` for all sheets (a dict); [`read_sas`](https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html) for SAS datasets"
 msgstr "`sheet_name=...`; `None` за всички листове (dict); [`read_sas`](https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html) за SAS datasets"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1020
+#: site/lectures/10-reading-and-exploring-data.md:980
 msgid "First look"
 msgstr "Първи поглед"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1021
+#: site/lectures/10-reading-and-exploring-data.md:981
 msgid "Types"
 msgstr "Типове"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1021
+#: site/lectures/10-reading-and-exploring-data.md:981
 msgid "int64, float64, str / object, bool, datetime64, category, Int64; [`astype`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html); [`select_dtypes(\"number\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.select_dtypes.html); [`to_numeric`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) with `errors=\"coerce\"`; dates: lecture 12"
 msgstr "int64, float64, str / object, bool, datetime64, category, Int64; [`astype`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html); [`select_dtypes(\"number\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.select_dtypes.html); [`to_numeric`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) с `errors=\"coerce\"`; дати: лекция 12"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1022
+#: site/lectures/10-reading-and-exploring-data.md:982
 msgid "Selecting"
 msgstr "Избиране"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1022
+#: site/lectures/10-reading-and-exploring-data.md:982
 msgid "`df[[\"a\", \"b\"]]` = `KEEP=`; [`drop(columns=...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) = `DROP=`; [`rename`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html) = `RENAME=`; `df[mask]` = `WHERE`; `&`, `\\|`, `~` with each condition in brackets; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) = `IN`, [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html) = `BETWEEN`"
 msgstr "`df[[\"a\", \"b\"]]` = `KEEP=`; [`drop(columns=...)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html) = `DROP=`; [`rename`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html) = `RENAME=`; `df[mask]` = `WHERE`; `&`, `\\|`, `~`, всяко условие в скоби; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) = `IN`, [`between`](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html) = `BETWEEN`"
 
 #. heading 2
-#: site/lectures/10-reading-and-exploring-data.md:1024
+#: site/lectures/10-reading-and-exploring-data.md:984
 msgid "Practice"
 msgstr "Упражнения"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1026
+#: site/lectures/10-reading-and-exploring-data.md:986
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). The tasks of this lecture are **Jupyter notebooks**, in `10-reading-and-exploring-data/practice/`. Open one and choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository (it has NumPy and pandas)."
 msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Задачите от тази лекция са **Jupyter notebooks**, в `10-reading-and-exploring-data/practice/`. Отворете един и изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то (в него има NumPy и pandas)."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1033
+#: site/lectures/10-reading-and-exploring-data.md:993
 msgid "Each notebook starts with a **Setup** cell: run it first. Then each part has:"
 msgstr "Всеки notebook започва с клетка **Setup**: пуснете я първа. След това всяка част има:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1035
+#: site/lectures/10-reading-and-exploring-data.md:995
 msgid "a Markdown cell with the task: what to compute, the name of the result and its type, a hint, and the SQL / SAS equivalent;"
 msgstr "Markdown клетка със задачата: какво да изчислите, името на резултата и неговия тип, подсказка и съответствието в SQL / SAS;"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1037
+#: site/lectures/10-reading-and-exploring-data.md:997
 msgid "a cell for **your code**: replace each `None` with your code;"
 msgstr "клетка за **вашия код**: заменете всяко `None` с вашия код;"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1038
+#: site/lectures/10-reading-and-exploring-data.md:998
 msgid "a **check** cell: run it after your cell. It prints `OK`, `FAIL` (with what you got and what is expected) or `TODO` (not done yet)."
 msgstr "клетка с **проверки**: пуснете я след вашата клетка. Тя отпечатва `OK`, `FAIL` (с това, което сте получили, и това, което се очаква) или `TODO` (още не е направено)."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1041
+#: site/lectures/10-reading-and-exploring-data.md:1001
 msgid "The last cell prints how many checks are OK. Before you trust it, **Restart** the kernel and **Run All**: is everything still `OK`?"
 msgstr "Последната клетка отпечатва колко проверки са OK. Преди да ѝ се доверите, направете **Restart** на kernel-а и **Run All**: всичко ли е още `OK`?"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1044
+#: site/lectures/10-reading-and-exploring-data.md:1004
 msgid "Task"
 msgstr "Задача"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1044
+#: site/lectures/10-reading-and-exploring-data.md:1004
 msgid "Notebook"
 msgstr "Notebook"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1044
+#: site/lectures/10-reading-and-exploring-data.md:1004
 msgid "What you do"
 msgstr "Какво правите"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1046
+#: site/lectures/10-reading-and-exploring-data.md:1006
 msgid "Read `loans_export.csv` with all the right options"
 msgstr "Прочетете `loans_export.csv` с всички правилни опции"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1047
+#: site/lectures/10-reading-and-exploring-data.md:1007
 msgid "The profile of a dataset: shape, types, describe, counts, missing values"
 msgstr "Профилът на набор от данни: shape, типове, describe, бройки, липсващи стойности"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1048
+#: site/lectures/10-reading-and-exploring-data.md:1008
 msgid "`task6-excel-sheets.ipynb` (Optional)"
 msgstr "`task6-excel-sheets.ipynb` (по желание)"
 
 #. table cell
-#: site/lectures/10-reading-and-exploring-data.md:1048
+#: site/lectures/10-reading-and-exploring-data.md:1008
 msgid "All sheets of `fx_rates.xlsx`; the monthly averages"
 msgstr "Всички листове на `fx_rates.xlsx`; месечните средни"
 
 #. heading 2
-#: site/lectures/10-reading-and-exploring-data.md:1050
+#: site/lectures/10-reading-and-exploring-data.md:1010
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1052
+#: site/lectures/10-reading-and-exploring-data.md:1012
 msgid "`10-reading-and-exploring-data/homework.ipynb` (in the homework repository): **load and profile the export** - read `loans_export.csv` into a clean DataFrame step by step (snake_case names, the right types, missing values as `NaN`, no duplicate rows), make a profile of it, and compare its totals with `loans.csv`. Every check must print `OK`."
 msgstr "`10-reading-and-exploring-data/homework.ipynb` (в Homework repository): **зареждане и профил на експорта** - прочетете `loans_export.csv` в чист DataFrame стъпка по стъпка (имена в snake_case, правилните типове, липсващите стойности като `NaN`, без дублирани редове), направете негов профил и сравнете сумите му с `loans.csv`. Всяка проверка трябва да отпечата `OK`."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1057
+#: site/lectures/10-reading-and-exploring-data.md:1017
 msgid "The practice tasks you did not finish in class."
 msgstr "Задачите за упражнение, които не сте довършили в клас."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1058
+#: site/lectures/10-reading-and-exploring-data.md:1018
 msgid "Optional: create a new notebook in your Homework folder and do section 3 on `clients.csv` and `client_register.csv` - the notebook is the natural place for a first look."
 msgstr "По желание: създайте нов notebook във вашата папка Homework и направете раздел 3 върху `clients.csv` и `client_register.csv` - notebook-ът е естественото място за първи поглед."
 
 #. heading 2
-#: site/lectures/10-reading-and-exploring-data.md:1062
+#: site/lectures/10-reading-and-exploring-data.md:1022
 msgid "Self-study"
 msgstr "Самостоятелно изучаване"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1064
+#: site/lectures/10-reading-and-exploring-data.md:1024
 msgid "This part is not covered in class. It is for reading at home: a short note on SAS files."
 msgstr "Тази част не се разглежда в клас. Тя е за четене у дома: кратка бележка за SAS файловете."
 
 #. heading 3
-#: site/lectures/10-reading-and-exploring-data.md:1067
+#: site/lectures/10-reading-and-exploring-data.md:1027
 msgid "Reading SAS datasets"
 msgstr "Четене на SAS datasets"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1069
+#: site/lectures/10-reading-and-exploring-data.md:1029
 msgid "[`pd.read_sas`](https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html) reads `.sas7bdat` (and `.xpt`) files without SAS. Points to know:"
 msgstr "[`pd.read_sas`](https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html) чете `.sas7bdat` (и `.xpt`) файлове без SAS. Какво да знаете:"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1071
+#: site/lectures/10-reading-and-exploring-data.md:1031
 msgid "**Encoding:** give `encoding=` (the SAS session encoding, often `latin-1` or `utf-8`); without it, text columns come as bytes (`b'...'`)."
 msgstr "**Кодировка:** задайте `encoding=` (кодировката на SAS сесията, често `latin-1` или `utf-8`); без нея текстовите колони идват като bytes (`b'...'`)."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1073
+#: site/lectures/10-reading-and-exploring-data.md:1033
 msgid "**Dates:** SAS date variables with a date format arrive as `datetime64`; without a format, as numbers of days since 1960-01-01 - convert with [`pd.to_datetime(x, unit=\"D\", origin=\"1960-01-01\")`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html)."
 msgstr "**Дати:** SAS променливите с формат за дата пристигат като `datetime64`; без формат - като брой дни от 1960-01-01. Преобразувайте ги с [`pd.to_datetime(x, unit=\"D\", origin=\"1960-01-01\")`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html)."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1076
+#: site/lectures/10-reading-and-exploring-data.md:1036
 msgid "**Missing values:** `.` and the special missing values `.A` - `.Z` become `NaN`."
 msgstr "**Липсващи стойности:** `.` и специалните липсващи стойности `.A` - `.Z` стават `NaN`."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1077
+#: site/lectures/10-reading-and-exploring-data.md:1037
 msgid "**Big files:** `chunksize=` gives pieces."
 msgstr "**Големи файлове:** `chunksize=` дава части."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1078
+#: site/lectures/10-reading-and-exploring-data.md:1038
 msgid "**Labels and formats:** `pyreadstat.read_sas7bdat(path)` returns `(df, meta)`; `meta.column_names_to_labels` maps the variable names to their labels."
 msgstr "**Labels и formats:** `pyreadstat.read_sas7bdat(path)` връща `(df, meta)`; `meta.column_names_to_labels` свързва имената на променливите с техните labels."
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1086
+#: site/lectures/10-reading-and-exploring-data.md:1046
 msgid "**Exercise**"
 msgstr "**Упражнение**"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1088
+#: site/lectures/10-reading-and-exploring-data.md:1048
 msgid "Convert the SAS date numbers `0`, `366` and `24379` into dates. What is the SAS date of 30.09.2026?"
 msgstr "Преобразувайте SAS датите `0`, `366` и `24379` в дати. Коя е SAS датата на 30.09.2026?"
 
 #. box title
-#: site/lectures/10-reading-and-exploring-data.md:1091
+#: site/lectures/10-reading-and-exploring-data.md:1051
 msgid "Answer"
 msgstr "Отговор"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1099
+#: site/lectures/10-reading-and-exploring-data.md:1059
 msgid "`0` is 1960-01-01, `366` is 1961-01-01 (1960 was a leap year), `24379` is 2026-09-30."
 msgstr "`0` е 1960-01-01, `366` е 1961-01-01 (1960 е високосна година), `24379` е 2026-09-30."
 
 #. heading 2
-#: site/lectures/10-reading-and-exploring-data.md:1102
+#: site/lectures/10-reading-and-exploring-data.md:1062
 msgid "Read more"
 msgstr "Още за четене"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1104
+#: site/lectures/10-reading-and-exploring-data.md:1064
 msgid "pandas: [Comparison with SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html), [Comparison with SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html), [`read_csv`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)"
 msgstr "pandas: [Comparison with SAS](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sas.html), [Comparison with SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html), [`read_csv`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1107
+#: site/lectures/10-reading-and-exploring-data.md:1067
 msgid "Book: [Python for Data Analysis, 3rd edition](https://wesmckinney.com/book/) by Wes McKinney, the author of pandas - free online"
 msgstr "Книга: [Python for Data Analysis, 3rd edition](https://wesmckinney.com/book/) от Wes McKinney, автора на pandas - безплатна онлайн"
 
 #. paragraph
-#: site/lectures/10-reading-and-exploring-data.md:1110
+#: site/lectures/10-reading-and-exploring-data.md:1070
 msgid "**Next session:** selecting and calculating - `loc`, new columns from other columns, SQL `CASE WHEN` with `np.where` and `np.select`, and sorting ([lecture 11](./11-select-and-calculate.md))."
 msgstr "**Следващото занятие:** избиране и изчисляване - `loc`, нови колони от други колони, `CASE WHEN` от SQL с `np.where` и `np.select`, и сортиране ([лекция 11](./11-select-and-calculate.md))."
+
+#~ msgid "`NR` stays text, but `NA` became `NaN`, like the empty cell and `.`: `read_csv` treats `NA`, `N/A`, `NULL`, `nan` and an empty cell as missing by default. We come back to this in step 5. First, we find the texts that are not numbers, step by step."
+#~ msgstr "`NR` остава текст, но `NA` стана `NaN`, както празната клетка и `.`: по подразбиране `read_csv` приема `NA`, `N/A`, `NULL`, `nan` и празната клетка за липсващи. Ще се върнем към това в стъпка 5. Първо намираме текстовете, които не са числа, стъпка по стъпка."
+
+#~ msgid "**Step 1.** `to_numeric` with `errors=\"coerce\"`: every value that is not a number becomes `NaN`. The codes too, and the values that were already missing stay `NaN`:"
+#~ msgstr "**Стъпка 1.** `to_numeric` с `errors=\"coerce\"`: всяка стойност, която не е число, става `NaN`. Кодовете също, а стойностите, които вече липсват, остават `NaN`:"
+
+#~ msgid "**Step 2.** Two masks: `not_numbers` - the rows where no number came out; `missing` - the rows that were already missing in the file:"
+#~ msgstr "**Стъпка 2.** Две маски: `not_numbers` - редовете, от които не е излязло число; `missing` - редовете, които липсват още във файла:"
+
+#~ msgid "**Step 3.** The codes are the rows that are **not numbers** and **not missing**: `not_numbers & ~missing`. `~missing` is the same as `s.notna()`:"
+#~ msgstr "**Стъпка 3.** Кодовете са редовете, които **не са числа** и **не липсват**: `not_numbers & ~missing`. `~missing` е същото като `s.notna()`:"
+
+#~ msgid "**Step 4.** Which codes, and how many of each - `value_counts` on the chosen values:"
+#~ msgstr "**Стъпка 4.** Кои кодове и по колко от всеки - `value_counts` върху избраните стойности:"
+
+#~ msgid "`NA` is not in the list: it was lost when the file was read."
+#~ msgstr "`NA` го няма в списъка: изгубен е още при четенето на файла."
+
+#~ msgid "**Step 5.** To keep `NA` as a code, turn off the default list with `keep_default_na=False`. Then only the values in `na_values` are missing. Put the empty text `\"\"` in the list too - without it an empty cell stays an empty text and counts as a code:"
+#~ msgstr "**Стъпка 5.** За да запазите `NA` като код, изключете списъка по подразбиране с `keep_default_na=False`. Тогава липсващи са само стойностите от `na_values`. Сложете в списъка и празния текст `\"\"` - без него празната клетка остава празен текст и се брои за код:"
+
+#~ msgid "**Step 6.** Calculate with a new numeric column; the old column keeps the codes, so each code can be handled in its own way (for example `df.loc[df[\"rating\"] == \"NR\", ...]`):"
+#~ msgstr "**Стъпка 6.** Смятайте с нова числова колона; старата колона пази кодовете, така че всеки код може да се обработи по свой начин (например `df.loc[df[\"rating\"] == \"NR\", ...]`):"
