@@ -1,0 +1,416 @@
+---
+title: 11. Selecting and calculating
+---
+
+# 11. Selecting and calculating
+
+<div class="lecture-meta">
+  <span>Session 11</span><span>practice: <code>11-select-and-calculate/</code> in the homework repository</span>
+  <span><a href="../sample-data">the sample data</a></span>
+</div>
+
+**Today you will learn to:**
+
+- select rows and columns together with [`loc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html), and rows by position with [`iloc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html);
+- avoid the traps of the row labels, of `and` / `or`, and of changing a filtered table;
+- add calculated columns: amounts in EUR, shares, bands (SQL `CASE WHEN`);
+- calculate totals and averages on a column, and the **weighted** average;
+- sort by several columns and take the top N.
+
+Today is a **workshop**: a short demo, then you solve a case yourself, then we
+discuss it - twice. The demo is this page; the cases are notebooks.
+
+From SQL and SAS to pandas - the stage 2 and 3 loans, in EUR, the largest first:
+
+```sql
+SELECT loan_id, stage,
+       CASE WHEN currency = 'USD' THEN outstanding / 1.1620
+            ELSE outstanding END AS outstanding_eur
+FROM loans
+WHERE stage IN (2, 3)
+ORDER BY outstanding_eur DESC;
+```
+
+```sas
+data watch;
+  set loans(keep=loan_id stage currency outstanding);
+  where stage in (2, 3);
+  if currency = 'USD' then outstanding_eur = outstanding / 1.1620;
+  else outstanding_eur = outstanding;
+run;
+proc sort data=watch; by descending outstanding_eur; run;
+```
+
+The same in pandas:
+
+```python run
+import numpy as np
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+watch = loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "stage", "currency", "outstanding"]].copy()
+watch["outstanding_eur"] = np.where(watch["currency"] == "USD", watch["outstanding"] / 1.1620, watch["outstanding"])
+watch.sort_values("outstanding_eur", ascending=False).head()
+```
+
+Each line has one job: `loc` is the `WHERE` and the `KEEP=`, `np.where` is the
+`CASE WHEN`, `sort_values` is the `ORDER BY`. Today we take them one by one.
+
+::: info The examples are notebook cells
+As in [lecture 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook),
+each example is written like a cell of a Jupyter notebook: it shows the value of its
+last line, and it reads its file again because it starts from zero.
+:::
+
+## 1. `loc`: rows and columns together {#loc-rows-and-columns-together}
+
+::: tip Already done in session 10
+A **mask** (a Series of `True` / `False`) selects rows: `loans[loans["stage"] == 3]`;
+several conditions with `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) for SQL `IN`, `between`, `str.startswith`:
+[lecture 14, section 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where).
+A list of names selects columns: [lecture 13, section 4.2](./13-numpy-pandas-intro.md#columns).
+:::
+
+[`loc[rows, columns]`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html) does both in one step: the mask for the rows, before the
+comma; the list of columns after it. It is SQL `SELECT cols FROM loans WHERE ...`,
+and SAS `KEEP=` with `WHERE`. The loans of stage 2 or 3, four columns:
+
+```python run
+import pandas as pd
+
+loans = pd.read_csv("data/loans.csv")
+loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "product", "currency", "outstanding"]].head()
+```
+
+## 2. One row, one value: `loc` with a label {#one-row-one-value}
+
+Every row has a **label**, its index ([lecture 13, section 4.4](./13-numpy-pandas-intro.md#the-index)): by default
+`0, 1, 2, ...`. `loc` with a label and a column name gives one value - the cell
+in that row and that column:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans.loc[5, "outstanding"]                 # the row with the label 5, one column
+```
+
+`loans.loc[5]` alone gives the whole row, as a Series.
+
+## 3. `iloc`: by position {#iloc-by-position}
+
+[`iloc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html) ("integer location") counts the **positions**, from 0, like a list - the end is
+not included. The first 5 rows and the first 3 columns, like SAS `OBS=5` with
+the first three variables:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans.iloc[:5, :3]                          # positions 0 - 4, columns 0 - 2
+```
+
+`iloc[-1]` is the last row, as in a list. Use `iloc` only when the position
+itself matters (the first row, the last 5); for everything else, `loc` with masks
+and names.
+
+## 4. The trap: the labels stay after a filter {#the-labels-stay-after-a-filter}
+
+A filter keeps the labels of the rows it keeps. The watch list starts with the
+labels `1, 2, 7`, not `0, 1, 2`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+watch = loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "stage", "outstanding"]]
+watch.head(3)
+```
+
+So `loc[2]` (the label 2) and `iloc[2]` (the third row) are **different** rows
+now. [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) numbers the rows again from 0, and drops the old labels:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+watch = loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "stage", "outstanding"]]
+watch.loc[2, "loan_id"], watch.iloc[2]["loan_id"], watch.reset_index(drop=True).loc[2, "loan_id"]
+```
+
+A sort keeps the labels too. SAS has no such labels: `_N_` is always the
+position. Keep the old labels when they help you find a row in the original
+table; reset them when they mean nothing.
+
+::: tip Try it
+In the last example, sort `watch` by `outstanding` from the largest first. Which
+`loan_id` do `watch.loc[2]` and `watch.iloc[2]` give now? Predict, then run.
+:::
+
+## 5. The trap: `and`, `or` and the brackets {#and-or-and-the-brackets}
+
+Python's `and` / `or` work on **one** `True` or `False`. A mask has 400 of them,
+so pandas stops with an error:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans.loc[(loans["stage"] >= 2) and (loans["currency"] == "EUR"), "loan_id"]
+```
+
+On masks, use `&` (and), `|` (or), `~` (not), with **each condition in brackets**:
+`(loans["stage"] >= 2) & (loans["currency"] == "EUR")`. Without the brackets,
+`&` is done before `>=` and `==`, and you get another error. The rule is in
+[lecture 14, section 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where).
+
+## 6. Change a filtered table: `.copy()`, or one `loc` {#change-a-filtered-table}
+
+A filtered table that you want to change: make it a separate table with
+[`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html) first. Then a new column goes into the copy only:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+marked = loans.loc[loans["stage"].isin([2, 3])].copy()
+marked["on_watch"] = True
+marked.shape, "on_watch" in loans.columns   # loans did not change
+```
+
+To change rows **of the original** table - SQL `UPDATE loans SET ... WHERE ...` -
+use **one** `loc`, with the mask and the column:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["on_watch"] = False
+loans.loc[loans["stage"].isin([2, 3]), "on_watch"] = True
+loans["on_watch"].sum()                      # 77 rows changed
+```
+
+::: danger Two brackets in a row change nothing
+`loans[loans["stage"] == 3]["outstanding"] = 0` changes a temporary table, and
+`loans` stays as it was. pandas 2.2 warns with `SettingWithCopyWarning`; pandas 3
+(the site) warns with `ChainedAssignmentError`. pandas 3 has **copy-on-write**: a
+filtered table always behaves as a separate copy. `.copy()` and one `loc` work
+the same in both versions.
+:::
+
+::: details Check yourself: `watch = loans[loans["stage"] == 3]`, then `watch["flag"] = 1`. Does `loans` get the column `flag`?
+No. `watch` is a new table (in pandas 3 always a copy); only `watch` gets the
+column. pandas 2.2 still shows a `SettingWithCopyWarning`, because it cannot know
+whether you wanted to change `loans` too. Write `.copy()` and the warning is gone.
+:::
+
+::: info Now: case 1 (40 min)
+Open `11-select-and-calculate/practice/case1-watch-list.ipynb`: the watch list for
+the risk committee. See [Practice](#practice).
+:::
+
+## 7. A column from other columns {#a-column-from-other-columns}
+
+::: tip Already done in session 9
+A new column from a formula on other columns, `drop`, `rename`:
+[lecture 13, section 4.2](./13-numpy-pandas-intro.md#columns).
+:::
+
+The share of each loan that is already repaid, rounded to 4 digits - SAS
+`repaid_share = round(1 - outstanding / amount, 0.0001);`:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["repaid_share"] = (1 - loans["outstanding"] / loans["amount"]).round(4)
+loans[["loan_id", "amount", "outstanding", "repaid_share"]].head(3)
+```
+
+## 8. Two currencies: `np.where` {#two-currencies-np-where}
+
+**The trap.** `loans["outstanding"].sum()` adds EUR and USD as if they were the
+same money. The USD part, on its own:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans.loc[loans["currency"] == "USD", "outstanding"].sum().round(2)    # in USD, not EUR
+```
+
+Convert first, then add. With the rate of 30.09, 1.1620 USD for 1 EUR, a USD
+amount in EUR is `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) is `CASE WHEN` with two branches
+(tip: [lecture 13, section 2.8](./13-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):
+
+```python run
+import numpy as np
+
+USD_PER_EUR = 1.1620                         # one place to change the rate
+loans = pd.read_csv("data/loans.csv")
+usd = loans["currency"] == "USD"
+loans["outstanding_eur"] = np.where(usd, loans["outstanding"] / USD_PER_EUR, loans["outstanding"]).round(2)
+loans["outstanding_eur"].sum().round(2)     # the total in EUR
+```
+
+The rate is a variable with a name in capitals: a constant (SAS: `%let
+usd_per_eur = 1.1620;`). In your daily work it comes from a table of rates -
+joining tables is session 14.
+
+## 9. Bands: `np.select` {#bands-np-select}
+
+The days-past-due bands 0 / 1-30 / 31-90 / 90+, as SQL `CASE WHEN` with several
+`WHEN`s. [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) takes the list of conditions, the list of choices, and the
+`default` for the rows that meet no condition:
+
+```python run
+import numpy as np
+
+loans = pd.read_csv("data/loans.csv")
+dpd = loans["days_past_due"]
+loans["dpd_band"] = np.select([dpd == 0, dpd <= 30, dpd <= 90], ["0", "1-30", "31-90"], default="90+")
+loans["dpd_band"].value_counts()
+```
+
+**The trap: the order.** As in SQL, the **first** true condition wins. `0`
+also meets `dpd <= 90`, so with the widest condition first, almost everything
+falls into `31-90`:
+
+```python run
+import numpy as np
+
+loans = pd.read_csv("data/loans.csv")
+dpd = loans["days_past_due"]
+wrong = np.select([dpd <= 90, dpd <= 30, dpd == 0], ["31-90", "1-30", "0"], default="90+")
+pd.Series(wrong).value_counts()
+```
+
+Without `default`, the rows that meet no condition get `0` - with text choices,
+NumPy stops with a `TypeError`. Always give the `default` (SQL `ELSE`).
+
+::: tip Try it
+Add the band `"1-7"` for 1 - 7 days past due, before `"1-30"` (which then
+means 8 - 30). How many loans has each band now?
+:::
+
+## 10. Totals on a column {#totals-on-a-column}
+
+`sum`, `mean`, `min`, `max`, `count` on a column give one number - SQL aggregates
+without `GROUP BY`, `PROC MEANS` without `CLASS`. [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html) with a list gives several at
+once:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["interest_rate"].agg(["count", "sum", "mean", "min", "max"])
+```
+
+`count` counts the values that are not missing; `len(loans)` counts all rows.
+The sum of a mask counts the rows where it is `True` (session 10): `(loans["days_past_due"] > 0).sum()`.
+
+## 11. Across a row: `axis=1` {#across-a-row-axis-1}
+
+The same methods work **across** a row, over several columns, with `axis=1`
+("across the columns"). Here, for each loan, the outstanding plus one year of
+interest:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+loans["yearly_interest"] = (loans["outstanding"] * loans["interest_rate"] / 100).round(2)
+loans["owed_in_a_year"] = loans[["outstanding", "yearly_interest"]].sum(axis=1)
+loans[["loan_id", "outstanding", "yearly_interest", "owed_in_a_year"]].head(3)
+```
+
+`axis=0` (the default) is down a column; `axis=1` across a row. SAS:
+`sum(of outstanding yearly_interest)` in a DATA step.
+
+## 12. The trap: the plain and the weighted average {#the-plain-and-the-weighted-average}
+
+`mean()` counts a loan of 500 EUR as much as a loan of 5 million. The committee
+expects the rate that the portfolio really earns: the average **weighted** by the
+outstanding, `sum(rate x outstanding) / sum(outstanding)`. SQL:
+`SUM(interest_rate * outstanding_eur) / SUM(outstanding_eur)`; SAS: `PROC MEANS`
+with `WEIGHT outstanding_eur;`. The weights in EUR, so that one currency is used:
+
+```python run
+import numpy as np
+
+loans = pd.read_csv("data/loans.csv")
+eur = np.where(loans["currency"] == "USD", loans["outstanding"] / 1.1620, loans["outstanding"])
+plain = loans["interest_rate"].mean()
+weighted = (loans["interest_rate"] * eur).sum() / eur.sum()
+round(plain, 3), round(weighted, 3)
+```
+
+The weighted rate is lower: the large loans have lower rates.
+
+::: details Check yourself: the plain average of the days past due is 8.35. When is the average weighted by the outstanding smaller?
+When the large loans are late less often than the small ones: they weigh more,
+and they bring the average down. If the large loans are the late ones, it is
+larger. Which one is true for our portfolio? Step 5 of the homework calculates
+it.
+:::
+
+## 13. Sorting: `sort_values` and the top N {#sorting-sort-values-and-the-top-n}
+
+[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY
+stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;`
+(tip: the first sort, [lecture 13, section 4.3](./13-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+ordered = loans.sort_values(["stage", "outstanding"], ascending=[True, False])
+ordered[["loan_id", "stage", "outstanding"]].head()
+```
+
+**The top N** = sort, then [`head(n)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) - SQL `FETCH FIRST 5 ROWS ONLY`, SAS
+`OBS=5`. The 5 largest loans of stage 3:
+
+```python run
+loans = pd.read_csv("data/loans.csv")
+stage3 = loans.loc[loans["stage"] == 3, ["loan_id", "product", "outstanding"]]
+stage3.sort_values("outstanding", ascending=False).head(5)
+```
+
+::: tip No more `1.2e+06`
+Large numbers in a table can show as `1.2e+06`. One line at the top of your
+notebook shows all floats with a thousands separator and 2 decimals:
+
+```python
+pd.options.display.float_format = "{:,.2f}".format
+```
+
+It changes only how numbers are shown, not the numbers.
+:::
+
+::: info Now: case 2 (42 min)
+Open `11-select-and-calculate/practice/case2-portfolio-in-eur.ipynb`: the
+portfolio in EUR. See [Practice](#practice).
+:::
+
+## 14. Summary
+
+| Topic | Remember |
+|-------|----------|
+| `loc` | `loans.loc[mask, ["a", "b"]]` = `SELECT a, b ... WHERE`; `loc[label, "col"]` one value |
+| `iloc` | by position, from 0, the end not included; `iloc[-1]` the last row |
+| Labels | a filter or a sort keeps them: `loc[2]` is not `iloc[2]`; [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) |
+| Masks | `&`, `\|`, `~`, each condition in brackets - never `and` / `or` |
+| Change a table | `.copy()` first, or one `loc[mask, "col"] = value`; never `df[mask]["col"] = ...` |
+| New columns | formulas; [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) for two branches; [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) with `default` - the first true wins |
+| Currencies | convert first, then add |
+| Totals | `sum`, `mean`, `min`, `max`, `count`; [`agg([...])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html); `axis=1` across a row |
+| Weighted average | `(rate * outstanding).sum() / outstanding.sum()` |
+| Sorting | [`sort_values([...], ascending=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html); the top N = sort + `head(n)` |
+
+## Practice
+
+Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework)
+in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)).
+The cases are **Jupyter notebooks** in `11-select-and-calculate/practice/`. Choose
+the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of
+the repository, and run the **Setup** cell first.
+
+Each case is one process in steps. Each step has its description, a cell for
+**your code** (replace each `None`) and a **check** cell (`OK`, `FAIL` or `TODO`).
+Stuck in a step? Run the cell **"If the step before did not work, run this
+cell"** at the start of the next step: it loads the right result of the step
+before, and you go on.
+
+| Case | Notebook | Time | What you do |
+|------|----------|------|-------------|
+| 1 | `case1-watch-list.ipynb` | 40 min | The watch list for the risk committee: the loans of stage 2 or 3 with one `loc`; how many and how much in EUR; rows with `iloc` and `loc`; a marked copy; the reconciliation with the whole portfolio (6 steps) |
+| 2 | `case2-portfolio-in-eur.ipynb` | 42 min | The portfolio in EUR: the amounts converted, the share repaid, the DPD bands, the totals and the weighted rate, the 10 largest problem loans, the reconciliation of the bands (7 steps) |
+
+After each case we discuss the errors and the different solutions (about 10
+min).
+
+## Homework
+
+1. `11-select-and-calculate/homework.ipynb` (in the homework repository): **the
+   month-end report** - the process of case 2, alone, on
+   `data/balances_monthly.csv`: the last month end, the amounts in EUR, the DPD
+   bands, the totals and the weighted days past due, the top 10, and the
+   reconciliation with the whole month. Every check must print `OK`.
+2. The steps of the cases you did not finish in class.

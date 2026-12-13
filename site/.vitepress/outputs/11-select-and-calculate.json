@@ -1,0 +1,188 @@
+{
+ "c8719dc5": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>stage</th>\n      <th>currency</th>\n      <th>outstanding</th>\n      <th>outstanding_eur</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>350</th>\n      <td>L000351</td>\n      <td>2</td>\n      <td>EUR</td>\n      <td>6128278.71</td>\n      <td>6128278.71</td>\n    </tr>\n    <tr>\n      <th>246</th>\n      <td>L000247</td>\n      <td>2</td>\n      <td>EUR</td>\n      <td>1936535.07</td>\n      <td>1936535.07</td>\n    </tr>\n    <tr>\n      <th>28</th>\n      <td>L000029</td>\n      <td>2</td>\n      <td>EUR</td>\n      <td>1421306.45</td>\n      <td>1421306.45</td>\n    </tr>\n    <tr>\n      <th>102</th>\n      <td>L000103</td>\n      <td>3</td>\n      <td>EUR</td>\n      <td>1237517.53</td>\n      <td>1237517.53</td>\n    </tr>\n    <tr>\n      <th>352</th>\n      <td>L000353</td>\n      <td>2</td>\n      <td>EUR</td>\n      <td>1208577.12</td>\n      <td>1208577.12</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "5787cc75": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n      <th>currency</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>investment</td>\n      <td>EUR</td>\n      <td>651927.30</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>credit_card</td>\n      <td>EUR</td>\n      <td>644.25</td>\n    </tr>\n    <tr>\n      <th>7</th>\n      <td>L000008</td>\n      <td>investment</td>\n      <td>EUR</td>\n      <td>655721.89</td>\n    </tr>\n    <tr>\n      <th>9</th>\n      <td>L000010</td>\n      <td>overdraft</td>\n      <td>USD</td>\n      <td>23777.85</td>\n    </tr>\n    <tr>\n      <th>11</th>\n      <td>L000012</td>\n      <td>credit_card</td>\n      <td>EUR</td>\n      <td>1832.56</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "cfe8a0a7": [
+  {
+   "kind": "log",
+   "text": "np.float64(2876.78)"
+  }
+ ],
+ "69c23202": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>client_id</th>\n      <th>product</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>C0080</td>\n      <td>investment</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>C0132</td>\n      <td>investment</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>C0084</td>\n      <td>credit_card</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>L000004</td>\n      <td>C0071</td>\n      <td>overdraft</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>L000005</td>\n      <td>C0137</td>\n      <td>credit_card</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "2e897319": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>stage</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>2</td>\n      <td>651927.30</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>2</td>\n      <td>644.25</td>\n    </tr>\n    <tr>\n      <th>7</th>\n      <td>L000008</td>\n      <td>2</td>\n      <td>655721.89</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "c57aceda": [
+  {
+   "kind": "log",
+   "text": "('L000003', 'L000008', 'L000008')"
+  }
+ ],
+ "e0494ffe": [
+  {
+   "kind": "error",
+   "text": "Traceback (most recent call last):"
+  },
+  {
+   "kind": "error",
+   "text": "  File \"<example>\", line 2, in <module>"
+  },
+  {
+   "kind": "error",
+   "text": "  File \"/lib/python3.14/site-packages/pandas/core/generic.py\", line 1513, in __bool__"
+  },
+  {
+   "kind": "error",
+   "text": "    raise ValueError("
+  },
+  {
+   "kind": "error",
+   "text": "    ...<2 lines>..."
+  },
+  {
+   "kind": "error",
+   "text": "    )"
+  },
+  {
+   "kind": "error",
+   "text": "ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+  }
+ ],
+ "ba96743c": [
+  {
+   "kind": "log",
+   "text": "((77, 12), False)"
+  }
+ ],
+ "bcba0366": [
+  {
+   "kind": "log",
+   "text": "np.int64(77)"
+  }
+ ],
+ "7d800a0a": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>amount</th>\n      <th>outstanding</th>\n      <th>repaid_share</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>1156900.0</td>\n      <td>1044231.30</td>\n      <td>0.0974</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>1977400.0</td>\n      <td>651927.30</td>\n      <td>0.6703</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>800.0</td>\n      <td>644.25</td>\n      <td>0.1947</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "a387f7e5": [
+  {
+   "kind": "log",
+   "text": "np.float64(4781528.12)"
+  }
+ ],
+ "953923d4": [
+  {
+   "kind": "log",
+   "text": "np.float64(130704092.83)"
+  }
+ ],
+ "d4d8f6bc": [
+  {
+   "kind": "log",
+   "text": "dpd_band"
+  },
+  {
+   "kind": "log",
+   "text": "0        346"
+  },
+  {
+   "kind": "log",
+   "text": "1-30      28"
+  },
+  {
+   "kind": "log",
+   "text": "90+       17"
+  },
+  {
+   "kind": "log",
+   "text": "31-90      9"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "cc907603": [
+  {
+   "kind": "log",
+   "text": "31-90    383"
+  },
+  {
+   "kind": "log",
+   "text": "90+       17"
+  },
+  {
+   "kind": "log",
+   "text": "Name: count, dtype: int64"
+  }
+ ],
+ "7e313c7f": [
+  {
+   "kind": "log",
+   "text": "count     400.00000"
+  },
+  {
+   "kind": "log",
+   "text": "sum      3251.54000"
+  },
+  {
+   "kind": "log",
+   "text": "mean        8.12885"
+  },
+  {
+   "kind": "log",
+   "text": "min         2.54000"
+  },
+  {
+   "kind": "log",
+   "text": "max        13.98000"
+  },
+  {
+   "kind": "log",
+   "text": "Name: interest_rate, dtype: float64"
+  }
+ ],
+ "a3cd6975": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>outstanding</th>\n      <th>yearly_interest</th>\n      <th>owed_in_a_year</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>1044231.30</td>\n      <td>92205.62</td>\n      <td>1136436.92</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>651927.30</td>\n      <td>35464.85</td>\n      <td>687392.15</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>644.25</td>\n      <td>30.86</td>\n      <td>675.11</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "711dec28": [
+  {
+   "kind": "log",
+   "text": "(np.float64(8.129), np.float64(7.577))"
+  }
+ ],
+ "cf8ae337": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>stage</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>69</th>\n      <td>L000070</td>\n      <td>1</td>\n      <td>8999760.03</td>\n    </tr>\n    <tr>\n      <th>245</th>\n      <td>L000246</td>\n      <td>1</td>\n      <td>8675199.12</td>\n    </tr>\n    <tr>\n      <th>385</th>\n      <td>L000386</td>\n      <td>1</td>\n      <td>8073305.05</td>\n    </tr>\n    <tr>\n      <th>358</th>\n      <td>L000359</td>\n      <td>1</td>\n      <td>6904465.85</td>\n    </tr>\n    <tr>\n      <th>59</th>\n      <td>L000060</td>\n      <td>1</td>\n      <td>5915533.29</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "ea80a7c7": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>102</th>\n      <td>L000103</td>\n      <td>investment</td>\n      <td>1237517.53</td>\n    </tr>\n    <tr>\n      <th>220</th>\n      <td>L000221</td>\n      <td>investment</td>\n      <td>819954.31</td>\n    </tr>\n    <tr>\n      <th>222</th>\n      <td>L000223</td>\n      <td>project_finance</td>\n      <td>578891.21</td>\n    </tr>\n    <tr>\n      <th>58</th>\n      <td>L000059</td>\n      <td>working_capital</td>\n      <td>327136.96</td>\n    </tr>\n    <tr>\n      <th>76</th>\n      <td>L000077</td>\n      <td>working_capital</td>\n      <td>277047.76</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ]
+}

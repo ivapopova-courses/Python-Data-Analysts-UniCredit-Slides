@@ -139,3 +139,9 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | default rate | делът на неизпълнение (default rate) at first use (lecture 15) |
 | band (of `pd.cut`) | интервал |
 | upgrades, downgrades (rating migration) | повишения, понижения |
+| label (of a row, pandas) | етикет (label) at first use (lecture 11, 2026-12-13) |
+| weighted average | претеглена средна |
+| watch list | списък за наблюдение |
+| reconciliation (of totals) | сверка |
+| case (of a workshop), workshop, demo | казус, практическо занятие (workshop) at first use, демонстрация |
+| trap | капан |
