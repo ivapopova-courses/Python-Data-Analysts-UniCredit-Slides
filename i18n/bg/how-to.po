@@ -1400,168 +1400,271 @@ msgstr "Частите на командата pull: `upstream main` - от repo
 
 #. heading 3
 #: site/how-to.md:869
+msgid "Once: the new folder names (December 2026)"
+msgstr "Еднократно: новите имена на папките (декември 2026)"
+
+#. paragraph
+#: site/how-to.md:871
+msgid "From session 11 on, the lecture number is the same as the session number. The lectures of sessions 7 - 10 have new numbers and names, and their homework folders are renamed:"
+msgstr "От сесия 11 нататък номерът на лекцията е същият като номера на сесията. Лекциите от сесии 7 - 10 имат нови номера и имена, а папките им с домашни са преименувани:"
+
+#. table cell
+#: site/how-to.md:875
+msgid "Old folder"
+msgstr "Стара папка"
+
+#. table cell
+#: site/how-to.md:875
+msgid "New folder"
+msgstr "Нова папка"
+
+#. table cell
+#: site/how-to.md:875
+msgid "What is in it"
+msgstr "Какво има в нея"
+
+#. table cell
+#: site/how-to.md:877
+msgid "tasks 1 - 5, `homework.py`"
+msgstr "задачи 1 - 5, `homework.py`"
+
+#. table cell
+#: site/how-to.md:878
+msgid "tasks 6 - 12, `homework2-comments.py`"
+msgstr "задачи 6 - 12, `homework2-comments.py`"
+
+#. table cell
+#: site/how-to.md:879
+msgid "tasks 1 - 3"
+msgstr "задачи 1 - 3"
+
+#. table cell
+#: site/how-to.md:880
+msgid "tasks 4 - 6, `homework.ipynb`"
+msgstr "задачи 4 - 6, `homework.ipynb`"
+
+#. paragraph
+#: site/how-to.md:882
+msgid "The folders `08-errors-and-files` and `14-pandas-select-aggregate-join` are removed: these topics are not in the program any more."
+msgstr "Папките `08-errors-and-files` и `14-pandas-select-aggregate-join` са махнати: тези теми вече не са в програмата."
+
+#. paragraph
+#: site/how-to.md:885
+msgid "The file names do not change. Your solutions move with the files to the new folders. To get the change, do these steps once, in the terminal of the Homework folder:"
+msgstr "Имената на файловете не се променят. Решенията ви се местят заедно с файловете в новите папки. За да получите промяната, изпълнете тези стъпки веднъж, в терминала на папката Homework:"
+
+#. paragraph
+#: site/how-to.md:889
+msgid "Save your files and close them in VS Code (an open file can be saved back into the old folder)."
+msgstr "Запазете файловете си и ги затворете във VS Code (отворен файл може да бъде записан обратно в старата папка)."
+
+#. paragraph
+#: site/how-to.md:891
+msgid "Save your work in a version:"
+msgstr "Запазете работата си във версия:"
+
+#. paragraph
+#: site/how-to.md:898
+msgid "`nothing to commit, working tree clean` is fine: go on."
+msgstr "`nothing to commit, working tree clean` е наред: продължете."
+
+#. paragraph
+#: site/how-to.md:899
+msgid "Get the change:"
+msgstr "Получете промяната:"
+
+#. paragraph
+#: site/how-to.md:905
+msgid "**Only if** the pull ends with `Automatic merge failed`: this happens if you changed files in `08-errors-and-files` or `14-pandas-select-aggregate-join`, or added your own files in the old folders. Run:"
+msgstr "**Само ако** pull завърши с `Automatic merge failed`: това става, ако сте променяли файлове в `08-errors-and-files` или `14-pandas-select-aggregate-join`, или сте добавяли свои файлове в старите папки. Изпълнете:"
+
+#. paragraph
+#: site/how-to.md:914
+msgid "All your files are kept."
+msgstr "Всички ваши файлове се запазват."
+
+#. paragraph
+#: site/how-to.md:915
+msgid "Send it to your own repository:"
+msgstr "Изпратете промяната във вашето собствено repository:"
+
+#. paragraph
+#: site/how-to.md:921
+msgid "You see: in the Explorer, the new folders `07` - `10`. The old folders `07-text-and-regex` and `13-numpy-pandas-intro` can still be there, with only `__pycache__` or `.ipynb_checkpoints` inside (or files you added yourself). Move your own files where you like and delete the rest."
+msgstr "Виждате: в Explorer се появяват новите папки `07` - `10`. Старите папки `07-text-and-regex` и `13-numpy-pandas-intro` може още да стоят, само с `__pycache__` или `.ipynb_checkpoints` вътре (или с файлове, които сте добавили сами). Преместете своите файлове, където искате, а останалото изтрийте."
+
+#. paragraph
+#: site/how-to.md:926
+msgid "If step 3 says `Your local changes to the following files would be overwritten by merge`, nothing was changed: do step 2, then step 3 again. Lost in the middle of the pull? `git merge --abort` puts everything back as it was before step 3. Still stuck? Write to the trainer, with the output of `git status`."
+msgstr "Ако стъпка 3 каже `Your local changes to the following files would be overwritten by merge`, нищо не е променено: направете стъпка 2, след това отново стъпка 3. Объркахте се по средата на pull? `git merge --abort` връща всичко както е било преди стъпка 3. Пак не става? Пишете на преподавателя, с изхода на `git status`."
+
+#. heading 3
+#: site/how-to.md:931
 msgid "If something goes wrong"
 msgstr "Ако нещо не стане"
 
 #. paragraph
-#: site/how-to.md:871
+#: site/how-to.md:933
 msgid "Read the last lines in the terminal: the error is usually there. Find it below. Still stuck? Write to the trainer: the step, the command, and a screenshot of the terminal (`Win+Shift+S` takes a screenshot of a part of the screen)."
 msgstr "Прочетете последните редове в терминала: грешката обикновено е там. Намерете я по-долу. Пак не става? Пишете на преподавателя: стъпката, командата и снимка на екрана с терминала (`Win+Shift+S` снима част от екрана)."
 
 #. paragraph
-#: site/how-to.md:875
+#: site/how-to.md:937
 msgid "**`'git' is not recognized as an internal or external command`** - Git is not installed, or VS Code was open while you installed it. Install [Git for Windows](https://git-scm.com/downloads/win) with the default settings, then close VS Code completely and start it again."
 msgstr "**`'git' is not recognized as an internal or external command`** - Git не е инсталиран или VS Code е бил отворен, докато сте го инсталирали. Инсталирайте [Git for Windows](https://git-scm.com/downloads/win) с настройките по подразбиране, след това затворете VS Code напълно и го стартирайте отново."
 
 #. paragraph
-#: site/how-to.md:879
+#: site/how-to.md:941
 msgid "**`'py' is not recognized as an internal or external command`** - Python was installed without its launcher `py`. Use `python` instead of `py` (step 9: `python -m venv .venv`). If `python --version` does not work either, install Python again, with **Add python.exe to PATH** ticked (see [Set up Python on your computer](#setup))."
 msgstr "**`'py' is not recognized as an internal or external command`** - Python е инсталиран без своя launcher `py`. Използвайте `python` вместо `py` (стъпка 9: `python -m venv .venv`). Ако и `python --version` не работи, инсталирайте Python отново, с отметка на **Add python.exe to PATH** (вижте [Инсталиране на Python на вашия компютър](#setup))."
 
 #. paragraph
-#: site/how-to.md:884
+#: site/how-to.md:946
 msgid "**The prompt starts with `PS`**, or **`running scripts is disabled on this system`** after `.venv\\Scripts\\activate` - the terminal is PowerShell. Make the Command Prompt the default ([VS Code and the terminal](#terminal)), open a new terminal and run the command again."
 msgstr "**Промптът започва с `PS`** или **`running scripts is disabled on this system`** след `.venv\\Scripts\\activate` - терминалът е PowerShell. Направете Command Prompt терминал по подразбиране ([VS Code и терминалът](#terminal)), отворете нов терминал и изпълнете командата отново."
 
 #. paragraph
-#: site/how-to.md:888
+#: site/how-to.md:950
 msgid "**`remote: Repository not found.`** (step 5) - you have no access yet: accept the invitation ([Before you start](#before-you-start)). Already accepted? Then Git is probably signed in with another GitHub account. In the Windows Start menu, open **Credential Manager** > **Windows Credentials**, remove the entry `git:https://github.com`, and run the command again: Git asks you to sign in."
 msgstr "**`remote: Repository not found.`** (стъпка 5) - още нямате достъп: приемете поканата ([Преди да започнете](#before-you-start)). Вече сте я приели? Тогава Git вероятно е влязъл с друг акаунт в GitHub. От менюто Start на Windows отворете **Credential Manager** > **Windows Credentials**, премахнете записа `git:https://github.com` и изпълнете командата отново: Git ще ви поиска да влезете."
 
 #. paragraph
-#: site/how-to.md:893
+#: site/how-to.md:955
 msgid "**`fatal: destination path 'Python-Data-Analysts-UniCredit-Homework' already exists`** (step 5) - you have downloaded it before. Go on with step 6."
 msgstr "**`fatal: destination path 'Python-Data-Analysts-UniCredit-Homework' already exists`** (стъпка 5) - вече сте го свалили. Продължете със стъпка 6."
 
 #. paragraph
-#: site/how-to.md:895
+#: site/how-to.md:957
 msgid "**`fatal: not a git repository`** - the terminal is not in the Homework folder. Open the Homework folder (step 6) and a new terminal: the prompt must end with `\\Python-Data-Analysts-UniCredit-Homework>`."
 msgstr "**`fatal: not a git repository`** - терминалът не е в папката Homework. Отворете папката Homework (стъпка 6) и нов терминал: промптът трябва да завършва с `\\Python-Data-Analysts-UniCredit-Homework>`."
 
 #. paragraph
-#: site/how-to.md:898
+#: site/how-to.md:960
 msgid "**`error: remote origin already exists.`** (step 7) - run `git remote -v` and compare with step 7. Is `origin` the address of the course? Run the two commands of step 7 again, in their order. Is `origin` a wrong address of yours? Type `git remote set-url origin ` (with a space at the end), paste the right address and press `Enter`."
 msgstr "**`error: remote origin already exists.`** (стъпка 7) - изпълнете `git remote -v` и сравнете със стъпка 7. `origin` е адресът на курса? Изпълнете отново двете команди от стъпка 7, по реда им. `origin` е грешен ваш адрес? Напишете `git remote set-url origin ` (с интервал накрая), поставете правилния адрес и натиснете `Enter`."
 
 #. paragraph
-#: site/how-to.md:903
+#: site/how-to.md:965
 msgid "**`! [rejected] main -> main (fetch first)`** (step 8) - your repository on GitHub is not empty: it has a README. On GitHub, delete it (in the repository: **Settings**, at the bottom **Delete this repository**) and create it again, empty (step 4), with the same name. Then run step 8 again."
 msgstr "**`! [rejected] main -> main (fetch first)`** (стъпка 8) - вашето repository в GitHub не е празно: има README. В GitHub го изтрийте (в repository-то: **Settings**, най-долу **Delete this repository**) и го създайте отново, празно (стъпка 4), със същото име. След това изпълнете отново стъпка 8."
 
 #. paragraph
-#: site/how-to.md:907
+#: site/how-to.md:969
 msgid "**`Author identity unknown`** (commit) - Git does not know who you are. Do step 3, then run the commit again."
 msgstr "**`Author identity unknown`** (commit) - Git не знае кои сте. Направете стъпка 3, след това изпълнете commit отново."
 
 #. paragraph
-#: site/how-to.md:909
+#: site/how-to.md:971
 msgid "**`ERROR`** in step 9, with **`ProxyError`**, **`SSLError`** or **`CERTIFICATE_VERIFY_FAILED`** - the company network blocks or checks the connection to pypi.org, the site of the Python libraries. Ask your IT for the pip settings (a proxy or an internal mirror), as for the setup before the course."
 msgstr "**`ERROR`** в стъпка 9, с **`ProxyError`**, **`SSLError`** или **`CERTIFICATE_VERIFY_FAILED`** - мрежата на компанията блокира или проверява връзката до pypi.org, сайта на библиотеките на Python. Поискайте от IT настройките за pip (proxy или вътрешно огледало), както при настройката преди курса."
 
 #. paragraph
-#: site/how-to.md:913
+#: site/how-to.md:975
 msgid "**`ModuleNotFoundError: No module named 'pandas'`** (when you run a task) - the task runs with another Python, not the one in `.venv`. Do step 10. In the terminal, the prompt must start with `(.venv)`; if it does not, run `.venv\\Scripts\\activate`."
 msgstr "**`ModuleNotFoundError: No module named 'pandas'`** (когато пускате задача) - задачата се изпълнява с друг Python, не с този в `.venv`. Направете стъпка 10. В терминала промптът трябва да започва с `(.venv)`; ако не, изпълнете `.venv\\Scripts\\activate`."
 
 #. paragraph
-#: site/how-to.md:917
+#: site/how-to.md:979
 msgid "**`fatal: Need to specify how to reconcile divergent branches.`** (pull) - the two options are missing. Use the whole command of [Get the new tasks](#get-the-new-tasks)."
 msgstr "**`fatal: Need to specify how to reconcile divergent branches.`** (pull) - липсват двете опции. Използвайте цялата команда от [Получаване на новите задачи](#get-the-new-tasks)."
 
 #. paragraph
-#: site/how-to.md:920
+#: site/how-to.md:982
 msgid "**`Your local changes to the following files would be overwritten by merge`** (pull) - some changes are not saved in a version yet. Do the three commands of [Save your work](#save-your-work), then pull again."
 msgstr "**`Your local changes to the following files would be overwritten by merge`** (pull) - някои промени още не са запазени във версия. Изпълнете трите команди от [Запазване на работата](#save-your-work), след това pull отново."
 
 #. paragraph
-#: site/how-to.md:923
-msgid "**`CONFLICT`** (pull) - rare: the same file was changed in both repositories. Run `git merge --abort` (everything is as before the pull) and write to the trainer."
-msgstr "**`CONFLICT`** (pull) - рядко: един и същ файл е променен и в двете repositories. Изпълнете `git merge --abort` (всичко е както преди pull) и пишете на преподавателя."
+#: site/how-to.md:985
+msgid "**`CONFLICT`** (pull) - rare: the same file was changed in both repositories. Run `git merge --abort` (everything is as before the pull) and write to the trainer. The one exception: the pull of the [new folder names](#new-folder-names) - there, do its step 4."
+msgstr "**`CONFLICT`** (pull) - рядко: един и същ файл е променен и в двете repositories. Изпълнете `git merge --abort` (всичко е както преди pull) и пишете на преподавателя. Единственото изключение: pull за [новите имена на папките](#new-folder-names) - там направете стъпка 4 от него."
 
 #. paragraph
-#: site/how-to.md:926
+#: site/how-to.md:989
 msgid "**A strange editor fills the terminal** (lines that start with `~`, or `-- INSERT --` at the bottom) - Git asks for a message in the editor Vim. Press `Esc`, type `:wq` and press `Enter`. Next time, use the commands exactly as on this page (`git commit -m \"...\"`, `git pull --no-rebase --no-edit ...`)."
 msgstr "**Странен редактор запълва терминала** (редове, които започват с `~`, или `-- INSERT --` най-долу) - Git иска съобщение в редактора Vim. Натиснете `Esc`, напишете `:wq` и натиснете `Enter`. Следващия път използвайте командите точно както са на тази страница (`git commit -m \"...\"`, `git pull --no-rebase --no-edit ...`)."
 
 #. heading 2
-#: site/how-to.md:931
+#: site/how-to.md:994
 msgid "Code from the lessons"
 msgstr "Кодът от занятията"
 
 #. paragraph
-#: site/how-to.md:933
+#: site/how-to.md:996
 msgid "The code written during the lessons is in the **Labs repository**: https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Labs"
 msgstr "Кодът, написан по време на занятията, е в **Labs repository**: https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Labs"
 
 #. paragraph
-#: site/how-to.md:936
+#: site/how-to.md:999
 msgid "You only download it. Do not write your own code there - use the Homework folder for that."
 msgstr "Само го сваляте. Не пишете собствен код там - за това използвайте папката Homework."
 
 #. paragraph
-#: site/how-to.md:939
+#: site/how-to.md:1002
 msgid "**Once** (after you accepted its invitation, see [Before you start](#before-you-start)):"
 msgstr "**Веднъж** (след като сте приели поканата за него, вижте [Преди да започнете](#before-you-start)):"
 
 #. paragraph
-#: site/how-to.md:941
+#: site/how-to.md:1004
 msgid "Open the course folder `python-course` in VS Code (**File > Open Folder...**), **not** the Homework folder: the Labs folder must be next to the Homework folder, not inside it."
 msgstr "Отворете папката на курса `python-course` във VS Code (**File > Open Folder...**), **не** папката Homework: папката Labs трябва да е до папката Homework, не вътре в нея."
 
 #. paragraph
-#: site/how-to.md:944
+#: site/how-to.md:1007
 msgid "**Terminal > New Terminal**. The prompt ends with `\\python-course>`."
 msgstr "**Terminal > New Terminal**. Промптът завършва с `\\python-course>`."
 
 #. paragraph
-#: site/how-to.md:945
+#: site/how-to.md:1008
 msgid "Download it:"
 msgstr "Свалете го:"
 
 #. paragraph
-#: site/how-to.md:951
+#: site/how-to.md:1014
 msgid "Did it land inside the Homework folder? Close VS Code and move the folder `Python-Data-Analysts-UniCredit-Labs` one level up, into `python-course`, in the File Explorer of Windows."
 msgstr "Попаднала е в папката Homework? Затворете VS Code и преместете папката `Python-Data-Analysts-UniCredit-Labs` едно ниво нагоре, в `python-course`, във File Explorer на Windows."
 
 #. paragraph
-#: site/how-to.md:955
+#: site/how-to.md:1018
 msgid "**After each lesson:** open the Labs folder in VS Code (**File > Open Recent**), open a terminal and get the new code:"
 msgstr "**След всяко занятие:** отворете папката Labs във VS Code (**File > Open Recent**), отворете терминал и вземете новия код:"
 
 #. heading 2
-#: site/how-to.md:962
+#: site/how-to.md:1025
 msgid "Find things"
 msgstr "Как да намирате неща"
 
 #. paragraph
-#: site/how-to.md:964
+#: site/how-to.md:1027
 msgid "The search box (top left, or `Ctrl+K`) searches all lectures."
 msgstr "Полето за търсене (горе вляво или `Ctrl+K`) търси във всички лекции."
 
 #. paragraph
-#: site/how-to.md:965
+#: site/how-to.md:1028
 msgid "The list on the right side of a lecture (\"In this lecture\") jumps to a section."
 msgstr "Списъкът вдясно на лекцията (\"На тази страница\") прескача до раздел."
 
 #. paragraph
-#: site/how-to.md:966
+#: site/how-to.md:1029
 msgid "The moon / sun switch at the top changes between dark and light mode."
 msgstr "Превключвателят луна / слънце най-горе сменя тъмния и светлия режим."
 
 #. paragraph
-#: site/how-to.md:967
+#: site/how-to.md:1030
 msgid "The **EN / BG** button next to it opens the same page in English or in Bulgarian."
 msgstr "Бутонът **EN / BG** до него отваря същата страница на английски или на български."
 
 #. paragraph
-#: site/how-to.md:968
+#: site/how-to.md:1031
 msgid "The navigation on the left and the \"In this lecture\" column on the right can be made narrower or wider: drag their inner edge. Double-click the edge to go back to the default width."
 msgstr "Навигацията вляво и колоната \"На тази страница\" вдясно могат да се стесняват или разширяват: плъзнете вътрешния им ръб. Двоен клик върху ръба връща ширината по подразбиране."
 
 #. paragraph
-#: site/how-to.md:971
+#: site/how-to.md:1034
 msgid "Click a diagram or a screenshot (on a phone: tap it) to see it bigger, over the whole page. On a phone, swipe sideways to see all of it. Click anywhere or press `Esc` to close it."
 msgstr "Щракнете върху диаграма или снимка на екрана (на телефон: докоснете я), за да я увеличите върху цялата страница. На телефон плъзнете с пръст настрани, за да я видите цялата. Щракнете където и да е или натиснете `Esc`, за да я затворите."
+
+#~ msgid "**`CONFLICT`** (pull) - rare: the same file was changed in both repositories. Run `git merge --abort` (everything is as before the pull) and write to the trainer."
+#~ msgstr "**`CONFLICT`** (pull) - рядко: един и същ файл е променен и в двете repositories. Изпълнете `git merge --abort` (всичко е както преди pull) и пишете на преподавателя."
 
 #~ msgid "lectures 13 - 15"
 #~ msgstr "лекции 13 - 15"

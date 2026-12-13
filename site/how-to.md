@@ -866,6 +866,68 @@ The parts of the pull command: `upstream main` - from the course repository;
 `--no-rebase` - join the new tasks with your work; `--no-edit` - do not ask for a
 message. Without them, Git stops with an error or opens an editor.
 
+### Once: the new folder names (December 2026) {#new-folder-names}
+
+From session 11 on, the lecture number is the same as the session number. The
+lectures of sessions 7 - 10 have new numbers and names, and their homework
+folders are renamed:
+
+| Old folder | New folder | What is in it |
+|---|---|---|
+| `07-text-and-regex` | `07-text-processing` | tasks 1 - 5, `homework.py` |
+| | `08-regular-expressions` | tasks 6 - 12, `homework2-comments.py` |
+| `13-numpy-pandas-intro` | `09-numpy-pandas-intro` | tasks 1 - 3 |
+| | `10-reading-and-exploring-data` | tasks 4 - 6, `homework.ipynb` |
+
+The folders `08-errors-and-files` and `14-pandas-select-aggregate-join` are
+removed: these topics are not in the program any more.
+
+The file names do not change. Your solutions move with the files to the new
+folders. To get the change, do these steps once, in the terminal of the Homework
+folder:
+
+1. Save your files and close them in VS Code (an open file can be saved back
+   into the old folder).
+2. Save your work in a version:
+
+   ```cmd
+   git add .
+   git commit -m "My work before the new folders"
+   ```
+
+   `nothing to commit, working tree clean` is fine: go on.
+3. Get the change:
+
+   ```cmd
+   git pull --no-rebase --no-edit upstream main
+   ```
+
+4. **Only if** the pull ends with `Automatic merge failed`: this happens if you
+   changed files in `08-errors-and-files` or `14-pandas-select-aggregate-join`,
+   or added your own files in the old folders. Run:
+
+   ```cmd
+   git add .
+   git commit --no-edit
+   ```
+
+   All your files are kept.
+5. Send it to your own repository:
+
+   ```cmd
+   git push
+   ```
+
+You see: in the Explorer, the new folders `07` - `10`. The old folders
+`07-text-and-regex` and `13-numpy-pandas-intro` can still be there, with only
+`__pycache__` or `.ipynb_checkpoints` inside (or files you added yourself). Move
+your own files where you like and delete the rest.
+
+If step 3 says `Your local changes to the following files would be overwritten
+by merge`, nothing was changed: do step 2, then step 3 again. Lost in the
+middle of the pull? `git merge --abort` puts everything back as it was before
+step 3. Still stuck? Write to the trainer, with the output of `git status`.
+
 ### If something goes wrong {#if-something-goes-wrong}
 
 Read the last lines in the terminal: the error is usually there. Find it below.
@@ -922,7 +984,8 @@ terminal (`Win+Shift+S` takes a screenshot of a part of the screen).
   [Save your work](#save-your-work), then pull again.
 - **`CONFLICT`** (pull) - rare: the same file was changed in both repositories.
   Run `git merge --abort` (everything is as before the pull) and write to the
-  trainer.
+  trainer. The one exception: the pull of the
+  [new folder names](#new-folder-names) - there, do its step 4.
 - **A strange editor fills the terminal** (lines that start with `~`, or
   `-- INSERT --` at the bottom) - Git asks for a message in the editor Vim. Press
   `Esc`, type `:wq` and press `Enter`. Next time, use the commands exactly as on
