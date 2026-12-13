@@ -17,8 +17,13 @@ title: 11. Selecting and calculating
 - calculate totals and averages on a column, and the **weighted** average;
 - sort by several columns and take the top N.
 
-Today is a **workshop**: a short demo, then you solve a case yourself, then we
-discuss it - twice. The demo is this page; the cases are notebooks.
+Today is a **workshop** in two parts. Each part is a short demo on this page,
+then a case you solve alone in a notebook, then a discussion:
+
+- **Part 1:** [Demo 1](#demo-1) (selecting rows and columns), then
+  [Practice 1](#practice-1) (case 1, the watch list).
+- **Part 2:** [Demo 2](#demo-2) (new columns, totals and sorting), then
+  [Practice 2](#practice-2) (case 2, the portfolio in EUR).
 
 From SQL and SAS to pandas - the stage 2 and 3 loans, in EUR, the largest first:
 
@@ -62,7 +67,12 @@ each example is written like a cell of a Jupyter notebook: it shows the value of
 last line, and it reads its file again because it starts from zero.
 :::
 
-## 1. `loc`: rows and columns together {#loc-rows-and-columns-together}
+## 1. Demo 1: selecting rows and columns {#demo-1}
+
+**Part 1 of the session.** A short demo (about 25 min), then you solve
+[case 1](#practice-1) alone.
+
+### 1.1. `loc`: rows and columns together {#loc-rows-and-columns-together}
 
 ::: tip Already done in session 10
 A **mask** (a Series of `True` / `False`) selects rows: `loans[loans["stage"] == 3]`;
@@ -82,7 +92,7 @@ loans = pd.read_csv("data/loans.csv")
 loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "product", "currency", "outstanding"]].head()
 ```
 
-## 2. One row, one value: `loc` with a label {#one-row-one-value}
+### 1.2. One row, one value: `loc` with a label {#one-row-one-value}
 
 Every row has a **label**, its index ([lecture 9, section 4.4](./09-numpy-pandas-intro.md#the-index)): by default
 `0, 1, 2, ...`. `loc` with a label and a column name gives one value - the cell
@@ -95,7 +105,7 @@ loans.loc[5, "outstanding"]                 # the row with the label 5, one colu
 
 `loans.loc[5]` alone gives the whole row, as a Series.
 
-## 3. `iloc`: by position {#iloc-by-position}
+### 1.3. `iloc`: by position {#iloc-by-position}
 
 [`iloc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html) ("integer location") counts the **positions**, from 0, like a list - the end is
 not included. The first 5 rows and the first 3 columns, like SAS `OBS=5` with
@@ -110,7 +120,7 @@ loans.iloc[:5, :3]                          # positions 0 - 4, columns 0 - 2
 itself matters (the first row, the last 5); for everything else, `loc` with masks
 and names.
 
-## 4. The trap: the labels stay after a filter {#the-labels-stay-after-a-filter}
+### 1.4. The trap: the labels stay after a filter {#the-labels-stay-after-a-filter}
 
 A filter keeps the labels of the rows it keeps. The watch list starts with the
 labels `1, 2, 7`, not `0, 1, 2`:
@@ -139,7 +149,7 @@ In the last example, sort `watch` by `outstanding` from the largest first. Which
 `loan_id` do `watch.loc[2]` and `watch.iloc[2]` give now? Predict, then run.
 :::
 
-## 5. The trap: `and`, `or` and the brackets {#and-or-and-the-brackets}
+### 1.5. The trap: `and`, `or` and the brackets {#and-or-and-the-brackets}
 
 Python's `and` / `or` work on **one** `True` or `False`. A mask has 400 of them,
 so pandas stops with an error:
@@ -154,7 +164,7 @@ On masks, use `&` (and), `|` (or), `~` (not), with **each condition in brackets*
 `&` is done before `>=` and `==`, and you get another error. The rule is in
 [lecture 10, section 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where).
 
-## 6. Change a filtered table: `.copy()`, or one `loc` {#change-a-filtered-table}
+### 1.6. Change a filtered table: `.copy()`, or one `loc` {#change-a-filtered-table}
 
 A filtered table that you want to change: make it a separate table with
 [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html) first. Then a new column goes into the copy only:
@@ -190,12 +200,33 @@ column. pandas 2.2 still shows a `SettingWithCopyWarning`, because it cannot kno
 whether you wanted to change `loans` too. Write `.copy()` and the warning is gone.
 :::
 
-::: info Now: case 1 (40 min)
-Open `11-select-and-calculate/practice/case1-watch-list.ipynb`: the watch list for
-the risk committee. See [Practice](#practice).
-:::
+## Practice 1: case 1, the watch list {#practice-1}
 
-## 7. A column from other columns {#a-column-from-other-columns}
+Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework)
+in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)).
+The cases are **Jupyter notebooks** in `11-select-and-calculate/practice/`. Choose
+the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of
+the repository, and run the **Setup** cell first.
+
+Each case is one process in steps. Each step has its description, a cell for
+**your code** (replace each `None`) and a **check** cell (`OK`, `FAIL` or `TODO`).
+Stuck in a step? Run the cell **"If the step before did not work, run this
+cell"** at the start of the next step: it loads the right result of the step
+before, and you go on.
+
+**Case 1** - `case1-watch-list.ipynb`, **40 min**: the watch list for the risk
+committee. The loans of stage 2 or 3 with one `loc`; how many and how much in
+EUR; rows with `iloc` and `loc`; a marked copy; the reconciliation with the whole
+portfolio (6 steps).
+
+Then we discuss the errors and the different solutions (about 10 min).
+
+## 2. Demo 2: new columns, totals and sorting {#demo-2}
+
+**Part 2 of the session.** A short demo (about 25 min), then you solve
+[case 2](#practice-2) alone.
+
+### 2.1. A column from other columns {#a-column-from-other-columns}
 
 ::: tip Already done in session 9
 A new column from a formula on other columns, `drop`, `rename`:
@@ -211,7 +242,7 @@ loans["repaid_share"] = (1 - loans["outstanding"] / loans["amount"]).round(4)
 loans[["loan_id", "amount", "outstanding", "repaid_share"]].head(3)
 ```
 
-## 8. Two currencies: `np.where` {#two-currencies-np-where}
+### 2.2. Two currencies: `np.where` {#two-currencies-np-where}
 
 **The trap.** `loans["outstanding"].sum()` adds EUR and USD as if they were the
 same money. The USD part, on its own:
@@ -239,7 +270,7 @@ The rate is a variable with a name in capitals: a constant (SAS: `%let
 usd_per_eur = 1.1620;`). In your daily work it comes from a table of rates -
 joining tables is session 14.
 
-## 9. Bands: `np.select` {#bands-np-select}
+### 2.3. Bands: `np.select` {#bands-np-select}
 
 The days-past-due bands 0 / 1-30 / 31-90 / 90+, as SQL `CASE WHEN` with several
 `WHEN`s. [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) takes the list of conditions, the list of choices, and the
@@ -275,7 +306,7 @@ Add the band `"1-7"` for 1 - 7 days past due, before `"1-30"` (which then
 means 8 - 30). How many loans has each band now?
 :::
 
-## 10. Totals on a column {#totals-on-a-column}
+### 2.4. Totals on a column {#totals-on-a-column}
 
 `sum`, `mean`, `min`, `max`, `count` on a column give one number - SQL aggregates
 without `GROUP BY`, `PROC MEANS` without `CLASS`. [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html) with a list gives several at
@@ -289,7 +320,7 @@ loans["interest_rate"].agg(["count", "sum", "mean", "min", "max"])
 `count` counts the values that are not missing; `len(loans)` counts all rows.
 The sum of a mask counts the rows where it is `True` (session 10): `(loans["days_past_due"] > 0).sum()`.
 
-## 11. Across a row: `axis=1` {#across-a-row-axis-1}
+### 2.5. Across a row: `axis=1` {#across-a-row-axis-1}
 
 The same methods work **across** a row, over several columns, with `axis=1`
 ("across the columns"). Here, for each loan, the outstanding plus one year of
@@ -305,7 +336,7 @@ loans[["loan_id", "outstanding", "yearly_interest", "owed_in_a_year"]].head(3)
 `axis=0` (the default) is down a column; `axis=1` across a row. SAS:
 `sum(of outstanding yearly_interest)` in a DATA step.
 
-## 12. The trap: the plain and the weighted average {#the-plain-and-the-weighted-average}
+### 2.6. The trap: the plain and the weighted average {#the-plain-and-the-weighted-average}
 
 `mean()` counts a loan of 500 EUR as much as a loan of 5 million. The committee
 expects the rate that the portfolio really earns: the average **weighted** by the
@@ -332,7 +363,7 @@ larger. Which one is true for our portfolio? Step 5 of the homework calculates
 it.
 :::
 
-## 13. Sorting: `sort_values` and the top N {#sorting-sort-values-and-the-top-n}
+### 2.7. Sorting: `sort_values` and the top N {#sorting-sort-values-and-the-top-n}
 
 [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY
 stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;`
@@ -364,12 +395,16 @@ pd.options.display.float_format = "{:,.2f}".format
 It changes only how numbers are shown, not the numbers.
 :::
 
-::: info Now: case 2 (42 min)
-Open `11-select-and-calculate/practice/case2-portfolio-in-eur.ipynb`: the
-portfolio in EUR. See [Practice](#practice).
-:::
+## Practice 2: case 2, the portfolio in EUR {#practice-2}
 
-## 14. Summary
+**Case 2** - `case2-portfolio-in-eur.ipynb` (in the same folder as case 1),
+**42 min**: the portfolio in EUR. The amounts converted, the share repaid, the
+DPD bands, the totals and the weighted rate, the 10 largest problem loans, the
+reconciliation of the bands (7 steps).
+
+Then we discuss the errors and the different solutions (about 10 min).
+
+## 3. Summary
 
 | Topic | Remember |
 |-------|----------|
@@ -383,28 +418,6 @@ portfolio in EUR. See [Practice](#practice).
 | Totals | `sum`, `mean`, `min`, `max`, `count`; [`agg([...])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html); `axis=1` across a row |
 | Weighted average | `(rate * outstanding).sum() / outstanding.sum()` |
 | Sorting | [`sort_values([...], ascending=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html); the top N = sort + `head(n)` |
-
-## Practice
-
-Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework)
-in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)).
-The cases are **Jupyter notebooks** in `11-select-and-calculate/practice/`. Choose
-the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of
-the repository, and run the **Setup** cell first.
-
-Each case is one process in steps. Each step has its description, a cell for
-**your code** (replace each `None`) and a **check** cell (`OK`, `FAIL` or `TODO`).
-Stuck in a step? Run the cell **"If the step before did not work, run this
-cell"** at the start of the next step: it loads the right result of the step
-before, and you go on.
-
-| Case | Notebook | Time | What you do |
-|------|----------|------|-------------|
-| 1 | `case1-watch-list.ipynb` | 40 min | The watch list for the risk committee: the loans of stage 2 or 3 with one `loc`; how many and how much in EUR; rows with `iloc` and `loc`; a marked copy; the reconciliation with the whole portfolio (6 steps) |
-| 2 | `case2-portfolio-in-eur.ipynb` | 42 min | The portfolio in EUR: the amounts converted, the share repaid, the DPD bands, the totals and the weighted rate, the 10 largest problem loans, the reconciliation of the bands (7 steps) |
-
-After each case we discuss the errors and the different solutions (about 10
-min).
 
 ## Homework
 

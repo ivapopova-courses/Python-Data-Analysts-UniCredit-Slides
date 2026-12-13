@@ -60,508 +60,580 @@ msgstr "сортирате по няколко колони и вземате п
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:20
-msgid "Today is a **workshop**: a short demo, then you solve a case yourself, then we discuss it - twice. The demo is this page; the cases are notebooks."
-msgstr "Днес е **практическо занятие (workshop)**: кратка демонстрация, после сами решавате казус, после го обсъждаме - два пъти. Демонстрацията е тази страница; казусите са notebooks."
+msgid "Today is a **workshop** in two parts. Each part is a short demo on this page, then a case you solve alone in a notebook, then a discussion:"
+msgstr "Днес е **практическо занятие (workshop)** от две части. Всяка част е кратко демо на тази страница, после казус, който решавате сами в notebook, после обсъждане:"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:23
+msgid "**Part 1:** [Demo 1](#demo-1) (selecting rows and columns), then [Practice 1](#practice-1) (case 1, the watch list)."
+msgstr "**Част 1:** [Демо 1](#demo-1) (избор на редове и колони), после [Упражнение 1](#practice-1) (казус 1, списъкът за наблюдение)."
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:25
+msgid "**Part 2:** [Demo 2](#demo-2) (new columns, totals and sorting), then [Practice 2](#practice-2) (case 2, the portfolio in EUR)."
+msgstr "**Част 2:** [Демо 2](#demo-2) (нови колони, суми и сортиране), после [Упражнение 2](#practice-2) (казус 2, портфейлът в EUR)."
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:28
 msgid "From SQL and SAS to pandas - the stage 2 and 3 loans, in EUR, the largest first:"
 msgstr "От SQL и SAS към pandas - кредитите в етап 2 и 3, в EUR, най-големите първи:"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:44
+#: site/lectures/11-select-and-calculate.md:49
 msgid "The same in pandas:"
 msgstr "Същото в pandas:"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:56
+#: site/lectures/11-select-and-calculate.md:61
 msgid "Each line has one job: `loc` is the `WHERE` and the `KEEP=`, `np.where` is the `CASE WHEN`, `sort_values` is the `ORDER BY`. Today we take them one by one."
 msgstr "Всеки ред има една задача: `loc` е `WHERE` и `KEEP=`, `np.where` е `CASE WHEN`, `sort_values` е `ORDER BY`. Днес ги разглеждаме един по един."
 
 #. box title
-#: site/lectures/11-select-and-calculate.md:59
+#: site/lectures/11-select-and-calculate.md:64
 msgid "The examples are notebook cells"
 msgstr "Примерите са клетки на notebook"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:60
+#: site/lectures/11-select-and-calculate.md:65
 msgid "As in [lecture 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line, and it reads its file again because it starts from zero."
 msgstr "Както в [лекция 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред и чете файла си отново, защото започва от нулата."
 
 #. heading 2
-#: site/lectures/11-select-and-calculate.md:65
-msgid "1. `loc`: rows and columns together"
-msgstr "1. `loc`: редове и колони едновременно"
+#: site/lectures/11-select-and-calculate.md:70
+msgid "1. Demo 1: selecting rows and columns"
+msgstr "1. Демо 1: избор на редове и колони"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:72
+msgid "**Part 1 of the session.** A short demo (about 25 min), then you solve [case 1](#practice-1) alone."
+msgstr "**Част 1 от занятието.** Кратко демо (около 25 мин), после решавате сами [казус 1](#practice-1)."
+
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:75
+msgid "1.1. `loc`: rows and columns together"
+msgstr "1.1. `loc`: редове и колони едновременно"
 
 #. box title
-#: site/lectures/11-select-and-calculate.md:67
+#: site/lectures/11-select-and-calculate.md:77
 msgid "Already done in session 10"
 msgstr "Вече го направихме в занятие 10"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:68
+#: site/lectures/11-select-and-calculate.md:78
 msgid "A **mask** (a Series of `True` / `False`) selects rows: `loans[loans[\"stage\"] == 3]`; several conditions with `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) for SQL `IN`, `between`, `str.startswith`: [lecture 10, section 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where). A list of names selects columns: [lecture 9, section 4.2](./09-numpy-pandas-intro.md#columns)."
 msgstr "**Маска** (Series от `True` / `False`) избира редове: `loans[loans[\"stage\"] == 3]`; няколко условия с `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) за SQL `IN`, `between`, `str.startswith`: [лекция 10, раздел 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where). Списък от имена избира колони: [лекция 9, раздел 4.2](./09-numpy-pandas-intro.md#columns)."
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:74
+#: site/lectures/11-select-and-calculate.md:84
 msgid "[`loc[rows, columns]`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html) does both in one step: the mask for the rows, before the comma; the list of columns after it. It is SQL `SELECT cols FROM loans WHERE ...`, and SAS `KEEP=` with `WHERE`. The loans of stage 2 or 3, four columns:"
 msgstr "[`loc[rows, columns]`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html) прави и двете с една стъпка: маската за редовете - преди запетаята; списъкът с колони - след нея. Това е SQL `SELECT cols FROM loans WHERE ...` и SAS `KEEP=` с `WHERE`. Кредитите в етап 2 или 3, четири колони:"
 
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:85
-msgid "2. One row, one value: `loc` with a label"
-msgstr "2. Един ред, една стойност: `loc` с етикет"
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:95
+msgid "1.2. One row, one value: `loc` with a label"
+msgstr "1.2. Един ред, една стойност: `loc` с етикет"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:87
+#: site/lectures/11-select-and-calculate.md:97
 msgid "Every row has a **label**, its index ([lecture 9, section 4.4](./09-numpy-pandas-intro.md#the-index)): by default `0, 1, 2, ...`. `loc` with a label and a column name gives one value - the cell in that row and that column:"
 msgstr "Всеки ред има **етикет (label)** - своя index ([лекция 9, раздел 4.4](./09-numpy-pandas-intro.md#the-index)): по подразбиране `0, 1, 2, ...`. `loc` с етикет и име на колона дава една стойност - клетката в този ред и тази колона:"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:96
+#: site/lectures/11-select-and-calculate.md:106
 msgid "`loans.loc[5]` alone gives the whole row, as a Series."
 msgstr "Само `loans.loc[5]` дава целия ред, като Series."
 
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:98
-msgid "3. `iloc`: by position"
-msgstr "3. `iloc`: по позиция"
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:108
+msgid "1.3. `iloc`: by position"
+msgstr "1.3. `iloc`: по позиция"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:100
+#: site/lectures/11-select-and-calculate.md:110
 msgid "[`iloc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html) (\"integer location\") counts the **positions**, from 0, like a list - the end is not included. The first 5 rows and the first 3 columns, like SAS `OBS=5` with the first three variables:"
 msgstr "[`iloc`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iloc.html) (\"integer location\") брои **позициите**, от 0, като в list - краят не е включен. Първите 5 реда и първите 3 колони, като SAS `OBS=5` с първите три променливи:"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:109
+#: site/lectures/11-select-and-calculate.md:119
 msgid "`iloc[-1]` is the last row, as in a list. Use `iloc` only when the position itself matters (the first row, the last 5); for everything else, `loc` with masks and names."
 msgstr "`iloc[-1]` е последният ред, като в list. Използвайте `iloc` само когато самата позиция е важна (първият ред, последните 5); за всичко друго - `loc` с маски и имена."
 
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:113
-msgid "4. The trap: the labels stay after a filter"
-msgstr "4. Капанът: етикетите остават след филтър"
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:123
+msgid "1.4. The trap: the labels stay after a filter"
+msgstr "1.4. Капанът: етикетите остават след филтър"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:115
+#: site/lectures/11-select-and-calculate.md:125
 msgid "A filter keeps the labels of the rows it keeps. The watch list starts with the labels `1, 2, 7`, not `0, 1, 2`:"
 msgstr "Филтърът запазва етикетите на редовете, които оставя. Списъкът за наблюдение започва с етикетите `1, 2, 7`, а не `0, 1, 2`:"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:124
+#: site/lectures/11-select-and-calculate.md:134
 msgid "So `loc[2]` (the label 2) and `iloc[2]` (the third row) are **different** rows now. [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) numbers the rows again from 0, and drops the old labels:"
 msgstr "Затова `loc[2]` (етикетът 2) и `iloc[2]` (третият ред) вече са **различни** редове. [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) номерира редовете отново от 0 и премахва старите етикети:"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:133
+#: site/lectures/11-select-and-calculate.md:143
 msgid "A sort keeps the labels too. SAS has no such labels: `_N_` is always the position. Keep the old labels when they help you find a row in the original table; reset them when they mean nothing."
 msgstr "Сортирането също запазва етикетите. В SAS няма такива етикети: `_N_` винаги е позицията. Запазете старите етикети, когато ви помагат да намерите реда в оригиналната таблица; нулирайте ги, когато не означават нищо."
 
 #. box title
-#: site/lectures/11-select-and-calculate.md:137 site/lectures/11-select-and-calculate.md:273
+#: site/lectures/11-select-and-calculate.md:147 site/lectures/11-select-and-calculate.md:304
 msgid "Try it"
 msgstr "Пробвайте"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:138
+#: site/lectures/11-select-and-calculate.md:148
 msgid "In the last example, sort `watch` by `outstanding` from the largest first. Which `loan_id` do `watch.loc[2]` and `watch.iloc[2]` give now? Predict, then run."
 msgstr "В последния пример сортирайте `watch` по `outstanding`, от най-голямото. Кой `loan_id` дават сега `watch.loc[2]` и `watch.iloc[2]`? Предвидете, после пуснете."
 
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:142
-msgid "5. The trap: `and`, `or` and the brackets"
-msgstr "5. Капанът: `and`, `or` и скобите"
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:152
+msgid "1.5. The trap: `and`, `or` and the brackets"
+msgstr "1.5. Капанът: `and`, `or` и скобите"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:144
+#: site/lectures/11-select-and-calculate.md:154
 msgid "Python's `and` / `or` work on **one** `True` or `False`. A mask has 400 of them, so pandas stops with an error:"
 msgstr "`and` / `or` на Python работят с **едно** `True` или `False`. Маската има 400 такива, затова pandas спира с грешка:"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:152
+#: site/lectures/11-select-and-calculate.md:162
 msgid "On masks, use `&` (and), `|` (or), `~` (not), with **each condition in brackets**: `(loans[\"stage\"] >= 2) & (loans[\"currency\"] == \"EUR\")`. Without the brackets, `&` is done before `>=` and `==`, and you get another error. The rule is in [lecture 10, section 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where)."
 msgstr "С маски използвайте `&` (и), `|` (или), `~` (не), с **всяко условие в скоби**: `(loans[\"stage\"] >= 2) & (loans[\"currency\"] == \"EUR\")`. Без скобите `&` се изпълнява преди `>=` и `==`, и получавате друга грешка. Правилото е в [лекция 10, раздел 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where)."
 
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:157
-msgid "6. Change a filtered table: `.copy()`, or one `loc`"
-msgstr "6. Промяна на филтрирана таблица: `.copy()` или един `loc`"
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:167
+msgid "1.6. Change a filtered table: `.copy()`, or one `loc`"
+msgstr "1.6. Промяна на филтрирана таблица: `.copy()` или един `loc`"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:159
+#: site/lectures/11-select-and-calculate.md:169
 msgid "A filtered table that you want to change: make it a separate table with [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html) first. Then a new column goes into the copy only:"
 msgstr "Филтрирана таблица, която искате да промените: първо я направете отделна таблица с [`.copy()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.copy.html). Тогава новата колона отива само в копието:"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:169
+#: site/lectures/11-select-and-calculate.md:179
 msgid "To change rows **of the original** table - SQL `UPDATE loans SET ... WHERE ...` - use **one** `loc`, with the mask and the column:"
 msgstr "За да промените редове **на оригиналната** таблица - SQL `UPDATE loans SET ... WHERE ...` - използвайте **един** `loc`, с маската и колоната:"
 
 #. box title
-#: site/lectures/11-select-and-calculate.md:179
+#: site/lectures/11-select-and-calculate.md:189
 msgid "Two brackets in a row change nothing"
 msgstr "Две скоби една след друга не променят нищо"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:180
+#: site/lectures/11-select-and-calculate.md:190
 msgid "`loans[loans[\"stage\"] == 3][\"outstanding\"] = 0` changes a temporary table, and `loans` stays as it was. pandas 2.2 warns with `SettingWithCopyWarning`; pandas 3 (the site) warns with `ChainedAssignmentError`. pandas 3 has **copy-on-write**: a filtered table always behaves as a separate copy. `.copy()` and one `loc` work the same in both versions."
 msgstr "`loans[loans[\"stage\"] == 3][\"outstanding\"] = 0` променя временна таблица, а `loans` остава същата. pandas 2.2 предупреждава с `SettingWithCopyWarning`; pandas 3 (на сайта) предупреждава с `ChainedAssignmentError`. pandas 3 има **copy-on-write**: филтрираната таблица винаги се държи като отделно копие. `.copy()` и един `loc` работят еднакво и в двете версии."
 
 #. box title
-#: site/lectures/11-select-and-calculate.md:187
+#: site/lectures/11-select-and-calculate.md:197
 msgid "Check yourself: `watch = loans[loans[\"stage\"] == 3]`, then `watch[\"flag\"] = 1`. Does `loans` get the column `flag`?"
 msgstr "Проверете се: `watch = loans[loans[\"stage\"] == 3]`, после `watch[\"flag\"] = 1`. Получава ли `loans` колоната `flag`?"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:188
+#: site/lectures/11-select-and-calculate.md:198
 msgid "No. `watch` is a new table (in pandas 3 always a copy); only `watch` gets the column. pandas 2.2 still shows a `SettingWithCopyWarning`, because it cannot know whether you wanted to change `loans` too. Write `.copy()` and the warning is gone."
 msgstr "Не. `watch` е нова таблица (в pandas 3 винаги копие); само `watch` получава колоната. pandas 2.2 все пак показва `SettingWithCopyWarning`, защото не може да знае дали не сте искали да промените и `loans`. Напишете `.copy()` и предупреждението изчезва."
 
-#. box title
-#: site/lectures/11-select-and-calculate.md:193
-msgid "Now: case 1 (40 min)"
-msgstr "Сега: казус 1 (40 мин)"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:194
-msgid "Open `11-select-and-calculate/practice/case1-watch-list.ipynb`: the watch list for the risk committee. See [Practice](#practice)."
-msgstr "Отворете `11-select-and-calculate/practice/case1-watch-list.ipynb`: списъкът за наблюдение за рисковия комитет. Вижте [Упражнения](#practice)."
-
 #. heading 2
-#: site/lectures/11-select-and-calculate.md:198
-msgid "7. A column from other columns"
-msgstr "7. Колона от други колони"
-
-#. box title
-#: site/lectures/11-select-and-calculate.md:200
-msgid "Already done in session 9"
-msgstr "Вече го направихме в занятие 9"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:201
-msgid "A new column from a formula on other columns, `drop`, `rename`: [lecture 9, section 4.2](./09-numpy-pandas-intro.md#columns)."
-msgstr "Нова колона от формула с други колони, `drop`, `rename`: [лекция 9, раздел 4.2](./09-numpy-pandas-intro.md#columns)."
+#: site/lectures/11-select-and-calculate.md:203
+msgid "Practice 1: case 1, the watch list"
+msgstr "Упражнение 1: казус 1, списъкът за наблюдение"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:205
-msgid "The share of each loan that is already repaid, rounded to 4 digits - SAS `repaid_share = round(1 - outstanding / amount, 0.0001);`:"
-msgstr "Делът от всеки кредит, който вече е погасен, закръглен до 4 цифри - SAS `repaid_share = round(1 - outstanding / amount, 0.0001);`:"
-
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:214
-msgid "8. Two currencies: `np.where`"
-msgstr "8. Две валути: `np.where`"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:216
-msgid "**The trap.** `loans[\"outstanding\"].sum()` adds EUR and USD as if they were the same money. The USD part, on its own:"
-msgstr "**Капанът.** `loans[\"outstanding\"].sum()` събира EUR и USD, като че ли са едни и същи пари. Частта в USD, отделно:"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:224
-msgid "Convert first, then add. With the rate of 30.09, 1.1620 USD for 1 EUR, a USD amount in EUR is `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) is `CASE WHEN` with two branches (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
-msgstr "Първо преобразувайте, после събирайте. С курса от 30.09, 1.1620 USD за 1 EUR, сума в USD е в EUR `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) е `CASE WHEN` с два клона (припомняне: [лекция 9, раздел 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:238
-msgid "The rate is a variable with a name in capitals: a constant (SAS: `%let usd_per_eur = 1.1620;`). In your daily work it comes from a table of rates - joining tables is session 14."
-msgstr "Курсът е променлива с име с главни букви: константа (SAS: `%let usd_per_eur = 1.1620;`). В ежедневната ви работа той идва от таблица с курсове - свързването на таблици е в занятие 14."
-
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:242
-msgid "9. Bands: `np.select`"
-msgstr "9. Интервали: `np.select`"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:244
-msgid "The days-past-due bands 0 / 1-30 / 31-90 / 90+, as SQL `CASE WHEN` with several `WHEN`s. [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) takes the list of conditions, the list of choices, and the `default` for the rows that meet no condition:"
-msgstr "Интервалите на дните просрочие 0 / 1-30 / 31-90 / 90+, като SQL `CASE WHEN` с няколко `WHEN`. [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) приема списъка с условия, списъка с избори и `default` за редовете, които не отговарят на нито едно условие:"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:257
-msgid "**The trap: the order.** As in SQL, the **first** true condition wins. `0` also meets `dpd <= 90`, so with the widest condition first, almost everything falls into `31-90`:"
-msgstr "**Капанът: редът.** Както в SQL, печели **първото** вярно условие. `0` също отговаря на `dpd <= 90`, затова с най-широкото условие отпред почти всичко попада в `31-90`:"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:270
-msgid "Without `default`, the rows that meet no condition get `0` - with text choices, NumPy stops with a `TypeError`. Always give the `default` (SQL `ELSE`)."
-msgstr "Без `default` редовете, които не отговарят на нито едно условие, получават `0` - с текстови избори NumPy спира с `TypeError`. Винаги давайте `default` (SQL `ELSE`)."
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:274
-msgid "Add the band `\"1-7\"` for 1 - 7 days past due, before `\"1-30\"` (which then means 8 - 30). How many loans has each band now?"
-msgstr "Добавете интервала `\"1-7\"` за 1 - 7 дни просрочие, преди `\"1-30\"` (който тогава означава 8 - 30). Колко кредита има сега във всеки интервал?"
-
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:278
-msgid "10. Totals on a column"
-msgstr "10. Суми и средни на колона"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:280
-msgid "`sum`, `mean`, `min`, `max`, `count` on a column give one number - SQL aggregates without `GROUP BY`, `PROC MEANS` without `CLASS`. [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html) with a list gives several at once:"
-msgstr "`sum`, `mean`, `min`, `max`, `count` върху колона дават едно число - агрегатите на SQL без `GROUP BY`, `PROC MEANS` без `CLASS`. [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html) със списък дава няколко наведнъж:"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:289
-msgid "`count` counts the values that are not missing; `len(loans)` counts all rows. The sum of a mask counts the rows where it is `True` (session 10): `(loans[\"days_past_due\"] > 0).sum()`."
-msgstr "`count` брои стойностите, които не липсват; `len(loans)` брои всички редове. Сумата на маска брои редовете, в които тя е `True` (занятие 10): `(loans[\"days_past_due\"] > 0).sum()`."
-
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:292
-msgid "11. Across a row: `axis=1`"
-msgstr "11. По ред: `axis=1`"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:294
-msgid "The same methods work **across** a row, over several columns, with `axis=1` (\"across the columns\"). Here, for each loan, the outstanding plus one year of interest:"
-msgstr "Същите методи работят и **по ред**, през няколко колони, с `axis=1` (\"през колоните\"). Тук, за всеки кредит, непогасената сума плюс лихвата за една година:"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:305
-msgid "`axis=0` (the default) is down a column; `axis=1` across a row. SAS: `sum(of outstanding yearly_interest)` in a DATA step."
-msgstr "`axis=0` (по подразбиране) е надолу по колона; `axis=1` - по ред. SAS: `sum(of outstanding yearly_interest)` в DATA step."
-
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:308
-msgid "12. The trap: the plain and the weighted average"
-msgstr "12. Капанът: обикновената и претеглената средна"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:310
-msgid "`mean()` counts a loan of 500 EUR as much as a loan of 5 million. The committee expects the rate that the portfolio really earns: the average **weighted** by the outstanding, `sum(rate x outstanding) / sum(outstanding)`. SQL: `SUM(interest_rate * outstanding_eur) / SUM(outstanding_eur)`; SAS: `PROC MEANS` with `WEIGHT outstanding_eur;`. The weights in EUR, so that one currency is used:"
-msgstr "`mean()` брои кредит от 500 EUR колкото кредит от 5 милиона. Комитетът очаква лихвата, която портфейлът наистина носи: средната, **претеглена** с непогасената сума, `sum(rate x outstanding) / sum(outstanding)`. SQL: `SUM(interest_rate * outstanding_eur) / SUM(outstanding_eur)`; SAS: `PROC MEANS` с `WEIGHT outstanding_eur;`. Теглата са в EUR, за да се използва една валута:"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:326
-msgid "The weighted rate is lower: the large loans have lower rates."
-msgstr "Претеглената лихва е по-ниска: големите кредити имат по-ниски лихви."
-
-#. box title
-#: site/lectures/11-select-and-calculate.md:328
-msgid "Check yourself: the plain average of the days past due is 8.35. When is the average weighted by the outstanding smaller?"
-msgstr "Проверете се: обикновената средна на дните просрочие е 8.35. Кога средната, претеглена с непогасената сума, е по-малка?"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:329
-msgid "When the large loans are late less often than the small ones: they weigh more, and they bring the average down. If the large loans are the late ones, it is larger. Which one is true for our portfolio? Step 5 of the homework calculates it."
-msgstr "Когато големите кредити закъсняват по-рядко от малките: те тежат повече и свалят средната. Ако големите кредити са закъснелите, тя е по-голяма. Кое е вярно за нашия портфейл? Стъпка 5 от домашното го изчислява."
-
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:335
-msgid "13. Sorting: `sort_values` and the top N"
-msgstr "13. Сортиране: `sort_values` и първите N"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:337
-msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (tip: the first sort, [lecture 9, section 4.3](./09-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
-msgstr "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) със списък от колони и списък от посоки - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (припомняне: първото сортиране, [лекция 9, раздел 4.3](./09-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:347
-msgid "**The top N** = sort, then [`head(n)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) - SQL `FETCH FIRST 5 ROWS ONLY`, SAS `OBS=5`. The 5 largest loans of stage 3:"
-msgstr "**Първите N** = сортиране, после [`head(n)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) - SQL `FETCH FIRST 5 ROWS ONLY`, SAS `OBS=5`. Петте най-големи кредита в етап 3:"
-
-#. box title
-#: site/lectures/11-select-and-calculate.md:356
-msgid "No more `1.2e+06`"
-msgstr "Без повече `1.2e+06`"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:357
-msgid "Large numbers in a table can show as `1.2e+06`. One line at the top of your notebook shows all floats with a thousands separator and 2 decimals:"
-msgstr "Големите числа в таблица може да се показват като `1.2e+06`. Един ред в началото на notebook-а показва всички floats с разделител за хилядите и 2 знака след запетаята:"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:364
-msgid "It changes only how numbers are shown, not the numbers."
-msgstr "Това променя само как се показват числата, не самите числа."
-
-#. box title
-#: site/lectures/11-select-and-calculate.md:367
-msgid "Now: case 2 (42 min)"
-msgstr "Сега: казус 2 (42 мин)"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:368
-msgid "Open `11-select-and-calculate/practice/case2-portfolio-in-eur.ipynb`: the portfolio in EUR. See [Practice](#practice)."
-msgstr "Отворете `11-select-and-calculate/practice/case2-portfolio-in-eur.ipynb`: портфейлът в EUR. Вижте [Упражнения](#practice)."
-
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:372
-msgid "14. Summary"
-msgstr "14. Обобщение"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:374
-msgid "Topic"
-msgstr "Тема"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:374
-msgid "Remember"
-msgstr "Запомнете"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:376
-msgid "`loans.loc[mask, [\"a\", \"b\"]]` = `SELECT a, b ... WHERE`; `loc[label, \"col\"]` one value"
-msgstr "`loans.loc[mask, [\"a\", \"b\"]]` = `SELECT a, b ... WHERE`; `loc[label, \"col\"]` - една стойност"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:377
-msgid "by position, from 0, the end not included; `iloc[-1]` the last row"
-msgstr "по позиция, от 0, краят не е включен; `iloc[-1]` - последният ред"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:378
-msgid "Labels"
-msgstr "Етикети"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:378
-msgid "a filter or a sort keeps them: `loc[2]` is not `iloc[2]`; [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html)"
-msgstr "филтър или сортиране ги запазва: `loc[2]` не е `iloc[2]`; [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html)"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:379
-msgid "Masks"
-msgstr "Маски"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:379
-msgid "`&`, `\\|`, `~`, each condition in brackets - never `and` / `or`"
-msgstr "`&`, `\\|`, `~`, всяко условие в скоби - никога `and` / `or`"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:380
-msgid "Change a table"
-msgstr "Промяна на таблица"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:380
-msgid "`.copy()` first, or one `loc[mask, \"col\"] = value`; never `df[mask][\"col\"] = ...`"
-msgstr "първо `.copy()`, или един `loc[mask, \"col\"] = value`; никога `df[mask][\"col\"] = ...`"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:381
-msgid "New columns"
-msgstr "Нови колони"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:381
-msgid "formulas; [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) for two branches; [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) with `default` - the first true wins"
-msgstr "формули; [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) за два клона; [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) с `default` - печели първото вярно"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:382
-msgid "Currencies"
-msgstr "Валути"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:382
-msgid "convert first, then add"
-msgstr "първо преобразувайте, после събирайте"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:383
-msgid "Totals"
-msgstr "Суми"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:383
-msgid "`sum`, `mean`, `min`, `max`, `count`; [`agg([...])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html); `axis=1` across a row"
-msgstr "`sum`, `mean`, `min`, `max`, `count`; [`agg([...])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html); `axis=1` - по ред"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:384
-msgid "Weighted average"
-msgstr "Претеглена средна"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:385
-msgid "Sorting"
-msgstr "Сортиране"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:385
-msgid "[`sort_values([...], ascending=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html); the top N = sort + `head(n)`"
-msgstr "[`sort_values([...], ascending=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html); първите N = сортиране + `head(n)`"
-
-#. heading 2
-#: site/lectures/11-select-and-calculate.md:387
-msgid "Practice"
-msgstr "Упражнения"
-
-#. paragraph
-#: site/lectures/11-select-and-calculate.md:389
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). The cases are **Jupyter notebooks** in `11-select-and-calculate/practice/`. Choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository, and run the **Setup** cell first."
 msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Казусите са **Jupyter notebooks** в `11-select-and-calculate/practice/`. Изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то, и първо пуснете клетката **Setup**."
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:395
+#: site/lectures/11-select-and-calculate.md:211
 msgid "Each case is one process in steps. Each step has its description, a cell for **your code** (replace each `None`) and a **check** cell (`OK`, `FAIL` or `TODO`). Stuck in a step? Run the cell **\"If the step before did not work, run this cell\"** at the start of the next step: it loads the right result of the step before, and you go on."
 msgstr "Всеки казус е един процес на стъпки. Всяка стъпка има описание, клетка за **your code** (заменете всяко `None`) и клетка за **проверка** (`OK`, `FAIL` или `TODO`). Заседнахте на някоя стъпка? Пуснете клетката **\"If the step before did not work, run this cell\"** в началото на следващата стъпка: тя зарежда верния резултат от предишната стъпка и продължавате."
 
-#. table cell
-#: site/lectures/11-select-and-calculate.md:401
-msgid "Case"
-msgstr "Казус"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:401
-msgid "Notebook"
-msgstr "Notebook"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:401
-msgid "Time"
-msgstr "Време"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:401
-msgid "What you do"
-msgstr "Какво правите"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:403
-msgid "40 min"
-msgstr "40 мин"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:403
-msgid "The watch list for the risk committee: the loans of stage 2 or 3 with one `loc`; how many and how much in EUR; rows with `iloc` and `loc`; a marked copy; the reconciliation with the whole portfolio (6 steps)"
-msgstr "Списъкът за наблюдение за рисковия комитет: кредитите в етап 2 или 3 с един `loc`; колко са и колко е сумата в EUR; редове с `iloc` и `loc`; маркирано копие; сверката с целия портфейл (6 стъпки)"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:404
-msgid "42 min"
-msgstr "42 мин"
-
-#. table cell
-#: site/lectures/11-select-and-calculate.md:404
-msgid "The portfolio in EUR: the amounts converted, the share repaid, the DPD bands, the totals and the weighted rate, the 10 largest problem loans, the reconciliation of the bands (7 steps)"
-msgstr "Портфейлът в EUR: преобразуваните суми, погасеният дял, интервалите на дните просрочие, сумите и претеглената лихва, 10-те най-големи проблемни кредита, сверката на интервалите (7 стъпки)"
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:217
+msgid "**Case 1** - `case1-watch-list.ipynb`, **40 min**: the watch list for the risk committee. The loans of stage 2 or 3 with one `loc`; how many and how much in EUR; rows with `iloc` and `loc`; a marked copy; the reconciliation with the whole portfolio (6 steps)."
+msgstr "**Казус 1** - `case1-watch-list.ipynb`, **40 мин**: списъкът за наблюдение за рисковия комитет. Кредитите в етап 2 или 3 с един `loc`; колко са и колко е сумата в EUR; редове с `iloc` и `loc`; маркирано копие; сверката с целия портфейл (6 стъпки)."
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:406
-msgid "After each case we discuss the errors and the different solutions (about 10 min)."
-msgstr "След всеки казус обсъждаме грешките и различните решения (около 10 мин)."
+#: site/lectures/11-select-and-calculate.md:222 site/lectures/11-select-and-calculate.md:405
+msgid "Then we discuss the errors and the different solutions (about 10 min)."
+msgstr "После обсъждаме грешките и различните решения (около 10 мин)."
 
 #. heading 2
+#: site/lectures/11-select-and-calculate.md:224
+msgid "2. Demo 2: new columns, totals and sorting"
+msgstr "2. Демо 2: нови колони, суми и сортиране"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:226
+msgid "**Part 2 of the session.** A short demo (about 25 min), then you solve [case 2](#practice-2) alone."
+msgstr "**Част 2 от занятието.** Кратко демо (около 25 мин), после решавате сами [казус 2](#practice-2)."
+
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:229
+msgid "2.1. A column from other columns"
+msgstr "2.1. Колона от други колони"
+
+#. box title
+#: site/lectures/11-select-and-calculate.md:231
+msgid "Already done in session 9"
+msgstr "Вече го направихме в занятие 9"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:232
+msgid "A new column from a formula on other columns, `drop`, `rename`: [lecture 9, section 4.2](./09-numpy-pandas-intro.md#columns)."
+msgstr "Нова колона от формула с други колони, `drop`, `rename`: [лекция 9, раздел 4.2](./09-numpy-pandas-intro.md#columns)."
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:236
+msgid "The share of each loan that is already repaid, rounded to 4 digits - SAS `repaid_share = round(1 - outstanding / amount, 0.0001);`:"
+msgstr "Делът от всеки кредит, който вече е погасен, закръглен до 4 цифри - SAS `repaid_share = round(1 - outstanding / amount, 0.0001);`:"
+
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:245
+msgid "2.2. Two currencies: `np.where`"
+msgstr "2.2. Две валути: `np.where`"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:247
+msgid "**The trap.** `loans[\"outstanding\"].sum()` adds EUR and USD as if they were the same money. The USD part, on its own:"
+msgstr "**Капанът.** `loans[\"outstanding\"].sum()` събира EUR и USD, като че ли са едни и същи пари. Частта в USD, отделно:"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:255
+msgid "Convert first, then add. With the rate of 30.09, 1.1620 USD for 1 EUR, a USD amount in EUR is `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) is `CASE WHEN` with two branches (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+msgstr "Първо преобразувайте, после събирайте. С курса от 30.09, 1.1620 USD за 1 EUR, сума в USD е в EUR `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) е `CASE WHEN` с два клона (припомняне: [лекция 9, раздел 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:269
+msgid "The rate is a variable with a name in capitals: a constant (SAS: `%let usd_per_eur = 1.1620;`). In your daily work it comes from a table of rates - joining tables is session 14."
+msgstr "Курсът е променлива с име с главни букви: константа (SAS: `%let usd_per_eur = 1.1620;`). В ежедневната ви работа той идва от таблица с курсове - свързването на таблици е в занятие 14."
+
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:273
+msgid "2.3. Bands: `np.select`"
+msgstr "2.3. Интервали: `np.select`"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:275
+msgid "The days-past-due bands 0 / 1-30 / 31-90 / 90+, as SQL `CASE WHEN` with several `WHEN`s. [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) takes the list of conditions, the list of choices, and the `default` for the rows that meet no condition:"
+msgstr "Интервалите на дните просрочие 0 / 1-30 / 31-90 / 90+, като SQL `CASE WHEN` с няколко `WHEN`. [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) приема списъка с условия, списъка с избори и `default` за редовете, които не отговарят на нито едно условие:"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:288
+msgid "**The trap: the order.** As in SQL, the **first** true condition wins. `0` also meets `dpd <= 90`, so with the widest condition first, almost everything falls into `31-90`:"
+msgstr "**Капанът: редът.** Както в SQL, печели **първото** вярно условие. `0` също отговаря на `dpd <= 90`, затова с най-широкото условие отпред почти всичко попада в `31-90`:"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:301
+msgid "Without `default`, the rows that meet no condition get `0` - with text choices, NumPy stops with a `TypeError`. Always give the `default` (SQL `ELSE`)."
+msgstr "Без `default` редовете, които не отговарят на нито едно условие, получават `0` - с текстови избори NumPy спира с `TypeError`. Винаги давайте `default` (SQL `ELSE`)."
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:305
+msgid "Add the band `\"1-7\"` for 1 - 7 days past due, before `\"1-30\"` (which then means 8 - 30). How many loans has each band now?"
+msgstr "Добавете интервала `\"1-7\"` за 1 - 7 дни просрочие, преди `\"1-30\"` (който тогава означава 8 - 30). Колко кредита има сега във всеки интервал?"
+
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:309
+msgid "2.4. Totals on a column"
+msgstr "2.4. Суми и средни на колона"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:311
+msgid "`sum`, `mean`, `min`, `max`, `count` on a column give one number - SQL aggregates without `GROUP BY`, `PROC MEANS` without `CLASS`. [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html) with a list gives several at once:"
+msgstr "`sum`, `mean`, `min`, `max`, `count` върху колона дават едно число - агрегатите на SQL без `GROUP BY`, `PROC MEANS` без `CLASS`. [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html) със списък дава няколко наведнъж:"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:320
+msgid "`count` counts the values that are not missing; `len(loans)` counts all rows. The sum of a mask counts the rows where it is `True` (session 10): `(loans[\"days_past_due\"] > 0).sum()`."
+msgstr "`count` брои стойностите, които не липсват; `len(loans)` брои всички редове. Сумата на маска брои редовете, в които тя е `True` (занятие 10): `(loans[\"days_past_due\"] > 0).sum()`."
+
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:323
+msgid "2.5. Across a row: `axis=1`"
+msgstr "2.5. По ред: `axis=1`"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:325
+msgid "The same methods work **across** a row, over several columns, with `axis=1` (\"across the columns\"). Here, for each loan, the outstanding plus one year of interest:"
+msgstr "Същите методи работят и **по ред**, през няколко колони, с `axis=1` (\"през колоните\"). Тук, за всеки кредит, непогасената сума плюс лихвата за една година:"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:336
+msgid "`axis=0` (the default) is down a column; `axis=1` across a row. SAS: `sum(of outstanding yearly_interest)` in a DATA step."
+msgstr "`axis=0` (по подразбиране) е надолу по колона; `axis=1` - по ред. SAS: `sum(of outstanding yearly_interest)` в DATA step."
+
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:339
+msgid "2.6. The trap: the plain and the weighted average"
+msgstr "2.6. Капанът: обикновената и претеглената средна"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:341
+msgid "`mean()` counts a loan of 500 EUR as much as a loan of 5 million. The committee expects the rate that the portfolio really earns: the average **weighted** by the outstanding, `sum(rate x outstanding) / sum(outstanding)`. SQL: `SUM(interest_rate * outstanding_eur) / SUM(outstanding_eur)`; SAS: `PROC MEANS` with `WEIGHT outstanding_eur;`. The weights in EUR, so that one currency is used:"
+msgstr "`mean()` брои кредит от 500 EUR колкото кредит от 5 милиона. Комитетът очаква лихвата, която портфейлът наистина носи: средната, **претеглена** с непогасената сума, `sum(rate x outstanding) / sum(outstanding)`. SQL: `SUM(interest_rate * outstanding_eur) / SUM(outstanding_eur)`; SAS: `PROC MEANS` с `WEIGHT outstanding_eur;`. Теглата са в EUR, за да се използва една валута:"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:357
+msgid "The weighted rate is lower: the large loans have lower rates."
+msgstr "Претеглената лихва е по-ниска: големите кредити имат по-ниски лихви."
+
+#. box title
+#: site/lectures/11-select-and-calculate.md:359
+msgid "Check yourself: the plain average of the days past due is 8.35. When is the average weighted by the outstanding smaller?"
+msgstr "Проверете се: обикновената средна на дните просрочие е 8.35. Кога средната, претеглена с непогасената сума, е по-малка?"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:360
+msgid "When the large loans are late less often than the small ones: they weigh more, and they bring the average down. If the large loans are the late ones, it is larger. Which one is true for our portfolio? Step 5 of the homework calculates it."
+msgstr "Когато големите кредити закъсняват по-рядко от малките: те тежат повече и свалят средната. Ако големите кредити са закъснелите, тя е по-голяма. Кое е вярно за нашия портфейл? Стъпка 5 от домашното го изчислява."
+
+#. heading 3
+#: site/lectures/11-select-and-calculate.md:366
+msgid "2.7. Sorting: `sort_values` and the top N"
+msgstr "2.7. Сортиране: `sort_values` и първите N"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:368
+msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (tip: the first sort, [lecture 9, section 4.3](./09-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
+msgstr "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) със списък от колони и списък от посоки - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (припомняне: първото сортиране, [лекция 9, раздел 4.3](./09-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:378
+msgid "**The top N** = sort, then [`head(n)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) - SQL `FETCH FIRST 5 ROWS ONLY`, SAS `OBS=5`. The 5 largest loans of stage 3:"
+msgstr "**Първите N** = сортиране, после [`head(n)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html) - SQL `FETCH FIRST 5 ROWS ONLY`, SAS `OBS=5`. Петте най-големи кредита в етап 3:"
+
+#. box title
+#: site/lectures/11-select-and-calculate.md:387
+msgid "No more `1.2e+06`"
+msgstr "Без повече `1.2e+06`"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:388
+msgid "Large numbers in a table can show as `1.2e+06`. One line at the top of your notebook shows all floats with a thousands separator and 2 decimals:"
+msgstr "Големите числа в таблица може да се показват като `1.2e+06`. Един ред в началото на notebook-а показва всички floats с разделител за хилядите и 2 знака след запетаята:"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:395
+msgid "It changes only how numbers are shown, not the numbers."
+msgstr "Това променя само как се показват числата, не самите числа."
+
+#. heading 2
+#: site/lectures/11-select-and-calculate.md:398
+msgid "Practice 2: case 2, the portfolio in EUR"
+msgstr "Упражнение 2: казус 2, портфейлът в EUR"
+
+#. paragraph
+#: site/lectures/11-select-and-calculate.md:400
+msgid "**Case 2** - `case2-portfolio-in-eur.ipynb` (in the same folder as case 1), **42 min**: the portfolio in EUR. The amounts converted, the share repaid, the DPD bands, the totals and the weighted rate, the 10 largest problem loans, the reconciliation of the bands (7 steps)."
+msgstr "**Казус 2** - `case2-portfolio-in-eur.ipynb` (в същата папка като казус 1), **42 мин**: портфейлът в EUR. Преобразуваните суми, погасеният дял, интервалите на дните просрочие, сумите и претеглената лихва, 10-те най-големи проблемни кредита, сверката на интервалите (7 стъпки)."
+
+#. heading 2
+#: site/lectures/11-select-and-calculate.md:407
+msgid "3. Summary"
+msgstr "3. Обобщение"
+
+#. table cell
 #: site/lectures/11-select-and-calculate.md:409
+msgid "Topic"
+msgstr "Тема"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:409
+msgid "Remember"
+msgstr "Запомнете"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:411
+msgid "`loans.loc[mask, [\"a\", \"b\"]]` = `SELECT a, b ... WHERE`; `loc[label, \"col\"]` one value"
+msgstr "`loans.loc[mask, [\"a\", \"b\"]]` = `SELECT a, b ... WHERE`; `loc[label, \"col\"]` - една стойност"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:412
+msgid "by position, from 0, the end not included; `iloc[-1]` the last row"
+msgstr "по позиция, от 0, краят не е включен; `iloc[-1]` - последният ред"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:413
+msgid "Labels"
+msgstr "Етикети"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:413
+msgid "a filter or a sort keeps them: `loc[2]` is not `iloc[2]`; [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html)"
+msgstr "филтър или сортиране ги запазва: `loc[2]` не е `iloc[2]`; [`reset_index(drop=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html)"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:414
+msgid "Masks"
+msgstr "Маски"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:414
+msgid "`&`, `\\|`, `~`, each condition in brackets - never `and` / `or`"
+msgstr "`&`, `\\|`, `~`, всяко условие в скоби - никога `and` / `or`"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:415
+msgid "Change a table"
+msgstr "Промяна на таблица"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:415
+msgid "`.copy()` first, or one `loc[mask, \"col\"] = value`; never `df[mask][\"col\"] = ...`"
+msgstr "първо `.copy()`, или един `loc[mask, \"col\"] = value`; никога `df[mask][\"col\"] = ...`"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:416
+msgid "New columns"
+msgstr "Нови колони"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:416
+msgid "formulas; [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) for two branches; [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) with `default` - the first true wins"
+msgstr "формули; [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) за два клона; [`np.select`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) с `default` - печели първото вярно"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:417
+msgid "Currencies"
+msgstr "Валути"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:417
+msgid "convert first, then add"
+msgstr "първо преобразувайте, после събирайте"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:418
+msgid "Totals"
+msgstr "Суми"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:418
+msgid "`sum`, `mean`, `min`, `max`, `count`; [`agg([...])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html); `axis=1` across a row"
+msgstr "`sum`, `mean`, `min`, `max`, `count`; [`agg([...])`](https://pandas.pydata.org/docs/reference/api/pandas.Series.agg.html); `axis=1` - по ред"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:419
+msgid "Weighted average"
+msgstr "Претеглена средна"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:420
+msgid "Sorting"
+msgstr "Сортиране"
+
+#. table cell
+#: site/lectures/11-select-and-calculate.md:420
+msgid "[`sort_values([...], ascending=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html); the top N = sort + `head(n)`"
+msgstr "[`sort_values([...], ascending=[...])`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html); първите N = сортиране + `head(n)`"
+
+#. heading 2
+#: site/lectures/11-select-and-calculate.md:422
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:411
+#: site/lectures/11-select-and-calculate.md:424
 msgid "`11-select-and-calculate/homework.ipynb` (in the homework repository): **the month-end report** - the process of case 2, alone, on `data/balances_monthly.csv`: the last month end, the amounts in EUR, the DPD bands, the totals and the weighted days past due, the top 10, and the reconciliation with the whole month. Every check must print `OK`."
 msgstr "`11-select-and-calculate/homework.ipynb` (в Homework repository): **отчетът към края на месеца** - процесът от казус 2, самостоятелно, върху `data/balances_monthly.csv`: последният край на месец, сумите в EUR, интервалите на дните просрочие, сумите и претеглените дни просрочие, първите 10 и сверката с целия месец. Всяка проверка трябва да покаже `OK`."
 
 #. paragraph
-#: site/lectures/11-select-and-calculate.md:416
+#: site/lectures/11-select-and-calculate.md:429
 msgid "The steps of the cases you did not finish in class."
 msgstr "Стъпките от казусите, които не сте завършили в час."
+
+#~ msgid "Today is a **workshop**: a short demo, then you solve a case yourself, then we discuss it - twice. The demo is this page; the cases are notebooks."
+#~ msgstr "Днес е **практическо занятие (workshop)**: кратка демонстрация, после сами решавате казус, после го обсъждаме - два пъти. Демонстрацията е тази страница; казусите са notebooks."
+
+#~ msgid "1. `loc`: rows and columns together"
+#~ msgstr "1. `loc`: редове и колони едновременно"
+
+#~ msgid "2. One row, one value: `loc` with a label"
+#~ msgstr "2. Един ред, една стойност: `loc` с етикет"
+
+#~ msgid "3. `iloc`: by position"
+#~ msgstr "3. `iloc`: по позиция"
+
+#~ msgid "4. The trap: the labels stay after a filter"
+#~ msgstr "4. Капанът: етикетите остават след филтър"
+
+#~ msgid "5. The trap: `and`, `or` and the brackets"
+#~ msgstr "5. Капанът: `and`, `or` и скобите"
+
+#~ msgid "6. Change a filtered table: `.copy()`, or one `loc`"
+#~ msgstr "6. Промяна на филтрирана таблица: `.copy()` или един `loc`"
+
+#~ msgid "Now: case 1 (40 min)"
+#~ msgstr "Сега: казус 1 (40 мин)"
+
+#~ msgid "Open `11-select-and-calculate/practice/case1-watch-list.ipynb`: the watch list for the risk committee. See [Practice](#practice)."
+#~ msgstr "Отворете `11-select-and-calculate/practice/case1-watch-list.ipynb`: списъкът за наблюдение за рисковия комитет. Вижте [Упражнения](#practice)."
+
+#~ msgid "7. A column from other columns"
+#~ msgstr "7. Колона от други колони"
+
+#~ msgid "8. Two currencies: `np.where`"
+#~ msgstr "8. Две валути: `np.where`"
+
+#~ msgid "9. Bands: `np.select`"
+#~ msgstr "9. Интервали: `np.select`"
+
+#~ msgid "10. Totals on a column"
+#~ msgstr "10. Суми и средни на колона"
+
+#~ msgid "11. Across a row: `axis=1`"
+#~ msgstr "11. По ред: `axis=1`"
+
+#~ msgid "12. The trap: the plain and the weighted average"
+#~ msgstr "12. Капанът: обикновената и претеглената средна"
+
+#~ msgid "13. Sorting: `sort_values` and the top N"
+#~ msgstr "13. Сортиране: `sort_values` и първите N"
+
+#~ msgid "Now: case 2 (42 min)"
+#~ msgstr "Сега: казус 2 (42 мин)"
+
+#~ msgid "Open `11-select-and-calculate/practice/case2-portfolio-in-eur.ipynb`: the portfolio in EUR. See [Practice](#practice)."
+#~ msgstr "Отворете `11-select-and-calculate/practice/case2-portfolio-in-eur.ipynb`: портфейлът в EUR. Вижте [Упражнения](#practice)."
+
+#~ msgid "14. Summary"
+#~ msgstr "14. Обобщение"
+
+#~ msgid "Practice"
+#~ msgstr "Упражнения"
+
+#~ msgid "Case"
+#~ msgstr "Казус"
+
+#~ msgid "Notebook"
+#~ msgstr "Notebook"
+
+#~ msgid "Time"
+#~ msgstr "Време"
+
+#~ msgid "What you do"
+#~ msgstr "Какво правите"
+
+#~ msgid "40 min"
+#~ msgstr "40 мин"
+
+#~ msgid "The watch list for the risk committee: the loans of stage 2 or 3 with one `loc`; how many and how much in EUR; rows with `iloc` and `loc`; a marked copy; the reconciliation with the whole portfolio (6 steps)"
+#~ msgstr "Списъкът за наблюдение за рисковия комитет: кредитите в етап 2 или 3 с един `loc`; колко са и колко е сумата в EUR; редове с `iloc` и `loc`; маркирано копие; сверката с целия портфейл (6 стъпки)"
+
+#~ msgid "42 min"
+#~ msgstr "42 мин"
+
+#~ msgid "The portfolio in EUR: the amounts converted, the share repaid, the DPD bands, the totals and the weighted rate, the 10 largest problem loans, the reconciliation of the bands (7 steps)"
+#~ msgstr "Портфейлът в EUR: преобразуваните суми, погасеният дял, интервалите на дните просрочие, сумите и претеглената лихва, 10-те най-големи проблемни кредита, сверката на интервалите (7 стъпки)"
+
+#~ msgid "After each case we discuss the errors and the different solutions (about 10 min)."
+#~ msgstr "След всеки казус обсъждаме грешките и различните решения (около 10 мин)."
 
 #~ msgid "As in [lecture 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line, and it reads its file again because it starts from zero."
 #~ msgstr "Както в [лекция 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред и чете файла си отново, защото започва от нулата."
