@@ -90,7 +90,7 @@ Write ` ```python run ` instead of ` ```python ` (line highlighting works too:
 - `input()` does not work.
 
 **Saved output.** For a lecture with a file `site/.vitepress/outputs/NN-topic.json`
-(only lecture 13 for now), every block shows its output as soon as the page opens -
+(lectures 9, 10 and the workshops 11 - 16), every block shows its output as soon as the page opens -
 no Run needed; Run replaces it, Reset brings it back. The file is written by
 `node ../trainer/tools/run-examples.mjs NN --save` (the same Pyodide as the site), and
 the output is found by a hash of the block's code. After changing an example, run
@@ -186,7 +186,7 @@ One line per step, the problems above it, exit code 1 if a step failed:
 
 All lectures can be written in advance. The public site (`npm run build`, run by
 GitHub Actions) shows only the lectures listed in `site/.vitepress/released.mjs`
-(by number; not always in order - the pandas lectures 13 - 15 come before 9 - 12).
+(by number; lecture N is the lecture of session N).
 A lecture not in the list has no page in
 either language and is not in the search; every link to it (sidebar, agenda,
 index, "see lecture N" in other lectures) is shown as plain text. `npm run dev`

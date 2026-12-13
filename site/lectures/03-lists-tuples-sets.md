@@ -368,11 +368,11 @@ year, month, day = report_date[:4], report_date[5:7], report_date[8:]
 print(year, month, day)
 ```
 
-Strings cannot be changed: `loan_id[0] = "X"` is an error. String methods ([lecture 7](./07-text-and-regex.md))
+Strings cannot be changed: `loan_id[0] = "X"` is an error. String methods ([lecture 7](./07-text-processing.md))
 make **new** strings.
 
 ::: info The same in pandas
-pandas ([lecture 13](./13-numpy-pandas-intro.md)) uses the same rules. `iloc` takes rows and columns by
+pandas ([lecture 9](./09-numpy-pandas-intro.md)) uses the same rules. `iloc` takes rows and columns by
 position - from 0, without the stop; [`.str[...]`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html) takes the same slice of every text
 in a column:
 
@@ -659,7 +659,7 @@ way is [`sorted(..., key=...)`](https://docs.python.org/3/builtins/functions.htm
 
 ::: info The same in pandas
 The methods of pandas work like [`sorted()`](https://docs.python.org/3/builtins/functions.html#sorted): they return a **new** table and do not
-change the old one ([lecture 13](./13-numpy-pandas-intro.md)). Keep the result in a name:
+change the old one ([lecture 9](./09-numpy-pandas-intro.md)). Keep the result in a name:
 
 ```python run
 import pandas as pd
@@ -976,7 +976,7 @@ print(loan[2])                   # still by position
 loan_id, product, outstanding = loan
 ```
 
-Classes and data classes (lectures 10 - 11) go further: records that can also check
+Classes and data classes go further: records that can also check
 their data and have their own methods.
 :::
 
@@ -1312,7 +1312,7 @@ print("Missing: ", ", ".join(sorted(required - submitted)))
 print("Extra:   ", ", ".join(sorted(submitted - required)))
 ```
 
-`", ".join(...)` makes one string of the items, with `", "` between them ([lecture 7](./07-text-and-regex.md#join-fields-into-a-line)).
+`", ".join(...)` makes one string of the items, with `", "` between them ([lecture 7](./07-text-processing.md#join-fields-into-a-line)).
 
 ### 12.3. Subsets and checks of the data {#subsets-and-checks-of-the-data}
 
@@ -1348,7 +1348,7 @@ print("loans of unknown clients:", loan_clients - clients)       # LEFT JOIN ...
 
 ::: info The same in pandas
 The same check on two tables before a join - with [`set()`](https://docs.python.org/3/builtins/stdtypes.html#set) of a column, or with
-`isin` ([lecture 14](./14-pandas-select-aggregate-join.md#in-of-sas-indicator-true); there [`merge(..., indicator=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) shows the rows without a
+`isin` ([lecture 10](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where); in lecture 14 [`merge(..., indicator=True)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) shows the rows without a
 match):
 
 ```python run
@@ -1426,9 +1426,7 @@ python 03-lists-tuples-sets/practice/task1-predict-sequences.py
 
 ### Notes on the tasks
 
-**Reading a file.** How [`open`](https://docs.python.org/3/builtins/functions.html#open) and `with` work comes in
-[lecture 8](./08-errors-and-files.md#open-read-close-with). Until then, copy this
-code. It is the loop of [session 2](./02-conditions-and-loops.md#the-rows-of-a-file),
+**Reading a file.** Copy this code. It is the loop of [session 2](./02-conditions-and-loops.md#the-rows-of-a-file),
 but it keeps each line as one list, `fields`, and you take a field by its index:
 
 ```python

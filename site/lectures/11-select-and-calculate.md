@@ -57,7 +57,7 @@ Each line has one job: `loc` is the `WHERE` and the `KEEP=`, `np.where` is the
 `CASE WHEN`, `sort_values` is the `ORDER BY`. Today we take them one by one.
 
 ::: info The examples are notebook cells
-As in [lecture 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook),
+As in [lecture 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook),
 each example is written like a cell of a Jupyter notebook: it shows the value of its
 last line, and it reads its file again because it starts from zero.
 :::
@@ -67,8 +67,8 @@ last line, and it reads its file again because it starts from zero.
 ::: tip Already done in session 10
 A **mask** (a Series of `True` / `False`) selects rows: `loans[loans["stage"] == 3]`;
 several conditions with `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) for SQL `IN`, `between`, `str.startswith`:
-[lecture 14, section 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where).
-A list of names selects columns: [lecture 13, section 4.2](./13-numpy-pandas-intro.md#columns).
+[lecture 10, section 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where).
+A list of names selects columns: [lecture 9, section 4.2](./09-numpy-pandas-intro.md#columns).
 :::
 
 [`loc[rows, columns]`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html) does both in one step: the mask for the rows, before the
@@ -84,7 +84,7 @@ loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "product", "currency", "outst
 
 ## 2. One row, one value: `loc` with a label {#one-row-one-value}
 
-Every row has a **label**, its index ([lecture 13, section 4.4](./13-numpy-pandas-intro.md#the-index)): by default
+Every row has a **label**, its index ([lecture 9, section 4.4](./09-numpy-pandas-intro.md#the-index)): by default
 `0, 1, 2, ...`. `loc` with a label and a column name gives one value - the cell
 in that row and that column:
 
@@ -152,7 +152,7 @@ loans.loc[(loans["stage"] >= 2) and (loans["currency"] == "EUR"), "loan_id"]
 On masks, use `&` (and), `|` (or), `~` (not), with **each condition in brackets**:
 `(loans["stage"] >= 2) & (loans["currency"] == "EUR")`. Without the brackets,
 `&` is done before `>=` and `==`, and you get another error. The rule is in
-[lecture 14, section 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where).
+[lecture 10, section 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where).
 
 ## 6. Change a filtered table: `.copy()`, or one `loc` {#change-a-filtered-table}
 
@@ -199,7 +199,7 @@ the risk committee. See [Practice](#practice).
 
 ::: tip Already done in session 9
 A new column from a formula on other columns, `drop`, `rename`:
-[lecture 13, section 4.2](./13-numpy-pandas-intro.md#columns).
+[lecture 9, section 4.2](./09-numpy-pandas-intro.md#columns).
 :::
 
 The share of each loan that is already repaid, rounded to 4 digits - SAS
@@ -223,7 +223,7 @@ loans.loc[loans["currency"] == "USD", "outstanding"].sum().round(2)    # in USD,
 
 Convert first, then add. With the rate of 30.09, 1.1620 USD for 1 EUR, a USD
 amount in EUR is `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) is `CASE WHEN` with two branches
-(tip: [lecture 13, section 2.8](./13-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):
+(tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):
 
 ```python run
 import numpy as np
@@ -336,7 +336,7 @@ it.
 
 [`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY
 stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;`
-(tip: the first sort, [lecture 13, section 4.3](./13-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):
+(tip: the first sort, [lecture 9, section 4.3](./09-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):
 
 ```python run
 loans = pd.read_csv("data/loans.csv")

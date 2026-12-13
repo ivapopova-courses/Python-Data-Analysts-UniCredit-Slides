@@ -23,15 +23,11 @@ const lectures = [
   { text: '4. Functions', link: '/lectures/04-functions' },
   { text: '5. Lists (advanced)', link: '/lectures/05-lists-advanced' },
   { text: '6. Dictionaries', link: '/lectures/06-dictionaries' },
-  { text: '7. Text and regular expressions', link: '/lectures/07-text-and-regex' },
-  { text: '8. Errors and files', link: '/lectures/08-errors-and-files' },
-  { text: '9. Modules and Git', link: '/lectures/09-modules-and-git' },
-  { text: '10. OOP: classes and objects', link: '/lectures/10-oop-classes' },
-  { text: '11. Selecting and calculating', link: '/lectures/11-select-and-calculate' },
-  { text: '12. Databases', link: '/lectures/12-databases' },
-  { text: '13. NumPy and pandas', link: '/lectures/13-numpy-pandas-intro' },
-  { text: '14. pandas: select, group, join', link: '/lectures/14-pandas-select-aggregate-join' },
-  { text: '15. pandas: reports', link: '/lectures/15-pandas-reports' }
+  { text: '7. Text processing', link: '/lectures/07-text-processing' },
+  { text: '8. Regular expressions', link: '/lectures/08-regular-expressions' },
+  { text: '9. NumPy and pandas', link: '/lectures/09-numpy-pandas-intro' },
+  { text: '10. Reading and exploring data', link: '/lectures/10-reading-and-exploring-data' },
+  { text: '11. Selecting and calculating', link: '/lectures/11-select-and-calculate' }
 ].map(it => (isReleased(it.link) ? it : { text: it.text })) // no link: grey text (theme/sidebar.css)
 
 const course = defineCourse({

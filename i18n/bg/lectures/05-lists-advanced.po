@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
 "Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
-"PO-Revision-Date: 2026-12-05\n"
+"PO-Revision-Date: 2026-12-13\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -250,8 +250,8 @@ msgstr "Същото в pandas"
 
 #. paragraph
 #: site/lectures/05-lists-advanced.md:243
-msgid "In pandas ([lecture 14](./14-pandas-select-aggregate-join.md#_3-sorting-and-the-top-n)) a table is sorted by the name of a column:"
-msgstr "В pandas ([лекция 14](./14-pandas-select-aggregate-join.md#_3-sorting-and-the-top-n)) таблицата се сортира по името на колона:"
+msgid "In pandas ([lecture 11](./11-select-and-calculate.md#sorting-sort-values-and-the-top-n)) a table is sorted by the name of a column:"
+msgstr "В pandas ([лекция 11](./11-select-and-calculate.md#sorting-sort-values-and-the-top-n)) таблицата се сортира по името на колона:"
 
 #. box title
 #: site/lectures/05-lists-advanced.md:255
@@ -455,13 +455,13 @@ msgstr "И двете дават стойностите си една по ед�
 
 #. paragraph
 #: site/lectures/05-lists-advanced.md:495
-msgid "In pandas, `map` comes back: [`series.map(function)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) or [`series.map(dictionary)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) (lectures 6 and 14)."
-msgstr "В pandas `map` се появява отново: [`series.map(function)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) или [`series.map(dictionary)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) (лекции 6 и 14)."
+msgid "In pandas, `map` comes back: [`series.map(function)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) or [`series.map(dictionary)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) (lecture 6)."
+msgstr "В pandas `map` се появява отново: [`series.map(function)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) или [`series.map(dictionary)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) (лекция 6)."
 
 #. paragraph
 #: site/lectures/05-lists-advanced.md:500
-msgid "In pandas ([lecture 13](./13-numpy-pandas-intro.md#columns)) you do not loop at all - an operation on a column works on all its values:"
-msgstr "В pandas ([лекция 13](./13-numpy-pandas-intro.md#columns)) изобщо не пишете цикъл - операция върху колона работи върху всичките ѝ стойности:"
+msgid "In pandas ([lecture 9](./09-numpy-pandas-intro.md#columns)) you do not loop at all - an operation on a column works on all its values:"
+msgstr "В pandas ([лекция 9](./09-numpy-pandas-intro.md#columns)) изобщо не пишете цикъл - операция върху колона работи върху всичките ѝ стойности:"
 
 #. paragraph
 #: site/lectures/05-lists-advanced.md:511
@@ -837,6 +837,15 @@ msgstr "Real Python: [When to use a list comprehension](https://realpython.com/l
 #: site/lectures/05-lists-advanced.md:815
 msgid "**Next session:** dictionaries - a key and a value, the Python version of a SAS format and of a lookup table; records with named fields."
 msgstr "**Следващото занятие:** dictionaries - ключ и стойност, версията на Python на SAS format и на lookup таблица; записи с именувани полета."
+
+#~ msgid "In pandas ([lecture 14](./14-pandas-select-aggregate-join.md#_3-sorting-and-the-top-n)) a table is sorted by the name of a column:"
+#~ msgstr "В pandas ([лекция 14](./14-pandas-select-aggregate-join.md#_3-sorting-and-the-top-n)) таблицата се сортира по името на колона:"
+
+#~ msgid "In pandas, `map` comes back: [`series.map(function)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) or [`series.map(dictionary)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) (lectures 6 and 14)."
+#~ msgstr "В pandas `map` се появява отново: [`series.map(function)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) или [`series.map(dictionary)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) (лекции 6 и 14)."
+
+#~ msgid "In pandas ([lecture 13](./13-numpy-pandas-intro.md#columns)) you do not loop at all - an operation on a column works on all its values:"
+#~ msgstr "В pandas ([лекция 13](./13-numpy-pandas-intro.md#columns)) изобщо не пишете цикъл - операция върху колона работи върху всичките ѝ стойности:"
 
 #~ msgid "Remove items: `remove`, `pop`, `del`"
 #~ msgstr "Премахване на елементи: `remove`, `pop`, `del`"

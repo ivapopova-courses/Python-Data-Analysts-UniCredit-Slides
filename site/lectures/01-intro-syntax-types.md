@@ -35,7 +35,7 @@ loans = pd.read_csv("data/loans.csv")
 print(loans.loc[loans["stage"] == 3, "outstanding"].sum())
 ```
 
-By lecture 15 you will write code like this every day. Today we start from the
+By lecture 16 you will write code like this every day. Today we start from the
 pieces it is made of: values, types, variables and operators.
 
 ## 1. About the course
@@ -128,7 +128,7 @@ How SAS ideas map to Python (most of them come in the later sessions):
 
 | SAS | Python |
 |---|---|
-| DATA step | a loop over rows (sessions 2 - 6), or pandas (lectures 13 - 15) |
+| DATA step | a loop over rows (sessions 2 - 6), or pandas (lectures 9 - 16) |
 | `PROC SORT` | [`sorted()`](https://docs.python.org/3/builtins/functions.html#sorted), [`DataFrame.sort_values()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) |
 | `PROC MEANS`, `PROC SUMMARY` | [`sum()`](https://docs.python.org/3/builtins/functions.html#sum), `statistics`, [`DataFrame.groupby().agg()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) |
 | `PROC FREQ` | [`collections.Counter`](https://docs.python.org/3/library/collections.html#collections.Counter), [`value_counts()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html), [`pd.crosstab()`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html) |
@@ -418,7 +418,7 @@ dependencies* - it avoids "but it works on my machine".
 `>=` means "this version or newer", so `pandas>=2.2` installs the newest pandas -
 **pandas 3** today (3.1 in October 2026). The site runs pandas 3 too, so this course
 uses pandas 3; where pandas 2.2 behaves differently (the type of text columns,
-copies of a DataFrame), lectures 13 - 15 say so. Check yours with `pip show pandas`.
+copies of a DataFrame), lectures 9 - 16 say so. Check yours with `pip show pandas`.
 :::
 
 What the packages of this course are for:
@@ -504,11 +504,11 @@ without leaving VS Code:
 
 - **Data Wrangler** (Microsoft) - a DataFrame or a CSV file as a table you can
   sort and filter, with statistics per column; it writes the pandas code for the
-  cleaning steps you click (lectures 13 - 15);
+  cleaning steps you click (lectures 9 - 16);
 - **Rainbow CSV** (mechatroner) - each column of a CSV file in its own colour, and
   SQL-like queries on the file;
 - **SQLite Viewer** (Florian Klampfer) - the tables of a SQLite database
-  (lecture 12);
+  (lecture 15);
 - **Spreadsheet Viewer** (MESCIUS) - `.xlsx` files inside VS Code.
 
 You do not have to search for them one by one: the Homework folder lists them all
@@ -578,8 +578,7 @@ In the terminal, `cls` (cmd) or `clear` clears the screen. All shortcuts:
 
 **Git in VS Code.** The **Source Control** view (`Ctrl+Shift+G`) shows the changed files; type a message,
 **Commit**, then **Sync** (push). The commands for the Homework repository are in
-[How to use these pages](/how-to#practice-and-homework); Git itself is the topic of
-[lecture 9](./09-modules-and-git.md#_6-git-versions-of-your-code).
+[How to use these pages](/how-to#practice-and-homework).
 
 ## 6. The terminal and the REPL
 
@@ -666,7 +665,7 @@ shows it as a page, with the results, without running it.
 
 Notebooks are not the right tool for a job that runs every month without a person,
 or for code that many reports share - for that you write a script or a module
-(see "Script or notebook?" at the end of this section, and lecture 9).
+(see "Script or notebook?" at the end of this section).
 
 ::: tip Try it without installing
 [jupyter.org/try](https://jupyter.org/try) opens JupyterLab in the browser, with
@@ -1095,7 +1094,7 @@ print(type(industry))
 In SQL, `NULL = NULL` is not true, and you must write `IS NULL`. In SAS, a missing
 `.` is smaller than every number, so `if x < 0` is true for missing values. In
 Python, `None == None` is `True`, and `None < 0` is an error. Test with
-`x is None`. (pandas has its own missing values, `NaN` and `NA` - [lecture 13](./13-numpy-pandas-intro.md#missing-values-in-numpy-nan).)
+`x is None`. (pandas has its own missing values, `NaN` and `NA` - [lecture 9](./09-numpy-pandas-intro.md#missing-values-in-numpy-nan).)
 :::
 
 ## 10. Variables
@@ -1207,7 +1206,7 @@ Python. For names:
 |---|---|---|
 | variables, functions | `snake_case`: small letters, words joined with `_` | `days_past_due`, `client_since` |
 | constants (values that do not change) | `UPPER_SNAKE_CASE` | `REPORT_DATE = "2026-09-30"` |
-| classes ([lecture 10](./10-oop-classes.md)) | `CapWords` | `Loan`, `RatingScale` |
+| classes | `CapWords` | `Loan`, `RatingScale` |
 
 - Names that say what is inside: `outstanding`, not `x` or `data2`.
 - Booleans as a question: `is_late`, `has_collateral`.
@@ -1387,7 +1386,7 @@ print(not days_past_due > 90)
 
 ::: warning `&` and `|` are not `and` and `or`
 In SAS, `&` and `|` mean AND and OR. In Python they are different (bit) operators.
-pandas uses them for conditions on whole columns ([lecture 14](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where)) - but for single
+pandas uses them for conditions on whole columns ([lecture 10](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where)) - but for single
 values, write `and`, `or`, `not`.
 :::
 
@@ -1430,7 +1429,7 @@ The fix is an explicit conversion, `"Stage " + str(3)` (section 12), or an f-str
 ### 11.6. A first look at string methods {#a-first-look-at-string-methods}
 
 Strings have many **methods** - functions you call with a dot after the value.
-A few, for a first look ([lecture 7](./07-text-and-regex.md) has them all):
+A few, for a first look ([lecture 7](./07-text-processing.md) has them all):
 
 ```python run
 print("ada".capitalize())
@@ -1529,7 +1528,7 @@ print(float("1 044 231,30"))     # ValueError: Bulgarian format
 ```
 
 Numbers written the Bulgarian way - a space between the thousands, a comma for the
-fraction - must be cleaned first (more string methods in [lecture 7](./07-text-and-regex.md#numbers)):
+fraction - must be cleaned first (more string methods in [lecture 7](./07-text-processing.md#numbers)):
 
 ```python run
 text = "1 044 231,30"
@@ -1824,7 +1823,7 @@ Rules for [`Decimal`](https://docs.python.org/3/library/decimal.html#decimal.Dec
 - [`Decimal`](https://docs.python.org/3/library/decimal.html#decimal.Decimal) is slower than `float`. Use it for **money that must add up** to the
   cent: balances, interest, reconciliations with the general ledger. For rates, PDs,
   statistics and models, `float` is right.
-- pandas works with `float`: there, round the **results** ([lecture 14](./14-pandas-select-aggregate-join.md)).
+- pandas works with `float`: there, round the **results**.
 
 ```python run
 from decimal import Decimal

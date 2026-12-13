@@ -120,8 +120,8 @@ msgstr "пон 16.11"
 
 #. table cell
 #: site/agenda.md:31
-msgid "[Text processing and regular expressions](/lectures/07-text-and-regex)"
-msgstr "[Обработка на текст и регулярни изрази (regular expressions)](/lectures/07-text-and-regex)"
+msgid "[Text processing](/lectures/07-text-processing)"
+msgstr "[Обработка на текст](/lectures/07-text-processing)"
 
 #. table cell
 #: site/agenda.md:32
@@ -130,8 +130,8 @@ msgstr "ср 18.11"
 
 #. table cell
 #: site/agenda.md:32
-msgid "[Text processing and regular expressions](/lectures/07-text-and-regex) (end)"
-msgstr "[Обработка на текст и регулярни изрази](/lectures/07-text-and-regex) (край)"
+msgid "[Regular expressions](/lectures/08-regular-expressions)"
+msgstr "[Регулярни изрази](/lectures/08-regular-expressions)"
 
 #. table cell
 #: site/agenda.md:33
@@ -140,8 +140,8 @@ msgstr "пон 07.12"
 
 #. table cell
 #: site/agenda.md:33
-msgid "[NumPy and introduction to pandas](/lectures/13-numpy-pandas-intro) (start)"
-msgstr "[NumPy и въведение в pandas](/lectures/13-numpy-pandas-intro) (начало)"
+msgid "[NumPy and introduction to pandas](/lectures/09-numpy-pandas-intro)"
+msgstr "[NumPy и въведение в pandas](/lectures/09-numpy-pandas-intro)"
 
 #. table cell
 #: site/agenda.md:34
@@ -150,8 +150,8 @@ msgstr "ср 09.12"
 
 #. table cell
 #: site/agenda.md:34
-msgid "[Introduction to pandas](/lectures/13-numpy-pandas-intro) (end); [pandas: selection and new columns](/lectures/14-pandas-select-aggregate-join)"
-msgstr "[Въведение в pandas](/lectures/13-numpy-pandas-intro) (край); [pandas: селекция и нови колони](/lectures/14-pandas-select-aggregate-join)"
+msgid "[Reading and exploring data](/lectures/10-reading-and-exploring-data)"
+msgstr "[Четене и проучване на данни](/lectures/10-reading-and-exploring-data)"
 
 #. table cell
 #: site/agenda.md:35
@@ -215,8 +215,8 @@ msgstr "Финален казус"
 
 #. paragraph
 #: site/agenda.md:42
-msgid "From session 9 on, pandas comes first, as the group asked. The lectures keep their numbers, so the lecture number is not the session number."
-msgstr "От занятие 9 нататък първо е pandas, по желание на групата. Лекциите запазват номерата си, затова номерът на лекцията не е номерът на занятието."
+msgid "From session 9 on, the course is about pandas, as the group asked. Each session has its own lecture, with the same number."
+msgstr "От занятие 9 нататък курсът е за pandas, по желание на групата. Всяко занятие има своя лекция, със същия номер."
 
 #. heading 2
 #: site/agenda.md:45
@@ -340,8 +340,8 @@ msgstr "Таблици за търсене (lookup tables) и номенклат
 
 #. heading 3
 #: site/agenda.md:84
-msgid "7. Text processing and regular expressions"
-msgstr "7. Обработка на текст и регулярни изрази"
+msgid "7. Text processing"
+msgstr "7. Обработка на текст"
 
 #. paragraph
 #: site/agenda.md:86
@@ -358,50 +358,50 @@ msgstr "Почистване на текстови данни: имена, ко�
 msgid "Dates from text with `datetime`."
 msgstr "Дати от текст с `datetime`."
 
+#. heading 3
+#: site/agenda.md:90
+msgid "8. Regular expressions"
+msgstr "8. Регулярни изрази (regular expressions)"
+
 #. paragraph
-#: site/agenda.md:89
+#: site/agenda.md:92
 msgid "The `re` module: patterns, groups, `search` / `findall` / `sub`."
 msgstr "Модулът `re`: patterns, groups, `search` / `findall` / `sub`."
 
 #. paragraph
-#: site/agenda.md:90
+#: site/agenda.md:93
 msgid "Validating IBANs, company ids (EIK), e-mails and dates; extracting values from free text."
 msgstr "Валидиране на IBAN, ЕИК, e-mail адреси и дати; извличане на стойности от свободен текст."
 
 #. paragraph
-#: site/agenda.md:92
+#: site/agenda.md:95
 msgid "The Python version of `PRXMATCH` (SAS) and `LIKE` / `REGEXP` (SQL)."
 msgstr "Версията на Python за `PRXMATCH` (SAS) и `LIKE` / `REGEXP` (SQL)."
 
 #. heading 3
-#: site/agenda.md:94
-msgid "8. Text processing and regular expressions (end)"
-msgstr "8. Обработка на текст и регулярни изрази (край)"
-
-#. paragraph
-#: site/agenda.md:96
-msgid "The rest of session 7: the `re` module, patterns and groups, cleaning text data."
-msgstr "Останалото от занятие 7: модулът `re`, pattern-и и групи, почистване на текстови данни."
-
-#. heading 3
-#: site/agenda.md:98
+#: site/agenda.md:97
 msgid "9. NumPy and introduction to pandas"
 msgstr "9. NumPy и въведение в pandas"
 
 #. paragraph
-#: site/agenda.md:100
+#: site/agenda.md:99
 msgid "Why NumPy and pandas; `ndarray`, vector operations, aggregates, `np.where`."
 msgstr "Защо NumPy и pandas; `ndarray`, векторни операции, агрегати, `np.where`."
 
 #. paragraph
-#: site/agenda.md:101
-msgid "`Series` and `DataFrame`; reading CSV and Excel files."
-msgstr "`Series` и `DataFrame`; четене на CSV и Excel файлове."
+#: site/agenda.md:100
+msgid "`Series` and `DataFrame`."
+msgstr "`Series` и `DataFrame`."
 
 #. heading 3
-#: site/agenda.md:103
-msgid "10. Introduction to pandas; selection and new columns"
-msgstr "10. Въведение в pandas; селекция и нови колони"
+#: site/agenda.md:102
+msgid "10. Reading and exploring data"
+msgstr "10. Четене и проучване на данни"
+
+#. paragraph
+#: site/agenda.md:104
+msgid "Reading CSV and Excel files."
+msgstr "Четене на CSV и Excel файлове."
 
 #. paragraph
 #: site/agenda.md:105
@@ -410,8 +410,8 @@ msgstr "`head`, `info`, `describe`, типовете на колоните."
 
 #. paragraph
 #: site/agenda.md:106
-msgid "`loc` / `iloc`, boolean masks, `query`, new columns; sorting and the top N."
-msgstr "`loc` / `iloc`, булеви маски, `query`, нови колони; сортиране и първите N."
+msgid "Selecting columns and rows with a mask: the SQL `WHERE`."
+msgstr "Избиране на колони и редове с маска: `WHERE` от SQL."
 
 #. heading 3
 #: site/agenda.md:108
@@ -472,6 +472,39 @@ msgstr "16. Финален казус"
 #: site/agenda.md:137
 msgid "Each of you goes through the whole process alone, and we discuss the different approaches."
 msgstr "Всеки от вас минава сам през целия процес, а после обсъждаме различните подходи."
+
+#~ msgid "[Text processing and regular expressions](/lectures/07-text-and-regex)"
+#~ msgstr "[Обработка на текст и регулярни изрази (regular expressions)](/lectures/07-text-and-regex)"
+
+#~ msgid "[Text processing and regular expressions](/lectures/07-text-and-regex) (end)"
+#~ msgstr "[Обработка на текст и регулярни изрази](/lectures/07-text-and-regex) (край)"
+
+#~ msgid "[NumPy and introduction to pandas](/lectures/13-numpy-pandas-intro) (start)"
+#~ msgstr "[NumPy и въведение в pandas](/lectures/13-numpy-pandas-intro) (начало)"
+
+#~ msgid "[Introduction to pandas](/lectures/13-numpy-pandas-intro) (end); [pandas: selection and new columns](/lectures/14-pandas-select-aggregate-join)"
+#~ msgstr "[Въведение в pandas](/lectures/13-numpy-pandas-intro) (край); [pandas: селекция и нови колони](/lectures/14-pandas-select-aggregate-join)"
+
+#~ msgid "From session 9 on, pandas comes first, as the group asked. The lectures keep their numbers, so the lecture number is not the session number."
+#~ msgstr "От занятие 9 нататък първо е pandas, по желание на групата. Лекциите запазват номерата си, затова номерът на лекцията не е номерът на занятието."
+
+#~ msgid "7. Text processing and regular expressions"
+#~ msgstr "7. Обработка на текст и регулярни изрази"
+
+#~ msgid "8. Text processing and regular expressions (end)"
+#~ msgstr "8. Обработка на текст и регулярни изрази (край)"
+
+#~ msgid "The rest of session 7: the `re` module, patterns and groups, cleaning text data."
+#~ msgstr "Останалото от занятие 7: модулът `re`, pattern-и и групи, почистване на текстови данни."
+
+#~ msgid "`Series` and `DataFrame`; reading CSV and Excel files."
+#~ msgstr "`Series` и `DataFrame`; четене на CSV и Excel файлове."
+
+#~ msgid "10. Introduction to pandas; selection and new columns"
+#~ msgstr "10. Въведение в pandas; селекция и нови колони"
+
+#~ msgid "`loc` / `iloc`, boolean masks, `query`, new columns; sorting and the top N."
+#~ msgstr "`loc` / `iloc`, булеви маски, `query`, нови колони; сортиране и първите N."
 
 #~ msgid "[pandas: aggregation, joins, missing values](/lectures/14-pandas-select-aggregate-join)"
 #~ msgstr "[pandas: агрегиране, съединяване (joins), липсващи стойности](/lectures/14-pandas-select-aggregate-join)"
@@ -649,12 +682,6 @@ msgstr "Всеки от вас минава сам през целия проц�
 
 #~ msgid "[pandas: reports](/lectures/15-pandas-reports) and the [final project](/project)"
 #~ msgstr "[pandas: отчети](/lectures/15-pandas-reports) и [финалният проект](/project)"
-
-#~ msgid "7. Text processing"
-#~ msgstr "7. Обработка на текст"
-
-#~ msgid "8. Regular expressions"
-#~ msgstr "8. Регулярни изрази (regular expressions)"
 
 #~ msgid "The `re` module: patterns, groups, `search` / `findall` / `sub` / `split`."
 #~ msgstr "Модулът `re`: patterns, groups, `search` / `findall` / `sub` / `split`."

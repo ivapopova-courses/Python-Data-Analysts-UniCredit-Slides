@@ -1,0 +1,1116 @@
+# Translation of site/lectures/07-text-processing.md into Български.
+# Edit the msgstr lines only (Poedit or any PO editor). See i18n/README.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Python for Data Analysts\n"
+"Language-Team: \n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-13\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-File: site/lectures/07-text-processing.md\n"
+
+#. front matter: title
+#: site/lectures/07-text-processing.md:2 site/lectures/07-text-processing.md:5
+msgid "7. Text processing"
+msgstr "7. Обработка на текст"
+
+#. html
+#: site/lectures/07-text-processing.md:8
+msgid "<span>Session 7</span><span>practice: <code>07-text-processing/</code> in the homework repository</span>"
+msgstr "<span>Занятие 7</span><span>упражнения: <code>07-text-processing/</code> в homework repository</span>"
+
+#. html
+#: site/lectures/07-text-processing.md:9
+msgid "<span><a href=\"../sample-data\">the sample data</a></span>"
+msgstr "<span><a href=\"../sample-data\">примерните данни</a></span>"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:12
+msgid "**Today you will learn to:**"
+msgstr "**Днес ще се научите да:**"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:14
+msgid "change the case of text and remove extra spaces - the Python versions of the SAS functions `UPCASE`, `PROPCASE`, `STRIP` and `COMPBL`;"
+msgstr "променяте регистъра (главни / малки букви) на текст и премахвате излишните интервали - версиите на Python на SAS функциите `UPCASE`, `PROPCASE`, `STRIP` и `COMPBL`;"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:16
+msgid "find and test parts of a string, and check what kind of characters it has;"
+msgstr "намирате и проверявате части от string и проверявате какви символи съдържа;"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:17
+msgid "split a line into fields and join fields into a line - `SCAN` and `CATX` in SAS;"
+msgstr "разделяте ред на полета и съединявате полета в ред - `SCAN` и `CATX` в SAS;"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:18
+msgid "replace and remove parts of a text - `TRANWRD` and `COMPRESS` in SAS;"
+msgstr "заменяте и премахвате части от текст - `TRANWRD` и `COMPRESS` в SAS;"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:19
+msgid "clean real identifiers: client ids, company names, EIKs, IBANs, city names;"
+msgstr "почиствате реални идентификатори: номера на клиенти, имена на фирми, ЕИК, IBAN, имена на градове;"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:20
+msgid "count the values of a column with [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter) - the Python version of `GROUP BY` with `COUNT(*)` in SQL and of `PROC FREQ` in SAS;"
+msgstr "броите стойностите на колона с [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter) - версията на Python на `GROUP BY` с `COUNT(*)` в SQL и на `PROC FREQ` в SAS;"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:22
+msgid "read a number and a date from text, with `float` and `datetime`."
+msgstr "четете число и дата от текст, с `float` и `datetime`."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:24
+msgid "From SAS to Python - the same cleaning step, two ways:"
+msgstr "От SAS към Python - една и съща стъпка за почистване, по два начина:"
+
+#. box title
+#: site/lectures/07-text-processing.md:35
+msgid "Reading a CSV file: `csv.DictReader`"
+msgstr "Четене на CSV файл: `csv.DictReader`"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:36
+msgid "The examples of this lecture read the sample files with the module `csv` (it comes with Python). [`csv.DictReader`](https://docs.python.org/3/library/csv.html#csv.DictReader) gives each row of the file as a **dictionary**: the column name is the key, the value is **text** - a record as in [session 6](./06-dictionaries.md#a-row-as-a-dictionary). The pattern is always the same:"
+msgstr "Примерите в тази лекция четат примерните файлове с модула `csv` (той идва с Python). [`csv.DictReader`](https://docs.python.org/3/library/csv.html#csv.DictReader) дава всеки ред на файла като **dictionary**: името на колоната е ключът, стойността е **текст** - запис, както в [занятие 6](./06-dictionaries.md#a-row-as-a-dictionary). Шаблонът е винаги един и същ:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:48
+msgid "Use it as given."
+msgstr "Използвайте го както е даден."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:64
+msgid "The file `client_register.csv` is new today: the 150 clients of the sample data, with their text fields typed by many people over many years. It is made up, but the problems in it are real ones."
+msgstr "Файлът `client_register.csv` е нов днес: 150-те клиента от примерните данни, с текстови полета, въвеждани от много хора в продължение на много години. Той е измислен, но проблемите в него са истински."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:68
+msgid "This lecture uses the **methods of `str`**: they are enough for most cleaning. [Lecture 8](./08-regular-expressions.md) adds **regular expressions**: patterns for texts that have a shape, like an IBAN or a date."
+msgstr "Тази лекция използва **методите на `str`**: те стигат за повечето почистване. [Лекция 8](./08-regular-expressions.md) добавя **регулярни изрази**: patterns за текстове, които имат форма, като IBAN или дата."
+
+#. heading 2
+#: site/lectures/07-text-processing.md:72
+msgid "1. Strings: a recap and the new data"
+msgstr "1. Strings: преговор и новите данни"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:74
+msgid "You know from [session 1](./01-intro-syntax-types.md#str-text) and 3: a string is a **sequence** of characters; [`len(s)`](https://docs.python.org/3/builtins/functions.html#len), `s[0]`, `s[-1]`, `s[2:5]` work like on a list; `s[2:5]` is `SUBSTR(s, 3, 3)` in SAS. And a string **cannot change** (it is immutable): every method returns a **new** string."
+msgstr "Знаете от [занятие 1](./01-intro-syntax-types.md#str-text) и 3: string е **поредица** от символи; [`len(s)`](https://docs.python.org/3/builtins/functions.html#len), `s[0]`, `s[-1]`, `s[2:5]` работят както при list; `s[2:5]` е `SUBSTR(s, 3, 3)` в SAS. И string **не може да се променя** (той е immutable): всеки метод връща **нов** string."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:88
+msgid "The most common mistake beginners make: they call a method but do not save the result with `=`, so the variable stays the same. To see the spaces, print with [`repr()`](https://docs.python.org/3/builtins/functions.html#repr) (or `!r` in an f-string): it shows the quotes around the string."
+msgstr "Най-честата грешка на начинаещите: извикват метод, но не запазват резултата с `=`, и променливата остава същата. За да видите интервалите, отпечатвайте с [`repr()`](https://docs.python.org/3/builtins/functions.html#repr) (или `!r` във f-string): той показва кавичките около string-а."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:92
+msgid "1.1. The data of today"
+msgstr "1.1. Данните за днес"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:94
+msgid "Today we clean real-looking text data. The file `client_register.csv` holds the 150 clients of the sample data, as many people typed them over many years. First, let us look at what is in it: the code prints the number of rows, the column names and three rows."
+msgstr "Днес почистваме текстови данни, които изглеждат като истински. Файлът `client_register.csv` съдържа 150-те клиента от примерните данни, така както много хора са ги въвеждали в продължение на много години. Първо да видим какво има в него: кодът отпечатва броя на редовете, имената на колоните и три реда."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:110
+msgid "Every column has its own problems. The table lists them. The rest of the lecture fixes them one by one."
+msgstr "Всяка колона има свои проблеми. Таблицата ги изброява. Останалата част от лекцията ги оправя един по един."
+
+#. table cell
+#: site/lectures/07-text-processing.md:113
+msgid "Column"
+msgstr "Колона"
+
+#. table cell
+#: site/lectures/07-text-processing.md:113
+msgid "What is wrong in it"
+msgstr "Какво не е наред в нея"
+
+#. table cell
+#: site/lectures/07-text-processing.md:115
+msgid "lower case, spaces, `-`, missing zeros: `c0014`, `C 0009`, `C-0026`, `C17`"
+msgstr "малки букви, интервали, `-`, липсващи нули: `c0014`, `C 0009`, `C-0026`, `C17`"
+
+#. table cell
+#: site/lectures/07-text-processing.md:116
+msgid "case, extra spaces, quotes, legal forms written as `E.A.D.`"
+msgstr "регистър, излишни интервали, кавички, правни форми, написани като `E.A.D.`"
+
+#. table cell
+#: site/lectures/07-text-processing.md:117
+msgid "spaces inside, a `BG` prefix (the VAT number), 9 or 13 digits"
+msgstr "интервали вътре, префикс `BG` (номерът по ДДС), 9 или 13 цифри"
+
+#. table cell
+#: site/lectures/07-text-processing.md:118
+msgid "groups of 4 with spaces, lower case, empty"
+msgstr "групи по 4 с интервали, малки букви, празни"
+
+#. table cell
+#: site/lectures/07-text-processing.md:119
+msgid "upper case, spaces, `\" at \"` instead of `@`"
+msgstr "главни букви, интервали, `\" at \"` вместо `@`"
+
+#. table cell
+#: site/lectures/07-text-processing.md:120
+msgid "case, spaces, `gr. ` in front, Cyrillic"
+msgstr "регистър, интервали, `gr. ` отпред, кирилица"
+
+#. table cell
+#: site/lectures/07-text-processing.md:121
+msgid "five date formats"
+msgstr "пет формата на дати"
+
+#. table cell
+#: site/lectures/07-text-processing.md:122
+msgid "Bulgarian and English number formats, `EUR` in front"
+msgstr "български и английски формат на числата, `EUR` отпред"
+
+#. heading 2
+#: site/lectures/07-text-processing.md:124
+msgid "2. Case and spaces"
+msgstr "2. Регистър и интервали"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:126
+msgid "2.1. Upper, lower, title"
+msgstr "2.1. Главни, малки, заглавни"
+
+#. table cell
+#: site/lectures/07-text-processing.md:137 site/lectures/07-text-processing.md:264
+msgid "SAS"
+msgstr "SAS"
+
+#. table cell
+#: site/lectures/07-text-processing.md:137
+msgid "SQL"
+msgstr "SQL"
+
+#. table cell
+#: site/lectures/07-text-processing.md:137
+msgid "Python"
+msgstr "Python"
+
+#. table cell
+#: site/lectures/07-text-processing.md:141
+msgid "`INITCAP(s)` (Oracle, PostgreSQL)"
+msgstr "`INITCAP(s)` (Oracle, PostgreSQL)"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:143
+msgid "**Compare without the case.** To compare two texts without the case, make **both** sides lower case (or both upper case):"
+msgstr "**Сравнение без регистъра.** За да сравните два текста без значение на регистъра, направете **двете** страни с малки букви (или двете с главни):"
+
+#. box title
+#: site/lectures/07-text-processing.md:152
+msgid "`title()` is not clever"
+msgstr "`title()` не е умен"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:153
+msgid "[`title()`](https://docs.python.org/3/builtins/stdtypes.html#str.title) gives a capital after **every** character that is not a letter, and it does not know legal forms or abbreviations:"
+msgstr "[`title()`](https://docs.python.org/3/builtins/stdtypes.html#str.title) слага главна буква след **всеки** символ, който не е буква, и не познава правните форми и съкращенията:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:161
+msgid "Fix the known words after [`title()`](https://docs.python.org/3/builtins/stdtypes.html#str.title) (section 5)."
+msgstr "Оправете познатите думи след [`title()`](https://docs.python.org/3/builtins/stdtypes.html#str.title) (раздел 5)."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:164
+msgid "2.2. Remove spaces: `strip`"
+msgstr "2.2. Премахване на интервали: `strip`"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:166
+msgid "[`strip()`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) removes spaces (and tabs and new lines) at **both ends**; [`lstrip()`](https://docs.python.org/3/builtins/stdtypes.html#str.lstrip) only at the start, [`rstrip()`](https://docs.python.org/3/builtins/stdtypes.html#str.rstrip) only at the end:"
+msgstr "[`strip()`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) премахва интервалите (и табулациите, и новите редове) в **двата края**; [`lstrip()`](https://docs.python.org/3/builtins/stdtypes.html#str.lstrip) само в началото, [`rstrip()`](https://docs.python.org/3/builtins/stdtypes.html#str.rstrip) само в края:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:177
+msgid "**Strip given characters.** With an argument, [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) removes **those characters** from the ends (any of them, in any order) - not a word:"
+msgstr "**Премахване на дадени символи.** С аргумент [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) премахва **тези символи** от краищата (всеки от тях, в какъвто и да е ред) - не дума:"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:187
+msgid "2.3. Spaces inside: `COMPBL` in SAS"
+msgstr "2.3. Интервали вътре: `COMPBL` в SAS"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:189
+msgid "In SAS, `COMPBL` (\"compress blanks\") replaces every group of spaces inside a text with one space. [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) does not touch the spaces **inside** a text. The usual Python way to say \"remove all extra spaces\" is `\" \".join(s.split())`:"
+msgstr "В SAS `COMPBL` (\"compress blanks\") заменя всяка група от интервали вътре в текст с един интервал. [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) не пипа интервалите **вътре** в текста. Обичайният начин в Python да кажете \"премахни всички излишни интервали\" е `\" \".join(s.split())`:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:200
+msgid "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) without an argument cuts the text into words at every group of spaces, and `\" \".join(...)` puts the words back with one space between them. Section 4 explains [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split) and [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join) in detail."
+msgstr "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) без аргумент разрязва текста на думи при всяка група от интервали, а `\" \".join(...)` съединява думите обратно с по един интервал между тях. Раздел 4 обяснява [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split) и [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join) подробно."
+
+#. box title
+#: site/lectures/07-text-processing.md:204 site/lectures/07-text-processing.md:293 site/lectures/07-text-processing.md:435 site/lectures/07-text-processing.md:484 site/lectures/07-text-processing.md:538 site/lectures/07-text-processing.md:707 site/lectures/07-text-processing.md:892
+msgid "Try it"
+msgstr "Пробвайте"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:205
+msgid "Clean `\"  GREEN   build  ltd \"` into `\"Green Build Ltd\"`. You need [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split), [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join) and [`title`](https://docs.python.org/3/builtins/stdtypes.html#str.title)."
+msgstr "Почистете `\"  GREEN   build  ltd \"` до `\"Green Build Ltd\"`. Трябват ви [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split), [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join) и [`title`](https://docs.python.org/3/builtins/stdtypes.html#str.title)."
+
+#. box title
+#: site/lectures/07-text-processing.md:209 site/lectures/07-text-processing.md:298 site/lectures/07-text-processing.md:442 site/lectures/07-text-processing.md:491 site/lectures/07-text-processing.md:544 site/lectures/07-text-processing.md:712 site/lectures/07-text-processing.md:897 site/lectures/07-text-processing.md:1000 site/lectures/07-text-processing.md:1079 site/lectures/07-text-processing.md:1153
+msgid "Answer"
+msgstr "Отговор"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:215
+msgid "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) removes all the spaces (at the ends and the extra ones inside), `\" \".join` puts one space between the words, and [`title()`](https://docs.python.org/3/builtins/stdtypes.html#str.title) gives each word a capital."
+msgstr "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) премахва всички интервали (в краищата и излишните вътре), `\" \".join` слага по един интервал между думите, а [`title()`](https://docs.python.org/3/builtins/stdtypes.html#str.title) дава главна буква на всяка дума."
+
+#. heading 2
+#: site/lectures/07-text-processing.md:219
+msgid "3. Find and test"
+msgstr "3. Търсене и проверка"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:221
+msgid "3.1. Is it in there?"
+msgstr "3.1. Има ли го?"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:233
+msgid "**Several prefixes at once.** [`startswith`](https://docs.python.org/3/builtins/stdtypes.html#str.startswith) and [`endswith`](https://docs.python.org/3/builtins/stdtypes.html#str.endswith) also take a **tuple** of options - \"starts with one of these\":"
+msgstr "**Няколко префикса наведнъж.** [`startswith`](https://docs.python.org/3/builtins/stdtypes.html#str.startswith) и [`endswith`](https://docs.python.org/3/builtins/stdtypes.html#str.endswith) приемат и **tuple** от варианти - \"започва с един от тези\":"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:244
+msgid "3.2. Where is it? `find` and `count`"
+msgstr "3.2. Къде е? `find` и `count`"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:246
+msgid "[`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) gives the position of the first match, or **-1** if there is none. [`count`](https://docs.python.org/3/builtins/stdtypes.html#str.count) says how many times a text occurs:"
+msgstr "[`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) дава позицията на първото съвпадение или **-1**, ако няма такова. [`count`](https://docs.python.org/3/builtins/stdtypes.html#str.count) казва колко пъти се среща даден текст:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:257
+msgid ""
+"The SAS functions `INDEX` and `FIND` count from **1** and give **0** when nothing is found. Python counts from 0 and gives -1.   \n"
+"A classic bug: `if s.find(\"x\"):` is true for -1, and false when `\"x\"` is at position 0.  Use `in` for \"is it there?\"."
+msgstr ""
+"SAS функциите `INDEX` и `FIND` броят от **1** и дават **0**, когато нищо не е намерено. Python брои от 0 и дава -1.   \n"
+"Класически бъг: `if s.find(\"x\"):` е истина при -1 и е лъжа, когато `\"x\"` е на позиция 0.  Използвайте `in` за \"има ли го?\"."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:262
+msgid "3.3. What kind of characters?"
+msgstr "3.3. Какви символи?"
+
+#. table cell
+#: site/lectures/07-text-processing.md:264
+msgid "Method"
+msgstr "Метод"
+
+#. table cell
+#: site/lectures/07-text-processing.md:264
+msgid "`True` when all characters are"
+msgstr "`True`, когато всички символи са"
+
+#. table cell
+#: site/lectures/07-text-processing.md:266
+msgid "digits"
+msgstr "цифри"
+
+#. table cell
+#: site/lectures/07-text-processing.md:267
+msgid "letters"
+msgstr "букви"
+
+#. table cell
+#: site/lectures/07-text-processing.md:268
+msgid "letters or digits"
+msgstr "букви или цифри"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:270
+msgid "These methods return `True` if **all** characters are of one kind (and the string is not empty):"
+msgstr "Тези методи връщат `True`, ако **всички** символи са от един вид (и string-ът не е празен):"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:278
+msgid "**Check a loan id.** Check an id by its parts - \"an L and six digits\":"
+msgstr "**Проверка на номер на кредит.** Проверете номера по частите му - \"L и шест цифри\":"
+
+#. box title
+#: site/lectures/07-text-processing.md:287
+msgid "`isdigit` is not \"is a number\""
+msgstr "`isdigit` не означава \"е число\""
+
+#. paragraph
+#: site/lectures/07-text-processing.md:288
+msgid "`\"12.50\".isdigit()` and `\"-5\".isdigit()` are `False`: a point and a minus are not digits. Use [`isdigit`](https://docs.python.org/3/builtins/stdtypes.html#str.isdigit) for ids and codes. For numbers, convert with [`float()`](https://docs.python.org/3/builtins/functions.html#float) (section 6)."
+msgstr "`\"12.50\".isdigit()` и `\"-5\".isdigit()` са `False`: точката и минусът не са цифри. Използвайте [`isdigit`](https://docs.python.org/3/builtins/stdtypes.html#str.isdigit) за идентификатори и кодове. Числата преобразувайте с [`float()`](https://docs.python.org/3/builtins/functions.html#float) (раздел 6)."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:294
+msgid "Write `is_client_id(s)`: `\"C\"` and four digits. Test it on `\"C0001\"`, `\"c0001\"`, `\"C001\"`, `\"C00010\"`. Then change it to accept a lower-case `c` too."
+msgstr "Напишете `is_client_id(s)`: `\"C\"` и четири цифри. Пробвайте я с `\"C0001\"`, `\"c0001\"`, `\"C001\"`, `\"C00010\"`. После я променете да приема и малко `c`."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:311
+msgid "Check the length first: for an empty string, `s[0]` is an `IndexError`, but `len(s) == 5` is `False`, and `and` stops there."
+msgstr "Първо проверете дължината: за празен string `s[0]` е `IndexError`, но `len(s) == 5` е `False` и `and` спира дотук."
+
+#. heading 2
+#: site/lectures/07-text-processing.md:315
+msgid "4. Split, join and replace"
+msgstr "4. Разделяне, съединяване и замяна"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:317
+msgid "4.1. `split`: a line into fields"
+msgstr "4.1. `split`: ред на полета"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:326
+msgid "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) without an argument: every group of spaces, tabs and new lines cuts, and there are no empty fields. This is right for words."
+msgstr "[`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) без аргумент: всяка група от интервали, табулации и нови редове разрязва и няма празни полета. Това е правилното за думи."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:328
+msgid "[`split(\",\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) with a separator: **every** comma cuts, so two commas give an **empty** field. This is right for CSV, where an empty field means a missing value."
+msgstr "[`split(\",\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) с разделител: **всяка** запетая разрязва, така че две запетаи дават **празно** поле. Това е правилното за CSV, където празно поле означава липсваща стойност."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:339
+msgid "4.2. `join`: fields into a line"
+msgstr "4.2. `join`: полета в ред"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:341
+msgid "[`separator.join(list_of_strings)`](https://docs.python.org/3/builtins/stdtypes.html#str.join) - the separator comes **first**, the list goes in the brackets:"
+msgstr "[`separator.join(list_of_strings)`](https://docs.python.org/3/builtins/stdtypes.html#str.join) - разделителят е **първи**, list-ът е в скобите:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:352
+msgid "This is `CATX(',', a, b, c)` in SAS, and `CONCAT_WS(',', ...)` or `STRING_AGG` in SQL."
+msgstr "Това е `CATX(',', a, b, c)` в SAS и `CONCAT_WS(',', ...)` или `STRING_AGG` в SQL."
+
+#. box title
+#: site/lectures/07-text-processing.md:354
+msgid "`join` takes only strings"
+msgstr "`join` приема само strings"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:355
+msgid "A number in the list is a `TypeError`. Convert the values first:"
+msgstr "Число в list-а дава `TypeError`. Първо преобразувайте стойностите:"
+
+#. box title
+#: site/lectures/07-text-processing.md:364
+msgid "Do not use `split(\",\")` to read a CSV file"
+msgstr "Не използвайте `split(\",\")`, за да четете CSV файл"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:365
+msgid "A field can contain a comma, inside quotes: `C0026,\"Silver Textiles, Plovdiv\",AD`. [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split) does not know quotes; the `csv` module does. That is why the examples read files with [`csv.DictReader`](https://docs.python.org/3/library/csv.html#csv.DictReader) (see the box at the start of this lecture)."
+msgstr "Поле може да съдържа запетая, в кавички: `C0026,\"Silver Textiles, Plovdiv\",AD`. [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split) не познава кавичките; модулът `csv` ги познава. Затова примерите четат файловете с [`csv.DictReader`](https://docs.python.org/3/library/csv.html#csv.DictReader) (вижте карето в началото на лекцията)."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:372
+msgid "[`replace(old, new)`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) replaces **every** occurrence. A third argument limits the number:"
+msgstr "[`replace(old, new)`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) заменя **всяко** срещане. Трети аргумент ограничава броя:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:382
+msgid "**Replace in steps.** Several [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) calls in a row run from left to right - each one works on the result of the one before:"
+msgstr "**Замяна на стъпки.** Няколко извиквания на [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) едно след друго се изпълняват отляво надясно - всяко работи върху резултата на предишното:"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:391
+msgid "4.4. `removeprefix` and `removesuffix`"
+msgstr "4.4. `removeprefix` и `removesuffix`"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:393
+msgid "They remove a text at the start or at the end - only if it is there:"
+msgstr "Те премахват текст в началото или в края - само ако го има:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:402
+msgid "**A trap: [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) is not [`removeprefix`](https://docs.python.org/3/builtins/stdtypes.html#str.removeprefix).** This is not the same as [`strip(\"gr. \")`](https://docs.python.org/3/builtins/stdtypes.html#str.strip). [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) removes the **characters** g, r, `.` and space from both ends, as long as it finds them:"
+msgstr "**Капан: [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) не е [`removeprefix`](https://docs.python.org/3/builtins/stdtypes.html#str.removeprefix).** Това не е същото като [`strip(\"gr. \")`](https://docs.python.org/3/builtins/stdtypes.html#str.strip). [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) премахва **символите** g, r, `.` и интервал от двата края, докато ги намира:"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:410
+msgid "4.5. `zfill`: zeros in front"
+msgstr "4.5. `zfill`: нули отпред"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:412
+msgid "[`zfill`](https://docs.python.org/3/builtins/stdtypes.html#str.zfill) adds zeros on the left until the text has the given length - the SAS format `Z`:"
+msgstr "[`zfill`](https://docs.python.org/3/builtins/stdtypes.html#str.zfill) добавя нули отляво, докато текстът стане с дадената дължина - SAS форматът `Z`:"
+
+#. box title
+#: site/lectures/07-text-processing.md:422
+msgid "The same in pandas"
+msgstr "Същото в pandas"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:423
+msgid "In pandas, every string method works on a whole column with [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html): [`loans[\"product\"].str.upper()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.upper.html), [`names.str.split()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.split.html), [`ids.str.startswith(\"L\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) (lecture 12):"
+msgstr "В pandas всеки метод на string работи върху цяла колона чрез [`.str`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.html): [`loans[\"product\"].str.upper()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.upper.html), [`names.str.split()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.split.html), [`ids.str.startswith(\"L\")`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.startswith.html) (лекция 12):"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:436
+msgid "`settings = \"lgd=0.45;currency=EUR;report_date=2026-09-30\"`. Turn it into a dictionary `{\"lgd\": \"0.45\", ...}`: [`split(\";\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) gives the three parts, and [`split(\"=\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) cuts each part into a key and a value. Then join the dictionary back into the same string."
+msgstr "`settings = \"lgd=0.45;currency=EUR;report_date=2026-09-30\"`. Превърнете го в dictionary `{\"lgd\": \"0.45\", ...}`: [`split(\";\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) дава трите части, а [`split(\"=\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) разрязва всяка част на ключ и стойност. После съединете dictionary-то обратно в същия string."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:457
+msgid "The values stay text: `params[\"lgd\"]` is `\"0.45\"`. Convert with [`float()`](https://docs.python.org/3/builtins/functions.html#float) when you need a number."
+msgstr "Стойностите остават текст: `params[\"lgd\"]` е `\"0.45\"`. Превърнете ги с [`float()`](https://docs.python.org/3/builtins/functions.html#float), когато ви трябва число."
+
+#. heading 2
+#: site/lectures/07-text-processing.md:461
+msgid "5. Cleaning identifiers and names"
+msgstr "5. Почистване на идентификатори и имена"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:463
+msgid "Now the real file. One **function per column**: it takes the raw text and returns the clean value - or `None` when the value cannot be fixed. Small functions are easy to test, and the same function cleans the next file too."
+msgstr "Сега истинският файл. По **една функция за колона**: тя приема суровия текст и връща чистата стойност - или `None`, когато стойността не може да се оправи. Малките функции се тестват лесно, а същата функция почиства и следващия файл."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:467
+msgid "5.1. Client ids"
+msgstr "5.1. Номера на клиенти"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:485
+msgid "Clean the whole file: read the `client_id` column of `client_register.csv` (as in the box [Reading a CSV file](#reading-a-csv-file) at the start of this lecture) and clean every id with `clean_client_id`. How many ids change? How many are `None`? Are the clean ids unique?"
+msgstr "Почистете целия файл: прочетете колоната `client_id` на `client_register.csv` (както в карето [Четене на CSV файл](#reading-a-csv-file) в началото на лекцията) и почистете всеки номер с `clean_client_id`. Колко номера се променят? Колко са `None`? Уникални ли са чистите номера?"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:510
+msgid "55 ids change, none is `None`, and the 150 clean ids are unique. Always check the last one: cleaning can turn two different spellings into the same id."
+msgstr "55 номера се променят, нито един не е `None`, и 150-те чисти номера са уникални. Винаги проверявайте последното: почистването може да превърне два различни записа в един и същ номер."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:514
+msgid "5.2. Clean company and person names"
+msgstr "5.2. Почистване на имена на фирми и на хора"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:516
+msgid "Spaces, case, quotes, and the legal form at the end:"
+msgstr "Интервали, регистър, кавички и правната форма в края:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:539
+msgid "Change `clean_name` above so that it also removes a comma before the legal form (`\"Rila Print, EAD\"` -> `\"Rila Print EAD\"`). Then run it on the `name` column of `client_register.csv` and count how many names were changed."
+msgstr "Променете `clean_name` по-горе така, че да премахва и запетая пред правната форма (`\"Rila Print, EAD\"` -> `\"Rila Print EAD\"`). После я изпълнете върху колоната `name` на `client_register.csv` и пребройте колко имена са се променили."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:572
+msgid "The comma is removed only from the word **right before** a legal form. A simple `raw.replace(\",\", \"\")` would also remove the comma in `\"Silver Textiles, Plovdiv\"`."
+msgstr "Запетаята се премахва само от думата **точно преди** правната форма. Простото `raw.replace(\",\", \"\")` би премахнало и запетаята в `\"Silver Textiles, Plovdiv\"`."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:576
+msgid "5.3. EIK and IBAN"
+msgstr "5.3. ЕИК и IBAN"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:578
+msgid "The EIK (the company id of the Bulgarian register) has 9 digits, or 13 for a branch. With `BG` in front it is a VAT number. Keep the digits only, then check the length:"
+msgstr "ЕИК (номерът на фирмата в българския регистър) има 9 цифри или 13 за клон. С `BG` отпред това е номер по ДДС. Запазете само цифрите, после проверете дължината:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:593
+msgid "**Clean an IBAN.** People write an IBAN in groups of 4; systems want it without spaces. A Bulgarian IBAN has 22 characters and starts with `BG`:"
+msgstr "**Почистване на IBAN.** Хората пишат IBAN на групи по 4; системите го искат без интервали. Българският IBAN има 22 символа и започва с `BG`:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:608
+msgid "Both checks are only the **shape**. A real EIK and a real IBAN also have **check digits**, computed from the other digits, that catch most typing errors. A shape check cannot find such an error."
+msgstr "И двете проверки са само за **формата**. Истинският ЕИК и истинският IBAN имат и **контролни цифри**, изчислени от другите цифри, които хващат повечето грешки при въвеждане. Проверката на формата не може да намери такава грешка."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:612
+msgid "5.4. Counting with `Counter`"
+msgstr "5.4. Броене с `Counter`"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:614
+msgid "Is the cleaning done? Count the values: how many different spellings, how many rows each. In SQL this is `SELECT city, COUNT(*) ... GROUP BY city`; in SAS it is `PROC FREQ`. The result is a table **value -> count** - in Python, a dictionary."
+msgstr "Свършено ли е почистването? Пребройте стойностите: колко различни изписвания, колко реда за всяко. В SQL това е `SELECT city, COUNT(*) ... GROUP BY city`; в SAS е `PROC FREQ`. Резултатът е таблица **стойност -> брой** - в Python, dictionary."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:618
+msgid "**Counting by hand.** By hand first, on a small list, so you can follow each step:"
+msgstr "**Броене на ръка.** Първо на ръка, върху малък list, за да можете да проследите всяка стъпка:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:628
+msgid "For a new region, [`get(region, 0)`](https://docs.python.org/3/builtins/stdtypes.html#dict.get) gives `0`. For a known region, it gives the count so far. Add one and store the new count under the same key."
+msgstr "За нов регион [`get(region, 0)`](https://docs.python.org/3/builtins/stdtypes.html#dict.get) дава `0`. За познат регион дава броя дотук. Добавете едно и запишете новия брой под същия ключ."
+
+#. box title
+#: site/lectures/07-text-processing.md:631
+msgid "Animation"
+msgstr "Анимация"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:632
+msgid "**Grouping by hand:** [2. Count with `get`](../animations/groupingByHand.html#2){target=\"_blank\"}"
+msgstr "**Групиране на ръка:** [2. Броене с `get`](../animations/groupingByHand.html#2){target=\"_blank\"}"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:635
+msgid "**With [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter).** Counting is so common that the module `collections` (it comes with Python) has a dictionary made for it: **[`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter)**. Give it the values, and it counts them:"
+msgstr "**С [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter).** Броенето е толкова често, че модулът `collections` (той идва с Python) има dictionary, направен точно за него: **[`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter)**. Подайте му стойностите и той ги преброява:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:650
+msgid "A [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter) is a dictionary: [`items()`](https://docs.python.org/3/builtins/stdtypes.html#dict.items), [`sorted(...)`](https://docs.python.org/3/builtins/functions.html#sorted) and [`dict(counts)`](https://docs.python.org/3/builtins/stdtypes.html#dict) work as in [session 6](./06-dictionaries.md#_3-iterating-over-a-dictionary). Two differences: a missing key gives `0` instead of a `KeyError`, and [`most_common(n)`](https://docs.python.org/3/library/collections.html#collections.Counter.most_common) gives the `n` largest counts, largest first."
+msgstr "[`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter) е dictionary: [`items()`](https://docs.python.org/3/builtins/stdtypes.html#dict.items), [`sorted(...)`](https://docs.python.org/3/builtins/functions.html#sorted) и [`dict(counts)`](https://docs.python.org/3/builtins/stdtypes.html#dict) работят както в [занятие 6](./06-dictionaries.md#_3-iterating-over-a-dictionary). Две разлики: липсващ ключ дава `0` вместо `KeyError`, а [`most_common(n)`](https://docs.python.org/3/library/collections.html#collections.Counter.most_common) дава `n`-те най-големи бройки, от най-голямата."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:655
+msgid "**Loans per product.** On the portfolio - the loans per product, from a generator expression ([session 5](./05-lists-advanced.md#_3-generator-expressions-no-list-in-memory)), without a list in memory:"
+msgstr "**Кредити по продукт.** Върху портфейла - кредитите по продукт, от generator expression ([занятие 5](./05-lists-advanced.md#_3-generator-expressions-no-list-in-memory)), без list в паметта:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:669
+msgid "**Count in a loop.** You can also start with an empty [`Counter()`](https://docs.python.org/3/library/collections.html#collections.Counter) and add one value at a time - useful in a loop that does more than counting. `+= 1` works for a new key too, because the missing key starts at `0`. Two counters are equal (`==`) when they have the same values with the same counts:"
+msgstr "**Броене в цикъл.** Можете да започнете и с празен [`Counter()`](https://docs.python.org/3/library/collections.html#collections.Counter) и да добавяте по една стойност - полезно в цикъл, който прави повече от броене. `+= 1` работи и за нов ключ, защото липсващият ключ започва от `0`. Два Counter-а са равни (`==`), когато имат едни и същи стойности с едни и същи бройки:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:685
+msgid "**Clean before you count.** The trap: `\"Sofia\"`, `\"sofia\"` and `\"Sofia \"` are three different keys. A `GROUP BY` in SQL has the same problem. Clean the key **before** you count:"
+msgstr "**Почистете, преди да броите.** Капанът: `\"Sofia\"`, `\"sofia\"` и `\"Sofia \"` са три различни ключа. `GROUP BY` в SQL има същия проблем. Почистете ключа **преди** да броите:"
+
+#. box title
+#: site/lectures/07-text-processing.md:696
+msgid "Advanced: the same in pandas"
+msgstr "За напреднали: същото в pandas"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:697
+msgid "`value_counts` counts the values of a column (lecture 9):"
+msgstr "`value_counts` брои стойностите на колона (лекция 9):"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:708
+msgid "Count the loans per `stage` in `loans.csv` with a [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter). Which stage is the largest?"
+msgstr "Пребройте кредитите по `stage` в `loans.csv` с [`Counter`](https://docs.python.org/3/library/collections.html#collections.Counter). Кой етап е най-голям?"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:724
+msgid "Stage 1 is the largest: 323 of the 400 loans. The keys are the text `\"1\"`, `\"2\"`, `\"3\"`, not numbers: a CSV file gives every value as text."
+msgstr "Най-голям е етап 1: 323 от 400-те кредита. Ключовете са текстът `\"1\"`, `\"2\"`, `\"3\"`, а не числа: CSV файлът дава всяка стойност като текст."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:728
+msgid "5.5. Cities: a mapping of variants"
+msgstr "5.5. Градове: съответствие на вариантите"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:730
+msgid "Some variants differ only by case and spaces; some have a prefix; some are in Cyrillic. Clean what string methods can clean. Then a **dictionary** ([session 6](./06-dictionaries.md#_5-lookup-tables-and-nomenclatures)) maps the Cyrillic names:"
+msgstr "Някои варианти се различават само по регистъра и интервалите; някои имат префикс; някои са на кирилица. Почистете каквото могат да почистят методите на string. После **dictionary** ([занятие 6](./06-dictionaries.md#_5-lookup-tables-and-nomenclatures)) съпоставя имената на кирилица:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:754
+msgid "**Check against `clients.csv`.** Compare with `clients.csv`, where the region is clean: the counts must be the same."
+msgstr "**Проверка спрямо `clients.csv`.** Сравнете с `clients.csv`, където регионът е чист: бройките трябва да са същите."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:775
+msgid "A check like this - \"the cleaned data agrees with a trusted source\" - is worth more than any amount of looking at the data."
+msgstr "Проверка като тази - \"почистените данни съвпадат с надежден източник\" - струва повече от колкото и да е разглеждане на данните."
+
+#. heading 2
+#: site/lectures/07-text-processing.md:778
+msgid "6. Numbers and dates from text"
+msgstr "6. Числа и дати от текст"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:780
+msgid "6.1. Numbers"
+msgstr "6.1. Числа"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:782
+msgid "[`float()`](https://docs.python.org/3/builtins/functions.html#float) understands only one format: a point for the decimals, and no separators between the thousands. Text from Excel, from reports and from people has other formats:"
+msgstr "[`float()`](https://docs.python.org/3/builtins/functions.html#float) разбира само един формат: точка за десетичните знаци и без разделители между хилядите. Текстът от Excel, от отчети и от хора е в други формати:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:792
+msgid "**A known format.** When you know the format of the source, bring the text to the Python format with [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), then convert. The Bulgarian format has spaces between the thousands and a decimal comma:"
+msgstr "**Познат формат.** Когато знаете формата на източника, приведете текста към формата на Python с [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), после преобразувайте. Българският формат има интервали между хилядите и десетична запетая:"
+
+#. box title
+#: site/lectures/07-text-processing.md:805
+msgid "Know the format of the source"
+msgstr "Познавайте формата на източника"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:806
+msgid "`\"1,234\"` - is it one thousand two hundred thirty-four (the English format), or one point two three four (the Bulgarian format)? The text does not say. **Ask** which format a source uses and write one function for it. Do not guess value by value. (A column with several formats, like `turnover` in the register: see [Numbers in any format](#numbers-in-any-format) in the Self-study part.)"
+msgstr "`\"1,234\"` - хиляда двеста тридесет и четири ли е (английският формат) или едно цяло двеста тридесет и четири хилядни (българският формат)? Текстът не казва. **Попитайте** какъв формат използва даден източник и напишете една функция за него. Не гадайте стойност по стойност. (Колона с няколко формата, като `turnover` в регистъра: вижте [Числа в произволен формат](#numbers-in-any-format) в частта за самостоятелно изучаване.)"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:813
+msgid "6.2. `date`: a day"
+msgstr "6.2. `date`: един ден"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:815
+msgid "The module `datetime` has the types for dates and times. [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) is a day: a year, a month and a day."
+msgstr "Модулът `datetime` съдържа типовете за дати и часове. [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) е един ден: година, месец и ден."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:827
+msgid "**Compare dates.** Dates compare like numbers: the earlier date is the smaller one. So a due date before the report date means \"overdue\":"
+msgstr "**Сравняване на дати.** Датите се сравняват като числа: по-ранната дата е по-малката. Затова падеж преди отчетната дата означава \"просрочен\":"
+
+#. heading 3
+#: site/lectures/07-text-processing.md:838
+msgid "6.3. From text to a date"
+msgstr "6.3. От текст към дата"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:840
+msgid "The ISO format `YYYY-MM-DD` is the format of the sample data, of databases and of JSON. It has its own method, [`date.fromisoformat`](https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat):"
+msgstr "ISO форматът `YYYY-MM-DD` е форматът на примерните данни, на базите данни и на JSON. Той има собствен метод, [`date.fromisoformat`](https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat):"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:851
+msgid "For any other format, describe it with **format codes**. [`datetime.strptime(text, format)`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) reads a date from text, and [`strftime(format)`](https://docs.python.org/3/library/datetime.html#datetime.date.strftime) writes a date as text:"
+msgstr "Всеки друг формат опишете с **кодове за формат**. [`datetime.strptime(text, format)`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) чете дата от текст, а [`strftime(format)`](https://docs.python.org/3/library/datetime.html#datetime.date.strftime) записва дата като текст:"
+
+#. table cell
+#: site/lectures/07-text-processing.md:855
+msgid "Code"
+msgstr "Код"
+
+#. table cell
+#: site/lectures/07-text-processing.md:855
+msgid "Means"
+msgstr "Означава"
+
+#. table cell
+#: site/lectures/07-text-processing.md:855
+msgid "Example"
+msgstr "Пример"
+
+#. table cell
+#: site/lectures/07-text-processing.md:857
+msgid "year, 4 digits"
+msgstr "година, 4 цифри"
+
+#. table cell
+#: site/lectures/07-text-processing.md:858
+msgid "month, 2 digits"
+msgstr "месец, 2 цифри"
+
+#. table cell
+#: site/lectures/07-text-processing.md:859
+msgid "day, 2 digits"
+msgstr "ден, 2 цифри"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:873
+msgid "[`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) gives a `datetime` (a day **and** a time); [`.date()`](https://docs.python.org/3/library/datetime.html#datetime.datetime.date) keeps only the day."
+msgstr "[`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) дава `datetime` (ден **и** час); [`.date()`](https://docs.python.org/3/library/datetime.html#datetime.datetime.date) запазва само деня."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:875
+msgid "**A wrong date.** A text that does not fit the format is a `ValueError`. An impossible date is one too:"
+msgstr "**Грешна дата.** Текст, който не отговаря на формата, дава `ValueError`. Невъзможна дата - също:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:884
+msgid "(How to catch such an error and go on with the next row: lecture 14.)"
+msgstr "(Как да хванете такава грешка и да продължите със следващия ред: лекция 14.)"
+
+#. box title
+#: site/lectures/07-text-processing.md:886
+msgid "`08/06/2014` - June or August?"
+msgstr "`08/06/2014` - юни или август?"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:887
+msgid "In Bulgaria and most of Europe it is the 8th of June; in the USA it is the 6th of August. Python does not guess: you choose `%d/%m` or `%m/%d`. As with numbers: know the source."
+msgstr "В България и в по-голямата част от Европа това е 8 юни; в САЩ е 6 август. Python не гадае: вие избирате `%d/%m` или `%m/%d`. Както при числата: познавайте източника."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:893
+msgid "Read `\"08/06/2014\"` once with `\"%d/%m/%Y\"` and once with `\"%m/%d/%Y\"`, and print both dates. Predict them first. Then try `\"13/06/2014\"` with `\"%m/%d/%Y\"`."
+msgstr "Прочетете `\"08/06/2014\"` веднъж с `\"%d/%m/%Y\"` и веднъж с `\"%m/%d/%Y\"` и отпечатайте двете дати. Първо предскажете резултата. След това опитайте `\"13/06/2014\"` с `\"%m/%d/%Y\"`."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:906
+msgid "The same text gives two different dates. Only a day above 12 shows which format a file uses - and only for that one row."
+msgstr "Един и същ текст дава две различни дати. Само ден над 12 показва кой формат използва даден файл - и то само за този един ред."
+
+#. heading 2
+#: site/lectures/07-text-processing.md:910
+msgid "7. Summary"
+msgstr "7. Обобщение"
+
+#. table cell
+#: site/lectures/07-text-processing.md:912
+msgid "Topic"
+msgstr "Тема"
+
+#. table cell
+#: site/lectures/07-text-processing.md:912
+msgid "Remember"
+msgstr "Запомнете"
+
+#. table cell
+#: site/lectures/07-text-processing.md:914
+msgid "Immutable"
+msgstr "Immutable"
+
+#. table cell
+#: site/lectures/07-text-processing.md:914
+msgid "every method returns a new string: `s = s.strip()`"
+msgstr "всеки метод връща нов string: `s = s.strip()`"
+
+#. table cell
+#: site/lectures/07-text-processing.md:915
+msgid "Case"
+msgstr "Регистър"
+
+#. table cell
+#: site/lectures/07-text-processing.md:915
+msgid "[`upper`](https://docs.python.org/3/builtins/stdtypes.html#str.upper), [`lower`](https://docs.python.org/3/builtins/stdtypes.html#str.lower), [`title`](https://docs.python.org/3/builtins/stdtypes.html#str.title) (fix legal forms after it); compare with [`.lower()`](https://docs.python.org/3/builtins/stdtypes.html#str.lower) on both sides"
+msgstr "[`upper`](https://docs.python.org/3/builtins/stdtypes.html#str.upper), [`lower`](https://docs.python.org/3/builtins/stdtypes.html#str.lower), [`title`](https://docs.python.org/3/builtins/stdtypes.html#str.title) (след него оправете правните форми); сравнявайте с [`.lower()`](https://docs.python.org/3/builtins/stdtypes.html#str.lower) от двете страни"
+
+#. table cell
+#: site/lectures/07-text-processing.md:916
+msgid "Spaces"
+msgstr "Интервали"
+
+#. table cell
+#: site/lectures/07-text-processing.md:916
+msgid "[`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) / [`lstrip`](https://docs.python.org/3/builtins/stdtypes.html#str.lstrip) / [`rstrip`](https://docs.python.org/3/builtins/stdtypes.html#str.rstrip) at the ends; `\" \".join(s.split())` = `COMPBL`"
+msgstr "[`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip) / [`lstrip`](https://docs.python.org/3/builtins/stdtypes.html#str.lstrip) / [`rstrip`](https://docs.python.org/3/builtins/stdtypes.html#str.rstrip) в краищата; `\" \".join(s.split())` = `COMPBL`"
+
+#. table cell
+#: site/lectures/07-text-processing.md:917
+msgid "Find and test"
+msgstr "Търсене и проверка"
+
+#. table cell
+#: site/lectures/07-text-processing.md:917
+msgid "`in`; [`startswith((...))`](https://docs.python.org/3/builtins/stdtypes.html#str.startswith); [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) gives -1; [`count`](https://docs.python.org/3/builtins/stdtypes.html#str.count); [`isdigit`](https://docs.python.org/3/builtins/stdtypes.html#str.isdigit), [`isalpha`](https://docs.python.org/3/builtins/stdtypes.html#str.isalpha), [`isalnum`](https://docs.python.org/3/builtins/stdtypes.html#str.isalnum)"
+msgstr "`in`; [`startswith((...))`](https://docs.python.org/3/builtins/stdtypes.html#str.startswith); [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) дава -1; [`count`](https://docs.python.org/3/builtins/stdtypes.html#str.count); [`isdigit`](https://docs.python.org/3/builtins/stdtypes.html#str.isdigit), [`isalpha`](https://docs.python.org/3/builtins/stdtypes.html#str.isalpha), [`isalnum`](https://docs.python.org/3/builtins/stdtypes.html#str.isalnum)"
+
+#. table cell
+#: site/lectures/07-text-processing.md:918
+msgid "Split and join"
+msgstr "Разделяне и съединяване"
+
+#. table cell
+#: site/lectures/07-text-processing.md:918
+msgid "[`split(\",\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) keeps empty fields; [`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) cuts at any spaces; `\", \".join(strings)`"
+msgstr "[`split(\",\")`](https://docs.python.org/3/builtins/stdtypes.html#str.split) запазва празните полета; [`split()`](https://docs.python.org/3/builtins/stdtypes.html#str.split) разрязва при произволни интервали; `\", \".join(strings)`"
+
+#. table cell
+#: site/lectures/07-text-processing.md:919
+msgid "Replace"
+msgstr "Замяна"
+
+#. table cell
+#: site/lectures/07-text-processing.md:920
+msgid "Cleaning"
+msgstr "Почистване"
+
+#. table cell
+#: site/lectures/07-text-processing.md:920
+msgid "one function per column, `None` for what cannot be fixed; check against a trusted source"
+msgstr "по една функция за колона, `None` за това, което не може да се оправи; проверка спрямо надежден източник"
+
+#. table cell
+#: site/lectures/07-text-processing.md:921
+msgid "Counting"
+msgstr "Броене"
+
+#. table cell
+#: site/lectures/07-text-processing.md:921
+msgid "[`Counter(values)`](https://docs.python.org/3/library/collections.html#collections.Counter) = `GROUP BY` + `COUNT(*)`, `PROC FREQ`; [`most_common(n)`](https://docs.python.org/3/library/collections.html#collections.Counter.most_common); a missing key counts 0; clean the key first"
+msgstr "[`Counter(values)`](https://docs.python.org/3/library/collections.html#collections.Counter) = `GROUP BY` + `COUNT(*)`, `PROC FREQ`; [`most_common(n)`](https://docs.python.org/3/library/collections.html#collections.Counter.most_common); липсващ ключ дава 0; първо почистете ключа"
+
+#. table cell
+#: site/lectures/07-text-processing.md:922
+msgid "Numbers"
+msgstr "Числа"
+
+#. table cell
+#: site/lectures/07-text-processing.md:922
+msgid "know the format of the source; [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), then `float`"
+msgstr "познавайте формата на източника; [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), после `float`"
+
+#. table cell
+#: site/lectures/07-text-processing.md:923
+msgid "Dates"
+msgstr "Дати"
+
+#. heading 2
+#: site/lectures/07-text-processing.md:925
+msgid "Practice"
+msgstr "Упражнения"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:927
+msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the terminal, in the repository root:"
+msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)) и изпълнявайте задачите от терминала, в главната папка на repository-то:"
+
+#. table cell
+#: site/lectures/07-text-processing.md:935
+msgid "Task"
+msgstr "Задача"
+
+#. table cell
+#: site/lectures/07-text-processing.md:935
+msgid "File"
+msgstr "Файл"
+
+#. table cell
+#: site/lectures/07-text-processing.md:935
+msgid "What you do"
+msgstr "Какво правите"
+
+#. table cell
+#: site/lectures/07-text-processing.md:937
+msgid "Normalise names, cities and codes: case, spaces, prefixes"
+msgstr "Нормализиране на имена, градове и кодове: регистър, интервали, префикси"
+
+#. table cell
+#: site/lectures/07-text-processing.md:938
+msgid "Predict: [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split), [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip), [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find), [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join), [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), slices"
+msgstr "Предвидете: [`split`](https://docs.python.org/3/builtins/stdtypes.html#str.split), [`strip`](https://docs.python.org/3/builtins/stdtypes.html#str.strip), [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find), [`join`](https://docs.python.org/3/builtins/stdtypes.html#str.join), [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace), slices"
+
+#. table cell
+#: site/lectures/07-text-processing.md:939
+msgid "Settings `key=value;...` into a dict and back; `SCAN`; a CSV line"
+msgstr "Настройки `key=value;...` в dict и обратно; `SCAN`; ред от CSV"
+
+#. table cell
+#: site/lectures/07-text-processing.md:940
+msgid "Clean client ids, EIKs, IBANs and e-mails"
+msgstr "Почистване на номера на клиенти, ЕИК, IBAN и e-mail адреси"
+
+#. table cell
+#: site/lectures/07-text-processing.md:941
+msgid "Dates from text and back; whole years"
+msgstr "Дати от текст и обратно; цели години"
+
+#. heading 2
+#: site/lectures/07-text-processing.md:943
+msgid "Homework"
+msgstr "Домашно"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:945
+msgid "`07-text-processing/homework.py` (in the homework repository): **clean the client register** - a function for each column of `client_register.csv`, then the whole file as a list of clean records, with a summary: how many values were fixed and how many could not be fixed, per column. The last part takes the payments out of the comments with a regular expression ([lecture 8](./08-regular-expressions.md)). Every check must print `OK`."
+msgstr "`07-text-processing/homework.py` (в homework repository): **почистете регистъра на клиентите** - функция за всяка колона на `client_register.csv`, после целият файл като list от чисти записи, с обобщение: колко стойности са оправени и колко не са могли да се оправят, по колони. Последната част извлича плащанията от коментарите с регулярен израз ([лекция 8](./08-regular-expressions.md)). Всяка проверка трябва да отпечата `OK`."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:951
+msgid "The practice tasks you did not finish in class."
+msgstr "Задачите за упражнение, които не сте довършили в клас."
+
+#. heading 2
+#: site/lectures/07-text-processing.md:953
+msgid "Self-study"
+msgstr "Самостоятелно изучаване"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:955
+msgid "This part is not covered in class. It is for reading at home. The topics continue the string methods and the dates. Nothing here is needed for the practice tasks 1 - 5 or for the homework."
+msgstr "Тази част не се разглежда в час. Тя е за четене вкъщи. Темите продължават методите на string и датите. Нищо от тук не е нужно за задачите за упражнение 1 - 5 или за домашното."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:959
+msgid "`translate`: change or delete characters"
+msgstr "`translate`: замяна или изтриване на символи"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:961
+msgid "[`str.maketrans`](https://docs.python.org/3/builtins/stdtypes.html#str.maketrans) builds a table of character changes, [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate) applies it - in one pass. The SAS `TRANSLATE` and `COMPRESS(s, chars)`:"
+msgstr "[`str.maketrans`](https://docs.python.org/3/builtins/stdtypes.html#str.maketrans) създава таблица със замени на символи, а [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate) я прилага - с едно минаване. SAS `TRANSLATE` и `COMPRESS(s, chars)`:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:973
+msgid "**A trap: two [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) calls.** Why not two [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace) calls? Because the second call also changes the result of the first one:"
+msgstr "**Капан: две извиквания на [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace).** Защо не две извиквания на [`replace`](https://docs.python.org/3/builtins/stdtypes.html#str.replace)? Защото второто извикване променя и резултата от първото:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:982
+msgid "**Back to the Bulgarian format.** And back: a number in the Bulgarian format for a report. The format spec gives the English format; then swap the characters with [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate):"
+msgstr "**Обратно към българския формат.** И обратно: число в български формат за отчет. Форматът дава английския формат; после разменете символите с [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate):"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:995 site/lectures/07-text-processing.md:1074 site/lectures/07-text-processing.md:1148
+msgid "**Exercise**"
+msgstr "**Упражнение**"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:997
+msgid "`\"BG80 test 9661-1020 3456 78\"`: make it upper case, without spaces and dashes - in one line with [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate) and [`upper`](https://docs.python.org/3/builtins/stdtypes.html#str.upper)."
+msgstr "`\"BG80 test 9661-1020 3456 78\"`: направете го с главни букви, без интервали и тирета - на един ред с [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate) и [`upper`](https://docs.python.org/3/builtins/stdtypes.html#str.upper)."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:1007
+msgid "Numbers in any format"
+msgstr "Числа в произволен формат"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1009
+msgid "The `turnover` column of the register has several formats:"
+msgstr "Колоната `turnover` в регистъра има няколко формата:"
+
+#. table cell
+#: site/lectures/07-text-processing.md:1011
+msgid "Text"
+msgstr "Текст"
+
+#. table cell
+#: site/lectures/07-text-processing.md:1011
+msgid "Style"
+msgstr "Стил"
+
+#. table cell
+#: site/lectures/07-text-processing.md:1011
+msgid "Value"
+msgstr "Стойност"
+
+#. table cell
+#: site/lectures/07-text-processing.md:1013
+msgid "Bulgarian: space, comma"
+msgstr "български: интервал, запетая"
+
+#. table cell
+#: site/lectures/07-text-processing.md:1014
+msgid "German / Bulgarian Excel: point, comma"
+msgstr "немски / български Excel: точка, запетая"
+
+#. table cell
+#: site/lectures/07-text-processing.md:1015
+msgid "English: comma, point"
+msgstr "английски: запетая, точка"
+
+#. table cell
+#: site/lectures/07-text-processing.md:1016
+msgid "plain"
+msgstr "обикновен"
+
+#. table cell
+#: site/lectures/07-text-processing.md:1017
+msgid "a currency, no decimals"
+msgstr "валута, без десетични знаци"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1019
+msgid "**The rule in code.** The rule: the **last** of `,` and `.` is the decimal separator - if it has one to two digits after it; everything else is a thousands separator."
+msgstr "**Правилото в код.** Правилото: **последният** от `,` и `.` е десетичният разделител - ако след него има една до две цифри; всичко останало е разделител на хилядите."
+
+#. box title
+#: site/lectures/07-text-processing.md:1040
+msgid "A number without decimals is ambiguous"
+msgstr "Число без десетични знаци е двусмислено"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1041
+msgid "`\"1,234\"` - is it one thousand two hundred thirty-four (English), or one point two three four (Bulgarian)? The rule above says 1234, because three digits after the separator are thousands. In your own data, **ask** which format a source uses, and write it down - do not guess per value."
+msgstr "`\"1,234\"` - хиляда двеста тридесет и четири ли е (английски) или едно цяло двеста тридесет и четири хилядни (български)? Правилото по-горе казва 1234, защото три цифри след разделителя са хиляди. С вашите собствени данни **попитайте** какъв формат използва източникът и го запишете - не гадайте за всяка стойност."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1047
+msgid "The SAS informats do the same with a fixed rule per column: `COMMA12.` for `1,234,567.89` and `COMMAX12.` for `1.234.567,89`."
+msgstr "SAS informats правят същото с фиксирано правило за колона: `COMMA12.` за `1,234,567.89` и `COMMAX12.` за `1.234.567,89`."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1050
+msgid "**The total turnover.** On the file - the total turnover of the companies:"
+msgstr "**Общият оборот.** Върху файла - общият оборот на фирмите:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1076
+msgid "What does `parse_amount(\"12,5\")` give? And `parse_amount(\"1,234\")`? Predict, then run. Which of the two answers would be wrong for a source in the English format?"
+msgstr "Какво дава `parse_amount(\"12,5\")`? А `parse_amount(\"1,234\")`? Предвидете, после изпълнете. Кой от двата отговора би бил грешен за източник в английски формат?"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1080
+msgid "`parse_amount(\"12,5\")` gives `12.5`: one digit after the comma, so the comma is the decimal separator. `parse_amount(\"1,234\")` gives `1234.0`: three digits after the comma, so the comma separates the thousands. For a source in the English format the first answer is wrong: there `12,5` cannot be a number at all, and a rule that accepts it hides a typing error."
+msgstr "`parse_amount(\"12,5\")` дава `12.5`: една цифра след запетаята, значи запетаята е десетичният разделител. `parse_amount(\"1,234\")` дава `1234.0`: три цифри след запетаята, значи запетаята разделя хилядите. За източник в английски формат първият отговор е грешен: там `12,5` изобщо не може да е число, а правило, което го приема, скрива грешка при въвеждане."
+
+#. heading 3
+#: site/lectures/07-text-processing.md:1087
+msgid "Several date formats"
+msgstr "Няколко формата на дати"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1089
+msgid "The `registered` column of the register has five formats. Decide the format by the **shape** of the text, then read it:"
+msgstr "Колоната `registered` в регистъра има пет формата. Определете формата по **формата на текста**, после го прочетете:"
+
+#. box title
+#: site/lectures/07-text-processing.md:1114
+msgid "Advanced: month names and the language"
+msgstr "За напреднали: имената на месеците и езикът"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1115
+msgid "`%b` and `%B` follow the **locale**. By default Python uses English month names, but if a program (or a library) switches the locale with [`locale.setlocale`](https://docs.python.org/3/library/locale.html#locale.setlocale), `%b` expects the month names of that language, and [`strptime(\"8 Jun 2014\", \"%d %b %Y\")`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) can fail. For data, prefer numeric formats. If a source has English month names, a small dictionary `{\"Jan\": 1, ...}` ([session 6](./06-dictionaries.md)) is the safe way."
+msgstr "`%b` и `%B` следват **locale**. По подразбиране Python използва английските имена на месеците, но ако програма (или библиотека) смени locale с [`locale.setlocale`](https://docs.python.org/3/library/locale.html#locale.setlocale), `%b` очаква имената на месеците на този език и [`strptime(\"8 Jun 2014\", \"%d %b %Y\")`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) може да даде грешка. За данни предпочитайте числови формати. Ако източник има английски имена на месеци, малко dictionary `{\"Jan\": 1, ...}` ([занятие 6](./06-dictionaries.md)) е сигурният начин."
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1122
+msgid "**On the file.** The registration dates of all clients - the oldest, the newest, and the clients per year:"
+msgstr "**Върху файла.** Датите на регистрация на всички клиенти - най-старата, най-новата и броят клиенти за всяка година:"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1150
+msgid "Check the parsed dates against `clients.csv`, where `client_since` is a clean ISO date: are all 150 equal?"
+msgstr "Проверете прочетените дати спрямо `clients.csv`, където `client_since` е чиста ISO дата: равни ли са всичките 150?"
+
+#. heading 2
+#: site/lectures/07-text-processing.md:1161
+msgid "Read more"
+msgstr "Още за четене"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1163
+msgid "Reference: [String methods](https://docs.python.org/3/builtins/stdtypes.html#string-methods), [`datetime`](https://docs.python.org/3/library/datetime.html) (the table of [format codes](https://docs.python.org/3/library/datetime.html#format-codes))"
+msgstr "Справочник: [String methods](https://docs.python.org/3/builtins/stdtypes.html#string-methods), [`datetime`](https://docs.python.org/3/library/datetime.html) (таблицата с [кодовете за формат](https://docs.python.org/3/library/datetime.html#format-codes))"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1166
+msgid "Real Python: [Strings and character data](https://realpython.com/python-strings/), [Using Python datetime to work with dates and times](https://realpython.com/python-datetime/)"
+msgstr "Real Python: [Strings and character data](https://realpython.com/python-strings/), [Using Python datetime to work with dates and times](https://realpython.com/python-datetime/)"
+
+#. paragraph
+#: site/lectures/07-text-processing.md:1169
+msgid "**Next session:** regular expressions - patterns for texts that have a shape, like an IBAN or a date: find, check and extract them with the `re` module."
+msgstr "**Следващото занятие:** регулярни изрази - patterns за текстове, които имат форма, като IBAN или дата: как да ги намирате, проверявате и извличате с модула `re`."
+
+#~ msgid "`value_counts` counts the values of a column (lecture 13):"
+#~ msgstr "`value_counts` брои стойностите на колона (лекция 13):"

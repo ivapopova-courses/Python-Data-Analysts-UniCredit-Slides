@@ -577,8 +577,7 @@ loans = pd.read_csv("data/loans.csv")
 print(loans["product"].map(names).fillna("Other").head())
 ```
 
-pandas comes in [lecture 13](./13-numpy-pandas-intro.md); `map` is in
-[lecture 14](./14-pandas-select-aggregate-join.md#codes-and-descriptions-map).
+pandas comes in [lecture 9](./09-numpy-pandas-intro.md).
 
 ## 6. Nested dictionaries and records
 
@@ -601,11 +600,11 @@ print(usd)
 
 Compare with [session 5](./05-lists-advanced.md#on-the-portfolio): `row[3] == "USD"` vs `loan["currency"] == "USD"`. The name
 says what the column is, and adding a column does not break the code. In
-[lecture 8](./08-errors-and-files.md#_7-csv-files) you will read rows like these from a CSV file.
+[lecture 7](./07-text-processing.md#reading-a-csv-file) you will read rows like these from a CSV file.
 
 ::: details Advanced: convert and sort whole records
 
-A CSV file (lecture 8) gives all values as **text**. Convert them once, into a new
+A CSV file (lecture 7) gives all values as **text**. Convert them once, into a new
 record:
 
 ```python run
@@ -778,7 +777,7 @@ missing key by itself: [`defaultdict(int)`](https://docs.python.org/3/library/co
 [`defaultdict(int)`](https://docs.python.org/3/library/collections.html#collections.defaultdict) - so `table[region][segment] += 1` works for any new pair.
 
 **Back to rows.** From the cross table to rows (`region, segment, count`), the job of
-SAS `PROC TRANSPOSE`, or of `melt` in pandas ([lecture 15](./15-pandas-reports.md#_5-from-wide-to-long-melt)):
+SAS `PROC TRANSPOSE`, or of `melt` in pandas:
 
 ```python run
 table = {"Ruse": {"retail": 18, "sme": 7}, "Varna": {"retail": 13, "corporate": 3}}

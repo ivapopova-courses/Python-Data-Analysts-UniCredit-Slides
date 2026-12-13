@@ -1,0 +1,1204 @@
+# Translation of site/lectures/08-regular-expressions.md into Български.
+# Edit the msgstr lines only (Poedit or any PO editor). See i18n/README.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Python for Data Analysts\n"
+"Language-Team: \n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-13\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-File: site/lectures/08-regular-expressions.md\n"
+
+#. front matter: title
+#: site/lectures/08-regular-expressions.md:2 site/lectures/08-regular-expressions.md:5
+msgid "8. Regular expressions"
+msgstr "8. Регулярни изрази"
+
+#. html
+#: site/lectures/08-regular-expressions.md:8
+msgid "<span>Session 8</span><span>practice: <code>08-regular-expressions/</code> in the homework repository</span>"
+msgstr "<span>Занятие 8</span><span>упражнения: <code>08-regular-expressions/</code> в homework repository</span>"
+
+#. html
+#: site/lectures/08-regular-expressions.md:9
+msgid "<span><a href=\"../sample-data\">the sample data</a></span>"
+msgstr "<span><a href=\"../sample-data\">примерните данни</a></span>"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:12
+msgid "**Today you will learn to:**"
+msgstr "**Днес ще се научите да:**"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:14
+msgid "check that a value has the right shape: loan ids, EIKs, IBANs, e-mails, dates;"
+msgstr "проверявате дали стойност има правилната форма: номера на кредити, ЕИК, IBAN, e-mail адреси, дати;"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:15
+msgid "take values out of free text: loan ids, dates, amounts;"
+msgstr "извличате стойности от свободен текст: номера на кредити, дати, суми;"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:16
+msgid "describe the **shape** of a text with a regular expression, and find, check and extract with the `re` module - the Python version of SAS `PRXMATCH` and of SQL `LIKE` and `REGEXP_LIKE`."
+msgstr "описвате **формата** на текст с регулярен израз (regular expression) и търсите, проверявате и извличате с модула `re` - версията на Python на SAS `PRXMATCH` и на SQL `LIKE` и `REGEXP_LIKE`."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:20
+msgid "From SAS to Python - the comments that mention a loan id, two ways:"
+msgstr "От SAS към Python - коментарите, в които има номер на кредит, по два начина:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:42
+msgid "[Lecture 7](./07-text-processing.md) cleaned text with the **methods of `str`**. They are enough when you know the exact text. Today we add **regular expressions**: patterns for texts that have a shape, like an IBAN or a date. The examples use the files of lecture 7, `client_register.csv` and `loan_comments.csv`, read with `csv.DictReader` ([the box at the start of lecture 7](./07-text-processing.md#reading-a-csv-file))."
+msgstr "[Лекция 7](./07-text-processing.md) почисти текст с **методите на `str`**. Те стигат, когато знаете точния текст. Днес добавяме **регулярни изрази**: patterns за текстове, които имат форма, като IBAN или дата. Примерите използват файловете от лекция 7, `client_register.csv` и `loan_comments.csv`, прочетени с `csv.DictReader` ([карето в началото на лекция 7](./07-text-processing.md#reading-a-csv-file))."
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:48
+msgid "1. Regular expressions: a pattern for many strings"
+msgstr "1. Регулярни изрази: един pattern за много strings"
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:50
+msgid "1.1. What a regular expression is"
+msgstr "1.1. Какво е регулярен израз"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:52
+msgid "A **regular expression** (*regex* for short) is a **pattern** for strings. You test a string against the pattern: the string matches it, or it does not."
+msgstr "**Регулярният израз** (накратко *regex*) е **pattern** за strings. Проверявате string спрямо pattern-а: string-ът или пасва на него, или не."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:55
+msgid "Think of it as a super-powered **Find** (`Ctrl+F`, or `Cmd+F` on a Mac). The normal Find looks for one exact text, like `cat`. A regex can describe a shape, like \"any word of three letters that starts with `c` and ends with `t`\" - so it finds `cat`, `cut` and `cot` with one search."
+msgstr "Мислете за него като за супер мощно **Търсене** (`Ctrl+F` или `Cmd+F` на Mac). Обикновеното търсене търси един точен текст, например `cat`. Regex може да опише форма, например \"всяка дума от три букви, която започва с `c` и завършва с `t`\" - така намира `cat`, `cut` и `cot` с едно търсене."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:60
+msgid "Where the idea comes from: in the early 1950s the mathematician Stephen Kleene described *regular languages* - sets of strings written with a short notation. The name \"regular expression\" comes from there. Today almost every programming language has regular expressions, and so do text editors (VS Code), IDEs, databases (`REGEXP_LIKE` in SQL, `PRXMATCH` in SAS) and command-line tools. The basic patterns are the same everywhere, so what you learn here works there too, with small differences."
+msgstr "Откъде идва идеята: в началото на 50-те години математикът Стивън Клини (Stephen Kleene) описва *регулярните езици* - множества от strings, записани с кратък запис. Оттам идва името \"регулярен израз\" (regular expression). Днес почти всеки език за програмиране има регулярни изрази, както и текстовите редактори (VS Code), IDE-тата, базите данни (`REGEXP_LIKE` в SQL, `PRXMATCH` в SAS) и инструментите за команден ред. Основните patterns са едни и същи навсякъде, така че наученото тук работи и там, с малки разлики."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:68
+msgid "The string methods of the sections above work like the normal Find: they look for **one** exact text, `\"EUR\" in s`. A regex describes a **set** of texts by their shape: \"a date like DD.MM.YYYY\" covers every date in that format."
+msgstr "Методите на string от горните раздели работят като обикновеното търсене: търсят **един** точен текст, `\"EUR\" in s`. Regex описва **множество** от текстове по тяхната форма: \"дата като DD.MM.YYYY\" покрива всяка дата в този формат."
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:72
+msgid "Want"
+msgstr "Искате"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:72
+msgid "String method"
+msgstr "Метод на string"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:72
+msgid "Regex pattern"
+msgstr "Regex pattern"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:74
+msgid "contains `EUR`"
+msgstr "съдържа `EUR`"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:75
+msgid "an L and 6 digits"
+msgstr "L и 6 цифри"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:76
+msgid "a date `DD.MM.YYYY` inside a text"
+msgstr "дата `DD.MM.YYYY` в даден текст"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:76
+msgid "- (a loop with [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) and checks)"
+msgstr "- (цикъл с [`find`](https://docs.python.org/3/builtins/stdtypes.html#str.find) и проверки)"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:78
+msgid "For a simple test, use the string methods - they are clearer. For a shape, use a regex. In SAS the same patterns work with `PRXMATCH`; in SQL, `LIKE` does a small part of it and `REGEXP_LIKE` the rest."
+msgstr "За проста проверка използвайте методите на string - те са по-ясни. За форма използвайте regex. В SAS същите patterns работят с `PRXMATCH`; в SQL `LIKE` прави малка част от това, а `REGEXP_LIKE` - останалото."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:82
+msgid "**Try a pattern online: regex101.** [regex101.com](https://regex101.com) is a free site for testing a pattern before you put it in your code:"
+msgstr "**Изпробвайте pattern онлайн: regex101.** [regex101.com](https://regex101.com) е безплатен сайт, на който да изпробвате pattern, преди да го сложите в кода си:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:85
+msgid "On the left, under *Flavor*, choose **Python**."
+msgstr "Вляво, под *Flavor*, изберете **Python**."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:86
+msgid "Write the pattern in the *Regular expression* field at the top (without `r\"...\"`)."
+msgstr "Напишете pattern-а в полето *Regular expression* най-горе (без `r\"...\"`)."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:87
+msgid "Paste some text in the *Test string* field below it. Every match is highlighted at once, and it changes while you type."
+msgstr "Поставете малко текст в полето *Test string* под него. Всяко съвпадение се оцветява веднага и се променя, докато пишете."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:89
+msgid "The *Explanation* panel on the right reads the pattern part by part, in words. The *Quick reference* panel lists all the symbols."
+msgstr "Панелът *Explanation* вдясно чете pattern-а част по част, с думи. Панелът *Quick reference* изброява всички символи."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:92
+msgid "Use it for every pattern in this lecture. Paste only made-up text there, never real data of the bank: the site is outside the bank."
+msgstr "Използвайте го за всеки pattern в тази лекция. Поставяйте там само измислен текст, никога истински данни на банката: сайтът е извън банката."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:95
+msgid "1.2. Writing a regex in Python"
+msgstr "1.2. Как се пише regex в Python"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:97
+msgid "The module [`re`](https://docs.python.org/3/library/re.html) comes with Python: `import re`, and no installation. A pattern is a normal Python string. The function [`re.search(pattern, text)`](https://docs.python.org/3/library/re.html#re.search) looks for the pattern in the text."
+msgstr "Модулът [`re`](https://docs.python.org/3/library/re.html) идва с Python: `import re`, без инсталиране. Pattern-ът е обикновен string в Python. Функцията [`re.search(pattern, text)`](https://docs.python.org/3/library/re.html#re.search) търси pattern-а в текста."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:101
+msgid "**Raw strings: `r\"...\"`.** Patterns use many backslashes: `\\d`, `\\.`, `\\b`. But in a normal string, Python itself reads some pairs with a backslash first: `\\n` is a new line, `\\t` is a tab, `\\b` is the \"backspace\" character. A **raw string** `r\"...\"` keeps every backslash as it is and gives it to `re` unchanged:"
+msgstr "**Raw strings: `r\"...\"`.** Patterns използват много обратни наклонени черти: `\\d`, `\\.`, `\\b`. Но в обикновен string Python сам първо прочита някои двойки с обратна наклонена черта: `\\n` е нов ред, `\\t` е табулация, `\\b` е символът \"backspace\". **Raw string** `r\"...\"` пази всяка обратна наклонена черта както е и я подава на `re` непроменена:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:113
+msgid "Rule: **always write a pattern as a raw string**, `r\"...\"`. Without the `r`, a pattern with `\\b` looks for a backspace and silently finds nothing. For `\"\\d\"`, Python 3.12 and newer print a `SyntaxWarning: invalid escape sequence` - the sign that an `r` is missing."
+msgstr "Правило: **винаги пишете pattern като raw string**, `r\"...\"`. Без `r` pattern с `\\b` търси backspace и тихо не намира нищо. За `\"\\d\"` Python 3.12 и по-новите версии извеждат `SyntaxWarning: invalid escape sequence` - знак, че липсва `r`."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:118
+msgid "1.3. `re.search` and the match object"
+msgstr "1.3. `re.search` и match обектът"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:120
+msgid "[`re.search`](https://docs.python.org/3/library/re.html#re.search) looks for the **first** place where the pattern fits. It returns a **match object** - or `None` if the pattern fits nowhere. A pattern of letters only means exactly these letters, like the normal Find:"
+msgstr "[`re.search`](https://docs.python.org/3/library/re.html#re.search) търси **първото** място, където pattern-ът пасва. Връща **match обект** - или `None`, ако pattern-ът не пасва никъде. Pattern само от букви означава точно тези букви, като обикновеното търсене:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:135
+msgid "Now a shape: in a pattern, a point `.` means **any one character**. So `c.t` is \"`c`, any character, `t`\""
+msgstr "Сега форма: в pattern точката `.` означава **произволен един символ**. Така `c.t` е \"`c`, произволен символ, `t`\""
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:146
+msgid "`ct` has no character between `c` and `t`; `coat` has two. `scatter` fits, because `search` looks **anywhere** in the text: it finds `cat` inside the word."
+msgstr "`ct` няма символ между `c` и `t`; `coat` има два. `scatter` пасва, защото `search` търси **навсякъде** в текста: намира `cat` вътре в думата."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:149
+msgid "**A match in an `if`.** In an `if`, a match object counts as true and `None` as false. So `if re.search(...):` asks \"is it there?\" - like `if prxmatch(...) > 0` in SAS. `\\d` means one digit:"
+msgstr "**Match в `if`.** В `if` match обектът се брои за истина, а `None` - за лъжа. Така `if re.search(...):` пита \"има ли го?\" - като `if prxmatch(...) > 0` в SAS. `\\d` означава една цифра:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:165
+msgid "**Check yourself.** What does `re.search(r\"c.t\", \"act\")` return?"
+msgstr "**Проверете се.** Какво връща `re.search(r\"c.t\", \"act\")`?"
+
+#. box title
+#: site/lectures/08-regular-expressions.md:167 site/lectures/08-regular-expressions.md:188 site/lectures/08-regular-expressions.md:274 site/lectures/08-regular-expressions.md:287 site/lectures/08-regular-expressions.md:434 site/lectures/08-regular-expressions.md:502 site/lectures/08-regular-expressions.md:661 site/lectures/08-regular-expressions.md:806 site/lectures/08-regular-expressions.md:922 site/lectures/08-regular-expressions.md:987 site/lectures/08-regular-expressions.md:1109 site/lectures/08-regular-expressions.md:1212
+msgid "Answer"
+msgstr "Отговор"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:168
+msgid "`None`. The pattern needs a `c` **first**, then any character, then `t`. In `act` the `c` comes after the `a`, and after the `c` there is only the `t` - no character between them."
+msgstr "`None`. Pattern-ът иска **първо** `c`, после произволен символ, после `t`. В `act` буквата `c` идва след `a`, а след `c` има само `t` - няма символ между тях."
+
+#. box title
+#: site/lectures/08-regular-expressions.md:173 site/lectures/08-regular-expressions.md:279 site/lectures/08-regular-expressions.md:428 site/lectures/08-regular-expressions.md:495 site/lectures/08-regular-expressions.md:655 site/lectures/08-regular-expressions.md:800
+msgid "Try it"
+msgstr "Пробвайте"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:174
+msgid "Given are comments of the credit officers:"
+msgstr "Дадени са коментари на кредитните служители:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:183
+msgid "print only the comments which have a digit ('\\d' to match a digit)."
+msgstr "изведете само коментарите, които съдържат цифра ('\\d' пасва на цифра)."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:184
+msgid "print all **loan ids**: a capital `L` and six digits (use 'L\\d{6}')"
+msgstr "изведете всички **номера на кредити**: главно `L` и шест цифри (използвайте 'L\\d{6}')"
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:214
+msgid "2. The grammar of a pattern"
+msgstr "2. Граматиката на pattern"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:216
+msgid "This section is about the pattern only. Every example uses [`re.search`](https://docs.python.org/3/library/re.html#re.search) and tests **one pattern on a few strings**: what fits, and what does not. Section 3 brings the other functions of `re`."
+msgstr "Този раздел е само за pattern-а. Всеки пример използва [`re.search`](https://docs.python.org/3/library/re.html#re.search) и проверява **един pattern върху няколко strings**: какво пасва и какво не. Раздел 3 показва другите функции на `re`."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:220
+msgid "2.1. One character"
+msgstr "2.1. Един символ"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:222
+msgid "Letters and digits in a pattern mean themselves. Next patterns mean **one character** of a kind:"
+msgstr "Буквите и цифрите в pattern означават себе си. Следващите patterns означават **един символ** от даден вид:"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:225
+msgid "Pattern"
+msgstr "Pattern"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:225
+msgid "One character that is"
+msgstr "Един символ, който е"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:227
+msgid "any character"
+msgstr "произволен символ"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:228
+msgid "a point (the backslash removes the special meaning)"
+msgstr "точка (обратната наклонена черта премахва специалното значение)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:229
+msgid "a digit"
+msgstr "цифра"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:230
+msgid "a space, a tab or a new line"
+msgstr "интервал, табулация или нов ред"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:231
+msgid "a letter, a digit or `_`"
+msgstr "буква, цифра или `_`"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:232
+msgid "**not** a digit, **not** a space, **not** a word character (a capital letter turns the meaning around)"
+msgstr "**не** цифра, **не** интервал, **не** символ от дума (главната буква обръща значението)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:233
+msgid "`a`, `b` or `c`"
+msgstr "`a`, `b` или `c`"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:234
+msgid "a capital Latin letter"
+msgstr "главна латинска буква"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:235
+msgid "a capital Latin letter or a digit"
+msgstr "главна латинска буква или цифра"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:236
+msgid "**not** a digit (`^` first inside the brackets)"
+msgstr "**не** цифра (`^` първо в скобите)"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:238
+msgid "**`.` and `\\.`** - any character, or only a point:"
+msgstr "**`.` и `\\.`** - произволен символ или само точка:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:249
+msgid "`2026` fits `2.26` too: the `.` is the `0`."
+msgstr "`2026` също пасва на `2.26`: `.` е `0`."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:251
+msgid "**Classes of characters** - `\\d`, `[A-Z]`, `[^0-9]`:"
+msgstr "**Класове символи** - `\\d`, `[A-Z]`, `[^0-9]`:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:265
+msgid "In next section we'll see how to write '[A-Z][A-Z][A-Z]' in a more elegant way."
+msgstr "В следващия раздел ще видим как да напишем '[A-Z][A-Z][A-Z]' по-елегантно."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:267
+msgid "2.2. Special characters"
+msgstr "2.2. Специални символи"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:269
+msgid "The characters with a special meaning are `. ^ $ * + ? { } [ ] \\ | ( )`. Put a `\\` in front when you mean the character itself: `\\.`, `\\(`, `\\+`."
+msgstr "Символите със специално значение са `. ^ $ * + ? { } [ ] \\ | ( )`. Сложете `\\` отпред, когато имате предвид самия символ: `\\.`, `\\(`, `\\+`."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:272
+msgid "**Check yourself.** Does `r\"\\d\\d\\.\\d\\d\"` fit `\"rate 12.97 %\"`? And `\"rate 12,97 %\"`?"
+msgstr "**Проверете се.** Пасва ли `r\"\\d\\d\\.\\d\\d\"` на `\"rate 12.97 %\"`? А на `\"rate 12,97 %\"`?"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:275
+msgid "The first one, yes: `12.97`. The second one, no: the pattern needs a point, and `12,97` has a comma."
+msgstr "Първото - да: `12.97`. Второто - не: pattern-ът иска точка, а `12,97` има запетая."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:280
+msgid "In the texts `\"2+3\"`, `\"2-3\"`, `\"23\"` and `\"10+15\"`, find a digit, a plus and a digit: use `r\"\\d\\+\\d\"`. Print what `re.search` found in each text."
+msgstr "В текстовете `\"2+3\"`, `\"2-3\"`, `\"23\"` и `\"10+15\"` намерете цифра, плюс и цифра: използвайте `r\"\\d\\+\\d\"`. Изведете какво е намерил `re.search` във всеки текст."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:282
+msgid "In the texts `\"Amount (EUR): 1200\"`, `\"Amount EUR: 950\"` and `\"Rate (%): 3.5\"`, print only the texts with `(EUR)` in brackets: use `r\"\\(EUR\\)\"`. Then remove the two backslashes and run it again: what changes?"
+msgstr "В текстовете `\"Amount (EUR): 1200\"`, `\"Amount EUR: 950\"` и `\"Rate (%): 3.5\"` изведете само текстовете с `(EUR)` в скоби: използвайте `r\"\\(EUR\\)\"`. После махнете двете обратни наклонени черти и пуснете отново: какво се променя?"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:303
+msgid "In `10+15` the match is `0+1`: `\\d` is **one** digit. Without the backslashes, `r\"(EUR)\"` finds `EUR` in the first two texts: the brackets are special again (a group, later in this section) and they do not match the characters `(` and `)`."
+msgstr "В `10+15` съвпадението е `0+1`: `\\d` е **една** цифра. Без обратните наклонени черти `r\"(EUR)\"` намира `EUR` в първите два текста: скобите отново са специални (group, по-късно в този раздел) и не пасват на символите `(` и `)`."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:308
+msgid "2.3. How many times"
+msgstr "2.3. Колко пъти"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:310
+msgid "A **quantifier** after a character says how many times it repeats:"
+msgstr "**Квантификатор** (quantifier) след символ казва колко пъти той се повтаря:"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:312
+msgid "Quantifier"
+msgstr "Квантификатор"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:312
+msgid "Means"
+msgstr "Означава"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:314
+msgid "1 or more"
+msgstr "1 или повече"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:315
+msgid "0 or more"
+msgstr "0 или повече"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:316
+msgid "0 or 1 (optional)"
+msgstr "0 или 1 (незадължително)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:317
+msgid "exactly 3"
+msgstr "точно 3"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:318
+msgid "2 to 4"
+msgstr "от 2 до 4"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:319
+msgid "2 or more"
+msgstr "2 или повече"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:337
+msgid "`\\d+` takes **all** the digits of `120`, not only the first: a quantifier takes as many characters as it can."
+msgstr "`\\d+` взима **всички** цифри на `120`, не само първата: квантификаторът взима толкова символи, колкото може."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:340
+msgid "**The trap: `*` can match nothing.** `\\d*` means \"0 or more digits\" - and zero digits fit everywhere, also at the very start of the text:"
+msgstr "**Капанът: `*` може да пасне на нищо.** `\\d*` означава \"0 или повече цифри\" - а нула цифри пасват навсякъде, също и в самото начало на текста:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:353
+msgid "To find a number, use `+`. Use `*` only for a part that may be missing, between other parts: `\\d+,\\d*` (\"digits, a comma, maybe more digits\")."
+msgstr "За да намерите число, използвайте `+`. Използвайте `*` само за част, която може да липсва, между други части: `\\d+,\\d*` (\"цифри, запетая, може би още цифри\")."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:356
+msgid "**Double spaces in names.** On the client register: find the names typed with two or more spaces in a row - `\\s{2,}`:"
+msgstr "**Двойни интервали в имената.** Върху регистъра на клиентите: намерете имената, въведени с два или повече интервала един след друг - `\\s{2,}`:"
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:370
+msgid "2.4. Where: `^`, `$`, `\\b`"
+msgstr "2.4. Къде: `^`, `$`, `\\b`"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:372
+msgid "These parts fit a **position**, not a character:"
+msgstr "Тези части пасват на **позиция**, а не на символ:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:374
+msgid "`^` - the start of the text;"
+msgstr "`^` - началото на текста;"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:375
+msgid "`$` - the end of the text;"
+msgstr "`$` - краят на текста;"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:376
+msgid "`\\b` - a word boundary: the place between a word character (`\\w`) and a non-word character, like between `#` and `t` in `#t`. It also fits the start and the end of the text."
+msgstr "`\\b` - граница на дума: мястото между символ от дума (`\\w`) и символ, който не е от дума, например между `#` и `t` в `#t`. Пасва и на началото и края на текста."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:388
+msgid "`^...$` together means \"the **whole** text, and nothing else\" - the way to validate a value (section 3 has a shorter way)."
+msgstr "`^...$` заедно означава \"**целия** текст и нищо друго\" - начинът да валидирате стойност (раздел 3 има по-кратък начин)."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:404
+msgid "`L0003915` has 7 digits: `L\\d{6}` still finds the first 6, `\\bL\\d{6}\\b` does not."
+msgstr "`L0003915` има 7 цифри: `L\\d{6}` пак намира първите 6, а `\\bL\\d{6}\\b` - не."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:406
+msgid "2.5. Groups: `( )`"
+msgstr "2.5. Groups: `( )`"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:408
+msgid "Round brackets make a **group**: a part of the pattern that you can take out of the match. After a match, [`group(1)`](https://docs.python.org/3/library/re.html#re.Match.group), [`group(2)`](https://docs.python.org/3/library/re.html#re.Match.group), ... give the text of each group, and [`groups()`](https://docs.python.org/3/library/re.html#re.Match.groups) gives all of them as a tuple:"
+msgstr "Кръглите скоби правят **group**: част от pattern-а, която можете да извадите от съвпадението. След съвпадение [`group(1)`](https://docs.python.org/3/library/re.html#re.Match.group), [`group(2)`](https://docs.python.org/3/library/re.html#re.Match.group), ... дават текста на всяка group, а [`groups()`](https://docs.python.org/3/library/re.html#re.Match.groups) ги дава всичките като tuple:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:424
+msgid "In SAS: `PRXPOSN(re, 1, text)` after `PRXMATCH`."
+msgstr "В SAS: `PRXPOSN(re, 1, text)` след `PRXMATCH`."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:426
+msgid "A quantifier after a group repeats the whole group: `(ab)+` fits `ab`, `abab`, ..."
+msgstr "Квантификатор след group повтаря цялата group: `(ab)+` пасва на `ab`, `abab`, ..."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:429
+msgid "Write a pattern with three groups for `\"Overdue 60 days. Reminder sent on 2026-04-24.\"` that gives the year, the month and the day of the date with [`groups()`](https://docs.python.org/3/library/re.html#re.Match.groups)."
+msgstr "Напишете pattern с три groups за `\"Overdue 60 days. Reminder sent on 2026-04-24.\"`, който дава годината, месеца и деня на датата с [`groups()`](https://docs.python.org/3/library/re.html#re.Match.groups)."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:445
+msgid "The `60` does not fit: the pattern needs four digits and a `-` first."
+msgstr "`60` не пасва: pattern-ът иска първо четири цифри и `-`."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:448
+msgid "2.6. Alternatives: `|`"
+msgstr "2.6. Алтернативи: `|`"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:450
+msgid "`a|b` fits `a` or `b`. Put the options in brackets when they are only one part of the pattern:"
+msgstr "`a|b` пасва на `a` или на `b`. Сложете вариантите в скоби, когато те са само една част от pattern-а:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:461
+msgid "Without the brackets, `\\d+,\\d{2} EUR|USD` means \"`\\d+,\\d{2} EUR`, or `USD`\" - the `|` splits the **whole** pattern in two."
+msgstr "Без скобите `\\d+,\\d{2} EUR|USD` означава \"`\\d+,\\d{2} EUR` или `USD`\" - `|` разделя **целия** pattern на две."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:464
+msgid "**Brackets without a group: `(?:...)`.** Brackets that only **keep parts together** also count as a group. Write `(?:...)` when you do not need the part as a group:"
+msgstr "**Скоби без group: `(?:...)`.** Скобите, които само **държат части заедно**, също се броят за group. Пишете `(?:...)`, когато не ви трябва частта като group:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:479
+msgid "`(?:\\.\\d+)?` reads: \"a point and digits, 0 or 1 time\" - an optional decimal part."
+msgstr "`(?:\\.\\d+)?` се чете: \"точка и цифри, 0 или 1 път\" - незадължителна десетична част."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:481
+msgid "2.7. SQL `LIKE` and regex"
+msgstr "2.7. SQL `LIKE` и regex"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:483
+msgid "SQL `LIKE`"
+msgstr "SQL `LIKE`"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:483
+msgid "Regex"
+msgstr "Regex"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:485
+msgid "any one character"
+msgstr "произволен един символ"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:486
+msgid "any text, also empty"
+msgstr "произволен текст, също и празен"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:487
+msgid "starts with L"
+msgstr "започва с L"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:488
+msgid "ends with EUR"
+msgstr "завършва с EUR"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:489
+msgid "contains EUR"
+msgstr "съдържа EUR"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:490
+msgid "the whole text: L and 6 characters"
+msgstr "целия текст: L и 6 символа"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:492
+msgid "`LIKE` has no \"a digit\", no \"1 or more\" and no \"this or that\": for these, SQL needs `REGEXP_LIKE`."
+msgstr "`LIKE` няма \"една цифра\", няма \"1 или повече\" и няма \"това или онова\": за тях SQL има нужда от `REGEXP_LIKE`."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:496
+msgid "Write **one** pattern for a three-letter currency code in capitals as a whole word. Test it with [`re.search`](https://docs.python.org/3/library/re.html#re.search) on `\"100 EUR\"`, `\"20 GBP\"`, `\"50 usd\"` and `\"EURO area\"`: the first two must fit, the last two must not. What do you need so that `EURO` does not fit?"
+msgstr "Напишете **един** pattern за трибуквен код на валута с главни букви като цяла дума. Изпробвайте го с [`re.search`](https://docs.python.org/3/library/re.html#re.search) върху `\"100 EUR\"`, `\"20 GBP\"`, `\"50 usd\"` и `\"EURO area\"`: първите два трябва да пасват, последните два - не. Какво ви трябва, за да не пасне `EURO`?"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:512
+msgid "You need `\\b` at both ends. Without them, the first three letters of `EURO` fit too. `usd` does not fit, because `[A-Z]` is only the capital letters."
+msgstr "Трябва ви `\\b` в двата края. Без тях първите три букви на `EURO` също пасват. `usd` не пасва, защото `[A-Z]` са само главните букви."
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:516
+msgid "3. The functions of `re`"
+msgstr "3. Функциите на `re`"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:518
+msgid "You can write patterns now. This section shows what else Python can do with them: check the whole text, find all the matches, and replace them."
+msgstr "Вече можете да пишете patterns. Този раздел показва какво друго може Python да прави с тях: да проверява целия текст, да намира всички съвпадения и да ги заменя."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:521
+msgid "3.1. `search`, `match`, `fullmatch`: where must the pattern fit?"
+msgstr "3.1. `search`, `match`, `fullmatch`: къде трябва да пасва pattern-ът?"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:523
+msgid "Function"
+msgstr "Функция"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:523
+msgid "Where the pattern must fit"
+msgstr "Къде трябва да пасва pattern-ът"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:523 site/lectures/08-regular-expressions.md:835
+msgid "SAS / SQL"
+msgstr "SAS / SQL"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:525
+msgid "anywhere in the text"
+msgstr "навсякъде в текста"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:525
+msgid "`PRXMATCH(p, s) > 0` in SAS, `LIKE '%...%'` in SQL"
+msgstr "`PRXMATCH(p, s) > 0` в SAS, `LIKE '%...%'` в SQL"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:526
+msgid "at the **start** of the text (as `^p`)"
+msgstr "в **началото** на текста (като `^p`)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:526
+msgid "`LIKE '...%'` in SQL"
+msgstr "`LIKE '...%'` в SQL"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:527
+msgid "the **whole** text (as `^p$`)"
+msgstr "**целия** текст (като `^p$`)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:527
+msgid "`LIKE '...'`, `REGEXP_LIKE(s, '^...$')` in SQL"
+msgstr "`LIKE '...'`, `REGEXP_LIKE(s, '^...$')` в SQL"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:541
+msgid "To **validate** a value, use [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch): it is the same as `^...$` with `search` (section 2), but shorter and harder to forget. [`search`](https://docs.python.org/3/library/re.html#re.search) says yes when the pattern is **somewhere** in the text, also with other characters around it."
+msgstr "За да **валидирате** стойност, използвайте [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch): същото е като `^...$` със `search` (раздел 2), но е по-кратко и по-трудно се забравя. [`search`](https://docs.python.org/3/library/re.html#re.search) казва да, когато pattern-ът е **някъде** в текста, също и с други символи около него."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:545
+msgid "3.2. `findall`: all matches"
+msgstr "3.2. `findall`: всички съвпадения"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:547
+msgid "[`search`](https://docs.python.org/3/library/re.html#re.search) stops at the first match. [`findall`](https://docs.python.org/3/library/re.html#re.findall) returns a **list of strings** - all the places where the pattern fits:"
+msgstr "[`search`](https://docs.python.org/3/library/re.html#re.search) спира при първото съвпадение. [`findall`](https://docs.python.org/3/library/re.html#re.findall) връща **list от strings** - всички места, където pattern-ът пасва:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:560
+msgid "The patterns of section 2, now with all the matches:"
+msgstr "Patterns от раздел 2, сега с всички съвпадения:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:570
+msgid "**The trap: `findall` with groups.** With **one** group in the pattern, [`findall`](https://docs.python.org/3/library/re.html#re.findall) returns only the text of the group. With **several** groups, it returns a list of tuples:"
+msgstr "**Капанът: `findall` с groups.** С **една** group в pattern-а [`findall`](https://docs.python.org/3/library/re.html#re.findall) връща само текста на group-ата. С **няколко** groups връща list от tuples:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:583
+msgid "So brackets for `|` change what [`findall`](https://docs.python.org/3/library/re.html#re.findall) returns. Use `(?:...)` (section 2) to get the whole match back:"
+msgstr "Така скобите за `|` променят това, което връща [`findall`](https://docs.python.org/3/library/re.html#re.findall). Използвайте `(?:...)` (раздел 2), за да получите обратно цялото съвпадение:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:594
+msgid "**All the dates in the comments.** On the file: every date DD.MM.YYYY that the comments mention, and the months they fall in:"
+msgstr "**Всички дати в коментарите.** Върху файла: всяка дата DD.MM.YYYY, която коментарите споменават, и месеците, в които попадат:"
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:613
+msgid "3.3. `sub`: replace"
+msgstr "3.3. `sub`: замяна"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:615
+msgid "[`re.sub(pattern, replacement, text)`](https://docs.python.org/3/library/re.html#re.sub) replaces **every** match - `PRXCHANGE` in SAS, `REGEXP_REPLACE` in SQL:"
+msgstr "[`re.sub(pattern, replacement, text)`](https://docs.python.org/3/library/re.html#re.sub) заменя **всяко** съвпадение - `PRXCHANGE` в SAS, `REGEXP_REPLACE` в SQL:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:626
+msgid "**Clean the names of the register.** The names with extra spaces of section 2, cleaned in one line each:"
+msgstr "**Почистете имената от регистъра.** Имената с излишни интервали от раздел 2, почистени с по един ред:"
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:643
+msgid "3.4. Ignore the case: `re.IGNORECASE`"
+msgstr "3.4. Без значение на регистъра: `re.IGNORECASE`"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:645
+msgid "A **flag** changes how a pattern works. The most useful one ignores the case:"
+msgstr "**Флаг** (flag) променя начина, по който работи pattern. Най-полезният не обръща внимание на регистъра:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:656
+msgid "Count the comments of `loan_comments.csv` that contain the word `review` in any case, with [`re.search`](https://docs.python.org/3/library/re.html#re.search) and a flag. Then count them with a string method (`\"review\" in text.lower()`). Is it the same number?"
+msgstr "Пребройте коментарите в `loan_comments.csv`, които съдържат думата `review` в произволен регистър, с [`re.search`](https://docs.python.org/3/library/re.html#re.search) и флаг. После ги пребройте с метод на string (`\"review\" in text.lower()`). Същото число ли е?"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:673
+msgid "The same number: 56. For one fixed word, the string method is simpler. The regex is worth it when the text has a shape (digits, a date, whole words with `\\b`)."
+msgstr "Същото число: 56. За една фиксирана дума методът на string е по-прост. Regex си струва, когато текстът има форма (цифри, дата, цели думи с `\\b`)."
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:677
+msgid "4. Validate and extract"
+msgstr "4. Валидиране и извличане"
+
+#. box title
+#: site/lectures/08-regular-expressions.md:679
+msgid "Optional"
+msgstr "По желание"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:680
+msgid "We did not cover this section in class - read it at home. Practice tasks 8 and 9 use it."
+msgstr "Този раздел не го взехме в час - прочетете го вкъщи. Задачи 8 и 9 от упражненията го използват."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:683
+msgid "4.1. Validate: the patterns of our ids"
+msgstr "4.1. Валидиране: patterns на нашите идентификатори"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:685
+msgid "Each pattern describes the **shape** of a valid value. With [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), the whole text must fit:"
+msgstr "Всеки pattern описва **формата** на валидна стойност. С [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch) целият текст трябва да пасва:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:711
+msgid "The Bulgarian IBAN: `BG`, 2 check digits, 4 letters of the bank, 6 digits (the branch and the account type), 8 letters or digits of the account - 22 characters."
+msgstr "Българският IBAN: `BG`, 2 контролни цифри, 4 букви за банката, 6 цифри (клонът и видът на сметката), 8 букви или цифри за сметката - 22 символа."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:713
+msgid "The e-mail: some characters that are not `@` and not a space, an `@`, some more such characters, a point, 2 or more letters. This is a practical pattern, not the full official rule."
+msgstr "E-mail адресът: няколко символа, които не са `@` и не са интервал, `@`, още няколко такива символа, точка, 2 или повече букви. Това е практичен pattern, а не пълното официално правило."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:717
+msgid "**All IBANs of the register.** A whole column - the IBANs of the register. Clean them as in [lecture 7, section 5](./07-text-processing.md#_5-cleaning-identifiers-and-names), then check the shape:"
+msgstr "**Всички IBAN в регистъра.** Цяла колона - IBAN-ите в регистъра. Почистете ги както в [лекция 7, раздел 5](./07-text-processing.md#_5-cleaning-identifiers-and-names), после проверете формата:"
+
+#. box title
+#: site/lectures/08-regular-expressions.md:735
+msgid "The shape is not the meaning"
+msgstr "Формата не е смисълът"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:736
+msgid "A regex checks the **form**. `31.09.2026` has the right shape, but there is no 31st of September. So: first the shape with a regex, then the real check - for a date, [`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) ([lecture 7, section 6](./07-text-processing.md#_6-numbers-and-dates-from-text))."
+msgstr "Regex проверява **формата**. `31.09.2026` има правилна форма, но няма 31 септември. Затова: първо формата с regex, после истинската проверка - за дата, [`strptime`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime) ([лекция 7, раздел 6](./07-text-processing.md#_6-numbers-and-dates-from-text))."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:741
+msgid "4.2. Extract: values from free text"
+msgstr "4.2. Извличане: стойности от свободен текст"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:743
+msgid "The comments of the credit officers are free text. A payment comment looks like `Payment of 2 069,77 EUR received on 26.04.2026.` One pattern with groups takes the amount and the parts of the date:"
+msgstr "Коментарите на кредитните служители са свободен текст. Коментар за плащане изглежда като `Payment of 2 069,77 EUR received on 26.04.2026.` Един pattern с groups взема сумата и частите на датата:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:759
+msgid "**The September payments.** On the file: the total of the payments received in September 2026."
+msgstr "**Плащанията през септември.** Върху файла: сумата на плащанията, получени през септември 2026."
+
+#. box title
+#: site/lectures/08-regular-expressions.md:780
+msgid "The same in pandas and SQL"
+msgstr "Същото в pandas и SQL"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:781
+msgid "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) gives a column of `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) and [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) use patterns too (lecture 12). Most databases have regex functions: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server only since version 2025."
+msgstr "pandas: [`df[\"iban\"].str.fullmatch(pattern)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) дава колона от `True` / `False`; [`str.contains`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html), [`str.extract`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.extract.html) и [`str.replace(..., regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) също използват patterns (лекция 12). Повечето бази данни имат regex функции: `REGEXP_LIKE` (Oracle, MySQL), `~` (PostgreSQL); MS SQL Server - едва от версия 2025."
+
+#. box title
+#: site/lectures/08-regular-expressions.md:795
+msgid "A regex is code: test it"
+msgstr "Regex е код: тествайте го"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:796
+msgid "A pattern that looks right can fit too much or too little. Test it on good **and** bad examples, as the checks of the tasks do. [regex101.com](https://regex101.com) shows what each part of a pattern fits."
+msgstr "Pattern, който изглежда правилен, може да пасва на твърде много или на твърде малко. Тествайте го върху добри **и** лоши примери, както правят проверките в задачите. [regex101.com](https://regex101.com) показва на какво пасва всяка част от pattern-а."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:801
+msgid "Read `loan_comments.csv` and find all loan ids that the comments **mention** in their text (the column `comment`; `L` and 6 digits, whole words): collect them with [`findall`](https://docs.python.org/3/library/re.html#re.findall) from every comment. How many different ids are there?"
+msgstr "Прочетете `loan_comments.csv` и намерете всички номера на кредити, които коментарите **споменават** в текста си (колоната `comment`; `L` и 6 цифри, цели думи): съберете ги с [`findall`](https://docs.python.org/3/library/re.html#re.findall) от всеки коментар. Колко различни номера има?"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:822
+msgid "29 mentions of 28 different ids: one id is mentioned twice. [`set`](https://docs.python.org/3/builtins/stdtypes.html#set) removes the repeats, as `COUNT(DISTINCT ...)` in SQL."
+msgstr "29 споменавания на 28 различни номера: един номер е споменат два пъти. [`set`](https://docs.python.org/3/builtins/stdtypes.html#set) премахва повторенията, както `COUNT(DISTINCT ...)` в SQL."
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:826
+msgid "5. Summary"
+msgstr "5. Обобщение"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:828
+msgid "Topic"
+msgstr "Тема"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:828
+msgid "Remember"
+msgstr "Запомнете"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:830
+msgid "Patterns"
+msgstr "Patterns"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:830
+msgid "always `r\"...\"`; `.` any character, `\\.` a point; `\\d`, `\\s`, `\\w` (`\\D`, `\\S`, `\\W`: not); `[A-Z]`, `[^0-9]`; test on regex101"
+msgstr "винаги `r\"...\"`; `.` произволен символ, `\\.` точка; `\\d`, `\\s`, `\\w` (`\\D`, `\\S`, `\\W`: не); `[A-Z]`, `[^0-9]`; изпробвайте в regex101"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:831
+msgid "Quantifiers"
+msgstr "Квантификатори"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:831
+msgid "`+` `*` `?` `{n}` `{n,m}`; `*` can match nothing - use `+` for a number"
+msgstr "`+` `*` `?` `{n}` `{n,m}`; `*` може да пасне на нищо - за число използвайте `+`"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:832
+msgid "Positions"
+msgstr "Позиции"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:832
+msgid "`^` start, `$` end, `\\b` word boundary; `^...$` the whole text"
+msgstr "`^` начало, `$` край, `\\b` граница на дума; `^...$` целия текст"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:833
+msgid "Functions"
+msgstr "Функции"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:833
+msgid "[`search`](https://docs.python.org/3/library/re.html#re.search) (anywhere), [`match`](https://docs.python.org/3/library/re.html#re.match) (start), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch) (the whole text - to validate), [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`sub`](https://docs.python.org/3/library/re.html#re.sub); `re.I`"
+msgstr "[`search`](https://docs.python.org/3/library/re.html#re.search) (навсякъде), [`match`](https://docs.python.org/3/library/re.html#re.match) (в началото), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch) (целият текст - за валидиране), [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`sub`](https://docs.python.org/3/library/re.html#re.sub); `re.I`"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:834
+msgid "Groups"
+msgstr "Groups"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:834
+msgid "`( )` and [`group(1)`](https://docs.python.org/3/library/re.html#re.Match.group), [`groups()`](https://docs.python.org/3/library/re.html#re.Match.groups); [`findall`](https://docs.python.org/3/library/re.html#re.findall) with groups; `a\\|b`; `(?:...)` is not a group"
+msgstr "`( )` и [`group(1)`](https://docs.python.org/3/library/re.html#re.Match.group), [`groups()`](https://docs.python.org/3/library/re.html#re.Match.groups); [`findall`](https://docs.python.org/3/library/re.html#re.findall) с groups; `a\\|b`; `(?:...)` не е group"
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:837
+msgid "Practice"
+msgstr "Упражнения"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:839
+msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)) and run the tasks from the terminal, in the repository root:"
+msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)) и изпълнявайте задачите от терминала, в главната папка на repository-то:"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:847 site/lectures/08-regular-expressions.md:857
+msgid "Task"
+msgstr "Задача"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:847 site/lectures/08-regular-expressions.md:857
+msgid "File"
+msgstr "Файл"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:847
+msgid "What you do"
+msgstr "Какво правите"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:849
+msgid "Write patterns: ids, codes, currencies, whole words"
+msgstr "Писане на patterns: идентификатори, кодове, валути, цели думи"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:850
+msgid "Predict [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`search`](https://docs.python.org/3/library/re.html#re.search), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), [`sub`](https://docs.python.org/3/library/re.html#re.sub)"
+msgstr "Предвидете [`findall`](https://docs.python.org/3/library/re.html#re.findall), [`search`](https://docs.python.org/3/library/re.html#re.search), [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch), [`sub`](https://docs.python.org/3/library/re.html#re.sub)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:851
+msgid "`task8-validate.py` (Optional)"
+msgstr "`task8-validate.py` (по желание)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:851
+msgid "Validators with [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch): loan id, EIK, IBAN, e-mail, date"
+msgstr "Валидатори с [`fullmatch`](https://docs.python.org/3/library/re.html#re.fullmatch): номер на кредит, ЕИК, IBAN, e-mail, дата"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:852
+msgid "`task9-extract.py` (Optional)"
+msgstr "`task9-extract.py` (по желание)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:852
+msgid "Loan ids, dates, amounts and percents from comments"
+msgstr "Номера на кредити, дати, суми и проценти от коментари"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:854
+msgid "Three more files are for the Self-study topics (task 10: of [lecture 7](./07-text-processing.md#self-study)) - do them after you read the topic:"
+msgstr "Още три файла са за темите от Самостоятелно изучаване (задача 10: от [лекция 7](./07-text-processing.md#self-study)) - решете ги, след като прочетете темата:"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:857
+msgid "Self-study topic"
+msgstr "Тема за самостоятелно изучаване"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:859
+msgid "Numbers in any format ([lecture 7](./07-text-processing.md#numbers-in-any-format)); [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate)"
+msgstr "Числа в произволен формат ([лекция 7](./07-text-processing.md#numbers-in-any-format)); [`translate`](https://docs.python.org/3/builtins/stdtypes.html#str.translate)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:860
+msgid "Named groups"
+msgstr "Именувани groups (named groups)"
+
+#. table cell
+#: site/lectures/08-regular-expressions.md:861
+msgid "Greedy and lazy; back-references; a function as the replacement"
+msgstr "Greedy и lazy; обратни препратки (back-references); функция като заместител"
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:863
+msgid "Homework"
+msgstr "Домашно"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:865
+msgid "The practice tasks you did not finish in class."
+msgstr "Задачите за упражнение, които не сте довършили в клас."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:866
+msgid "Optional: `08-regular-expressions/homework2-comments.py` - **read the comments**: find the type of every comment of `loan_comments.csv`, take out the amounts of the payments, the new maturities and the IBANs, and compare the IBANs with the register."
+msgstr "По желание: `08-regular-expressions/homework2-comments.py` - **прочетете коментарите**: намерете типа на всеки коментар в `loan_comments.csv`, извлечете сумите на плащанията, новите падежи и IBAN-ите и сравнете IBAN-ите с регистъра."
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:871
+msgid "Self-study"
+msgstr "Самостоятелно изучаване"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:873
+msgid "This part is not covered in class. It is for reading at home. The topics continue the regular expressions. Nothing here is needed for the practice tasks 6 - 9 or for the homework."
+msgstr "Тази част не се разглежда в час. Тя е за четене вкъщи. Темите продължават регулярните изрази. Нищо от тук не е нужно за задачите за упражнение 6 - 9 или за домашното."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:877
+msgid "Greedy and lazy quantifiers"
+msgstr "Greedy и lazy квантификатори"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:879
+msgid "`*` also matches **nothing** - zero digits are \"0 or more\". With [`findall`](https://docs.python.org/3/library/re.html#re.findall), that gives empty strings between the matches:"
+msgstr "`*` пасва и на **нищо** - нула цифри са \"0 или повече\". С [`findall`](https://docs.python.org/3/library/re.html#re.findall) това дава празни strings между съвпаденията:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:889
+msgid "When you want \"at least one\", write `+`, not `*`."
+msgstr "Когато искате \"поне едно\", пишете `+`, а не `*`."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:891
+msgid "**Greedy.** Quantifiers are **greedy**: they take as much text as they can, and give back only what is needed for the rest of the pattern to match:"
+msgstr "**Greedy.** Квантификаторите са **greedy** (\"лакоми\"): вземат колкото може повече текст и връщат само толкова, колкото е нужно, за да пасне останалата част от pattern-а:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:901
+msgid "**Lazy.** A `?` after the quantifier makes it **lazy**: as little as possible."
+msgstr "**Lazy.** `?` след квантификатора го прави **lazy** (\"мързелив\"): колкото може по-малко."
+
+#. box title
+#: site/lectures/08-regular-expressions.md:911
+msgid "`.*` takes too much"
+msgstr "`.*` взема твърде много"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:912
+msgid "`.*` is the most common cause of a wrong match: it runs to the end of the line, then steps back. When the text between two markers cannot contain the marker, write a class with `^`: `\"[^\"]*\"`, `\\([^)]*\\)`."
+msgstr "`.*` е най-честата причина за грешно съвпадение: стига до края на реда, после се връща назад. Когато текстът между два маркера не може да съдържа маркера, пишете клас с `^`: `\"[^\"]*\"`, `\\([^)]*\\)`."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:917 site/lectures/08-regular-expressions.md:982 site/lectures/08-regular-expressions.md:1103 site/lectures/08-regular-expressions.md:1207
+msgid "**Exercise**"
+msgstr "**Упражнение**"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:919
+msgid "In `\"(valuation report from 12.06.2026) (checked 2026-06-15)\"`, find the text inside each pair of brackets. First try `\\(.*\\)`, then make it lazy."
+msgstr "В `\"(valuation report from 12.06.2026) (checked 2026-06-15)\"` намерете текста във всяка двойка скоби. Първо пробвайте `\\(.*\\)`, после го направете lazy."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:933
+msgid "More functions of `re`"
+msgstr "Още функции на `re`"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:935
+msgid "**[`finditer`](https://docs.python.org/3/library/re.html#re.finditer): the match objects.** [`finditer`](https://docs.python.org/3/library/re.html#re.finditer) gives the **match objects**, with their positions - when you need more than the text:"
+msgstr "**[`finditer`](https://docs.python.org/3/library/re.html#re.finditer): match обектите.** [`finditer`](https://docs.python.org/3/library/re.html#re.finditer) дава **match обектите**, с техните позиции - когато ви трябва повече от текста:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:946
+msgid "**[`split`](https://docs.python.org/3/library/re.html#re.split) with a pattern.** [`re.split`](https://docs.python.org/3/library/re.html#re.split) cuts at every match - when the separators vary:"
+msgstr "**[`split`](https://docs.python.org/3/library/re.html#re.split) с pattern.** [`re.split`](https://docs.python.org/3/library/re.html#re.split) разрязва при всяко съвпадение - когато разделителите са различни:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:955
+msgid "**[`re.compile`](https://docs.python.org/3/library/re.html#re.compile): a pattern used many times.** [`re.compile`](https://docs.python.org/3/library/re.html#re.compile) turns a pattern into an object with the same methods. Give it a name at the top of the script, and use it in a loop - it reads well and is checked once:"
+msgstr "**[`re.compile`](https://docs.python.org/3/library/re.html#re.compile): pattern, използван много пъти.** [`re.compile`](https://docs.python.org/3/library/re.html#re.compile) превръща pattern в обект със същите методи. Дайте му име в началото на скрипта и го използвайте в цикъл - чете се добре и се проверява веднъж:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:972
+msgid "**[`re.subn`](https://docs.python.org/3/library/re.html#re.subn): count the replacements.** [`re.subn`](https://docs.python.org/3/library/re.html#re.subn) works like [`re.sub`](https://docs.python.org/3/library/re.html#re.sub), and also returns the number of replacements - useful in a cleaning report:"
+msgstr "**[`re.subn`](https://docs.python.org/3/library/re.html#re.subn): брой на замените.** [`re.subn`](https://docs.python.org/3/library/re.html#re.subn) работи като [`re.sub`](https://docs.python.org/3/library/re.html#re.sub) и връща и броя на замените - полезно в отчет за почистването:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:984
+msgid "Split `\"retail;sme , corporate,project\"` into the four words with one [`re.split`](https://docs.python.org/3/library/re.html#re.split), without spaces around the words."
+msgstr "Разделете `\"retail;sme , corporate,project\"` на четирите думи с едно [`re.split`](https://docs.python.org/3/library/re.html#re.split), без интервали около думите."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:995
+msgid "Named groups, back-references, a function as the replacement"
+msgstr "Именувани groups, обратни препратки, функция като заместител"
+
+#. heading 4
+#: site/lectures/08-regular-expressions.md:997
+msgid "Named groups: `(?P<name>...)`"
+msgstr "Именувани groups: `(?P<name>...)`"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:999
+msgid "With many groups, numbers are hard to follow. Give each group a **name**:"
+msgstr "При много groups номерата трудно се следят. Дайте на всяка group **име**:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1012
+msgid "**An optional group.** A group that did not take part in the match gives `None` - for example an optional part:"
+msgstr "**Незадължителна group.** Group, която не е участвала в съвпадението, дава `None` - например незадължителна част:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1024
+msgid "**Records from a text.** A list of records from a text - [`finditer`](https://docs.python.org/3/library/re.html#re.finditer) with named groups and [`groupdict()`](https://docs.python.org/3/library/re.html#re.Match.groupdict), one dictionary per match ([session 6](./06-dictionaries.md)):"
+msgstr "**Записи от текст.** List от записи от текст - [`finditer`](https://docs.python.org/3/library/re.html#re.finditer) с именувани groups и [`groupdict()`](https://docs.python.org/3/library/re.html#re.Match.groupdict), по едно dictionary за съвпадение ([занятие 6](./06-dictionaries.md)):"
+
+#. heading 4
+#: site/lectures/08-regular-expressions.md:1037
+msgid "Back-references: reorder the parts"
+msgstr "Обратни препратки: пренареждане на частите"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1039
+msgid "In the replacement, `\\1`, `\\2` (or `\\g<name>`) insert the text of a group. A date `dd.mm.yyyy` becomes ISO:"
+msgstr "В заместващия текст `\\1`, `\\2` (или `\\g<name>`) вмъкват текста на group. Дата `dd.mm.yyyy` става ISO:"
+
+#. box title
+#: site/lectures/08-regular-expressions.md:1050
+msgid "The replacement is a raw string too"
+msgstr "Заместващият текст също е raw string"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1051
+msgid "Without `r`, Python reads `\"\\1\"` itself, as the character number 1 - the group is lost:"
+msgstr "Без `r` Python сам чете `\"\\1\"` като символа с номер 1 - group-ата се губи:"
+
+#. heading 4
+#: site/lectures/08-regular-expressions.md:1062
+msgid "A function as the replacement"
+msgstr "Функция като заместител"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1064
+msgid "When the new text must be **calculated**, give [`sub`](https://docs.python.org/3/library/re.html#re.sub) a function: it gets the match object and returns the replacement. Every amount in a text, converted to thousands of EUR:"
+msgstr "Когато новият текст трябва да се **изчисли**, подайте на [`sub`](https://docs.python.org/3/library/re.html#re.sub) функция: тя получава match обекта и връща заместващия текст. Всяка сума в текст, преобразувана в хиляди EUR:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1079
+msgid "**Legal forms.** Normalise all legal forms in company names with one pattern and a dictionary:"
+msgstr "**Правни форми.** Нормализирайте всички правни форми в имената на фирмите с един pattern и един dictionary:"
+
+#. box title
+#: site/lectures/08-regular-expressions.md:1095
+msgid "Advanced: patterns that take forever"
+msgstr "За напреднали: patterns, които работят безкрайно дълго"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1096
+msgid "Patterns with nested quantifiers, like `(\\d+)+$`, can take a very long time on a long text that almost matches (\"catastrophic backtracking\"). Keep patterns simple, avoid `(...+)+`, and do not run patterns written by other people on big data without a test. Python 3.11 added *possessive* quantifiers (`*+`, `++`) and atomic groups `(?>...)` that prevent it - rarely needed in data work."
+msgstr "Patterns с вложени квантификатори, като `(\\d+)+$`, могат да работят много дълго върху дълъг текст, който почти пасва (\"catastrophic backtracking\"). Пазете patterns прости, избягвайте `(...+)+` и не пускайте patterns, писани от други хора, върху големи данни без тест. Python 3.11 добави *possessive* квантификатори (`*+`, `++`) и атомарни groups `(?>...)`, които предотвратяват това - рядко са нужни при работа с данни."
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1105
+msgid "Write one pattern with named groups for `\"Overdue 60 days. Reminder sent to radoslav.iliev@example.org on 2026-04-24.\"` that gives the days, the e-mail and the date with [`groupdict()`](https://docs.python.org/3/library/re.html#re.Match.groupdict)."
+msgstr "Напишете един pattern с именувани groups за `\"Overdue 60 days. Reminder sent to radoslav.iliev@example.org on 2026-04-24.\"`, който дава дните, e-mail адреса и датата с [`groupdict()`](https://docs.python.org/3/library/re.html#re.Match.groupdict)."
+
+#. heading 3
+#: site/lectures/08-regular-expressions.md:1119
+msgid "Extraction from free text"
+msgstr "Извличане от свободен текст"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1121
+msgid "The comments of the credit officers (`loan_comments.csv`, new today) are free text. Each type of comment has its own shape:"
+msgstr "Коментарите на кредитните служители (`loan_comments.csv`, нов днес) са свободен текст. Всеки тип коментар има своя форма:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1137
+msgid "**Classify the comments.** Classify every comment with a dictionary **type -> pattern**: the first pattern that matches gives the type - like a `CASE WHEN ... LIKE` chain in SQL:"
+msgstr "**Класифициране на коментарите.** Класифицирайте всеки коментар с dictionary **тип -> pattern**: първият pattern, който пасне, дава типа - като верига `CASE WHEN ... LIKE` в SQL:"
+
+#. heading 4
+#: site/lectures/08-regular-expressions.md:1167
+msgid "Amounts and their currency"
+msgstr "Суми и тяхната валута"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1169
+msgid "A Bulgarian amount with groups of thousands: 1 to 3 digits, then any number of \"a space and 3 digits\", then a comma and 2 digits:"
+msgstr "Българска сума с групи от хиляди: 1 до 3 цифри, после произволен брой \"интервал и 3 цифри\", после запетая и 2 цифри:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1181
+msgid "**Amounts in any style.** Amounts are written in different styles: `2 069,77 EUR`, `20,960.03 EUR`, `99,400 EUR`. One pattern for \"digits with spaces, commas and points, then a currency\", and the `parse_amount` of [Numbers in any format](./07-text-processing.md#numbers-in-any-format) (lecture 7, Self-study) for the number:"
+msgstr "**Суми в произволен стил.** Сумите са написани в различни стилове: `2 069,77 EUR`, `20,960.03 EUR`, `99,400 EUR`. Един pattern за \"цифри с интервали, запетаи и точки, после валута\" и `parse_amount` от [Числа в произволен формат](./07-text-processing.md#numbers-in-any-format) (лекция 7, Самостоятелно изучаване) за числото:"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1209
+msgid "Take the **new maturity** out of every restructuring comment (`\"... new maturity 2034-11-04.\"`) and find the latest one."
+msgstr "Извлечете **новия падеж** от всеки коментар за преструктуриране (`\"... new maturity 2034-11-04.\"`) и намерете най-късния."
+
+#. heading 2
+#: site/lectures/08-regular-expressions.md:1229
+msgid "Read more"
+msgstr "Още за четене"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1231
+msgid "Reference: [`re`](https://docs.python.org/3/library/re.html)"
+msgstr "Справочник: [`re`](https://docs.python.org/3/library/re.html)"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1232
+msgid "[Regular expression HOWTO](https://docs.python.org/3/howto/regex.html) (the official tutorial)"
+msgstr "[Regular expression HOWTO](https://docs.python.org/3/howto/regex.html) (официалното ръководство)"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1234
+msgid "[regex101.com](https://regex101.com) - test a pattern and see what each part fits (choose *Python*)"
+msgstr "[regex101.com](https://regex101.com) - тествайте pattern и вижте на какво пасва всяка част (изберете *Python*)"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1236
+msgid "Real Python: [Regular expressions: regexes in Python](https://realpython.com/regex-python/)"
+msgstr "Real Python: [Regular expressions: regexes in Python](https://realpython.com/regex-python/)"
+
+#. paragraph
+#: site/lectures/08-regular-expressions.md:1238
+msgid "**Next session:** NumPy and pandas - arrays that calculate a whole column at once, and the two objects of pandas: the `Series` (a column) and the `DataFrame` (a table)."
+msgstr "**Следващото занятие:** NumPy и pandas - масиви, които изчисляват цяла колона наведнъж, и двата обекта на pandas: `Series` (колона) и `DataFrame` (таблица)."

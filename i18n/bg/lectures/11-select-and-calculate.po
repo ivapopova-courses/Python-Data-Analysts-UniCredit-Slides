@@ -85,8 +85,8 @@ msgstr "Примерите са клетки на notebook"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:60
-msgid "As in [lecture 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line, and it reads its file again because it starts from zero."
-msgstr "Както в [лекция 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред и чете файла си отново, защото започва от нулата."
+msgid "As in [lecture 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line, and it reads its file again because it starts from zero."
+msgstr "Както в [лекция 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред и чете файла си отново, защото започва от нулата."
 
 #. heading 2
 #: site/lectures/11-select-and-calculate.md:65
@@ -100,8 +100,8 @@ msgstr "Вече го направихме в занятие 10"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:68
-msgid "A **mask** (a Series of `True` / `False`) selects rows: `loans[loans[\"stage\"] == 3]`; several conditions with `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) for SQL `IN`, `between`, `str.startswith`: [lecture 14, section 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where). A list of names selects columns: [lecture 13, section 4.2](./13-numpy-pandas-intro.md#columns)."
-msgstr "**Маска** (Series от `True` / `False`) избира редове: `loans[loans[\"stage\"] == 3]`; няколко условия с `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) за SQL `IN`, `between`, `str.startswith`: [лекция 14, раздел 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where). Списък от имена избира колони: [лекция 13, раздел 4.2](./13-numpy-pandas-intro.md#columns)."
+msgid "A **mask** (a Series of `True` / `False`) selects rows: `loans[loans[\"stage\"] == 3]`; several conditions with `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) for SQL `IN`, `between`, `str.startswith`: [lecture 10, section 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where). A list of names selects columns: [lecture 9, section 4.2](./09-numpy-pandas-intro.md#columns)."
+msgstr "**Маска** (Series от `True` / `False`) избира редове: `loans[loans[\"stage\"] == 3]`; няколко условия с `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) за SQL `IN`, `between`, `str.startswith`: [лекция 10, раздел 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where). Списък от имена избира колони: [лекция 9, раздел 4.2](./09-numpy-pandas-intro.md#columns)."
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:74
@@ -115,8 +115,8 @@ msgstr "2. Един ред, една стойност: `loc` с етикет"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:87
-msgid "Every row has a **label**, its index ([lecture 13, section 4.4](./13-numpy-pandas-intro.md#the-index)): by default `0, 1, 2, ...`. `loc` with a label and a column name gives one value - the cell in that row and that column:"
-msgstr "Всеки ред има **етикет (label)** - своя index ([лекция 13, раздел 4.4](./13-numpy-pandas-intro.md#the-index)): по подразбиране `0, 1, 2, ...`. `loc` с етикет и име на колона дава една стойност - клетката в този ред и тази колона:"
+msgid "Every row has a **label**, its index ([lecture 9, section 4.4](./09-numpy-pandas-intro.md#the-index)): by default `0, 1, 2, ...`. `loc` with a label and a column name gives one value - the cell in that row and that column:"
+msgstr "Всеки ред има **етикет (label)** - своя index ([лекция 9, раздел 4.4](./09-numpy-pandas-intro.md#the-index)): по подразбиране `0, 1, 2, ...`. `loc` с етикет и име на колона дава една стойност - клетката в този ред и тази колона:"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:96
@@ -180,8 +180,8 @@ msgstr "`and` / `or` на Python работят с **едно** `True` или `F
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:152
-msgid "On masks, use `&` (and), `|` (or), `~` (not), with **each condition in brackets**: `(loans[\"stage\"] >= 2) & (loans[\"currency\"] == \"EUR\")`. Without the brackets, `&` is done before `>=` and `==`, and you get another error. The rule is in [lecture 14, section 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where)."
-msgstr "С маски използвайте `&` (и), `|` (или), `~` (не), с **всяко условие в скоби**: `(loans[\"stage\"] >= 2) & (loans[\"currency\"] == \"EUR\")`. Без скобите `&` се изпълнява преди `>=` и `==`, и получавате друга грешка. Правилото е в [лекция 14, раздел 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where)."
+msgid "On masks, use `&` (and), `|` (or), `~` (not), with **each condition in brackets**: `(loans[\"stage\"] >= 2) & (loans[\"currency\"] == \"EUR\")`. Without the brackets, `&` is done before `>=` and `==`, and you get another error. The rule is in [lecture 10, section 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where)."
+msgstr "С маски използвайте `&` (и), `|` (или), `~` (не), с **всяко условие в скоби**: `(loans[\"stage\"] >= 2) & (loans[\"currency\"] == \"EUR\")`. Без скобите `&` се изпълнява преди `>=` и `==`, и получавате друга грешка. Правилото е в [лекция 10, раздел 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where)."
 
 #. heading 2
 #: site/lectures/11-select-and-calculate.md:157
@@ -240,8 +240,8 @@ msgstr "Вече го направихме в занятие 9"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:201
-msgid "A new column from a formula on other columns, `drop`, `rename`: [lecture 13, section 4.2](./13-numpy-pandas-intro.md#columns)."
-msgstr "Нова колона от формула с други колони, `drop`, `rename`: [лекция 13, раздел 4.2](./13-numpy-pandas-intro.md#columns)."
+msgid "A new column from a formula on other columns, `drop`, `rename`: [lecture 9, section 4.2](./09-numpy-pandas-intro.md#columns)."
+msgstr "Нова колона от формула с други колони, `drop`, `rename`: [лекция 9, раздел 4.2](./09-numpy-pandas-intro.md#columns)."
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:205
@@ -260,8 +260,8 @@ msgstr "**Капанът.** `loans[\"outstanding\"].sum()` събира EUR и U
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:224
-msgid "Convert first, then add. With the rate of 30.09, 1.1620 USD for 1 EUR, a USD amount in EUR is `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) is `CASE WHEN` with two branches (tip: [lecture 13, section 2.8](./13-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
-msgstr "Първо преобразувайте, после събирайте. С курса от 30.09, 1.1620 USD за 1 EUR, сума в USD е в EUR `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) е `CASE WHEN` с два клона (припомняне: [лекция 13, раздел 2.8](./13-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+msgid "Convert first, then add. With the rate of 30.09, 1.1620 USD for 1 EUR, a USD amount in EUR is `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) is `CASE WHEN` with two branches (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+msgstr "Първо преобразувайте, после събирайте. С курса от 30.09, 1.1620 USD за 1 EUR, сума в USD е в EUR `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) е `CASE WHEN` с два клона (припомняне: [лекция 9, раздел 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:238
@@ -355,8 +355,8 @@ msgstr "13. Сортиране: `sort_values` и първите N"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:337
-msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (tip: the first sort, [lecture 13, section 4.3](./13-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
-msgstr "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) със списък от колони и списък от посоки - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (припомняне: първото сортиране, [лекция 13, раздел 4.3](./13-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
+msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (tip: the first sort, [lecture 9, section 4.3](./09-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
+msgstr "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) със списък от колони и списък от посоки - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (припомняне: първото сортиране, [лекция 9, раздел 4.3](./09-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
 
 #. paragraph
 #: site/lectures/11-select-and-calculate.md:347
@@ -562,3 +562,24 @@ msgstr "`11-select-and-calculate/homework.ipynb` (в Homework repository): **о�
 #: site/lectures/11-select-and-calculate.md:416
 msgid "The steps of the cases you did not finish in class."
 msgstr "Стъпките от казусите, които не сте завършили в час."
+
+#~ msgid "As in [lecture 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line, and it reads its file again because it starts from zero."
+#~ msgstr "Както в [лекция 13](./13-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред и чете файла си отново, защото започва от нулата."
+
+#~ msgid "A **mask** (a Series of `True` / `False`) selects rows: `loans[loans[\"stage\"] == 3]`; several conditions with `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) for SQL `IN`, `between`, `str.startswith`: [lecture 14, section 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where). A list of names selects columns: [lecture 13, section 4.2](./13-numpy-pandas-intro.md#columns)."
+#~ msgstr "**Маска** (Series от `True` / `False`) избира редове: `loans[loans[\"stage\"] == 3]`; няколко условия с `&`, `|`, `~`; [`isin`](https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html) за SQL `IN`, `between`, `str.startswith`: [лекция 14, раздел 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where). Списък от имена избира колони: [лекция 13, раздел 4.2](./13-numpy-pandas-intro.md#columns)."
+
+#~ msgid "Every row has a **label**, its index ([lecture 13, section 4.4](./13-numpy-pandas-intro.md#the-index)): by default `0, 1, 2, ...`. `loc` with a label and a column name gives one value - the cell in that row and that column:"
+#~ msgstr "Всеки ред има **етикет (label)** - своя index ([лекция 13, раздел 4.4](./13-numpy-pandas-intro.md#the-index)): по подразбиране `0, 1, 2, ...`. `loc` с етикет и име на колона дава една стойност - клетката в този ред и тази колона:"
+
+#~ msgid "On masks, use `&` (and), `|` (or), `~` (not), with **each condition in brackets**: `(loans[\"stage\"] >= 2) & (loans[\"currency\"] == \"EUR\")`. Without the brackets, `&` is done before `>=` and `==`, and you get another error. The rule is in [lecture 14, section 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where)."
+#~ msgstr "С маски използвайте `&` (и), `|` (или), `~` (не), с **всяко условие в скоби**: `(loans[\"stage\"] >= 2) & (loans[\"currency\"] == \"EUR\")`. Без скобите `&` се изпълнява преди `>=` и `==`, и получавате друга грешка. Правилото е в [лекция 14, раздел 1.2](./14-pandas-select-aggregate-join.md#rows-a-mask-is-the-where)."
+
+#~ msgid "A new column from a formula on other columns, `drop`, `rename`: [lecture 13, section 4.2](./13-numpy-pandas-intro.md#columns)."
+#~ msgstr "Нова колона от формула с други колони, `drop`, `rename`: [лекция 13, раздел 4.2](./13-numpy-pandas-intro.md#columns)."
+
+#~ msgid "Convert first, then add. With the rate of 30.09, 1.1620 USD for 1 EUR, a USD amount in EUR is `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) is `CASE WHEN` with two branches (tip: [lecture 13, section 2.8](./13-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+#~ msgstr "Първо преобразувайте, после събирайте. С курса от 30.09, 1.1620 USD за 1 EUR, сума в USD е в EUR `amount / 1.1620`. [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) е `CASE WHEN` с два клона (припомняне: [лекция 13, раздел 2.8](./13-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+
+#~ msgid "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) with a list of columns, and a list of directions - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (tip: the first sort, [lecture 13, section 4.3](./13-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"
+#~ msgstr "[`sort_values`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html) със списък от колони и списък от посоки - SQL `ORDER BY stage, outstanding DESC`, SAS `PROC SORT; BY stage DESCENDING outstanding;` (припомняне: първото сортиране, [лекция 13, раздел 4.3](./13-numpy-pandas-intro.md#rows-head-tail-sample-a-first-sort)):"

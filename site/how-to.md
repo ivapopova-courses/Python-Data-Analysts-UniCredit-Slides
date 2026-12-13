@@ -77,10 +77,10 @@ the Homework folder - see [step 9](#create-the-venv) below.
 |---|---|---|---|
 | **Python** | Microsoft | run and debug Python; it installs **Pylance**, **Python Debugger** and **Python Environments** too | required |
 | **Jupyter** | Microsoft | notebooks inside VS Code | required |
-| **Data Wrangler** | Microsoft | see a DataFrame or a CSV file as a table: sort, filter, statistics per column; it writes the pandas code for the cleaning steps you click | lectures 13 - 15 |
-| **Rainbow CSV** | mechatroner | each column of a CSV file in its own colour; SQL-like queries on a CSV file | from lecture 8 |
-| **SQLite Viewer** | Florian Klampfer | open a SQLite `.db` file and look at its tables | lecture 12 |
-| **Spreadsheet Viewer** | MESCIUS | open `.xlsx` files in VS Code (its old name is *Excel Viewer*) | lectures 8, 13, 15 |
+| **Data Wrangler** | Microsoft | see a DataFrame or a CSV file as a table: sort, filter, statistics per column; it writes the pandas code for the cleaning steps you click | lectures 9 - 16 |
+| **Rainbow CSV** | mechatroner | each column of a CSV file in its own colour; SQL-like queries on a CSV file | from lecture 7 |
+| **SQLite Viewer** | Florian Klampfer | open a SQLite `.db` file and look at its tables | lecture 15 |
+| **Spreadsheet Viewer** | MESCIUS | open `.xlsx` files in VS Code (its old name is *Excel Viewer*) | lectures 10, 15 |
 
 **Install them all at once.**
 
@@ -132,7 +132,7 @@ the **Extensions** view.
 ::: warning Path Intellisense and the current folder
 Path Intellisense completes a path from the folder of the file you edit. Python
 opens a relative path from the current folder - the folder the program runs in
-(`Path.cwd()`, lecture 8). If the two folders are not the same, a path from the
+(`Path.cwd()`). If the two folders are not the same, a path from the
 list stops with `FileNotFoundError`.
 :::
 

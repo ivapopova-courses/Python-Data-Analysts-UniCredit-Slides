@@ -211,5 +211,5 @@ people.head()
 
 ::: tip Without pandas
 The first lectures read the files with the standard library (`open`, `csv`), and
-pandas comes in lecture 13. Both ways read the same files.
+pandas comes in lecture 9. Both ways read the same files.
 :::
