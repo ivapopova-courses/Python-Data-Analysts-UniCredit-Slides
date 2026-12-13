@@ -220,7 +220,7 @@ df = pd.read_csv(io.StringIO(text), na_values=[".", "n/a", "NR"])
 df["rating"].isna().sum()                 # how many are missing
 ```
 
-To keep codes like `NR` (not rated) as text, and not as missing: [section 4.3](#text-to-numbers-to-numeric), "Advanced".
+To keep codes like `NR` (not rated) as text, and not as missing: [section 4.4](#codes-like-na-and-nr).
 
 ### 1.4. Ids are text {#ids-are-text}
 
@@ -688,8 +688,13 @@ numbers = pd.to_numeric(raw, errors="coerce")
 raw[numbers.isna()].tolist()           # the texts that could not be read
 ```
 
-::: details Advanced: which texts are not numbers, and codes like `NA` and `NR`
-In a rating column, "no number" can mean two different things:
+Dates from text, in any format, with [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html): lecture 12,
+together with everything else about dates.
+
+### 4.4. Which texts are not numbers: codes like `NA` and `NR` {#codes-like-na-and-nr}
+
+In section 4.3, every text that is not a number became `NaN`. But in a rating
+column, "no number" can mean two different things:
 
 - **a missing value**: an empty cell, or `.` from SAS;
 - **a code with a meaning**: `NR` (not rated), `NA` (not applicable).
@@ -710,9 +715,9 @@ L7,NR
 
 First the idea, step by step, as tables; the code that does it comes after.
 
-**Reading.** We read it with `na_values=["."]`, as in section 1.3. `NR` stays text,
-but `NA` becomes `NaN`, like `.` and the empty cell: by default `read_csv` treats
-`NA`, `N/A`, `NULL`, `nan` and an empty cell as missing.
+**Reading.** If we read this file with `pd.read_csv(..., na_values=["."])`, `NR`
+stays text, but `NA` becomes `NaN`, like `.` and the empty cell: by default
+`read_csv` treats `NA`, `N/A`, `NULL`, `nan` and an empty cell as missing.
 
 | loan_id | in the file | `rating` after `read_csv` |
 |---|---|---|
@@ -816,12 +821,8 @@ print(s[codes].value_counts())                # now NA is here too
 df["rating_num"] = pd.to_numeric(s, errors="coerce")   # step 6: the numbers, to calculate
 df
 ```
-:::
 
-Dates from text, in any format, with [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html): lecture 12,
-together with everything else about dates.
-
-### 4.4. Whole numbers with missing values: `Int64` {#whole-numbers-with-missing-values-int64}
+### 4.5. Whole numbers with missing values: `Int64` {#whole-numbers-with-missing-values-int64}
 
 A `float` can be `NaN`, an `int64` cannot - so a column of whole numbers with one
 missing value becomes `float64`:
@@ -840,7 +841,7 @@ stage.astype("Int64")                          # 1, 2, <NA>, 3
 ```
 :::
 
-### 4.5. Save memory with the right types {#memory}
+### 4.6. Save memory with the right types {#memory}
 
 `category` and the right types save memory - it matters with millions of rows.
 `memory_usage(deep=True)` gives the bytes of each column (`deep=True` also counts

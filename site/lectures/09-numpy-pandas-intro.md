@@ -616,7 +616,7 @@ np.isnan(values)
 ```
 
 `np.nan` is a float, so only a float array can hold it. An array of whole numbers
-(`int64`) has no place for a missing value - remember this for pandas ([lecture 10, section 4.4](./10-reading-and-exploring-data.md#whole-numbers-with-missing-values-int64)).
+(`int64`) has no place for a missing value - remember this for pandas ([lecture 10, section 4.5](./10-reading-and-exploring-data.md#whole-numbers-with-missing-values-int64)).
 
 
 ## 3. `Series`
