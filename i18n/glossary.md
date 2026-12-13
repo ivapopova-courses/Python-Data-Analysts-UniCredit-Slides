@@ -126,6 +126,8 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | legal form | правна форма |
 | maturity (of a loan) | падеж |
 | EIK | ЕИК |
+| EGN (the personal number) | ЕГН (plural: ЕГН-та) |
+| individual (client), landline / mobile phone | физическо лице, стационарен / мобилен телефон |
 | reject file (of a loader) | файл с отхвърлените редове (lecture 8) |
 | to raise (an exception) | предизвиквам (raise) at first use; "raise" alone in short cells |
 | mode (of `open`) | режим |

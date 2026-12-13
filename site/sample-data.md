@@ -27,6 +27,7 @@ real data on purpose: messy text, several formats, bad rows, history over time.
 | <DataFile file="balances_monthly.csv" /> | 3992 | the outstanding amount of each loan at 12 month ends | 15 |
 | <DataFile file="loans_export.csv" /> | 406 | `loans.csv` as a local export: `;`, decimal comma, `dd.mm.yyyy`, missing values, duplicates | 13, 14 |
 | <DataFile file="portfolio.db" /> | 4 tables | an SQLite database: `clients`, `loans`, `rating_scale`, `ratings_history` | 12, 14, 15 |
+| <DataFile file="individuals.csv" /> | 104 | the individual clients: EGN, phone, birth date and application date, as people typed them | 12 - 16 |
 
 The same files are in the `data/` folder of the Homework repository. On these
 pages they are in `data/` of every runnable example.
@@ -164,6 +165,48 @@ for name, sql in con.execute("SELECT name, sql FROM sqlite_master WHERE type = '
     print(name)
 print(con.execute("SELECT COUNT(*), ROUND(SUM(outstanding), 2) FROM loans").fetchone())
 con.close()
+```
+
+### individuals.csv
+
+The individual clients (people, not companies) with their applications for a
+loan: the 91 `retail` clients of `clients.csv`, plus some new clients that are
+not in `clients.csv` yet. The values are as people typed them into the
+application form. There are no names. Everything is made up: the EGNs and the
+phone numbers belong to nobody.
+
+| Column | Example | Meaning |
+|---|---|---|
+| `client_id` | `C0092` | the id of the client |
+| `egn` | `8102242315` | the EGN: the personal number of a Bulgarian citizen, 10 digits (the birth date, 3 more digits and a check digit) |
+| `phone` | `0873 118 687` | a mobile or a landline phone number |
+| `birth_date_declared` | `24.02.1981` | the birth date that the client wrote in the application (`dd.mm.yyyy`) |
+| `application_date` | `2024-11-07` | the date of the application |
+| `city` | `Varna` | the city of the client |
+
+What is messy, on purpose:
+
+- `egn`: most EGNs are valid, but not all. Some have a space or a dash inside,
+  some lost their leading zero (Excel turned them into numbers), some have a
+  wrong check digit, and some are empty. Read the column as text:
+  `dtype=str`.
+- `phone`: one number can be written in many ways: `0888 123 456`,
+  `0888123456`, `+359888123456`, `+359 88 812 3456`, `00359888123456`,
+  `088-812-3456`. Landlines have a city code: `02 981 2345` (Sofia),
+  `032 612 345` (Plovdiv). Some values are not phone numbers at all, and some
+  are empty.
+- `birth_date_declared`: in a few rows it is not the same as the birth date in
+  the EGN.
+- `application_date`: the dates come in several formats: `2024-03-15`,
+  `15.03.2024`, `15/03/2024`, `20240315`, and some have a time:
+  `15.03.2024 14:22`.
+- `client_id`: some clients have more than one row.
+
+```python run
+import pandas as pd
+
+people = pd.read_csv("data/individuals.csv", dtype=str)
+people.head()
 ```
 
 ::: tip Without pandas
