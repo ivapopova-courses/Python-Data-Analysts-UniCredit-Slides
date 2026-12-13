@@ -170,12 +170,15 @@ Which one to use:
 result, assign it: `watch = watch.reset_index(drop=True)`.
 
 A sort keeps the labels too: after `sort_values()` the labels are in a new
-order, not `0, 1, 2`.
+order, not `0, 1, 2`. The largest loans first:
 
-::: tip Try it
-In the last example, sort `watch` by `outstanding` from the largest first. Which
-`loan_id` do `watch.loc[2]` and `watch.iloc[2]` give now? Predict, then run.
-:::
+```python run
+loans = pd.read_csv("data/loans.csv")
+watch = loans.loc[loans["stage"].isin([2, 3]), ["loan_id", "stage", "outstanding"]]
+watch.sort_values("outstanding", ascending=False).head(3)
+```
+
+The first row has the label 350, not 0.
 
 ### 1.5. The trap: `and`, `or` and the brackets {#and-or-and-the-brackets}
 
