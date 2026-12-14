@@ -39,7 +39,7 @@ features:
 | 9 | Mon 07.12 | [NumPy and introduction to pandas](/lectures/09-numpy-pandas-intro) |
 | 10 | Wed 09.12 | [Reading and exploring data](/lectures/10-reading-and-exploring-data) |
 | 11 | Mon 14.12 | [Selecting and calculating](/lectures/11-select-and-calculate) |
-| 12 | Wed 16.12 | Cleaning columns |
+| 12 | Wed 16.12 | [Cleaning columns](/lectures/12-cleaning-columns) |
 | 13 | Mon 11.01 | Grouping |
 | 14 | Wed 13.01 | Joining |
 | 15 | Mon 18.01 | From the database to the report |
