@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python for Data Analysts\n"
 "Language-Team: \n"
-"Last-Translator: Claude Opus 5.5\n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
 "PO-Revision-Date: 2026-12-15\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
@@ -45,7 +45,7 @@ msgstr "почиствате цяла текстова колона наведн
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:16
-msgid "check each EGN with your own function and `apply`, and find the sex and the birth date in it;"
+msgid "check each EGN with your own function and `apply`, and find the gender and the birth date in it;"
 msgstr "проверявате всяко ЕГН със своя функция и `apply`, и да намирате в него пола и датата на раждане;"
 
 #. paragraph
@@ -350,17 +350,17 @@ msgstr "`apply(func)` извиква `func` веднъж за всеки ред,
 
 #. heading 3
 #: site/lectures/12-cleaning-columns.md:332
-msgid "1.6. The sex from the EGN"
+msgid "1.6. The gender from the EGN"
 msgstr "1.6. Полът от ЕГН"
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:334
-msgid "The 9th digit of an EGN tells the sex: **even** for a man, odd for a woman. `astype(int)` makes it a number, and `% 2` is `0` for an even number. Then [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) chooses the text (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+msgid "The 9th digit of an EGN tells the gender: **even** for a man, odd for a woman. `astype(int)` makes it a number, and `% 2` is `0` for an even number. Then [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) chooses the text (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
 msgstr "9-ата цифра на ЕГН показва пола: **четна** за мъж, нечетна за жена. `astype(int)` я прави число, а `% 2` е `0` за четно число. После [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) избира текста (вижте [лекция 9, раздел 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:350
-msgid "Only a **valid** EGN gives a sure answer. Also, `astype(int)` stops with an error on an empty EGN (an empty value is not a number). In case 1 you calculate the sex only on the rows with a valid EGN, with one `loc` ([lecture 11, section 1.6](./11-select-and-calculate.md#change-a-filtered-table)); the other rows stay empty."
+msgid "Only a **valid** EGN gives a sure answer. Also, `astype(int)` stops with an error on an empty EGN (an empty value is not a number). In case 1 you calculate the gender only on the rows with a valid EGN, with one `loc` ([lecture 11, section 1.6](./11-select-and-calculate.md#change-a-filtered-table)); the other rows stay empty."
 msgstr "Само **валидно** ЕГН дава сигурен отговор. Освен това `astype(int)` спира с грешка при празно ЕГН (празната стойност не е число). В казус 1 изчислявате пола само за редовете с валидно ЕГН, с един `loc` ([лекция 11, раздел 1.6](./11-select-and-calculate.md#change-a-filtered-table)); другите редове остават празни."
 
 #. heading 3
@@ -480,8 +480,8 @@ msgstr "Отворете своето копие на [Homework repository](http
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:477
-msgid "**Case 1** - `case1-egn-and-phones.ipynb`, **40 min**: the list for a phone campaign. Read the file and drop the exact copies; clean the EGN; check it with your own `egn_ok` and `apply`; the sex from the EGN; the phones in one format and their type; the masked EGN; the reconciliation and the campaign list (7 steps)."
-msgstr "**Казус 1** - `case1-egn-and-phones.ipynb`, **40 мин**: списъкът за телефонна кампания. Прочетете файла и махнете точните копия; почистете ЕГН; проверете го със своята `egn_ok` и `apply`; полът от ЕГН; телефоните в един формат и техният вид; маскираното ЕГН; сверката и списъкът за кампанията (7 стъпки)."
+msgid "**Case 1** - `case1-egn-and-phones.ipynb`, **40 min**: the list for a phone campaign. Read the file and drop the exact copies; clean the EGN; check it with your own `egn_ok` and `apply`; the gender from the EGN; the phones in one format and their type; the campaign list (6 steps)."
+msgstr "**Казус 1** - `case1-egn-and-phones.ipynb`, **40 мин**: списъкът за телефонна кампания. Прочетете файла и махнете точните копия; почистете ЕГН; проверете го със своята `egn_ok` и `apply`; полът от ЕГН; телефоните в един формат и техният вид; списъкът за кампанията (6 стъпки)."
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:482
@@ -967,6 +967,24 @@ msgstr "`12-cleaning-columns/homework.ipynb` (в Homework repository): **рег�
 #: site/lectures/12-cleaning-columns.md:862
 msgid "The steps of the cases you did not finish in class."
 msgstr "Стъпките на казусите, които не сте завършили в час."
+
+#~ msgid "**Case 1** - `case1-egn-and-phones.ipynb`, **40 min**: the list for a phone campaign. Read the file and drop the exact copies; clean the EGN; check it with your own `egn_ok` and `apply`; the gender from the EGN; the phones in one format and their type; the masked EGN; the reconciliation and the campaign list (7 steps)."
+#~ msgstr "**Казус 1** - `case1-egn-and-phones.ipynb`, **40 мин**: списъкът за телефонна кампания. Прочетете файла и махнете точните копия; почистете ЕГН; проверете го със своята `egn_ok` и `apply`; полът от ЕГН; телефоните в един формат и техният вид; маскираното ЕГН; сверката и списъкът за кампанията (7 стъпки)."
+
+#~ msgid "check each EGN with your own function and `apply`, and find the sex and the birth date in it;"
+#~ msgstr "проверявате всяко ЕГН със своя функция и `apply`, и да намирате в него пола и датата на раждане;"
+
+#~ msgid "1.6. The sex from the EGN"
+#~ msgstr "1.6. Полът от ЕГН"
+
+#~ msgid "The 9th digit of an EGN tells the sex: **even** for a man, odd for a woman. `astype(int)` makes it a number, and `% 2` is `0` for an even number. Then [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) chooses the text (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+#~ msgstr "9-ата цифра на ЕГН показва пола: **четна** за мъж, нечетна за жена. `astype(int)` я прави число, а `% 2` е `0` за четно число. После [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html) избира текста (вижте [лекция 9, раздел 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):"
+
+#~ msgid "Only a **valid** EGN gives a sure answer. Also, `astype(int)` stops with an error on an empty EGN (an empty value is not a number). In case 1 you calculate the sex only on the rows with a valid EGN, with one `loc` ([lecture 11, section 1.6](./11-select-and-calculate.md#change-a-filtered-table)); the other rows stay empty."
+#~ msgstr "Само **валидно** ЕГН дава сигурен отговор. Освен това `astype(int)` спира с грешка при празно ЕГН (празната стойност не е число). В казус 1 изчислявате пола само за редовете с валидно ЕГН, с един `loc` ([лекция 11, раздел 1.6](./11-select-and-calculate.md#change-a-filtered-table)); другите редове остават празни."
+
+#~ msgid "**Case 1** - `case1-egn-and-phones.ipynb`, **40 min**: the list for a phone campaign. Read the file and drop the exact copies; clean the EGN; check it with your own `egn_ok` and `apply`; the sex from the EGN; the phones in one format and their type; the masked EGN; the reconciliation and the campaign list (7 steps)."
+#~ msgstr "**Казус 1** - `case1-egn-and-phones.ipynb`, **40 мин**: списъкът за телефонна кампания. Прочетете файла и махнете точните копия; почистете ЕГН; проверете го със своята `egn_ok` и `apply`; полът от ЕГН; телефоните в един формат и техният вид; маскираното ЕГН; сверката и списъкът за кампанията (7 стъпки)."
 
 #~ msgid "Check yourself: what if the `isna()` condition is not first?"
 #~ msgstr "Проверете се: ами ако условието `isna()` не е първо?"

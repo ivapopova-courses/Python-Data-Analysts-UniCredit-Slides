@@ -13,7 +13,7 @@ title: 12. Cleaning columns
 
 - read codes such as the EGN and the phone as text, and put back a lost leading zero;
 - clean a whole text column at once with `.str` and a regex;
-- check each EGN with your own function and `apply`, and find the sex and the birth date in it;
+- check each EGN with your own function and `apply`, and find the gender and the birth date in it;
 - bring phone numbers to one format and tell a mobile from a landline with `np.select`;
 - read dates written in several formats, remove the time, and write a date as text;
 - add a period to a date, find the month end, and calculate the age in full years.
@@ -329,9 +329,9 @@ people["egn_valid"].value_counts()
 `apply(func)` calls `func` once per row in Python. That per-row handoff between pandas and Python adds overhead on every single item. It is fine for thousands of rows, but slow for millions. Use it
 only when no `.str` method, `np.where` or `np.select` does the job.
 
-### 1.6. The sex from the EGN {#the-sex-from-the-egn}
+### 1.6. The gender from the EGN {#the-gender-from-the-egn}
 
-The 9th digit of an EGN tells the sex: **even** for a man, odd for a woman.
+The 9th digit of an EGN tells the gender: **even** for a man, odd for a woman.
 `astype(int)` makes it a number, and `% 2` is `0` for an even number. Then
 [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
 chooses the text (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):
@@ -342,14 +342,14 @@ import numpy as np
 egns = pd.DataFrame(["8102242315", "8909181289", "0449072094"], columns=["EGN"])
 
 egns["digit9"] = egns["EGN"].str[8].astype(int)  # the 9th digit
-egns["sex"] = np.where(egns["digit9"] % 2 == 0, "male", "female")
+egns["gender"] = np.where(egns["digit9"] % 2 == 0, "male", "female")
 
 egns
 ```
 
 Only a **valid** EGN gives a sure answer. Also, `astype(int)` stops with an
 error on an empty EGN (an empty value is not a number). In case 1 you calculate
-the sex only on the rows with a valid EGN, with one `loc` ([lecture 11, section 1.6](./11-select-and-calculate.md#change-a-filtered-table)); the other rows stay
+the gender only on the rows with a valid EGN, with one `loc` ([lecture 11, section 1.6](./11-select-and-calculate.md#change-a-filtered-table)); the other rows stay
 empty.
 
 ### 1.7. Masking for a report {#masking-for-a-report}
@@ -476,8 +476,8 @@ the repository, and run the **Setup** cell first.
 
 **Case 1** - `case1-egn-and-phones.ipynb`, **40 min**: the list for a phone
 campaign. Read the file and drop the exact copies; clean the EGN; check it with
-your own `egn_ok` and `apply`; the sex from the EGN; the phones in one format and
-their type; the masked EGN; the reconciliation and the campaign list (7 steps).
+your own `egn_ok` and `apply`; the gender from the EGN; the phones in one format and
+their type; the campaign list (6 steps).
 
 Then we discuss the errors and the different solutions (about 8 min).
 

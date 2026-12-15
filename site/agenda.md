@@ -112,7 +112,7 @@ its own lecture, with the same number.
 
 ### 12. Cleaning columns
 
-- Personal ID numbers (EGN) as text, checked, with the birth date and the sex;
+- Personal ID numbers (EGN) as text, checked, with the birth date and the gender;
   phone numbers in one format; dates in mixed formats, plus or minus a period,
   differences and month ends.
 
