@@ -74,6 +74,9 @@ last line, and it reads its file again because it starts from zero.
 
 ## 1. Demo 1: text columns - the EGN and the phones {#demo-1}
 
+**Part 1 of the session.** A short demo (about 25 min), then you solve
+[case 1](#practice-1) alone.
+
 ### 1.1. Codes are text: `dtype=str` and `zfill` {#codes-are-text}
 
 ::: tip Already done in session 10
@@ -113,7 +116,8 @@ The zero cannot come back by reading the file again: it must be added. Python
 has a string method for this, [`zfill`](https://docs.python.org/3/library/stdtypes.html#str.zfill)
 ("fill with zeros"): `s.zfill(n)` adds zeros **on the left** until the text has
 `n` characters. A text that is already long enough stays as it is. It is SAS
-`PUT(x, Z10.)`, and SQL `LPAD(x, 10, '0')`:
+`PUT(INPUT(x, 10.), Z10.)` (`Z10.` is a format for numbers, so the text is first
+read as a number), and SQL `LPAD(x, 10, '0')`:
 
 ```python run
 print("4 characters:", "17".zfill(4))
@@ -150,6 +154,10 @@ print("the first 2 characters (SQL SUBSTR(x, 1, 2)):")
 print(phones.str.strip().str[:2])
 ```
 
+The result of `phones.str.strip()` is again a column, so the next string method
+needs its own `.str` in front. Without it, `phones.str.strip()[:2]` gives the
+first 2 **rows** of the column, not the first 2 characters of each value.
+
 | pandas | SQL | SAS |
 |---|---|---|
 | `col.str.strip()` | `TRIM(col)` | `STRIP(col)` |
@@ -169,8 +177,9 @@ people["egn"].str.len().astype("Int8").value_counts(dropna=False)
 from [lecture 10, 4.5](./10-reading-and-exploring-data.md#whole-numbers-with-missing-values-int64),
 but for numbers from -128 to 127. Without it, the lengths are shown as `10.0`.
 
-Only 10 is right. 9 is a lost zero. 11 and 13 are EGNs with a space or a dash
-inside (`810224 2315`, `810224-2315`), and `<NA>` is an empty EGN.
+Only 10 is right. 9 is a lost zero. 11 and 13 are EGNs with spaces or a dash
+inside (`810224 2315` and `810224-2315` have 11 characters, `89 07 14 1800` has
+13), and `<NA>` is an empty EGN.
 
 ### 1.3. `str.replace` with a regex {#str-replace-with-a-regex}
 
@@ -241,8 +250,8 @@ On our file, before and after the cleaning of 1.3:
 ```python run
 people = pd.read_csv("data/individuals.csv", dtype={"egn": str, "phone": str})
 people["egn_clean"] = people["egn"].str.replace(r"[ -]", "", regex=True).str.zfill(10)
-print("10 digits, as given:", int(people["egn"].str.fullmatch(r"\d{10}", na=False).sum()))
-print("10 digits, cleaned:", int(people["egn_clean"].str.fullmatch(r"\d{10}", na=False).sum()))
+print("10 digits, as given:", people["egn"].str.fullmatch(r"\d{10}", na=False).sum())
+print("10 digits, cleaned:", people["egn_clean"].str.fullmatch(r"\d{10}", na=False).sum())
 ```
 
 SQL: `REGEXP_LIKE(egn, '^\d{10}$')`; SAS: `PRXMATCH('/^\d{10}$/', egn)`.
@@ -262,8 +271,8 @@ The rule, in three steps, on the EGN `8102242315`:
 | Step | What | On `8102242315` |
 |---|---|---|
 | 1 | multiply each of the first 9 digits by its weight 2, 4, 8, 5, 10, 9, 7, 3, 6 | 16, 4, 0, 10, 20, 18, 21, 9, 6 |
-| 2 | add the products up and take the rest of the division by 11 | 104 % 11 = 5 |
-| 3 | a rest of 10 becomes 0; the EGN is valid if the result is its 10th digit | 5 = 5: valid |
+| 2 | add the products up and take the remainder of the division by 11 | 104 % 11 = 5 |
+| 3 | a remainder of 10 becomes 0; the EGN is valid if the result is its 10th digit | 5 = 5: valid |
 
 The function, with a comment on each line:
 
@@ -278,15 +287,19 @@ def egn_ok(egn):
     total = 0
     for i in range(9):                       # step 1: the first 9 digits
         total += int(egn[i]) * WEIGHTS[i]    #   the digit times its weight
-    rest = total % 11                        # step 2: the rest of the division by 11
-    if rest == 10:                           # step 3: 10 becomes 0
-        rest = 0
-    return rest == int(egn[9])               # the same as the 10th digit?
+    remainder = total % 11                   # step 2: the remainder of the division by 11
+    if remainder == 10:                      # step 3: 10 becomes 0
+        remainder = 0
+    return remainder == int(egn[9])          # the same as the 10th digit?
 
 print("a valid EGN:", egn_ok("8102242315"))
 print("the last digit is wrong:", egn_ok("8102242316"))
 print("empty:", egn_ok(None))
 ```
+
+`pd.isna(x)` is `True` when **one** value is empty (`None` or `NaN`). It is the
+same test as `col.isna()`, but for a single value, as here inside the function,
+where `egn` is one text and not a column.
 
 [`apply(func)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.apply.html)
 calls the function **once for each value** of the column and gives a new column
@@ -302,10 +315,10 @@ def egn_ok(egn):
     total = 0
     for i in range(9):
         total += int(egn[i]) * WEIGHTS[i]
-    rest = total % 11
-    if rest == 10:
-        rest = 0
-    return rest == int(egn[9])
+    remainder = total % 11
+    if remainder == 10:
+        remainder = 0
+    return remainder == int(egn[9])
 
 people = pd.read_csv("data/individuals.csv", dtype={"egn": str, "phone": str})
 people["egn_clean"] = people["egn"].str.replace(r"[ -]", "", regex=True).str.zfill(10)
@@ -334,8 +347,9 @@ egns["sex"] = np.where(egns["digit9"] % 2 == 0, "male", "female")
 egns
 ```
 
-Only a **valid** EGN gives a sure answer. In case 1 you calculate the sex only on
-the rows with a valid EGN, with one `loc` ([lecture 11, section 1.6](./11-select-and-calculate.md#change-a-filtered-table)); the other rows stay
+Only a **valid** EGN gives a sure answer. Also, `astype(int)` stops with an
+error on an empty EGN (an empty value is not a number). In case 1 you calculate
+the sex only on the rows with a valid EGN, with one `loc` ([lecture 11, section 1.6](./11-select-and-calculate.md#change-a-filtered-table)); the other rows stay
 empty.
 
 ### 1.7. Masking for a report {#masking-for-a-report}
@@ -360,8 +374,10 @@ format: digits only, starting with `0`. Two replaces do it:
 2. replace the country code `+359` or `00359` **at the start** by `0`.
 
 `^` in the pattern means "only at the start", and `|` means "or". The `+` needs
-a `\` in front, because `+` alone means "one or more" in a regex. Without `^`, a
-`00359` in the **middle** of a number would be replaced too:
+a `\` in front, because `+` alone means "one or more" in a regex. The brackets
+`(...)` keep the two codes together, so that `^` is for both of them. Without
+them, `^\+359|00359` means "`+359` at the start, or `00359` anywhere". And
+without `^`, a `00359` in the **middle** of a number would be replaced too:
 
 ```python run
 phones = pd.Series(["0888 123 456", "088-812-3456", "+359 88 812 3456", "00359888123456", "0880035912"])
@@ -651,7 +667,7 @@ For a report, a date is often written in the Bulgarian way, `dd.mm.yyyy`.
 `to_datetime`. It is SAS `PUT(d, DDMMYYP10.)` and Oracle `TO_CHAR(d, 'DD.MM.YYYY')`:
 
 ```python run
-days = pd.to_datetime(pd.Series(["2024-11-07", "2025-01-31"]))
+days = pd.to_datetime(pd.Series(["2024-11-07", "2025-01-31"]), format="%Y-%m-%d")
 text = days.dt.strftime("%d.%m.%Y")
 print("as text:")
 print(text)
@@ -693,7 +709,7 @@ when the next month is shorter it gives its **last** day: 31.01.2025 + 1 month =
 `-` subtracts in the same way.
 
 ```python run
-days = pd.to_datetime(pd.Series(["2025-01-15", "2025-01-31"]))
+days = pd.to_datetime(pd.Series(["2025-01-15", "2025-01-31"]), format="%Y-%m-%d")
 pd.DataFrame({
     "day": days,
     "plus_30_days": days + pd.Timedelta(days=30),
@@ -713,7 +729,7 @@ already a month end (31.01) jumps to 28.02. Five of our application dates are
 month ends.
 
 ```python run
-days = pd.to_datetime(pd.Series(["2025-01-15", "2025-01-31"]))
+days = pd.to_datetime(pd.Series(["2025-01-15", "2025-01-31"]), format="%Y-%m-%d")
 pd.DataFrame({
     "day": days,
     "MonthEnd(0)": days + pd.offsets.MonthEnd(0),     # the end of the same month
@@ -727,11 +743,15 @@ The difference of two dates is a period (a `Timedelta`);
 [`dt.days`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.days.html)
 gives it as a whole number of days. It is SAS `INTCK('day', d1, d2)` (or just
 `d2 - d1`), and Oracle `d2 - d1`. How many days ago was each application, on the
-report date 30.09.2026:
+report date 30.09.2026?
+
+The report date is **one** date, not a column. [`pd.Timestamp("2026-09-30")`](https://pandas.pydata.org/docs/reference/api/pandas.Timestamp.html)
+makes one date, as `pd.to_datetime` makes a column of dates (SAS `'30SEP2026'd`,
+Oracle `DATE '2026-09-30'`). A date minus a column of dates gives a column:
 
 ```python run
 REF_DATE = pd.Timestamp("2026-09-30")          # one date, the report date
-applied = pd.to_datetime(pd.Series(["2026-09-01", "2025-09-30"]))
+applied = pd.to_datetime(pd.Series(["2026-09-01", "2025-09-30"]), format="%Y-%m-%d")
 (REF_DATE - applied).dt.days
 ```
 
@@ -747,8 +767,8 @@ The first 6 digits of an EGN are the birth date, `YYMMDD`. For a client born in
 | 2 | month > 40: year 2000 + YY and month - 40; otherwise 1900 + YY | 1981, 2, 24 | 2004, 9, 7 |
 | 3 | one date from the columns `year`, `month`, `day` | 1981-02-24 | 2004-09-07 |
 
-`pd.to_datetime` of a DataFrame with the columns `year`, `month` and `day` makes
-one date from each row (SAS `MDY(month, day, year)`):
+`pd.to_datetime` of a DataFrame with the columns `year`, `month` and `day` (exactly
+these English names) makes one date from each row (SAS `MDY(month, day, year)`):
 
 ```python run
 import numpy as np
@@ -785,7 +805,7 @@ full years correctly; in pandas we compare the birthdays:
 
 ```python run
 REF_DATE = pd.Timestamp("2026-09-30")
-birth = pd.to_datetime(pd.Series(["1981-02-24", "2004-11-07", "1985-10-02"]))
+birth = pd.to_datetime(pd.Series(["1981-02-24", "2004-11-07", "1985-10-02"]), format="%Y-%m-%d")
 birthday = birth.dt.month * 100 + birth.dt.day                 # 224, 1107, 1002
 not_yet = birthday > REF_DATE.month * 100 + REF_DATE.day       # after 930?
 pd.DataFrame({

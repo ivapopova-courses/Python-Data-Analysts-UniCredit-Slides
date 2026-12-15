@@ -273,7 +273,7 @@
    "text": "dtype: bool"
   }
  ],
- "13e0cc2d": [
+ "8fe5ae6b": [
   {
    "kind": "log",
    "text": "10 digits, as given: 95"
@@ -283,7 +283,7 @@
    "text": "10 digits, cleaned: 101"
   }
  ],
- "9a7743f9": [
+ "3cbf22aa": [
   {
    "kind": "log",
    "text": "a valid EGN: True"
@@ -297,7 +297,7 @@
    "text": "empty: False"
   }
  ],
- "c237f5e5": [
+ "08668124": [
   {
    "kind": "log",
    "text": "egn_valid"
@@ -727,7 +727,7 @@
    "text": "the same day now: True"
   }
  ],
- "0396e183": [
+ "4821e310": [
   {
    "kind": "log",
    "text": "as text:"
@@ -779,19 +779,19 @@
    "text": "Name: count, dtype: int64"
   }
  ],
- "2f9c4156": [
+ "d50542d0": [
   {
    "kind": "html",
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>day</th>\n      <th>plus_30_days</th>\n      <th>plus_1_month</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>2025-01-15</td>\n      <td>2025-02-14</td>\n      <td>2025-02-15</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>2025-01-31</td>\n      <td>2025-03-02</td>\n      <td>2025-02-28</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "ed78c801": [
+ "deb27d61": [
   {
    "kind": "html",
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>day</th>\n      <th>MonthEnd(0)</th>\n      <th>MonthEnd(1)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>2025-01-15</td>\n      <td>2025-01-31</td>\n      <td>2025-01-31</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>2025-01-31</td>\n      <td>2025-01-31</td>\n      <td>2025-02-28</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "8f1879a3": [
+ "47ab5f85": [
   {
    "kind": "log",
    "text": "0     29"
@@ -851,7 +851,7 @@
    "text": "dtype: datetime64[us]"
   }
  ],
- "ccefea7a": [
+ "a409b38e": [
   {
    "kind": "html",
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>birth</th>\n      <th>age</th>\n      <th>days // 365</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>1981-02-24</td>\n      <td>45</td>\n      <td>45</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>2004-11-07</td>\n      <td>21</td>\n      <td>21</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>1985-10-02</td>\n      <td>40</td>\n      <td>41</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
