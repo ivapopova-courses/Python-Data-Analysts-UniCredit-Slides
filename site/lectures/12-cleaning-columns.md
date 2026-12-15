@@ -93,8 +93,11 @@ text = """client_id,egn
 C1,0449072094
 C2,8102242315
 """
-print(pd.read_csv(io.StringIO(text)))                          # egn as a number
-pd.read_csv(io.StringIO(text), dtype={"egn": str})             # egn as text
+print("egn as a number:")
+print(pd.read_csv(io.StringIO(text)))
+print()
+print("egn as text:")
+print(pd.read_csv(io.StringIO(text), dtype={"egn": str}))
 ```
 
 In our file this already happened before we got it: the system that made the
@@ -113,9 +116,9 @@ has a string method for this, [`zfill`](https://docs.python.org/3/library/stdtyp
 `PUT(x, Z10.)`, and SQL `LPAD(x, 10, '0')`:
 
 ```python run
-print("17".zfill(4))                  # '0017'
-print("449072094".zfill(10))          # '0449072094': the lost zero is back
-print("8102242315".zfill(10))         # '8102242315': already 10, no change
+print("4 characters:", "17".zfill(4))
+print("the lost zero is back:", "449072094".zfill(10))
+print("already 10, no change:", "8102242315".zfill(10))
 ```
 
 On a whole column it is `str.zfill(10)` - the next section shows what `.str` is.
@@ -137,9 +140,14 @@ Three phones as a small example:
 
 ```python run
 phones = pd.Series([" 0888 123 456 ", "02 981 2345", None])
-print(phones.str.strip())             # strip on each value
-print(phones.str.len())               # the length of each value: SQL LENGTH
-phones.str.strip().str[:2]            # the first 2 characters: SQL SUBSTR(x, 1, 2)
+print("strip on each value:")
+print(phones.str.strip())
+print()
+print("the length of each value (SQL LENGTH):")
+print(phones.str.len())
+print()
+print("the first 2 characters (SQL SUBSTR(x, 1, 2)):")
+print(phones.str.strip().str[:2])
 ```
 
 | pandas | SQL | SAS |
@@ -179,8 +187,11 @@ no error. (This is the default since pandas 2; before, it was the other way.)
 
 ```python run
 egns = pd.Series(["810224 2315", "810224-2315", "8102242315"])
-print(egns.str.replace(r"[ -]", "", regex=True))     # the pattern: works
-egns.str.replace(r"[ -]", "")                        # plain text: no change
+print("a pattern, regex=True: works:")
+print(egns.str.replace(r"[ -]", "", regex=True))
+print()
+print("plain text: no change:")
+print(egns.str.replace(r"[ -]", ""))
 ```
 
 Now the whole cleaning of the EGN: remove the spaces and dashes, then add the
@@ -212,8 +223,11 @@ that you see the trap here too:
 
 ```python run
 egns = pd.Series(["8102242315", "810224231X", None], dtype=object)   # as in pandas 2.2
-print(egns.str.fullmatch(r"\d{10}"))                 # the empty one gives None
-egns.str.fullmatch(r"\d{10}", na=False)              # the empty one gives False
+print("without na: the empty one gives None:")
+print(egns.str.fullmatch(r"\d{10}"))
+print()
+print("na=False: the empty one gives False:")
+print(egns.str.fullmatch(r"\d{10}", na=False))
 ```
 
 On our file, before and after the cleaning of 1.3:
@@ -221,8 +235,8 @@ On our file, before and after the cleaning of 1.3:
 ```python run
 people = pd.read_csv("data/individuals.csv", dtype={"egn": str, "phone": str})
 people["egn_clean"] = people["egn"].str.replace(r"[ -]", "", regex=True).str.zfill(10)
-print(int(people["egn"].str.fullmatch(r"\d{10}", na=False).sum()))         # as given
-int(people["egn_clean"].str.fullmatch(r"\d{10}", na=False).sum())            # cleaned
+print("10 digits, as given:", int(people["egn"].str.fullmatch(r"\d{10}", na=False).sum()))
+print("10 digits, cleaned:", int(people["egn_clean"].str.fullmatch(r"\d{10}", na=False).sum()))
 ```
 
 SQL: `REGEXP_LIKE(egn, '^\d{10}$')`; SAS: `PRXMATCH('/^\d{10}$/', egn)`.
@@ -263,9 +277,9 @@ def egn_ok(egn):
         rest = 0
     return rest == int(egn[9])               # the same as the 10th digit?
 
-print(egn_ok("8102242315"))                  # True
-print(egn_ok("8102242316"))                  # False: the last digit is wrong
-egn_ok(None)                                 # False: empty
+print("a valid EGN:", egn_ok("8102242315"))
+print("the last digit is wrong:", egn_ok("8102242316"))
+print("empty:", egn_ok(None))
 ```
 
 [`apply(func)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.apply.html)
@@ -309,9 +323,12 @@ chooses the text (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-wh
 import numpy as np
 
 egns = pd.Series(["8102242315", "8909181289", "0449072094"])
-digit9 = egns.str[8].astype(int)              # the 9th digit: 1, 8, 9
+digit9 = egns.str[8].astype(int)              # the 9th digit
+print("the 9th digit:")
 print(digit9)
-np.where(digit9 % 2 == 0, "male", "female")
+print()
+print("the sex:")
+print(np.where(digit9 % 2 == 0, "male", "female"))
 ```
 
 Only a **valid** EGN gives a sure answer. In case 1 you calculate the sex only on
@@ -498,8 +515,11 @@ On our file, the birth date that the client wrote on the form is always
 ```python run
 people = pd.read_csv("data/individuals.csv")
 declared = pd.to_datetime(people["birth_date_declared"], format="%d.%m.%Y")
-print(declared.min(), declared.max())
-declared.head(3)
+print("the earliest:", declared.min())
+print("the latest:", declared.max())
+print()
+print("the first 3:")
+print(declared.head(3))
 ```
 
 ### 2.2. The trap: a column with several formats {#a-column-with-several-formats}
@@ -543,9 +563,14 @@ Three dates in two formats, step by step:
 texts = pd.Series(["2024-11-07", "07.11.2024", "2025-01-31"])
 iso = pd.to_datetime(texts, format="%Y-%m-%d", errors="coerce")
 dotted = pd.to_datetime(texts, format="%d.%m.%Y", errors="coerce")
+print("read as yyyy-mm-dd:")
 print(iso)
+print()
+print("read as dd.mm.yyyy:")
 print(dotted)
-iso.fillna(dotted)                    # COALESCE(iso, dotted)
+print()
+print("together, SQL COALESCE(iso, dotted):")
+print(iso.fillna(dotted))
 ```
 
 On our file, with a loop over the five formats. The check at the end: no `NaT`
@@ -559,8 +584,9 @@ text = people["application_date"]
 dates = pd.to_datetime(text, format=FORMATS[0], errors="coerce")
 for fmt in FORMATS[1:]:
     dates = dates.fillna(pd.to_datetime(text, format=fmt, errors="coerce"))
-print(dates.isna().sum())                     # 0: every value was read
-print(dates.min(), dates.max())
+print("not read (NaT):", dates.isna().sum())
+print("the earliest:", dates.min())
+print("the latest:", dates.max())
 ```
 
 If the check is not 0, `text[dates.isna()]` shows the values of a format you did
@@ -580,9 +606,14 @@ missing values with `isna().sum()`, and look at them:
 ```python run
 dates = pd.to_datetime(pd.Series(["07.11.2024", "31.02.2024", "", "n/a"]), format="%d.%m.%Y", errors="coerce")
 amounts = pd.to_numeric(pd.Series(["120.50", "12O.50", "", "n/a"]), errors="coerce")
+print("dates:")
 print(dates)
+print()
+print("amounts:")
 print(amounts)
-print(dates.isna().sum(), amounts.isna().sum())
+print()
+print("missing dates:", dates.isna().sum())
+print("missing amounts:", amounts.isna().sum())
 ```
 
 `31.02.2024` has the right format, but there is no 31 February: it is `NaT` too.
@@ -599,10 +630,14 @@ sets the time of each date to `00:00`. It is SAS `DATEPART`, and Oracle `TRUNC`:
 
 ```python run
 moments = pd.to_datetime(pd.Series(["07.11.2024 16:22", "07.11.2024 09:05"]), format="%d.%m.%Y %H:%M")
+print("with the time:")
 print(moments)
+print()
 days = moments.dt.normalize()
+print("the time removed:")
 print(days)
-days.iloc[0] == days.iloc[1]          # the same day now
+print()
+print("the same day now:", days.iloc[0] == days.iloc[1])
 ```
 
 ### 2.6. A date as text: `dt.strftime` {#a-date-as-text-dt-strftime}
@@ -615,8 +650,11 @@ For a report, a date is often written in the Bulgarian way, `dd.mm.yyyy`.
 ```python run
 days = pd.to_datetime(pd.Series(["2024-11-07", "2025-01-31"]))
 text = days.dt.strftime("%d.%m.%Y")
+print("as text:")
 print(text)
-print(days.dtype, text.dtype)         # a date, then text
+print()
+print("the type before:", days.dtype)
+print("the type after:", text.dtype)
 ```
 
 **The trap:** the result is **text**. You cannot add days to it, compare it as a
@@ -721,8 +759,11 @@ parts = pd.DataFrame({
     "month": np.where(mm > 40, mm - 40, mm),           #         the real month
     "day": dd,
 })
+print("steps 1 - 2, the parts:")
 print(parts)
-pd.to_datetime(parts)                                  # step 3: one date per row
+print()
+print("step 3, one date per row:")
+print(pd.to_datetime(parts))
 ```
 
 **The age in full years** is the difference of the years, minus 1 if the

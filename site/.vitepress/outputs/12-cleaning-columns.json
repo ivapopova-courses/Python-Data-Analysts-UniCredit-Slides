@@ -5,7 +5,11 @@
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>client_id</th>\n      <th>egn</th>\n      <th>egn_clean</th>\n      <th>birth_date</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>C0092</td>\n      <td>8102242315</td>\n      <td>8102242315</td>\n      <td>1981-02-24</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>C0159</td>\n      <td>9109030794</td>\n      <td>9109030794</td>\n      <td>1991-09-03</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>C0116</td>\n      <td>8909181289</td>\n      <td>8909181289</td>\n      <td>1989-09-18</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>C0160</td>\n      <td>5705087306</td>\n      <td>5705087306</td>\n      <td>1957-05-08</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>C0098</td>\n      <td>9701135532</td>\n      <td>9701135532</td>\n      <td>1997-01-13</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "b58b3492": [
+ "bb8864ac": [
+  {
+   "kind": "log",
+   "text": "egn as a number:"
+  },
   {
    "kind": "log",
    "text": "  client_id         egn"
@@ -19,8 +23,24 @@
    "text": "1        C2  8102242315"
   },
   {
-   "kind": "html",
-   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>client_id</th>\n      <th>egn</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>C1</td>\n      <td>0449072094</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>C2</td>\n      <td>8102242315</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+   "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "egn as text:"
+  },
+  {
+   "kind": "log",
+   "text": "  client_id         egn"
+  },
+  {
+   "kind": "log",
+   "text": "0        C1  0449072094"
+  },
+  {
+   "kind": "log",
+   "text": "1        C2  8102242315"
   }
  ],
  "b6bfd538": [
@@ -29,21 +49,25 @@
    "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>client_id</th>\n      <th>egn</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>21</th>\n      <td>C0052</td>\n      <td>449072094</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
- "2b6fd469": [
+ "0773a5ed": [
   {
    "kind": "log",
-   "text": "0017"
+   "text": "4 characters: 0017"
   },
   {
    "kind": "log",
-   "text": "0449072094"
+   "text": "the lost zero is back: 0449072094"
   },
   {
    "kind": "log",
-   "text": "8102242315"
+   "text": "already 10, no change: 8102242315"
   }
  ],
- "6a46f102": [
+ "306688f1": [
+  {
+   "kind": "log",
+   "text": "strip on each value:"
+  },
   {
    "kind": "log",
    "text": "0    0888 123 456"
@@ -62,6 +86,14 @@
   },
   {
    "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "the length of each value (SQL LENGTH):"
+  },
+  {
+   "kind": "log",
    "text": "0    14.0"
   },
   {
@@ -75,6 +107,14 @@
   {
    "kind": "log",
    "text": "dtype: float64"
+  },
+  {
+   "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "the first 2 characters (SQL SUBSTR(x, 1, 2)):"
   },
   {
    "kind": "log",
@@ -123,7 +163,11 @@
    "text": "Name: count, dtype: int64"
   }
  ],
- "0df30ee1": [
+ "1cf3712c": [
+  {
+   "kind": "log",
+   "text": "a pattern, regex=True: works:"
+  },
   {
    "kind": "log",
    "text": "0    8102242315"
@@ -139,6 +183,14 @@
   {
    "kind": "log",
    "text": "dtype: str"
+  },
+  {
+   "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "plain text: no change:"
   },
   {
    "kind": "log",
@@ -175,7 +227,11 @@
    "text": "Name: count, dtype: int64"
   }
  ],
- "4994e904": [
+ "3b62d9a6": [
+  {
+   "kind": "log",
+   "text": "without na: the empty one gives None:"
+  },
   {
    "kind": "log",
    "text": "0     True"
@@ -194,6 +250,14 @@
   },
   {
    "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "na=False: the empty one gives False:"
+  },
+  {
+   "kind": "log",
    "text": "0     True"
   },
   {
@@ -209,28 +273,28 @@
    "text": "dtype: bool"
   }
  ],
- "6cb1d76a": [
+ "13e0cc2d": [
   {
    "kind": "log",
-   "text": "95"
+   "text": "10 digits, as given: 95"
   },
   {
    "kind": "log",
-   "text": "101"
+   "text": "10 digits, cleaned: 101"
   }
  ],
- "d8ce8c9c": [
+ "9a7743f9": [
   {
    "kind": "log",
-   "text": "True"
+   "text": "a valid EGN: True"
   },
   {
    "kind": "log",
-   "text": "False"
+   "text": "the last digit is wrong: False"
   },
   {
    "kind": "log",
-   "text": "False"
+   "text": "empty: False"
   }
  ],
  "c237f5e5": [
@@ -251,7 +315,11 @@
    "text": "Name: count, dtype: int64"
   }
  ],
- "9d3a069a": [
+ "3902f053": [
+  {
+   "kind": "log",
+   "text": "the 9th digit:"
+  },
   {
    "kind": "log",
    "text": "0    1"
@@ -270,7 +338,15 @@
   },
   {
    "kind": "log",
-   "text": "array(['female', 'male', 'female'], dtype='<U6')"
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "the sex:"
+  },
+  {
+   "kind": "log",
+   "text": "['female' 'male' 'female']"
   }
  ],
  "bd596e0c": [
@@ -369,10 +445,22 @@
    "text": "dtype: datetime64[us]"
   }
  ],
- "2140d9c5": [
+ "d9c42e80": [
   {
    "kind": "log",
-   "text": "1950-05-06 00:00:00 2005-03-02 00:00:00"
+   "text": "the earliest: 1950-05-06 00:00:00"
+  },
+  {
+   "kind": "log",
+   "text": "the latest: 2005-03-02 00:00:00"
+  },
+  {
+   "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "the first 3:"
   },
   {
    "kind": "log",
@@ -471,7 +559,11 @@
    "text": "dtype: datetime64[us]"
   }
  ],
- "011efaed": [
+ "70265c76": [
+  {
+   "kind": "log",
+   "text": "read as yyyy-mm-dd:"
+  },
   {
    "kind": "log",
    "text": "0   2024-11-07"
@@ -487,6 +579,14 @@
   {
    "kind": "log",
    "text": "dtype: datetime64[us]"
+  },
+  {
+   "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "read as dd.mm.yyyy:"
   },
   {
    "kind": "log",
@@ -506,6 +606,14 @@
   },
   {
    "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "together, SQL COALESCE(iso, dotted):"
+  },
+  {
+   "kind": "log",
    "text": "0   2024-11-07"
   },
   {
@@ -521,17 +629,25 @@
    "text": "dtype: datetime64[us]"
   }
  ],
- "09b3b58a": [
+ "4cc5e419": [
   {
    "kind": "log",
-   "text": "0"
+   "text": "not read (NaT): 0"
   },
   {
    "kind": "log",
-   "text": "2024-11-07 00:00:00 2026-09-22 00:00:00"
+   "text": "the earliest: 2024-11-07 00:00:00"
+  },
+  {
+   "kind": "log",
+   "text": "the latest: 2026-09-22 00:00:00"
   }
  ],
- "082ffcd3": [
+ "633bb6da": [
+  {
+   "kind": "log",
+   "text": "dates:"
+  },
   {
    "kind": "log",
    "text": "0   2024-11-07"
@@ -551,6 +667,14 @@
   {
    "kind": "log",
    "text": "dtype: datetime64[us]"
+  },
+  {
+   "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "amounts:"
   },
   {
    "kind": "log",
@@ -574,10 +698,22 @@
   },
   {
    "kind": "log",
-   "text": "3 3"
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "missing dates: 3"
+  },
+  {
+   "kind": "log",
+   "text": "missing amounts: 3"
   }
  ],
- "bce5e706": [
+ "236533f9": [
+  {
+   "kind": "log",
+   "text": "with the time:"
+  },
   {
    "kind": "log",
    "text": "0   2024-11-07 16:22:00"
@@ -589,6 +725,14 @@
   {
    "kind": "log",
    "text": "dtype: datetime64[us]"
+  },
+  {
+   "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "the time removed:"
   },
   {
    "kind": "log",
@@ -604,10 +748,18 @@
   },
   {
    "kind": "log",
-   "text": "True"
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "the same day now: True"
   }
  ],
- "928d5df5": [
+ "0396e183": [
+  {
+   "kind": "log",
+   "text": "as text:"
+  },
   {
    "kind": "log",
    "text": "0    07.11.2024"
@@ -622,7 +774,15 @@
   },
   {
    "kind": "log",
-   "text": "datetime64[us] str"
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "the type before: datetime64[us]"
+  },
+  {
+   "kind": "log",
+   "text": "the type after: str"
   }
  ],
  "2c673c9d": [
@@ -673,7 +833,11 @@
    "text": "dtype: int64"
   }
  ],
- "a5522cdb": [
+ "356ac8bb": [
+  {
+   "kind": "log",
+   "text": "steps 1 - 2, the parts:"
+  },
   {
    "kind": "log",
    "text": "   year  month  day"
@@ -689,6 +853,14 @@
   {
    "kind": "log",
    "text": "2  1957      5    8"
+  },
+  {
+   "kind": "log",
+   "text": ""
+  },
+  {
+   "kind": "log",
+   "text": "step 3, one date per row:"
   },
   {
    "kind": "log",
