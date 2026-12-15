@@ -35,7 +35,7 @@ The dates are planned and may change.
 | 11 | Mon 14.12 | [Selecting and calculating](/lectures/11-select-and-calculate) |
 | 12 | Wed 16.12 | [Cleaning columns](/lectures/12-cleaning-columns) |
 | 13 | Mon 11.01 | [Grouping](/lectures/13-grouping) |
-| 14 | Wed 13.01 | Joining |
+| 14 | Wed 13.01 | [Joining](/lectures/14-joining) |
 | 15 | Mon 18.01 | From the database to the report |
 | 16 | Wed 20.01 | Final case |
 
