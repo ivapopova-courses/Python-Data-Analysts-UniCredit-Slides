@@ -367,23 +367,25 @@ egns.str[:6] + "****"                         # SQL: SUBSTR(egn, 1, 6) || '****'
 ### 1.8. Phones: one format {#phones-one-format}
 
 The same phone can be written as `0888 123 456`, `088-812-3456`,
-`+359888123456` or `00359888123456`. To compare them, or to call, we need one
+`+359888123456` or `00359888123456`. To compare them we need one
 format: digits only, starting with `0`. Two replaces do it:
 
 1. remove the spaces and the dashes, as for the EGN;
 2. replace the country code `+359` or `00359` **at the start** by `0`.
 
-`^` in the pattern means "only at the start", and `|` means "or". The `+` needs
-a `\` in front, because `+` alone means "one or more" in a regex. The brackets
-`(...)` keep the two codes together, so that `^` is for both of them. Without
-them, `^\+359|00359` means "`+359` at the start, or `00359` anywhere". And
-without `^`, a `00359` in the **middle** of a number would be replaced too:
 
 ```python run
 phones = pd.Series(["0888 123 456", "088-812-3456", "+359 88 812 3456", "00359888123456", "0880035912"])
 digits = phones.str.replace(r"[ -]", "", regex=True)
 digits.str.replace(r"^(\+359|00359)", "0", regex=True)   # the last one: 00359 inside, not changed
 ```
+
+`^` in the pattern means "only at the start", and `|` means "or". The `+` needs
+a `\` in front, because `+` alone means "one or more" in a regex. The brackets
+`(...)` keep the two codes together, so that `^` is for both of them. Without
+them, `^\+359|00359` means "`+359` at the start, or `00359` anywhere". And
+without `^`, a `00359` in the **middle** of a number (the last phone above)
+would be replaced too.
 
 On our file, the clean phones of the first rows:
 
@@ -416,11 +418,12 @@ and [lecture 11, section 2.3](./11-select-and-calculate.md#bands-np-select); her
 For each row, the **first** mask that is `True` wins, as in SQL. Four phones:
 
 ```sql
-CASE WHEN phone IS NULL                      THEN 'empty'
-     WHEN REGEXP_LIKE(phone, '^0(87|88|89|98)\d{7}$') THEN 'mobile'
-     WHEN REGEXP_LIKE(phone, '^0(87|88|89|98)')       THEN 'invalid'
-     WHEN REGEXP_LIKE(phone, '^0\d{8}$')     THEN 'landline'
-     ELSE 'invalid' END
+CASE
+    WHEN phone IS NULL THEN 'empty'
+    WHEN REGEXP_LIKE(phone, '^0(87|88|89|98)\d{7}$') THEN 'mobile'
+    WHEN REGEXP_LIKE(phone, '^0(87|88|89|98)')       THEN 'invalid'
+    WHEN REGEXP_LIKE(phone, '^0\d{8}$')     THEN 'landline'
+    ELSE 'invalid' END
 ```
 
 The third `WHEN` is there because a mobile number with one digit missing,
@@ -443,8 +446,8 @@ pd.DataFrame({"phone": phone, "type": np.select(conditions, choices, default="in
 ```
 
 [`str.match`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.match.html)
-checks only the **start** of the value (`re.match`); `str.fullmatch` checks the
-whole value. Now on our file:
+checks only the **start** of the value (`re.match`); [`str.fullmatch`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html)
+checks the whole value. Now on our file:
 
 ```python run
 import numpy as np
@@ -462,16 +465,6 @@ people["phone_type"] = np.select(
 )
 people["phone_type"].value_counts()
 ```
-
-::: details Check yourself: what if the `isna()` condition is not first?
-Move `phone.isna()` to the end of the list (and `"empty"` to the end of the
-choices). Does anything change?
-
-Answer: no. With `na=False`, an empty phone gives `False` in the other three
-masks, so it still gets to the `isna()` mask. In pandas 2.2, without `na=False`,
-the masks would have empty values in them and `np.select` would stop with an
-error. Putting `isna()` first is the safe habit.
-:::
 
 ## Practice 1: case 1, EGN and phones {#practice-1}
 

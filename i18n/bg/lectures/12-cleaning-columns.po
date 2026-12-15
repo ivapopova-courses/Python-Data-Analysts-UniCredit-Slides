@@ -124,7 +124,7 @@ msgid "1.1. Codes are text: `dtype=str` and `zfill`"
 msgstr "1.1. Кодовете са текст: `dtype=str` и `zfill`"
 
 #. box title
-#: site/lectures/12-cleaning-columns.md:82 site/lectures/12-cleaning-columns.md:498 site/lectures/12-cleaning-columns.md:616
+#: site/lectures/12-cleaning-columns.md:82 site/lectures/12-cleaning-columns.md:491 site/lectures/12-cleaning-columns.md:609
 msgid "Already done in session 10"
 msgstr "Вече го направихме в занятие 10"
 
@@ -294,12 +294,12 @@ msgid "The rule, in three steps, on the EGN `8102242315`:"
 msgstr "Правилото, в три стъпки, върху ЕГН `8102242315`:"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:271 site/lectures/12-cleaning-columns.md:764
+#: site/lectures/12-cleaning-columns.md:271 site/lectures/12-cleaning-columns.md:757
 msgid "Step"
 msgstr "Стъпка"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:271 site/lectures/12-cleaning-columns.md:764
+#: site/lectures/12-cleaning-columns.md:271 site/lectures/12-cleaning-columns.md:757
 msgid "What"
 msgstr "Какво"
 
@@ -380,8 +380,8 @@ msgstr "1.8. Телефоните: един формат"
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:369
-msgid "The same phone can be written as `0888 123 456`, `088-812-3456`, `+359888123456` or `00359888123456`. To compare them, or to call, we need one format: digits only, starting with `0`. Two replaces do it:"
-msgstr "Един и същ телефон може да е написан като `0888 123 456`, `088-812-3456`, `+359888123456` или `00359888123456`. За да ги сравним, или за да се обадим, ни трябва един формат: само цифри, започващи с `0`. Две замени го правят:"
+msgid "The same phone can be written as `0888 123 456`, `088-812-3456`, `+359888123456` or `00359888123456`. To compare them we need one format: digits only, starting with `0`. Two replaces do it:"
+msgstr "Един и същ телефон може да е написан като `0888 123 456`, `088-812-3456`, `+359888123456` или `00359888123456`. За да ги сравним, ни трябва един формат: само цифри, започващи с `0`. Две замени го правят:"
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:373
@@ -394,594 +394,594 @@ msgid "replace the country code `+359` or `00359` **at the start** by `0`."
 msgstr "заменяме кода на страната `+359` или `00359` **в началото** с `0`."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:376
-msgid "`^` in the pattern means \"only at the start\", and `|` means \"or\". The `+` needs a `\\` in front, because `+` alone means \"one or more\" in a regex. The brackets `(...)` keep the two codes together, so that `^` is for both of them. Without them, `^\\+359|00359` means \"`+359` at the start, or `00359` anywhere\". And without `^`, a `00359` in the **middle** of a number would be replaced too:"
-msgstr "`^` в pattern-а означава \"само в началото\", а `|` означава \"или\". Пред `+` трябва `\\`, защото `+` само по себе си означава \"един или повече\" в regex. Скобите `(...)` държат двата кода заедно, така че `^` важи и за двата. Без тях `^\\+359|00359` означава \"`+359` в началото или `00359` където и да е\". А без `^` и `00359` в **средата** на номер би се заменило:"
+#: site/lectures/12-cleaning-columns.md:383
+msgid "`^` in the pattern means \"only at the start\", and `|` means \"or\". The `+` needs a `\\` in front, because `+` alone means \"one or more\" in a regex. The brackets `(...)` keep the two codes together, so that `^` is for both of them. Without them, `^\\+359|00359` means \"`+359` at the start, or `00359` anywhere\". And without `^`, a `00359` in the **middle** of a number (the last phone above) would be replaced too."
+msgstr "`^` в pattern-а означава \"само в началото\", а `|` означава \"или\". Пред `+` трябва `\\`, защото `+` само по себе си означава \"един или повече\" в regex. Скобите `(...)` държат двата кода заедно, така че `^` важи и за двата. Без тях `^\\+359|00359` означава \"`+359` в началото или `00359` където и да е\". А без `^` и `00359` в **средата** на номер (последният телефон по-горе) би се заменило."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:388
+#: site/lectures/12-cleaning-columns.md:390
 msgid "On our file, the clean phones of the first rows:"
 msgstr "В нашия файл, чистите телефони на първите редове:"
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:397
+#: site/lectures/12-cleaning-columns.md:399
 msgid "1.9. Mobile or landline: `np.select`"
 msgstr "1.9. Мобилен или стационарен: `np.select`"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:399
+#: site/lectures/12-cleaning-columns.md:401
 msgid "A clean phone can be:"
 msgstr "Чистият телефон може да е:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:401
+#: site/lectures/12-cleaning-columns.md:403
 msgid "**empty** - there is no phone;"
 msgstr "**празен** - няма телефон;"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:402
+#: site/lectures/12-cleaning-columns.md:404
 msgid "**mobile** - `0`, then `87`, `88`, `89` or `98`, then 7 digits: 10 digits;"
 msgstr "**мобилен** - `0`, после `87`, `88`, `89` или `98`, после 7 цифри: 10 цифри;"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:403
+#: site/lectures/12-cleaning-columns.md:405
 msgid "**landline** - `0`, a city code and the number: 9 digits;"
 msgstr "**стационарен** - `0`, кодът на града и номерът: 9 цифри;"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:404
+#: site/lectures/12-cleaning-columns.md:406
 msgid "**invalid** - anything else, for example a letter instead of a digit (`0872 17O 953`), or a mobile number with a digit missing."
 msgstr "**невалиден** - всичко друго, например буква вместо цифра (`0872 17O 953`), или мобилен номер с липсваща цифра."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:407
+#: site/lectures/12-cleaning-columns.md:409
 msgid "This is SQL `CASE WHEN` with several `WHEN`s. [`np.select(conditions, choices, default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) does it on a column (shown in [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches) and [lecture 11, section 2.3](./11-select-and-calculate.md#bands-np-select); here we write it step by step). It takes:"
 msgstr "Това е SQL `CASE WHEN` с няколко `WHEN`. [`np.select(conditions, choices, default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) го прави върху колона (показан в [лекция 9, раздел 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches) и [лекция 11, раздел 2.3](./11-select-and-calculate.md#bands-np-select); тук го пишем стъпка по стъпка). Той приема:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:412
+#: site/lectures/12-cleaning-columns.md:414
 msgid "`conditions` - a list of masks, one for each `WHEN`;"
 msgstr "`conditions` - списък от маски, по една за всеки `WHEN`;"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:413
+#: site/lectures/12-cleaning-columns.md:415
 msgid "`choices` - a list of results, one for each mask, in the same order;"
 msgstr "`choices` - списък от резултати, по един за всяка маска, в същия ред;"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:414
+#: site/lectures/12-cleaning-columns.md:416
 msgid "`default` - the result where no mask is `True` (SQL `ELSE`)."
 msgstr "`default` - резултатът, когато нито една маска не е `True` (SQL `ELSE`)."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:416
+#: site/lectures/12-cleaning-columns.md:418
 msgid "For each row, the **first** mask that is `True` wins, as in SQL. Four phones:"
 msgstr "За всеки ред печели **първата** маска, която е `True`, както в SQL. Четири телефона:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:426
+#: site/lectures/12-cleaning-columns.md:429
 msgid "The third `WHEN` is there because a mobile number with one digit missing, `098116550`, also has 9 digits: without it, it would become a landline. The order does the work: a full mobile number is caught by the second `WHEN` before it gets to the third."
 msgstr "Третият `WHEN` е там, защото мобилен номер с една липсваща цифра, `098116550`, също има 9 цифри: без него щеше да стане стационарен. Редът върши работата: пълният мобилен номер се хваща от втория `WHEN`, преди да стигне до третия."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:445
-msgid "[`str.match`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.match.html) checks only the **start** of the value (`re.match`); `str.fullmatch` checks the whole value. Now on our file:"
-msgstr "[`str.match`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.match.html) проверява само **началото** на стойността (`re.match`); `str.fullmatch` проверява цялата стойност. Сега върху нашия файл:"
-
-#. box title
-#: site/lectures/12-cleaning-columns.md:466
-msgid "Check yourself: what if the `isna()` condition is not first?"
-msgstr "Проверете се: ами ако условието `isna()` не е първо?"
-
-#. paragraph
-#: site/lectures/12-cleaning-columns.md:467
-msgid "Move `phone.isna()` to the end of the list (and `\"empty\"` to the end of the choices). Does anything change?"
-msgstr "Преместете `phone.isna()` в края на списъка (и `\"empty\"` в края на choices). Променя ли се нещо?"
-
-#. paragraph
-#: site/lectures/12-cleaning-columns.md:470
-msgid "Answer: no. With `na=False`, an empty phone gives `False` in the other three masks, so it still gets to the `isna()` mask. In pandas 2.2, without `na=False`, the masks would have empty values in them and `np.select` would stop with an error. Putting `isna()` first is the safe habit."
-msgstr "Отговор: не. С `na=False` празният телефон дава `False` в другите три маски, така че пак стига до маската `isna()`. В pandas 2.2, без `na=False`, маските щяха да имат празни стойности и `np.select` щеше да спре с грешка. Да слагате `isna()` първо е безопасният навик."
+#: site/lectures/12-cleaning-columns.md:448
+msgid "[`str.match`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.match.html) checks only the **start** of the value (`re.match`); [`str.fullmatch`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) checks the whole value. Now on our file:"
+msgstr "[`str.match`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.match.html) проверява само **началото** на стойността (`re.match`); [`str.fullmatch`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html) проверява цялата стойност. Сега върху нашия файл:"
 
 #. heading 2
-#: site/lectures/12-cleaning-columns.md:476
+#: site/lectures/12-cleaning-columns.md:469
 msgid "Practice 1: case 1, EGN and phones"
 msgstr "Упражнение 1: казус 1, ЕГН и телефони"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:478
+#: site/lectures/12-cleaning-columns.md:471
 msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). The cases are **Jupyter notebooks** in `12-cleaning-columns/practice/`. Choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository, and run the **Setup** cell first."
 msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Казусите са **Jupyter notebooks** в `12-cleaning-columns/practice/`. Изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то, и първо пуснете клетката **Setup**."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:484
+#: site/lectures/12-cleaning-columns.md:477
 msgid "**Case 1** - `case1-egn-and-phones.ipynb`, **40 min**: the list for a phone campaign. Read the file and drop the exact copies; clean the EGN; check it with your own `egn_ok` and `apply`; the sex from the EGN; the phones in one format and their type; the masked EGN; the reconciliation and the campaign list (7 steps)."
 msgstr "**Казус 1** - `case1-egn-and-phones.ipynb`, **40 мин**: списъкът за телефонна кампания. Прочетете файла и махнете точните копия; почистете ЕГН; проверете го със своята `egn_ok` и `apply`; полът от ЕГН; телефоните в един формат и техният вид; маскираното ЕГН; сверката и списъкът за кампанията (7 стъпки)."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:489
+#: site/lectures/12-cleaning-columns.md:482
 msgid "Then we discuss the errors and the different solutions (about 8 min)."
 msgstr "После обсъждаме грешките и различните решения (около 8 мин)."
 
 #. heading 2
-#: site/lectures/12-cleaning-columns.md:491
+#: site/lectures/12-cleaning-columns.md:484
 msgid "2. Demo 2: dates and missing values"
 msgstr "2. Демо 2: дати и липсващи стойности"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:493
+#: site/lectures/12-cleaning-columns.md:486
 msgid "**Part 2 of the session.** A short demo (about 25 min), then you solve [case 2](#practice-2) alone."
 msgstr "**Част 2 от занятието.** Кратко демо (около 25 мин), после решавате сами [казус 2](#practice-2)."
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:496
+#: site/lectures/12-cleaning-columns.md:489
 msgid "2.1. Text to a date: `to_datetime` with a `format`"
 msgstr "2.1. Текст към дата: `to_datetime` с `format`"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:499
+#: site/lectures/12-cleaning-columns.md:492
 msgid "`parse_dates` in `read_csv`, and `.dt.year`, `.dt.month` on a date column: [lecture 10, section 3.3](./10-reading-and-exploring-data.md#distinct-values-missing-values-duplicates)."
 msgstr "`parse_dates` в `read_csv`, и `.dt.year`, `.dt.month` върху колона с дати: [лекция 10, раздел 3.3](./10-reading-and-exploring-data.md#distinct-values-missing-values-duplicates)."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:503
+#: site/lectures/12-cleaning-columns.md:496
 msgid "In a CSV file a date is only text. [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) turns a text column into a date column, so that you can calculate with it. The argument `format` tells it how the text is written, with **format codes**: a `%` and one letter for each part of the date. Everything else in the format (a point, a dash, a space) must be in the text exactly as written."
 msgstr "В CSV файл датата е само текст. [`pd.to_datetime`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) превръща текстова колона в колона с дати, за да можете да изчислявате с нея. Аргументът `format` му казва как е написан текстът, с **кодове на формата**: `%` и една буква за всяка част на датата. Всичко друго във формата (точка, тире, интервал) трябва да е в текста точно както е написано."
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:509
+#: site/lectures/12-cleaning-columns.md:502
 msgid "Code"
 msgstr "Код"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:509
+#: site/lectures/12-cleaning-columns.md:502
 msgid "Means"
 msgstr "Означава"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:509
+#: site/lectures/12-cleaning-columns.md:502
 msgid "Example"
 msgstr "Пример"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:511
+#: site/lectures/12-cleaning-columns.md:504
 msgid "the day, 2 digits"
 msgstr "денят, 2 цифри"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:512
+#: site/lectures/12-cleaning-columns.md:505
 msgid "the month, 2 digits"
 msgstr "месецът, 2 цифри"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:513
+#: site/lectures/12-cleaning-columns.md:506
 msgid "the year, 4 digits"
 msgstr "годината, 4 цифри"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:514
+#: site/lectures/12-cleaning-columns.md:507
 msgid "the hour, 00 - 23"
 msgstr "часът, 00 - 23"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:515
+#: site/lectures/12-cleaning-columns.md:508
 msgid "the minutes"
 msgstr "минутите"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:516
+#: site/lectures/12-cleaning-columns.md:509
 msgid "the month as a short English name"
 msgstr "месецът като кратко име на английски"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:518
+#: site/lectures/12-cleaning-columns.md:511
 msgid "So `07.11.2024` is `\"%d.%m.%Y\"`, `2024-11-07` is `\"%Y-%m-%d\"`, and `07.11.2024 16:22` is `\"%d.%m.%Y %H:%M\"`. It is the same idea as a SAS informat (`DDMMYY10.`, `YYMMDD10.`) and the Oracle format of `TO_DATE(x, 'DD.MM.YYYY')`. Mind the capitals: `%M` is the minutes, `%m` the month; `%Y` is `2024`, `%y` would be `24`."
 msgstr "Значи `07.11.2024` е `\"%d.%m.%Y\"`, `2024-11-07` е `\"%Y-%m-%d\"`, а `07.11.2024 16:22` е `\"%d.%m.%Y %H:%M\"`. Идеята е същата като при SAS informat (`DDMMYY10.`, `YYMMDD10.`) и формата на Oracle в `TO_DATE(x, 'DD.MM.YYYY')`. Внимавайте с главните букви: `%M` са минутите, `%m` е месецът; `%Y` е `2024`, `%y` би било `24`."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:524
+#: site/lectures/12-cleaning-columns.md:517
 msgid "Two dates, as a small example:"
 msgstr "Две дати, като малък пример:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:531
+#: site/lectures/12-cleaning-columns.md:524
 msgid "On our file, the birth date that the client wrote on the form is always `dd.mm.yyyy`. As a date, it has a `min` and a `max`:"
 msgstr "В нашия файл датата на раждане, която клиентът е написал във формуляра, е винаги `dd.mm.yyyy`. Като дата тя има `min` и `max`:"
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:544
+#: site/lectures/12-cleaning-columns.md:537
 msgid "2.2. The trap: a column with several formats"
 msgstr "2.2. Капанът: колона с няколко формата"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:546
+#: site/lectures/12-cleaning-columns.md:539
 msgid "The application dates come from several systems, so they are written in five formats: `2024-11-07`, `07.11.2024`, `07/11/2024`, `07.11.2024 16:22` and `20241107`. What does `to_datetime` do without a `format`? It guesses the format from the **first** value, and stops with an error at the first value that does not fit:"
 msgstr "Датите на заявленията идват от няколко системи, затова са написани в пет формата: `2024-11-07`, `07.11.2024`, `07/11/2024`, `07.11.2024 16:22` и `20241107`. Какво прави `to_datetime` без `format`? Познава формата по **първата** стойност и спира с грешка при първата стойност, която не отговаря:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:557
+#: site/lectures/12-cleaning-columns.md:550
 msgid "The error message suggests `format=\"mixed\"`: then pandas guesses the format of **each** value on its own, and `dayfirst=True` says that `07.11.2024` is the 7th of November. It does not stop - but look at the first value:"
 msgstr "Съобщението за грешка предлага `format=\"mixed\"`: тогава pandas познава формата на **всяка** стойност поотделно, а `dayfirst=True` казва, че `07.11.2024` е 7 ноември. Не спира - но вижте първата стойност:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:566
+#: site/lectures/12-cleaning-columns.md:559
 msgid "`2024-11-07` came out as **11 July**: `dayfirst=True` was used on it too. In our file, 24 of the 104 application dates come out wrong this way, and no error tells you. Guessing is not safe: know your formats, and give each one."
 msgstr "`2024-11-07` излезе **11 юли**: `dayfirst=True` е приложено и към нея. В нашия файл 24 от 104-те дати на заявленията излизат грешни така, и никаква грешка не ви казва. Познаването не е безопасно: знайте форматите си и задайте всеки от тях."
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:570
+#: site/lectures/12-cleaning-columns.md:563
 msgid "2.3. Several formats: one by one, joined with `fillna`"
 msgstr "2.3. Няколко формата: един по един, обединени с `fillna`"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:572
+#: site/lectures/12-cleaning-columns.md:565
 msgid "The safe way: read the column once for each format. With `errors=\"coerce\"`, a value that does not fit the format does not stop the reading: it becomes `NaT` (\"not a time\", the `NaN` of dates). Then [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.Series.fillna.html) joins the results: `first.fillna(second)` keeps `first`, and takes the value of `second` only where `first` is `NaT`. This is SQL `COALESCE(first, second)`."
 msgstr "Безопасният начин: прочетете колоната веднъж за всеки формат. С `errors=\"coerce\"` стойност, която не отговаря на формата, не спира четенето: тя става `NaT` (\"not a time\", `NaN` на датите). После [`fillna`](https://pandas.pydata.org/docs/reference/api/pandas.Series.fillna.html) обединява резултатите: `first.fillna(second)` пази `first` и взема стойността на `second` само там, където `first` е `NaT`. Това е SQL `COALESCE(first, second)`."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:579
+#: site/lectures/12-cleaning-columns.md:572
 msgid "Three dates in two formats, step by step:"
 msgstr "Три дати в два формата, стъпка по стъпка:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:595
+#: site/lectures/12-cleaning-columns.md:588
 msgid "On our file, with a loop over the five formats. The check at the end: no `NaT` is left, so every value fitted one of the formats:"
 msgstr "В нашия файл, с цикъл по петте формата. Проверката накрая: не е останал нито един `NaT`, значи всяка стойност е отговаряла на един от форматите:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:611
+#: site/lectures/12-cleaning-columns.md:604
 msgid "If the check is not 0, `text[dates.isna()]` shows the values of a format you did not expect."
 msgstr "Ако проверката не е 0, `text[dates.isna()]` показва стойностите на формат, който не сте очаквали."
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:614
+#: site/lectures/12-cleaning-columns.md:607
 msgid "2.4. `errors=\"coerce\"` and missing values"
 msgstr "2.4. `errors=\"coerce\"` и липсващи стойности"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:617
+#: site/lectures/12-cleaning-columns.md:610
 msgid "`pd.to_numeric(errors=\"coerce\")`, `isna`, and the texts that are not numbers: [lecture 10, section 4.3](./10-reading-and-exploring-data.md#text-to-numbers-to-numeric)."
 msgstr "`pd.to_numeric(errors=\"coerce\")`, `isna` и текстовете, които не са числа: [лекция 10, раздел 4.3](./10-reading-and-exploring-data.md#text-to-numbers-to-numeric)."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:621
+#: site/lectures/12-cleaning-columns.md:614
 msgid "`errors=\"coerce\"` works the same for dates and for numbers: what cannot be read becomes missing (`NaT` for a date, `NaN` for a number). Then you **count** the missing values with `isna().sum()`, and look at them:"
 msgstr "`errors=\"coerce\"` работи еднакво за дати и за числа: това, което не може да се прочете, става липсваща стойност (`NaT` за дата, `NaN` за число). После **броите** липсващите стойности с `isna().sum()` и ги разглеждате:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:638
+#: site/lectures/12-cleaning-columns.md:631
 msgid "`31.02.2024` has the right format, but there is no 31 February: it is `NaT` too."
 msgstr "`31.02.2024` е в правилния формат, но 31 февруари няма: и тя е `NaT`."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:640
+#: site/lectures/12-cleaning-columns.md:633
 msgid "Fill a missing value with `fillna` only where a default really makes sense. A missing amount filled with `0` is a **decision**, not a fix: it changes the average and the count of the clients with an amount."
 msgstr "Попълвайте липсваща стойност с `fillna` само когато стойност по подразбиране наистина има смисъл. Липсваща сума, попълнена с `0`, е **решение**, а не поправка: тя променя средната стойност и броя на клиентите със сума."
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:644
+#: site/lectures/12-cleaning-columns.md:637
 msgid "2.5. Remove the time: `dt.normalize`"
 msgstr "2.5. Махане на часа: `dt.normalize`"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:646
+#: site/lectures/12-cleaning-columns.md:639
 msgid "Some application dates have a time (`07.11.2024 16:22`). A report counts days, and two dates of the same day with different times are not equal. [`dt.normalize()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.normalize.html) sets the time of each date to `00:00`. It is SAS `DATEPART`, and Oracle `TRUNC`:"
 msgstr "Някои дати на заявленията имат час (`07.11.2024 16:22`). Отчетът брои дни, а две дати от един и същи ден с различен час не са равни. [`dt.normalize()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.normalize.html) слага часа на всяка дата на `00:00`. Това е SAS `DATEPART` и Oracle `TRUNC`:"
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:662
+#: site/lectures/12-cleaning-columns.md:655
 msgid "2.6. A date as text: `dt.strftime`"
 msgstr "2.6. Дата като текст: `dt.strftime`"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:664
+#: site/lectures/12-cleaning-columns.md:657
 msgid "For a report, a date is often written in the Bulgarian way, `dd.mm.yyyy`. [`dt.strftime(format)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.strftime.html) (\"string from time\") writes each date as text, with the same format codes as `to_datetime`. It is SAS `PUT(d, DDMMYYP10.)` and Oracle `TO_CHAR(d, 'DD.MM.YYYY')`:"
 msgstr "За отчет датата често се пише по българския начин, `dd.mm.yyyy`. [`dt.strftime(format)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.strftime.html) (\"string from time\") записва всяка дата като текст, със същите кодове на формата като `to_datetime`. Това е SAS `PUT(d, DDMMYYP10.)` и Oracle `TO_CHAR(d, 'DD.MM.YYYY')`:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:679
+#: site/lectures/12-cleaning-columns.md:672
 msgid "**The trap:** the result is **text**. You cannot add days to it, compare it as a date, or take its month with `.dt`: and `\"07.11.2024\" < \"31.01.2024\"` is `True` for text. Format only at the end, in the copy of the column for the report."
 msgstr "**Капанът:** резултатът е **текст**. Не можете да му добавяте дни, да го сравнявате като дата или да вземате месеца му с `.dt`: а `\"07.11.2024\" < \"31.01.2024\"` е `True` за текст. Форматирайте само накрая, в копието на колоната за отчета."
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:683
+#: site/lectures/12-cleaning-columns.md:676
 msgid "2.7. The parts of a date: year and month"
 msgstr "2.7. Частите на датата: година и месец"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:685
+#: site/lectures/12-cleaning-columns.md:678
 msgid "`dt.year`, `dt.month` and `dt.day` give the parts of each date (lecture 10). The applications by year, after the time is removed:"
 msgstr "`dt.year`, `dt.month` и `dt.day` дават частите на всяка дата (лекция 10). Заявленията по години, след като часът е махнат:"
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:699
+#: site/lectures/12-cleaning-columns.md:692
 msgid "2.8. Plus or minus a period: `Timedelta` and `DateOffset`"
 msgstr "2.8. Плюс или минус период: `Timedelta` и `DateOffset`"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:701
+#: site/lectures/12-cleaning-columns.md:694
 msgid "To add a period to a date column, add an object that describes the period:"
 msgstr "За да добавите период към колона с дати, добавете обект, който описва периода:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:703
+#: site/lectures/12-cleaning-columns.md:696
 msgid "[`pd.Timedelta(days=30)`](https://pandas.pydata.org/docs/reference/api/pandas.Timedelta.html) - an exact number of days (or hours);"
 msgstr "[`pd.Timedelta(days=30)`](https://pandas.pydata.org/docs/reference/api/pandas.Timedelta.html) - точен брой дни (или часове);"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:704
+#: site/lectures/12-cleaning-columns.md:697
 msgid "[`pd.DateOffset(months=1)`](https://pandas.pydata.org/docs/reference/api/pandas.DateOffset.html) - a number of months (or years), as in a calendar."
 msgstr "[`pd.DateOffset(months=1)`](https://pandas.pydata.org/docs/reference/api/pandas.DateOffset.html) - брой месеци (или години), както в календара."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:706
+#: site/lectures/12-cleaning-columns.md:699
 msgid "One month is not 30 days. `DateOffset(months=1)` keeps the day of the month, and when the next month is shorter it gives its **last** day: 31.01.2025 + 1 month = 28.02.2025. It is SAS `INTNX('month', d, 1, 'same')` and Oracle `ADD_MONTHS(d, 1)`. `-` subtracts in the same way."
 msgstr "Един месец не е 30 дни. `DateOffset(months=1)` пази деня от месеца, а когато следващият месец е по-кратък, дава **последния** му ден: 31.01.2025 + 1 месец = 28.02.2025. Това е SAS `INTNX('month', d, 1, 'same')` и Oracle `ADD_MONTHS(d, 1)`. `-` изважда по същия начин."
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:720
+#: site/lectures/12-cleaning-columns.md:713
 msgid "2.9. The month end: `MonthEnd(0)`"
 msgstr "2.9. Краят на месеца: `MonthEnd(0)`"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:722
+#: site/lectures/12-cleaning-columns.md:715
 msgid "Reports work with month ends. [`pd.offsets.MonthEnd(n)`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) moves a date to a month end: `d + pd.offsets.MonthEnd(0)` is the end of the month of `d`. It is SAS `INTNX('month', d, 0, 'end')` and Oracle `LAST_DAY(d)`."
 msgstr "Отчетите работят с краища на месеци. [`pd.offsets.MonthEnd(n)`](https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.MonthEnd.html) премества дата към край на месец: `d + pd.offsets.MonthEnd(0)` е краят на месеца на `d`. Това е SAS `INTNX('month', d, 0, 'end')` и Oracle `LAST_DAY(d)`."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:726
+#: site/lectures/12-cleaning-columns.md:719
 msgid "**The trap: `MonthEnd(1)`.** It moves to the **next** month end that is after the date. For 15.01 that is 31.01 too - so it looks right - but a date that is already a month end (31.01) jumps to 28.02. Five of our application dates are month ends."
 msgstr "**Капанът: `MonthEnd(1)`.** Той премества към **следващия** край на месец след датата. За 15.01 това също е 31.01 - така че изглежда правилно - но дата, която вече е край на месец (31.01), прескача на 28.02. Пет от нашите дати на заявления са краища на месеци."
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:740
+#: site/lectures/12-cleaning-columns.md:733
 msgid "2.10. The difference of two dates in days"
 msgstr "2.10. Разликата на две дати в дни"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:742
+#: site/lectures/12-cleaning-columns.md:735
 msgid "The difference of two dates is a period (a `Timedelta`); [`dt.days`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.days.html) gives it as a whole number of days. It is SAS `INTCK('day', d1, d2)` (or just `d2 - d1`), and Oracle `d2 - d1`. How many days ago was each application, on the report date 30.09.2026?"
 msgstr "Разликата на две дати е период (`Timedelta`); [`dt.days`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.days.html) я дава като цял брой дни. Това е SAS `INTCK('day', d1, d2)` (или просто `d2 - d1`) и Oracle `d2 - d1`. Преди колко дни е било всяко заявление, към датата на отчета 30.09.2026?"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:748
+#: site/lectures/12-cleaning-columns.md:741
 msgid "The report date is **one** date, not a column. [`pd.Timestamp(\"2026-09-30\")`](https://pandas.pydata.org/docs/reference/api/pandas.Timestamp.html) makes one date, as `pd.to_datetime` makes a column of dates (SAS `'30SEP2026'd`, Oracle `DATE '2026-09-30'`). A date minus a column of dates gives a column:"
 msgstr "Датата на отчета е **една** дата, а не колона. [`pd.Timestamp(\"2026-09-30\")`](https://pandas.pydata.org/docs/reference/api/pandas.Timestamp.html) прави една дата, както `pd.to_datetime` прави колона от дати (SAS `'30SEP2026'd`, Oracle `DATE '2026-09-30'`). Дата минус колона от дати дава колона:"
 
 #. heading 3
-#: site/lectures/12-cleaning-columns.md:758
+#: site/lectures/12-cleaning-columns.md:751
 msgid "2.11. The birth date and the age from the EGN"
 msgstr "2.11. Датата на раждане и възрастта от ЕГН"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:760
+#: site/lectures/12-cleaning-columns.md:753
 msgid "The first 6 digits of an EGN are the birth date, `YYMMDD`. For a client born in 2000 or later, **40 is added to the month**: `0449072094` is 7 September 2004 (month 49 = 9 + 40). The steps, on two EGNs:"
 msgstr "Първите 6 цифри на ЕГН са датата на раждане, `YYMMDD`. За клиент, роден през 2000 или по-късно, **към месеца се добавя 40**: `0449072094` е 7 септември 2004 (месец 49 = 9 + 40). Стъпките, върху две ЕГН-та:"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:766
+#: site/lectures/12-cleaning-columns.md:759
 msgid "the parts as numbers: `str[0:2]`, `str[2:4]`, `str[4:6]`"
 msgstr "частите като числа: `str[0:2]`, `str[2:4]`, `str[4:6]`"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:767
+#: site/lectures/12-cleaning-columns.md:760
 msgid "month > 40: year 2000 + YY and month - 40; otherwise 1900 + YY"
 msgstr "месец > 40: година 2000 + YY и месец - 40; иначе 1900 + YY"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:768
+#: site/lectures/12-cleaning-columns.md:761
 msgid "one date from the columns `year`, `month`, `day`"
 msgstr "една дата от колоните `year`, `month`, `day`"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:770
+#: site/lectures/12-cleaning-columns.md:763
 msgid "`pd.to_datetime` of a DataFrame with the columns `year`, `month` and `day` (exactly these English names) makes one date from each row (SAS `MDY(month, day, year)`):"
 msgstr "`pd.to_datetime` върху DataFrame с колоните `year`, `month` и `day` (точно тези имена, на английски) прави по една дата от всеки ред (SAS `MDY(month, day, year)`):"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:792
+#: site/lectures/12-cleaning-columns.md:785
 msgid "**The age in full years** is the difference of the years, minus 1 if the birthday of that year has not come yet. To compare two birthdays, write each one as one number, `month * 100 + day`: 24 February is `224`, 30 September is `930`."
 msgstr "**Възрастта в навършени години** е разликата на годините, минус 1, ако рожденият ден в тази година още не е дошъл. За да сравните два рождени дни, запишете всеки като едно число, `month * 100 + day`: 24 февруари е `224`, 30 септември е `930`."
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:796
+#: site/lectures/12-cleaning-columns.md:789
 msgid "Born"
 msgstr "Роден"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:796
+#: site/lectures/12-cleaning-columns.md:789
 msgid "Years: 2026 - year"
 msgstr "Години: 2026 - година"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:796
+#: site/lectures/12-cleaning-columns.md:789
 msgid "Birthday"
 msgstr "Рожден ден"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:796
+#: site/lectures/12-cleaning-columns.md:789
 msgid "Not yet on 30.09 (`930`)?"
 msgstr "Още не е дошъл на 30.09 (`930`)?"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:796 site/lectures/12-cleaning-columns.md:858
+#: site/lectures/12-cleaning-columns.md:789 site/lectures/12-cleaning-columns.md:851
 msgid "Age"
 msgstr "Възраст"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:798
+#: site/lectures/12-cleaning-columns.md:791
 msgid "no"
 msgstr "не"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:799
+#: site/lectures/12-cleaning-columns.md:792
 msgid "yes: - 1"
 msgstr "да: - 1"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:801
+#: site/lectures/12-cleaning-columns.md:794
 msgid "**The trap: `days // 365`.** A year has 365 or 366 days, so the days divided by 365 give one year too many when the birthday is only a few days away. SAS `INTCK('year', b, d, 'C')` and Oracle `TRUNC(MONTHS_BETWEEN(d, b) / 12)` count full years correctly; in pandas we compare the birthdays:"
 msgstr "**Капанът: `days // 365`.** Годината има 365 или 366 дни, затова дните, разделени на 365, дават една година повече, когато рожденият ден е само след няколко дни. SAS `INTCK('year', b, d, 'C')` и Oracle `TRUNC(MONTHS_BETWEEN(d, b) / 12)` броят навършените години правилно; в pandas сравняваме рождените дни:"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:818
+#: site/lectures/12-cleaning-columns.md:811
 msgid "`1985-10-02` is still 40 on 30.09.2026 (the 41st birthday is on 2 October), but `days // 365` gives 41, because of the 10 leap days since 1985. Among the clients of our file, `days // 365` gives three ages that are one year too high."
 msgstr "`1985-10-02` е още на 40 на 30.09.2026 (41-ият рожден ден е на 2 октомври), но `days // 365` дава 41 заради 10-те високосни дни от 1985 насам. Сред клиентите в нашия файл `days // 365` дава три възрасти с една година повече."
 
 #. box title
-#: site/lectures/12-cleaning-columns.md:822
+#: site/lectures/12-cleaning-columns.md:815
 msgid "Check yourself: the age on the day of the application"
 msgstr "Проверете се: възрастта в деня на заявлението"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:823
+#: site/lectures/12-cleaning-columns.md:816
 msgid "In case 2 you also need the age at the application: the reference date is then a column, `application_day`, not one date. What changes in the code above?"
 msgstr "В казус 2 ви трябва и възрастта при заявлението: тогава референтната дата е колона, `application_day`, а не една дата. Какво се променя в кода по-горе?"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:826
+#: site/lectures/12-cleaning-columns.md:819
 msgid "Answer: `REF_DATE.year`, `REF_DATE.month` and `REF_DATE.day` become `application_day.dt.year`, `.dt.month` and `.dt.day`. The rest stays the same, because the operations work row by row."
 msgstr "Отговор: `REF_DATE.year`, `REF_DATE.month` и `REF_DATE.day` стават `application_day.dt.year`, `.dt.month` и `.dt.day`. Останалото е същото, защото операциите работят ред по ред."
 
 #. heading 2
-#: site/lectures/12-cleaning-columns.md:831
+#: site/lectures/12-cleaning-columns.md:824
 msgid "Practice 2: case 2, application dates and ages"
 msgstr "Упражнение 2: казус 2, дати на заявленията и възраст"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:833
+#: site/lectures/12-cleaning-columns.md:826
 msgid "**Case 2** - `case2-application-dates.ipynb` (in the same folder as case 1), **40 min**: it starts from the result of case 1 (a file in `12-cleaning-columns/practice/steps/`, so you can do it even if case 1 is not finished). The application dates from five formats; the time removed and the applications by year; the birth date from the EGN; the list for the back office, where the declared birth date is different; the age today and at the application; the first due date, the month end and the dates as text, with the reconciliation (7 steps)."
 msgstr "**Казус 2** - `case2-application-dates.ipynb` (в същата папка като казус 1), **40 мин**: започва от резултата на казус 1 (файл в `12-cleaning-columns/practice/steps/`, така че можете да го правите, дори ако казус 1 не е завършен). Датите на заявленията от пет формата; махнатият час и заявленията по години; датата на раждане от ЕГН; списъкът за бек офиса, където декларираната дата на раждане е различна; възрастта днес и при заявлението; първата падежна дата, краят на месеца и датите като текст, със сверката (7 стъпки)."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:842
+#: site/lectures/12-cleaning-columns.md:835
 msgid "Then we discuss the errors and the different solutions (about 7 min)."
 msgstr "После обсъждаме грешките и различните решения (около 7 мин)."
 
 #. heading 2
-#: site/lectures/12-cleaning-columns.md:844
+#: site/lectures/12-cleaning-columns.md:837
 msgid "3. Summary"
 msgstr "3. Обобщение"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:846
+#: site/lectures/12-cleaning-columns.md:839
 msgid "Topic"
 msgstr "Тема"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:846
+#: site/lectures/12-cleaning-columns.md:839
 msgid "Remember"
 msgstr "Запомнете"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:848
+#: site/lectures/12-cleaning-columns.md:841
 msgid "Codes"
 msgstr "Кодове"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:848
+#: site/lectures/12-cleaning-columns.md:841
 msgid "`dtype={\"egn\": str}`: an EGN or a phone is text; [`zfill(10)`](https://docs.python.org/3/library/stdtypes.html#str.zfill) puts back a lost leading zero"
 msgstr "`dtype={\"egn\": str}`: ЕГН или телефон е текст; [`zfill(10)`](https://docs.python.org/3/library/stdtypes.html#str.zfill) връща изгубена водеща нула"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:849
+#: site/lectures/12-cleaning-columns.md:842
 msgid "a string method on every value: `str.strip()`, `str.len()`, `str[:6]`, `str.zfill(10)`; an empty value stays empty"
 msgstr "метод на string върху всяка стойност: `str.strip()`, `str.len()`, `str[:6]`, `str.zfill(10)`; празната стойност остава празна"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:850
+#: site/lectures/12-cleaning-columns.md:843
 msgid "Regex"
 msgstr "Regex"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:850
+#: site/lectures/12-cleaning-columns.md:843
 msgid "[`str.replace(r\"[ -]\", \"\", regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) - without `regex=True` the pattern is plain text; [`str.fullmatch(r\"\\d{10}\", na=False)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html); `^` = only at the start"
 msgstr "[`str.replace(r\"[ -]\", \"\", regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) - без `regex=True` pattern-ът е обикновен текст; [`str.fullmatch(r\"\\d{10}\", na=False)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.fullmatch.html); `^` = само в началото"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:851
+#: site/lectures/12-cleaning-columns.md:844
 msgid "Own function"
 msgstr "Ваша функция"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:851
+#: site/lectures/12-cleaning-columns.md:844
 msgid "[`col.apply(egn_ok)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.apply.html) - once per value; a Python loop, so only when nothing else does it"
 msgstr "[`col.apply(egn_ok)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.apply.html) - веднъж за всяка стойност; цикъл на Python, така че само когато нищо друго не го прави"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:852
+#: site/lectures/12-cleaning-columns.md:845
 msgid "[`np.select(conditions, choices, default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) = `CASE WHEN`: the first true wins; `isna()` first"
 msgstr "[`np.select(conditions, choices, default=...)`](https://numpy.org/doc/stable/reference/generated/numpy.select.html) = `CASE WHEN`: печели първото вярно; `isna()` първо"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:853
+#: site/lectures/12-cleaning-columns.md:846
 msgid "Text to date"
 msgstr "Текст към дата"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:853
+#: site/lectures/12-cleaning-columns.md:846
 msgid "[`pd.to_datetime(col, format=\"%d.%m.%Y\")`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html); several formats: one per format with `errors=\"coerce\"`, joined with `fillna`; check `isna().sum() == 0`"
 msgstr "[`pd.to_datetime(col, format=\"%d.%m.%Y\")`](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html); няколко формата: по един за всеки формат с `errors=\"coerce\"`, обединени с `fillna`; проверка `isna().sum() == 0`"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:854
+#: site/lectures/12-cleaning-columns.md:847
 msgid "Never guess"
 msgstr "Никога не познавайте"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:854
+#: site/lectures/12-cleaning-columns.md:847
 msgid "no `format`: an error; `format=\"mixed\", dayfirst=True`: wrong dates without an error"
 msgstr "без `format`: грешка; `format=\"mixed\", dayfirst=True`: грешни дати без грешка"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:855
+#: site/lectures/12-cleaning-columns.md:848
 msgid "Missing"
 msgstr "Липсващи"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:855
+#: site/lectures/12-cleaning-columns.md:848
 msgid "`errors=\"coerce\"` -> `NaT` / `NaN`; count with `isna().sum()`; fill only when a default makes sense"
 msgstr "`errors=\"coerce\"` -> `NaT` / `NaN`; бройте с `isna().sum()`; попълвайте само когато стойност по подразбиране има смисъл"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:856
+#: site/lectures/12-cleaning-columns.md:849
 msgid "Dates"
 msgstr "Дати"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:856
+#: site/lectures/12-cleaning-columns.md:849
 msgid "`dt.normalize()` removes the time; `dt.strftime(\"%d.%m.%Y\")` gives text - only at the end; `dt.year`, `dt.month`"
 msgstr "`dt.normalize()` маха часа; `dt.strftime(\"%d.%m.%Y\")` дава текст - само накрая; `dt.year`, `dt.month`"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:857
+#: site/lectures/12-cleaning-columns.md:850
 msgid "Periods"
 msgstr "Периоди"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:857
+#: site/lectures/12-cleaning-columns.md:850
 msgid "`+ pd.DateOffset(months=1)` (31.01 -> 28.02), `+ pd.Timedelta(days=30)`; `+ pd.offsets.MonthEnd(0)` - not `MonthEnd(1)`; `(d2 - d1).dt.days`"
 msgstr "`+ pd.DateOffset(months=1)` (31.01 -> 28.02), `+ pd.Timedelta(days=30)`; `+ pd.offsets.MonthEnd(0)` - не `MonthEnd(1)`; `(d2 - d1).dt.days`"
 
 #. table cell
-#: site/lectures/12-cleaning-columns.md:858
+#: site/lectures/12-cleaning-columns.md:851
 msgid "the difference of the years, minus 1 if `month * 100 + day` of the birthday is still to come; never `days // 365`"
 msgstr "разликата на годините, минус 1, ако `month * 100 + day` на рождения ден тепърва предстои; никога `days // 365`"
 
 #. heading 2
-#: site/lectures/12-cleaning-columns.md:860
+#: site/lectures/12-cleaning-columns.md:853
 msgid "Homework"
 msgstr "Домашно"
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:862
+#: site/lectures/12-cleaning-columns.md:855
 msgid "`12-cleaning-columns/homework.ipynb` (in the homework repository): **the client register** - the dates of case 2 and the text cleaning of case 1, alone, on `data/client_register.csv`: the date of registration from five formats, checked against `clients.csv`; the years as a client; the e-mails in one form; the clients without a turnover, counted and not filled; and the cities written in one way (the `clean_town` of session 8, now in pandas). Every check must print `OK`."
 msgstr "`12-cleaning-columns/homework.ipynb` (в Homework repository): **регистърът на клиентите** - датите от казус 2 и почистването на текст от казус 1, сами, върху `data/client_register.csv`: датата на регистрация от пет формата, проверена спрямо `clients.csv`; годините като клиент; имейлите в един вид; клиентите без оборот, преброени, а не попълнени; и градовете, написани по един начин (`clean_town` от занятие 8, сега в pandas). Всяка проверка трябва да отпечата `OK`."
 
 #. paragraph
-#: site/lectures/12-cleaning-columns.md:869
+#: site/lectures/12-cleaning-columns.md:862
 msgid "The steps of the cases you did not finish in class."
 msgstr "Стъпките на казусите, които не сте завършили в час."
+
+#~ msgid "Check yourself: what if the `isna()` condition is not first?"
+#~ msgstr "Проверете се: ами ако условието `isna()` не е първо?"
+
+#~ msgid "Move `phone.isna()` to the end of the list (and `\"empty\"` to the end of the choices). Does anything change?"
+#~ msgstr "Преместете `phone.isna()` в края на списъка (и `\"empty\"` в края на choices). Променя ли се нещо?"
+
+#~ msgid "Answer: no. With `na=False`, an empty phone gives `False` in the other three masks, so it still gets to the `isna()` mask. In pandas 2.2, without `na=False`, the masks would have empty values in them and `np.select` would stop with an error. Putting `isna()` first is the safe habit."
+#~ msgstr "Отговор: не. С `na=False` празният телефон дава `False` в другите три маски, така че пак стига до маската `isna()`. В pandas 2.2, без `na=False`, маските щяха да имат празни стойности и `np.select` щеше да спре с грешка. Да слагате `isna()` първо е безопасният навик."
+
+#~ msgid "The same phone can be written as `0888 123 456`, `088-812-3456`, `+359888123456` or `00359888123456`. To compare them, or to call, we need one format: digits only, starting with `0`. Two replaces do it:"
+#~ msgstr "Един и същ телефон може да е написан като `0888 123 456`, `088-812-3456`, `+359888123456` или `00359888123456`. За да ги сравним, или за да се обадим, ни трябва един формат: само цифри, започващи с `0`. Две замени го правят:"
+
+#~ msgid "[`str.match`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.match.html) checks only the **start** of the value (`re.match`); `str.fullmatch` checks the whole value. Now on our file:"
+#~ msgstr "[`str.match`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.match.html) проверява само **началото** на стойността (`re.match`); `str.fullmatch` проверява цялата стойност. Сега върху нашия файл:"
 
 #~ msgid "The zero cannot come back by reading the file again: it must be added. Python has a string method for this, [`zfill`](https://docs.python.org/3/library/stdtypes.html#str.zfill) (\"fill with zeros\"): `s.zfill(n)` adds zeros **on the left** until the text has `n` characters. A text that is already long enough stays as it is. It is SAS `PUT(x, Z10.)`, and SQL `LPAD(x, 10, '0')`:"
 #~ msgstr "Нулата не може да се върне, като прочетем файла отново: трябва да се добави. Python има метод на string за това, [`zfill`](https://docs.python.org/3/library/stdtypes.html#str.zfill) (\"попълни с нули\"): `s.zfill(n)` добавя нули **отляво**, докато текстът стане `n` знака. Текст, който вече е достатъчно дълъг, остава какъвто е. Това е SAS `PUT(x, Z10.)` и SQL `LPAD(x, 10, '0')`:"
