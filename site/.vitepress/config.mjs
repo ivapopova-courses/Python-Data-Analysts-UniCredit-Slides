@@ -28,7 +28,8 @@ const lectures = [
   { text: '9. NumPy and pandas', link: '/lectures/09-numpy-pandas-intro' },
   { text: '10. Reading and exploring data', link: '/lectures/10-reading-and-exploring-data' },
   { text: '11. Selecting and calculating', link: '/lectures/11-select-and-calculate' },
-  { text: '12. Cleaning columns', link: '/lectures/12-cleaning-columns' }
+  { text: '12. Cleaning columns', link: '/lectures/12-cleaning-columns' },
+  { text: '13. Grouping', link: '/lectures/13-grouping' }
 ].map(it => (isReleased(it.link) ? it : { text: it.text })) // no link: grey text (theme/sidebar.css)
 
 const course = defineCourse({

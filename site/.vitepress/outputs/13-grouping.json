@@ -1,0 +1,428 @@
+{
+ "a99ed1b9": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>n_loans</th>\n      <th>total</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>project_finance</th>\n      <td>21</td>\n      <td>77979597.09</td>\n    </tr>\n    <tr>\n      <th>investment</th>\n      <td>63</td>\n      <td>38350702.88</td>\n    </tr>\n    <tr>\n      <th>working_capital</th>\n      <td>49</td>\n      <td>7282639.77</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>45</td>\n      <td>5316681.93</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>84</td>\n      <td>1086160.35</td>\n    </tr>\n    <tr>\n      <th>consumer</th>\n      <td>70</td>\n      <td>539499.34</td>\n    </tr>\n    <tr>\n      <th>credit_card</th>\n      <td>68</td>\n      <td>148811.47</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "9961594f": [
+  {
+   "kind": "log",
+   "text": "product"
+  },
+  {
+   "kind": "log",
+   "text": "consumer       500"
+  },
+  {
+   "kind": "log",
+   "text": "mortgage     12000"
+  },
+  {
+   "kind": "log",
+   "text": "overdraft      100"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding, dtype: int64"
+  }
+ ],
+ "019ef494": [
+  {
+   "kind": "log",
+   "text": "product"
+  },
+  {
+   "kind": "log",
+   "text": "consumer             539499.34"
+  },
+  {
+   "kind": "log",
+   "text": "credit_card          148811.47"
+  },
+  {
+   "kind": "log",
+   "text": "investment         38350702.88"
+  },
+  {
+   "kind": "log",
+   "text": "mortgage            5316681.93"
+  },
+  {
+   "kind": "log",
+   "text": "overdraft           1086160.35"
+  },
+  {
+   "kind": "log",
+   "text": "project_finance    77979597.09"
+  },
+  {
+   "kind": "log",
+   "text": "working_capital     7282639.77"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding_eur, dtype: float64"
+  }
+ ],
+ "5d5268c6": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>n_loans</th>\n      <th>total</th>\n      <th>largest</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>2</td>\n      <td>500</td>\n      <td>300</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>2</td>\n      <td>12000</td>\n      <td>7000</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>1</td>\n      <td>100</td>\n      <td>100</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "67b49c38": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>n_loans</th>\n      <th>total</th>\n      <th>avg_rate</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>70</td>\n      <td>539499.34</td>\n      <td>7.76</td>\n    </tr>\n    <tr>\n      <th>credit_card</th>\n      <td>68</td>\n      <td>148811.47</td>\n      <td>7.71</td>\n    </tr>\n    <tr>\n      <th>investment</th>\n      <td>63</td>\n      <td>38350702.88</td>\n      <td>8.15</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>45</td>\n      <td>5316681.93</td>\n      <td>8.04</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>84</td>\n      <td>1086160.35</td>\n      <td>8.44</td>\n    </tr>\n    <tr>\n      <th>project_finance</th>\n      <td>21</td>\n      <td>77979597.09</td>\n      <td>7.57</td>\n    </tr>\n    <tr>\n      <th>working_capital</th>\n      <td>49</td>\n      <td>7282639.77</td>\n      <td>9.01</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "226fbdad": [
+  {
+   "kind": "log",
+   "text": "product    stage"
+  },
+  {
+   "kind": "log",
+   "text": "consumer   1         300"
+  },
+  {
+   "kind": "log",
+   "text": "           2         200"
+  },
+  {
+   "kind": "log",
+   "text": "mortgage   1        5000"
+  },
+  {
+   "kind": "log",
+   "text": "           2        7000"
+  },
+  {
+   "kind": "log",
+   "text": "overdraft  1         100"
+  },
+  {
+   "kind": "log",
+   "text": "Name: outstanding, dtype: int64"
+  }
+ ],
+ "50a4314c": [
+  {
+   "kind": "log",
+   "text": "20"
+  },
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>product</th>\n      <th>stage</th>\n      <th>n_loans</th>\n      <th>total</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>consumer</td>\n      <td>1</td>\n      <td>59</td>\n      <td>463375.64</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>consumer</td>\n      <td>2</td>\n      <td>7</td>\n      <td>51938.22</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>consumer</td>\n      <td>3</td>\n      <td>4</td>\n      <td>24185.48</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>credit_card</td>\n      <td>1</td>\n      <td>55</td>\n      <td>121535.38</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>credit_card</td>\n      <td>2</td>\n      <td>11</td>\n      <td>24953.46</td>\n    </tr>\n    <tr>\n      <th>5</th>\n      <td>credit_card</td>\n      <td>3</td>\n      <td>2</td>\n      <td>2322.63</td>\n    </tr>\n    <tr>\n      <th>6</th>\n      <td>investment</td>\n      <td>1</td>\n      <td>53</td>\n      <td>29458227.06</td>\n    </tr>\n    <tr>\n      <th>7</th>\n      <td>investment</td>\n      <td>2</td>\n      <td>8</td>\n      <td>6835003.98</td>\n    </tr>\n    <tr>\n      <th>8</th>\n      <td>investment</td>\n      <td>3</td>\n      <td>2</td>\n      <td>2057471.84</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "b86bbc75": [
+  {
+   "kind": "log",
+   "text": "segment"
+  },
+  {
+   "kind": "log",
+   "text": "corporate    1"
+  },
+  {
+   "kind": "log",
+   "text": "retail       2"
+  },
+  {
+   "kind": "log",
+   "text": "sme          2"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: int64"
+  },
+  {
+   "kind": "log",
+   "text": "segment"
+  },
+  {
+   "kind": "log",
+   "text": "corporate    1"
+  },
+  {
+   "kind": "log",
+   "text": "retail       0"
+  },
+  {
+   "kind": "log",
+   "text": "sme          2"
+  },
+  {
+   "kind": "log",
+   "text": "Name: industry, dtype: int64"
+  }
+ ],
+ "3408d9d4": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>n_rows</th>\n      <th>n_industry</th>\n    </tr>\n    <tr>\n      <th>segment</th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>corporate</th>\n      <td>18</td>\n      <td>18</td>\n    </tr>\n    <tr>\n      <th>retail</th>\n      <td>91</td>\n      <td>0</td>\n    </tr>\n    <tr>\n      <th>sme</th>\n      <td>41</td>\n      <td>41</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "3fa743e5": [
+  {
+   "kind": "log",
+   "text": "industry"
+  },
+  {
+   "kind": "log",
+   "text": "C    1"
+  },
+  {
+   "kind": "log",
+   "text": "L    1"
+  },
+  {
+   "kind": "log",
+   "text": "M    1"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: int64"
+  },
+  {
+   "kind": "log",
+   "text": "industry"
+  },
+  {
+   "kind": "log",
+   "text": "C      1"
+  },
+  {
+   "kind": "log",
+   "text": "L      1"
+  },
+  {
+   "kind": "log",
+   "text": "M      1"
+  },
+  {
+   "kind": "log",
+   "text": "NaN    2"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: int64"
+  }
+ ],
+ "30144c8d": [
+  {
+   "kind": "log",
+   "text": "150"
+  },
+  {
+   "kind": "log",
+   "text": "industry"
+  },
+  {
+   "kind": "log",
+   "text": "A       4"
+  },
+  {
+   "kind": "log",
+   "text": "C       2"
+  },
+  {
+   "kind": "log",
+   "text": "F       3"
+  },
+  {
+   "kind": "log",
+   "text": "G       6"
+  },
+  {
+   "kind": "log",
+   "text": "H       7"
+  },
+  {
+   "kind": "log",
+   "text": "I      10"
+  },
+  {
+   "kind": "log",
+   "text": "J       3"
+  },
+  {
+   "kind": "log",
+   "text": "L      12"
+  },
+  {
+   "kind": "log",
+   "text": "M      12"
+  },
+  {
+   "kind": "log",
+   "text": "NaN    91"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: int64"
+  }
+ ],
+ "cb47745a": [
+  {
+   "kind": "log",
+   "text": "product"
+  },
+  {
+   "kind": "log",
+   "text": "consumer    2"
+  },
+  {
+   "kind": "log",
+   "text": "mortgage    2"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: int64"
+  }
+ ],
+ "4bb2270a": [
+  {
+   "kind": "log",
+   "text": "product"
+  },
+  {
+   "kind": "log",
+   "text": "consumer       70"
+  },
+  {
+   "kind": "log",
+   "text": "credit_card    68"
+  },
+  {
+   "kind": "log",
+   "text": "investment     63"
+  },
+  {
+   "kind": "log",
+   "text": "overdraft      84"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: int64"
+  }
+ ],
+ "25f74dd3": [
+  {
+   "kind": "log",
+   "text": "product"
+  },
+  {
+   "kind": "log",
+   "text": "investment    5.5"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: float64"
+  }
+ ],
+ "ff1fa5d7": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>avg_rate</th>\n      <th>weighted_rate</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>7.76</td>\n      <td>7.96</td>\n    </tr>\n    <tr>\n      <th>credit_card</th>\n      <td>7.71</td>\n      <td>7.89</td>\n    </tr>\n    <tr>\n      <th>investment</th>\n      <td>8.15</td>\n      <td>7.99</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>8.04</td>\n      <td>8.00</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>8.44</td>\n      <td>8.52</td>\n    </tr>\n    <tr>\n      <th>project_finance</th>\n      <td>7.57</td>\n      <td>7.21</td>\n    </tr>\n    <tr>\n      <th>working_capital</th>\n      <td>9.01</td>\n      <td>8.84</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "b77408e2": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>product</th>\n      <th>stage</th>\n      <th>total</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>14</th>\n      <td>project_finance</td>\n      <td>1</td>\n      <td>69416598.10</td>\n    </tr>\n    <tr>\n      <th>6</th>\n      <td>investment</td>\n      <td>1</td>\n      <td>29458227.06</td>\n    </tr>\n    <tr>\n      <th>15</th>\n      <td>project_finance</td>\n      <td>2</td>\n      <td>8064813.78</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "1498bcfc": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n      <th>outstanding</th>\n      <th>product_total</th>\n      <th>share</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L1</td>\n      <td>mortgage</td>\n      <td>5000</td>\n      <td>12000</td>\n      <td>0.416667</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L2</td>\n      <td>consumer</td>\n      <td>300</td>\n      <td>500</td>\n      <td>0.600000</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L3</td>\n      <td>mortgage</td>\n      <td>7000</td>\n      <td>12000</td>\n      <td>0.583333</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>L4</td>\n      <td>consumer</td>\n      <td>200</td>\n      <td>500</td>\n      <td>0.400000</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>L5</td>\n      <td>overdraft</td>\n      <td>100</td>\n      <td>100</td>\n      <td>1.000000</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "9c292066": [
+  {
+   "kind": "log",
+   "text": "[1.]"
+  },
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>product</th>\n      <th>outstanding_eur</th>\n      <th>product_total</th>\n      <th>share</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>investment</td>\n      <td>1044231.30</td>\n      <td>38350702.88</td>\n      <td>0.027228</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>investment</td>\n      <td>651927.30</td>\n      <td>38350702.88</td>\n      <td>0.016999</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>credit_card</td>\n      <td>644.25</td>\n      <td>148811.47</td>\n      <td>0.004329</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>L000004</td>\n      <td>overdraft</td>\n      <td>5875.11</td>\n      <td>1086160.35</td>\n      <td>0.005409</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>L000005</td>\n      <td>credit_card</td>\n      <td>225.06</td>\n      <td>148811.47</td>\n      <td>0.001512</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "22b34e2f": [
+  {
+   "kind": "log",
+   "text": "7"
+  },
+  {
+   "kind": "log",
+   "text": "400"
+  }
+ ],
+ "8b2afd7e": [
+  {
+   "kind": "log",
+   "text": "400"
+  }
+ ],
+ "8b221d3b": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>stage</th>\n      <th>1</th>\n      <th>2</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>300.0</td>\n      <td>200.0</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>5000.0</td>\n      <td>7000.0</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>100.0</td>\n      <td>NaN</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "d7b7612e": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>stage</th>\n      <th>1</th>\n      <th>2</th>\n      <th>3</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>463375.64</td>\n      <td>51938.22</td>\n      <td>24185.48</td>\n    </tr>\n    <tr>\n      <th>credit_card</th>\n      <td>121535.38</td>\n      <td>24953.46</td>\n      <td>2322.63</td>\n    </tr>\n    <tr>\n      <th>investment</th>\n      <td>29458227.06</td>\n      <td>6835003.98</td>\n      <td>2057471.84</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>4567171.15</td>\n      <td>267709.69</td>\n      <td>481801.09</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>877130.92</td>\n      <td>209029.43</td>\n      <td>0.00</td>\n    </tr>\n    <tr>\n      <th>project_finance</th>\n      <td>69416598.10</td>\n      <td>8064813.78</td>\n      <td>498185.21</td>\n    </tr>\n    <tr>\n      <th>working_capital</th>\n      <td>4700296.27</td>\n      <td>1425659.47</td>\n      <td>1156684.03</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "9c204247": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>stage</th>\n      <th>1</th>\n      <th>2</th>\n      <th>Total</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>300</td>\n      <td>200</td>\n      <td>500</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>5000</td>\n      <td>7000</td>\n      <td>12000</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>100</td>\n      <td>0</td>\n      <td>100</td>\n    </tr>\n    <tr>\n      <th>Total</th>\n      <td>5400</td>\n      <td>7200</td>\n      <td>12600</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "aa43dd71": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>stage</th>\n      <th>1</th>\n      <th>2</th>\n      <th>3</th>\n      <th>Total</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>463,375.64</td>\n      <td>51,938.22</td>\n      <td>24,185.48</td>\n      <td>539,499.34</td>\n    </tr>\n    <tr>\n      <th>credit_card</th>\n      <td>121,535.38</td>\n      <td>24,953.46</td>\n      <td>2,322.63</td>\n      <td>148,811.47</td>\n    </tr>\n    <tr>\n      <th>investment</th>\n      <td>29,458,227.06</td>\n      <td>6,835,003.98</td>\n      <td>2,057,471.84</td>\n      <td>38,350,702.88</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>4,567,171.15</td>\n      <td>267,709.69</td>\n      <td>481,801.09</td>\n      <td>5,316,681.93</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>877,130.92</td>\n      <td>209,029.43</td>\n      <td>0.00</td>\n      <td>1,086,160.35</td>\n    </tr>\n    <tr>\n      <th>project_finance</th>\n      <td>69,416,598.10</td>\n      <td>8,064,813.78</td>\n      <td>498,185.21</td>\n      <td>77,979,597.09</td>\n    </tr>\n    <tr>\n      <th>working_capital</th>\n      <td>4,700,296.27</td>\n      <td>1,425,659.47</td>\n      <td>1,156,684.03</td>\n      <td>7,282,639.77</td>\n    </tr>\n    <tr>\n      <th>Total</th>\n      <td>109,604,334.52</td>\n      <td>16,879,108.03</td>\n      <td>4,220,650.28</td>\n      <td>130,704,092.83</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "296191b8": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>stage</th>\n      <th>1</th>\n      <th>2</th>\n      <th>3</th>\n      <th>Total</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>59</td>\n      <td>7</td>\n      <td>4</td>\n      <td>70</td>\n    </tr>\n    <tr>\n      <th>credit_card</th>\n      <td>55</td>\n      <td>11</td>\n      <td>2</td>\n      <td>68</td>\n    </tr>\n    <tr>\n      <th>investment</th>\n      <td>53</td>\n      <td>8</td>\n      <td>2</td>\n      <td>63</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>38</td>\n      <td>3</td>\n      <td>4</td>\n      <td>45</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>68</td>\n      <td>16</td>\n      <td>0</td>\n      <td>84</td>\n    </tr>\n    <tr>\n      <th>project_finance</th>\n      <td>18</td>\n      <td>2</td>\n      <td>1</td>\n      <td>21</td>\n    </tr>\n    <tr>\n      <th>working_capital</th>\n      <td>32</td>\n      <td>11</td>\n      <td>6</td>\n      <td>49</td>\n    </tr>\n    <tr>\n      <th>Total</th>\n      <td>323</td>\n      <td>58</td>\n      <td>19</td>\n      <td>400</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "059448a7": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>n_loans</th>\n      <th>total</th>\n    </tr>\n    <tr>\n      <th>month_end</th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>2025-10-31</th>\n      <td>268</td>\n      <td>106,143,147.23</td>\n    </tr>\n    <tr>\n      <th>2025-11-30</th>\n      <td>276</td>\n      <td>116,153,788.50</td>\n    </tr>\n    <tr>\n      <th>2025-12-31</th>\n      <td>289</td>\n      <td>115,598,540.63</td>\n    </tr>\n    <tr>\n      <th>2026-01-31</th>\n      <td>297</td>\n      <td>116,267,717.86</td>\n    </tr>\n    <tr>\n      <th>2026-02-28</th>\n      <td>305</td>\n      <td>114,911,732.43</td>\n    </tr>\n    <tr>\n      <th>2026-03-31</th>\n      <td>326</td>\n      <td>127,428,890.86</td>\n    </tr>\n    <tr>\n      <th>2026-04-30</th>\n      <td>334</td>\n      <td>126,681,613.31</td>\n    </tr>\n    <tr>\n      <th>2026-05-31</th>\n      <td>353</td>\n      <td>131,284,725.44</td>\n    </tr>\n    <tr>\n      <th>2026-06-30</th>\n      <td>364</td>\n      <td>130,774,641.08</td>\n    </tr>\n    <tr>\n      <th>2026-07-31</th>\n      <td>380</td>\n      <td>130,726,092.66</td>\n    </tr>\n    <tr>\n      <th>2026-08-31</th>\n      <td>400</td>\n      <td>132,808,059.48</td>\n    </tr>\n    <tr>\n      <th>2026-09-30</th>\n      <td>400</td>\n      <td>130,704,092.83</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "6bcd926b": [
+  {
+   "kind": "log",
+   "text": "1479483042.31"
+  }
+ ],
+ "57d62cc0": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th>dpd_band</th>\n      <th>0</th>\n      <th>1-30</th>\n      <th>31-90</th>\n      <th>90+</th>\n      <th>Total</th>\n    </tr>\n    <tr>\n      <th>month_end</th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>2025-10-31</th>\n      <td>87,991,244.77</td>\n      <td>18,151,902.46</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>106,143,147.23</td>\n    </tr>\n    <tr>\n      <th>2025-11-30</th>\n      <td>94,241,098.88</td>\n      <td>21,912,689.62</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>116,153,788.50</td>\n    </tr>\n    <tr>\n      <th>2025-12-31</th>\n      <td>101,472,203.40</td>\n      <td>14,126,337.23</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>115,598,540.63</td>\n    </tr>\n    <tr>\n      <th>2026-01-31</th>\n      <td>107,309,349.37</td>\n      <td>8,958,368.49</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>116,267,717.86</td>\n    </tr>\n    <tr>\n      <th>2026-02-28</th>\n      <td>94,489,293.80</td>\n      <td>20,422,438.63</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>114,911,732.43</td>\n    </tr>\n    <tr>\n      <th>2026-03-31</th>\n      <td>114,123,286.48</td>\n      <td>13,305,604.38</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>127,428,890.86</td>\n    </tr>\n    <tr>\n      <th>2026-04-30</th>\n      <td>96,655,094.70</td>\n      <td>29,248,439.26</td>\n      <td>778,079.35</td>\n      <td>0.00</td>\n      <td>126,681,613.31</td>\n    </tr>\n    <tr>\n      <th>2026-05-31</th>\n      <td>115,537,358.67</td>\n      <td>14,233,372.92</td>\n      <td>1,513,993.85</td>\n      <td>0.00</td>\n      <td>131,284,725.44</td>\n    </tr>\n    <tr>\n      <th>2026-06-30</th>\n      <td>116,531,033.77</td>\n      <td>12,815,837.02</td>\n      <td>0.00</td>\n      <td>1,427,770.29</td>\n      <td>130,774,641.08</td>\n    </tr>\n    <tr>\n      <th>2026-07-31</th>\n      <td>102,860,253.63</td>\n      <td>24,595,918.00</td>\n      <td>1,931,248.41</td>\n      <td>1,338,672.62</td>\n      <td>130,726,092.66</td>\n    </tr>\n    <tr>\n      <th>2026-08-31</th>\n      <td>90,775,234.12</td>\n      <td>37,644,573.96</td>\n      <td>1,873,420.87</td>\n      <td>2,514,830.53</td>\n      <td>132,808,059.48</td>\n    </tr>\n    <tr>\n      <th>2026-09-30</th>\n      <td>121,168,173.48</td>\n      <td>3,278,235.03</td>\n      <td>2,039,356.67</td>\n      <td>4,218,327.65</td>\n      <td>130,704,092.83</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "d8bd9da8": [
+  {
+   "kind": "log",
+   "text": "[('count', 1), ('count', 2), ('count', 3), ('sum', 1)]"
+  },
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead tr th {\n        text-align: left;\n    }\n\n    .dataframe thead tr:last-of-type th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr>\n      <th></th>\n      <th colspan=\"3\" halign=\"left\">count</th>\n      <th colspan=\"3\" halign=\"left\">sum</th>\n    </tr>\n    <tr>\n      <th>stage</th>\n      <th>1</th>\n      <th>2</th>\n      <th>3</th>\n      <th>1</th>\n      <th>2</th>\n      <th>3</th>\n    </tr>\n    <tr>\n      <th>product</th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n      <th></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>consumer</th>\n      <td>59</td>\n      <td>7</td>\n      <td>4</td>\n      <td>470,112.03</td>\n      <td>51,938.22</td>\n      <td>24,185.48</td>\n    </tr>\n    <tr>\n      <th>credit_card</th>\n      <td>55</td>\n      <td>11</td>\n      <td>2</td>\n      <td>123,246.41</td>\n      <td>25,134.39</td>\n      <td>2,322.63</td>\n    </tr>\n    <tr>\n      <th>investment</th>\n      <td>53</td>\n      <td>8</td>\n      <td>2</td>\n      <td>29,897,449.71</td>\n      <td>6,835,003.98</td>\n      <td>2,057,471.84</td>\n    </tr>\n    <tr>\n      <th>mortgage</th>\n      <td>38</td>\n      <td>3</td>\n      <td>4</td>\n      <td>4,654,034.19</td>\n      <td>267,709.69</td>\n      <td>481,801.09</td>\n    </tr>\n    <tr>\n      <th>overdraft</th>\n      <td>68</td>\n      <td>16</td>\n      <td>0</td>\n      <td>882,477.16</td>\n      <td>214,267.51</td>\n      <td>0.00</td>\n    </tr>\n    <tr>\n      <th>project_finance</th>\n      <td>18</td>\n      <td>2</td>\n      <td>1</td>\n      <td>69,416,598.10</td>\n      <td>8,064,813.78</td>\n      <td>578,891.21</td>\n    </tr>\n    <tr>\n      <th>working_capital</th>\n      <td>32</td>\n      <td>11</td>\n      <td>6</td>\n      <td>4,740,907.68</td>\n      <td>1,425,659.47</td>\n      <td>1,156,684.03</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ]
+}

@@ -1,0 +1,839 @@
+# Translation of site/lectures/13-grouping.md into Български.
+# Edit the msgstr lines only (Poedit or any PO editor). See i18n/README.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Python for Data Analysts\n"
+"Language-Team: \n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-15\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-File: site/lectures/13-grouping.md\n"
+
+#. front matter: title
+#: site/lectures/13-grouping.md:2 site/lectures/13-grouping.md:5
+msgid "13. Grouping"
+msgstr "13. Групиране"
+
+#. html
+#: site/lectures/13-grouping.md:8
+msgid "<span>Session 13</span><span>practice: <code>13-grouping/</code> in the homework repository</span>"
+msgstr "<span>Занятие 13</span><span>упражнение: <code>13-grouping/</code> в Homework repository</span>"
+
+#. html
+#: site/lectures/13-grouping.md:9
+msgid "<span><a href=\"../sample-data\">the sample data</a></span>"
+msgstr "<span><a href=\"../sample-data\">примерните данни</a></span>"
+
+#. paragraph
+#: site/lectures/13-grouping.md:12
+msgid "**Today you will learn to:**"
+msgstr "**Днес ще се научите да:**"
+
+#. paragraph
+#: site/lectures/13-grouping.md:14
+msgid "group the rows by one or more columns and calculate a sum, a count or an average for each group (SQL `GROUP BY`, SAS `PROC MEANS` with `CLASS`);"
+msgstr "групирате редовете по една или повече колони и да изчислявате сума, брой или средна стойност за всяка група (SQL `GROUP BY`, SAS `PROC MEANS` с `CLASS`);"
+
+#. paragraph
+#: site/lectures/13-grouping.md:15
+msgid "give the results your own names, and get a flat table that is ready for Excel;"
+msgstr "давате свои имена на резултатите и да получавате плоска таблица, готова за Excel;"
+
+#. paragraph
+#: site/lectures/13-grouping.md:16
+msgid "avoid the traps of the empty values: `size` or `count`, and the empty key;"
+msgstr "избягвате капаните на празните стойности: `size` или `count`, и празният ключ;"
+
+#. paragraph
+#: site/lectures/13-grouping.md:17
+msgid "keep only some of the groups (SQL `HAVING`), and calculate a weighted average;"
+msgstr "оставяте само някои от групите (SQL `HAVING`) и да изчислявате претеглена средна;"
+
+#. paragraph
+#: site/lectures/13-grouping.md:18
+msgid "put the total of the group on every row with `transform`, to calculate shares;"
+msgstr "слагате сумата на групата на всеки ред с `transform`, за да изчислявате дялове;"
+
+#. paragraph
+#: site/lectures/13-grouping.md:19
+msgid "make report tables with `pivot_table`, with totals (SAS `PROC TABULATE`, a two-way `PROC FREQ`)."
+msgstr "правите таблици за отчет с `pivot_table`, с общи суми (SAS `PROC TABULATE`, двумерен `PROC FREQ`)."
+
+#. paragraph
+#: site/lectures/13-grouping.md:21
+msgid "Today is a **workshop** in two parts. Each part is a short demo on this page, then a case you solve alone in a notebook, then a discussion:"
+msgstr "Днес е **практическо занятие (workshop)** от две части. Всяка част е кратко демо на тази страница, после казус, който решавате сами в notebook, после обсъждане:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:24
+msgid "**Part 1:** [Demo 1](#demo-1) (`groupby` and `agg`), then [Practice 1](#practice-1) (case 1, the portfolio by product)."
+msgstr "**Част 1:** [Демо 1](#demo-1) (`groupby` и `agg`), после [Упражнение 1](#practice-1) (казус 1, портфейлът по продукти)."
+
+#. paragraph
+#: site/lectures/13-grouping.md:26
+msgid "**Part 2:** [Demo 2](#demo-2) (`transform` and `pivot_table`), then [Practice 2](#practice-2) (case 2, the monthly DPD report)."
+msgstr "**Част 2:** [Демо 2](#demo-2) (`transform` и `pivot_table`), после [Упражнение 2](#practice-2) (казус 2, месечният отчет на дните просрочие)."
+
+#. paragraph
+#: site/lectures/13-grouping.md:29
+msgid "From SQL and SAS to pandas - for each product, the number of loans and the outstanding in EUR, the largest product first:"
+msgstr "От SQL и SAS към pandas - за всеки продукт броят на кредитите и непогасената сума в EUR, първо най-големият продукт:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:50
+msgid "The same in pandas:"
+msgstr "Същото в pandas:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:61
+msgid "The first three lines are the amounts in EUR from session 11. Then `groupby` is the `GROUP BY` (SAS `CLASS`), `agg` gives the names of the results (SQL `AS`), and `sort_values` is the `ORDER BY`. Today we take them one by one."
+msgstr "Първите три реда са сумите в EUR от занятие 11. После `groupby` е `GROUP BY` (SAS `CLASS`), `agg` дава имената на резултатите (SQL `AS`), а `sort_values` е `ORDER BY`. Днес ги разглеждаме един по един."
+
+#. box title
+#: site/lectures/13-grouping.md:65
+msgid "The examples are notebook cells"
+msgstr "Примерите са клетки на notebook"
+
+#. paragraph
+#: site/lectures/13-grouping.md:66
+msgid "As in [lecture 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line, and it reads its file again because it starts from zero."
+msgstr "Както в [лекция 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред и чете файла си отново, защото започва от нулата."
+
+#. heading 2
+#: site/lectures/13-grouping.md:71
+msgid "1. Demo 1: `groupby` and `agg`"
+msgstr "1. Демо 1: `groupby` и `agg`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:73
+msgid "**Part 1 of the session.** A short demo (about 25 min), then you solve [case 1](#practice-1) alone."
+msgstr "**Част 1 от занятието.** Кратко демо (около 25 мин), после решавате сами [казус 1](#practice-1)."
+
+#. heading 3
+#: site/lectures/13-grouping.md:76
+msgid "1.1. One key, one value: `groupby`"
+msgstr "1.1. Един ключ, една стойност: `groupby`"
+
+#. box title
+#: site/lectures/13-grouping.md:78
+msgid "Already done in sessions 9 - 11"
+msgstr "Вече го направихме в занятия 9 - 11"
+
+#. paragraph
+#: site/lectures/13-grouping.md:79
+msgid "`value_counts()` counts the rows of each value - a one-way `PROC FREQ`: [lecture 10, section 3.2](./10-reading-and-exploring-data.md#value-counts-proc-freq). The amounts in EUR with `np.where`: [lecture 11, section 2.2](./11-select-and-calculate.md#two-currencies-np-where). `sort_values`: [lecture 11, section 2.6](./11-select-and-calculate.md#sorting-sort-values-and-the-top-n)."
+msgstr "`value_counts()` брои редовете на всяка стойност - едномерен `PROC FREQ`: [лекция 10, раздел 3.2](./10-reading-and-exploring-data.md#value-counts-proc-freq). Сумите в EUR с `np.where`: [лекция 11, раздел 2.2](./11-select-and-calculate.md#two-currencies-np-where). `sort_values`: [лекция 11, раздел 2.6](./11-select-and-calculate.md#sorting-sort-values-and-the-top-n)."
+
+#. paragraph
+#: site/lectures/13-grouping.md:86
+msgid "`value_counts()` gives the **number** of loans of each product. A report often needs the **sum** of each product instead: how much the loans of each product owe. In SQL this is `GROUP BY`; in pandas it is [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html). The column that makes the groups is the **key** (here `product`)."
+msgstr "`value_counts()` дава **броя** на кредитите на всеки продукт. Един отчет често има нужда вместо това от **сумата** на всеки продукт: колко дължат кредитите на всеки продукт. В SQL това е `GROUP BY`; в pandas е [`groupby`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html). Колоната, която образува групите, е **ключът** (тук `product`)."
+
+#. paragraph
+#: site/lectures/13-grouping.md:92
+msgid "A small example first: five loans of three products."
+msgstr "Първо малък пример: пет кредита от три продукта."
+
+#. table cell
+#: site/lectures/13-grouping.md:94
+msgid "loan_id"
+msgstr "loan_id"
+
+#. table cell
+#: site/lectures/13-grouping.md:94
+msgid "product"
+msgstr "product"
+
+#. table cell
+#: site/lectures/13-grouping.md:94 site/lectures/13-grouping.md:334
+msgid "outstanding"
+msgstr "outstanding"
+
+#. table cell
+#: site/lectures/13-grouping.md:96 site/lectures/13-grouping.md:98
+msgid "mortgage"
+msgstr "mortgage"
+
+#. table cell
+#: site/lectures/13-grouping.md:97 site/lectures/13-grouping.md:99
+msgid "consumer"
+msgstr "consumer"
+
+#. table cell
+#: site/lectures/13-grouping.md:100
+msgid "overdraft"
+msgstr "overdraft"
+
+#. paragraph
+#: site/lectures/13-grouping.md:102
+msgid "`groupby(\"product\")[\"outstanding\"].sum()` works in three steps:"
+msgstr "`groupby(\"product\")[\"outstanding\"].sum()` работи в три стъпки:"
+
+#. table cell
+#: site/lectures/13-grouping.md:104
+msgid "Step"
+msgstr "Стъпка"
+
+#. table cell
+#: site/lectures/13-grouping.md:104
+msgid "What happens"
+msgstr "Какво става"
+
+#. table cell
+#: site/lectures/13-grouping.md:104
+msgid "On the five loans"
+msgstr "Върху петте кредита"
+
+#. table cell
+#: site/lectures/13-grouping.md:106
+msgid "1. Split"
+msgstr "1. Разделяне"
+
+#. table cell
+#: site/lectures/13-grouping.md:106
+msgid "the rows are put into groups: one group for each product"
+msgstr "редовете се разпределят в групи: по една група за всеки продукт"
+
+#. table cell
+#: site/lectures/13-grouping.md:106
+msgid "consumer: L2, L4; mortgage: L1, L3; overdraft: L5"
+msgstr "consumer: L2, L4; mortgage: L1, L3; overdraft: L5"
+
+#. table cell
+#: site/lectures/13-grouping.md:107
+msgid "2. Apply"
+msgstr "2. Изчисляване"
+
+#. table cell
+#: site/lectures/13-grouping.md:107
+msgid "`sum` runs on `outstanding`, in each group alone"
+msgstr "`sum` се изчислява върху `outstanding`, във всяка група поотделно"
+
+#. table cell
+#: site/lectures/13-grouping.md:108
+msgid "3. Combine"
+msgstr "3. Събиране"
+
+#. table cell
+#: site/lectures/13-grouping.md:108
+msgid "the results go into one Series: the product is the label"
+msgstr "резултатите се събират в една Series: продуктът е етикетът"
+
+#. table cell
+#: site/lectures/13-grouping.md:108
+msgid "consumer 500, mortgage 12000, overdraft 100"
+msgstr "consumer 500, mortgage 12000, overdraft 100"
+
+#. paragraph
+#: site/lectures/13-grouping.md:110
+msgid "![groupby in three steps: the five loans are split into the groups consumer, mortgage and overdraft; sum runs in each group; the results are combined into one Series with the product as the label](/diagrams/pandas-groupby.svg){.diagram width=820 height=420}"
+msgstr "![groupby в три стъпки: петте кредита се разделят на групите consumer, mortgage и overdraft; sum се изчислява във всяка група; резултатите се събират в една Series с продукта като етикет](/diagrams/pandas-groupby.svg){.diagram width=820 height=420}"
+
+#. paragraph
+#: site/lectures/13-grouping.md:112
+msgid "The code, with a comment on each line:"
+msgstr "Кодът, с коментар на всеки ред:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:122
+msgid "The result has one row for each product, and it is **sorted by the key** (consumer, mortgage, overdraft), not in the order of the file. Usually the two lines are written as one: `small.groupby(\"product\")[\"outstanding\"].sum()`."
+msgstr "Резултатът има по един ред за всеки продукт и е **сортиран по ключа** (consumer, mortgage, overdraft), а не в реда от файла. Обикновено двата реда се пишат като един: `small.groupby(\"product\")[\"outstanding\"].sum()`."
+
+#. paragraph
+#: site/lectures/13-grouping.md:126
+msgid "Now the same on the loan portfolio. The amounts are first converted to EUR, as in session 11: a sum of EUR and USD would be wrong."
+msgstr "Сега същото върху кредитния портфейл. Първо сумите се преобразуват в EUR, както в занятие 11: сума от EUR и USD би била грешна."
+
+#. paragraph
+#: site/lectures/13-grouping.md:137
+msgid "SQL: `SELECT product, SUM(outstanding_eur) FROM loans GROUP BY product`. SAS: `PROC MEANS` (or `PROC SUMMARY`) with `CLASS product; VAR outstanding_eur;`. In place of `sum`, you can use `mean`, `min`, `max`, `count` - the functions of [lecture 11, section 2.4](./11-select-and-calculate.md#totals-on-a-column), now for each group."
+msgstr "SQL: `SELECT product, SUM(outstanding_eur) FROM loans GROUP BY product`. SAS: `PROC MEANS` (или `PROC SUMMARY`) с `CLASS product; VAR outstanding_eur;`. Вместо `sum` можете да използвате `mean`, `min`, `max`, `count` - функциите от [лекция 11, раздел 2.4](./11-select-and-calculate.md#totals-on-a-column), сега за всяка група."
+
+#. heading 3
+#: site/lectures/13-grouping.md:143
+msgid "1.2. Several results with names: `agg`"
+msgstr "1.2. Няколко резултата с имена: `agg`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:145
+msgid "A report table has several columns: the number of loans, the total, the average rate. In SQL you write several aggregates, each with its name after `AS`. In pandas, [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.agg.html) (\"aggregate\") does the same. Each result is written as `new_name=(\"column\", \"function\")`: the name of the new column, then a pair of the column to use and the function to run on it."
+msgstr "Една таблица за отчет има няколко колони: броя на кредитите, сумата, средната лихва. В SQL пишете няколко агрегатни функции, всяка с името си след `AS`. В pandas [`agg`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.agg.html) (\"aggregate\", агрегирам) прави същото. Всеки резултат се пише като `new_name=(\"column\", \"function\")`: името на новата колона, после двойка от колоната, която се използва, и функцията, която се изчислява върху нея."
+
+#. paragraph
+#: site/lectures/13-grouping.md:152
+msgid "On the five loans: the number of loans, the total and the largest loan of each product:"
+msgstr "Върху петте кредита: броят на кредитите, сумата и най-големият кредит на всеки продукт:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:166
+msgid "The result is a DataFrame: one row for each product, one column for each name. On the loan portfolio, with the average interest rate too. `round(2)` rounds every column of the table:"
+msgstr "Резултатът е DataFrame: по един ред за всеки продукт, по една колона за всяко име. Върху кредитния портфейл, и със средната лихва. `round(2)` закръглява всяка колона на таблицата:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:182
+msgid "SAS: `output out=by_product n=n_loans sum=total mean=avg_rate;` in `PROC MEANS`."
+msgstr "SAS: `output out=by_product n=n_loans sum=total mean=avg_rate;` в `PROC MEANS`."
+
+#. heading 3
+#: site/lectures/13-grouping.md:184
+msgid "1.3. Several keys; a flat table: `as_index=False`"
+msgstr "1.3. Няколко ключа; плоска таблица: `as_index=False`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:186
+msgid "To group by two columns, give a list: `groupby([\"product\", \"stage\"])`. There is one group for each pair of product and stage that is **in the data**. A pair that has no rows gets no group. On the five loans, now with a stage:"
+msgstr "За да групирате по две колони, дайте list: `groupby([\"product\", \"stage\"])`. Има по една група за всяка двойка продукт и етап, която **я има в данните**. Двойка без редове не получава група. Върху петте кредита, сега и с етап:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:198
+msgid "The label of each row now has **two parts**, the product and the stage. pandas writes the product only once for its rows, so the table is easy to read, but it is not a flat table as in SQL. Overdraft has only stage 1: there is no row \"overdraft, 2\"."
+msgstr "Етикетът на всеки ред вече има **две части**, продукта и етапа. pandas пише продукта само веднъж за неговите редове, така че таблицата се чете лесно, но не е плоска таблица като в SQL. Overdraft има само етап 1: няма ред \"overdraft, 2\"."
+
+#. paragraph
+#: site/lectures/13-grouping.md:203
+msgid "For a flat table, with the keys as normal columns, add `as_index=False`: the keys do not become the row labels (\"index\"), and the rows are numbered 0, 1, 2, ... This is the form you copy into Excel, or join with another table. On the loan portfolio:"
+msgstr "За плоска таблица, с ключовете като обикновени колони, добавете `as_index=False`: ключовете не стават етикети на редовете (\"index\"), а редовете се номерират 0, 1, 2, ... Това е формата, която копирате в Excel или съединявате с друга таблица. Върху кредитния портфейл:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:221
+msgid "There are 7 products and 3 stages, but only 20 groups: no overdraft is in stage 3. The same result comes from a normal `groupby` with [`reset_index()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) at the end ([lecture 11, section 1.4](./11-select-and-calculate.md#the-labels-stay-after-a-filter)): it moves the row labels into columns."
+msgstr "Продуктите са 7, етапите са 3, но групите са само 20: няма overdraft в етап 3. Същият резултат дава обикновен `groupby` с [`reset_index()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reset_index.html) накрая ([лекция 11, раздел 1.4](./11-select-and-calculate.md#the-labels-stay-after-a-filter)): той премества етикетите на редовете в колони."
+
+#. heading 3
+#: site/lectures/13-grouping.md:227
+msgid "1.4. The trap: `size` or `count`"
+msgstr "1.4. Капанът: `size` или `count`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:229
+msgid "Two functions count, and they do not count the same thing:"
+msgstr "Две функции броят, и те не броят едно и също:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:231
+msgid "[`size()`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.size.html) counts the **rows** of each group - SQL `COUNT(*)`;"
+msgstr "[`size()`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.size.html) брои **редовете** на всяка група - SQL `COUNT(*)`;"
+
+#. paragraph
+#: site/lectures/13-grouping.md:232
+msgid "`count()` counts the values of a column that are **not empty** - SQL `COUNT(industry)`."
+msgstr "`count()` брои стойностите на една колона, които **не са празни** - SQL `COUNT(industry)`."
+
+#. paragraph
+#: site/lectures/13-grouping.md:235
+msgid "It is the same rule as in SQL. Five clients, two of them without an industry code:"
+msgstr "Правилото е същото като в SQL. Пет клиента, двама от тях без код на отрасъл:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:246
+msgid "In our `clients.csv`, the retail clients (individuals) have no industry code. If you count the clients with `count()` on `industry`, retail has 0 clients:"
+msgstr "В нашия `clients.csv` клиентите на дребно (физическите лица, retail) нямат код на отрасъл. Ако броите клиентите с `count()` върху `industry`, retail има 0 клиента:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:258
+msgid "So to count the rows of a group, use `size`, or `count` on a column that is never empty, such as an id."
+msgstr "Затова, за да преброите редовете на една група, използвайте `size` или `count` върху колона, която никога не е празна, например id."
+
+#. heading 3
+#: site/lectures/13-grouping.md:261
+msgid "1.5. The trap: the empty key is dropped"
+msgstr "1.5. Капанът: празният ключ отпада"
+
+#. paragraph
+#: site/lectures/13-grouping.md:263
+msgid "The key itself can be empty too. By default, `groupby` **drops** the rows whose key is empty: they are in no group, and pandas gives no warning. On the five clients, grouped by industry:"
+msgstr "Самият ключ също може да е празен. По подразбиране `groupby` **изпуска** редовете с празен ключ: те не са в никоя група, и pandas не дава предупреждение. Върху петте клиента, групирани по отрасъл:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:275
+msgid "`dropna=False` keeps the empty key as a group of its own, shown as `NaN`. It is SAS `PROC FREQ` with the option `MISSING` (SQL `GROUP BY` keeps the `NULL` group). In `clients.csv`, the groups by industry have 59 clients; the other 91 are lost without a word:"
+msgstr "`dropna=False` запазва празния ключ като отделна група, показана като `NaN`. Това е SAS `PROC FREQ` с опцията `MISSING` (SQL `GROUP BY` запазва групата `NULL`). В `clients.csv` групите по отрасъл имат 59 клиента; другите 91 се губят без нито дума:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:287
+msgid "Before you send a grouped table, check that its total is the total of the file."
+msgstr "Преди да изпратите групирана таблица, проверете, че сумата ѝ е сумата на файла."
+
+#. box title
+#: site/lectures/13-grouping.md:289
+msgid "Check yourself: how many groups does retail get?"
+msgstr "Проверете се: колко групи получава retail?"
+
+#. paragraph
+#: site/lectures/13-grouping.md:290
+msgid "`clients.groupby([\"segment\", \"industry\"]).size()` - how many rows of the result are retail? And with `dropna=False`?"
+msgstr "`clients.groupby([\"segment\", \"industry\"]).size()` - колко реда от резултата са retail? А с `dropna=False`?"
+
+#. paragraph
+#: site/lectures/13-grouping.md:293
+msgid "Answer: none. Every retail client has an empty industry, so all 91 rows are dropped, and the segment retail is not in the result at all. With `dropna=False`, retail has one row: retail, `NaN`, 91."
+msgstr "Отговор: нито един. Всеки клиент от retail е с празен отрасъл, така че и 91-те реда отпадат, и сегментът retail изобщо го няма в резултата. С `dropna=False` retail има един ред: retail, `NaN`, 91."
+
+#. heading 3
+#: site/lectures/13-grouping.md:298
+msgid "1.6. Keep some groups: SQL `HAVING`"
+msgstr "1.6. Само някои групи: SQL `HAVING`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:300
+msgid "`HAVING` filters the groups **after** the grouping: \"only the products with more than 60 loans\". In pandas there is no new word for it: the grouped result is a Series or a DataFrame, and a mask keeps some of its rows ([lecture 10, section 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where)). On the five loans, the products with at least 2 loans:"
+msgstr "`HAVING` филтрира групите **след** групирането: \"само продуктите с повече от 60 кредита\". В pandas няма нова дума за това: групираният резултат е Series или DataFrame, и маска оставя някои от редовете му ([лекция 10, раздел 5.2](./10-reading-and-exploring-data.md#rows-a-mask-is-the-where)). Върху петте кредита - продуктите с поне 2 кредита:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:314
+msgid "On the loan portfolio, the products with more than 60 loans:"
+msgstr "Върху кредитния портфейл - продуктите с повече от 60 кредита:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:322
+msgid "The same works on a table from `agg`: `by_product[by_product[\"n_loans\"] > 60]`. A mask **before** the `groupby` is the `WHERE` (it removes rows); a mask **after** it is the `HAVING` (it removes groups)."
+msgstr "Същото работи и върху таблица от `agg`: `by_product[by_product[\"n_loans\"] > 60]`. Маска **преди** `groupby` е `WHERE` (маха редове); маска **след** него е `HAVING` (маха групи)."
+
+#. heading 3
+#: site/lectures/13-grouping.md:326
+msgid "1.7. The weighted average by group"
+msgstr "1.7. Претеглената средна по групи"
+
+#. paragraph
+#: site/lectures/13-grouping.md:328
+msgid "The plain average of the interest rate counts every loan the same: a loan of 1,000 EUR weighs as much as a loan of 9 million. The bank earns its interest on the money, so the rate of a portfolio is the average **weighted** by the outstanding: the sum of `rate x outstanding`, divided by the sum of `outstanding`. Two loans show the difference:"
+msgstr "Обикновената средна на лихвата брои всеки кредит еднакво: кредит от 1,000 EUR тежи колкото кредит от 9 милиона. Банката получава лихва върху парите, затова лихвата на един портфейл е средната, **претеглена** с непогасената сума: сумата на `rate x outstanding`, делена на сумата на `outstanding`. Два кредита показват разликата:"
+
+#. table cell
+#: site/lectures/13-grouping.md:334
+msgid "loan"
+msgstr "кредит"
+
+#. table cell
+#: site/lectures/13-grouping.md:334
+msgid "interest_rate"
+msgstr "interest_rate"
+
+#. table cell
+#: site/lectures/13-grouping.md:334
+msgid "rate x outstanding"
+msgstr "rate x outstanding"
+
+#. table cell
+#: site/lectures/13-grouping.md:338
+msgid "sum"
+msgstr "сума"
+
+#. paragraph
+#: site/lectures/13-grouping.md:340
+msgid "The plain average is (10 + 5) / 2 = 7.5. The weighted average is 55,000 / 10,000 = 5.5: closer to 5, the rate of the big loan."
+msgstr "Обикновената средна е (10 + 5) / 2 = 7.5. Претеглената средна е 55,000 / 10,000 = 5.5: по-близо до 5, лихвата на големия кредит."
+
+#. paragraph
+#: site/lectures/13-grouping.md:343
+msgid "There is no `agg` function for it, so it takes two steps: first a helper column `rate_x_out` on every row, then, in each group, its sum divided by the sum of the outstanding. SQL: `SUM(interest_rate * outstanding) / SUM(outstanding)`."
+msgstr "За нея няма функция в `agg`, затова става с две стъпки: първо помощна колона `rate_x_out` на всеки ред, после, във всяка група, нейната сума, делена на сумата на непогасената сума. SQL: `SUM(interest_rate * outstanding) / SUM(outstanding)`."
+
+#. paragraph
+#: site/lectures/13-grouping.md:355
+msgid "On the loan portfolio, the plain and the weighted rate of each product, side by side:"
+msgstr "Върху кредитния портфейл - обикновената и претеглената лихва на всеки продукт, една до друга:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:373
+msgid "In project finance the plain average is 7.57 %, but the money earns 7.21 %: the large loans of this product have lower rates."
+msgstr "При project finance обикновената средна е 7.57 %, но парите носят 7.21 %: големите кредити на този продукт имат по-ниски лихви."
+
+#. heading 3
+#: site/lectures/13-grouping.md:376
+msgid "1.8. Sort the result"
+msgstr "1.8. Сортиране на резултата"
+
+#. paragraph
+#: site/lectures/13-grouping.md:378
+msgid "A grouped table is sorted by its key. For a report, sort it by a result with `sort_values` (session 11), and take the top N with `head(n)`. The 3 largest groups of product x stage:"
+msgstr "Групираната таблица е сортирана по ключа си. За отчет я сортирайте по резултат със `sort_values` (занятие 11) и вземете първите N с `head(n)`. Трите най-големи групи продукт x етап:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:391
+msgid "SQL: `ORDER BY total DESC FETCH FIRST 3 ROWS ONLY`. (pandas also has [`nlargest`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html): `by_stage.nlargest(3, \"total\")` gives the same rows. We do not need it: `sort_values` with `head` does the same.)"
+msgstr "SQL: `ORDER BY total DESC FETCH FIRST 3 ROWS ONLY`. (pandas има и [`nlargest`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html): `by_stage.nlargest(3, \"total\")` дава същите редове. Не ни трябва: `sort_values` с `head` прави същото.)"
+
+#. heading 2
+#: site/lectures/13-grouping.md:396
+msgid "Practice 1: case 1, the portfolio by product"
+msgstr "Упражнение 1: казус 1, портфейлът по продукти"
+
+#. paragraph
+#: site/lectures/13-grouping.md:398
+msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). The cases are **Jupyter notebooks** in `13-grouping/practice/`. Choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository, and run the **Setup** cell first."
+msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Казусите са **Jupyter notebooks** в `13-grouping/practice/`. Изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то, и първо пуснете клетката **Setup**."
+
+#. paragraph
+#: site/lectures/13-grouping.md:404
+msgid "**Case 1** - `case1-portfolio-by-product.ipynb`, **40 min**: the table \"the portfolio by product\" of the monthly report. The amounts in EUR (the code of session 11 is given); the number of loans, the total and the average rate of each product; the weighted average rate; product x stage as a flat table; the products with more than 5 % in stage 3 (`HAVING`); the reconciliation with the whole portfolio; and, optional, the same table by currency (7 steps)."
+msgstr "**Казус 1** - `case1-portfolio-by-product.ipynb`, **40 мин**: таблицата \"портфейлът по продукти\" от месечния отчет. Сумите в EUR (кодът от занятие 11 е даден); броят на кредитите, сумата и средната лихва на всеки продукт; претеглената средна лихва; продукт x етап като плоска таблица; продуктите с повече от 5 % в етап 3 (`HAVING`); сверката с целия портфейл; и, по желание, същата таблица по валути (7 стъпки)."
+
+#. paragraph
+#: site/lectures/13-grouping.md:411
+msgid "Then we discuss the errors and the different solutions (about 8 min)."
+msgstr "После обсъждаме грешките и различните решения (около 8 мин)."
+
+#. heading 2
+#: site/lectures/13-grouping.md:413
+msgid "2. Demo 2: `transform` and `pivot_table`"
+msgstr "2. Демо 2: `transform` и `pivot_table`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:415
+msgid "**Part 2 of the session.** A short demo (about 25 min), then you solve [case 2](#practice-2) alone."
+msgstr "**Част 2 от занятието.** Кратко демо (около 25 мин), после решавате сами [казус 2](#practice-2)."
+
+#. heading 3
+#: site/lectures/13-grouping.md:418
+msgid "2.1. The group total on every row: `transform`"
+msgstr "2.1. Сумата на групата на всеки ред: `transform`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:420
+msgid "The share of each loan in its product - \"this loan is 5 % of all the mortgages\" - needs two numbers on the same row: the outstanding of the loan, and the total of its product. `agg` gives the totals, but one row for each product, not for each loan. [`transform(\"sum\")`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.transform.html) calculates the same sum of each group, then writes it on **every row** of that group. The result has as many rows as the table, in the same order, so it can be a new column."
+msgstr "Делът на всеки кредит в неговия продукт - \"този кредит е 5 % от всички ипотечни кредити\" - има нужда от две числа на един и същи ред: непогасената сума на кредита и сумата на неговия продукт. `agg` дава сумите, но по един ред за всеки продукт, а не за всеки кредит. [`transform(\"sum\")`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.transform.html) изчислява същата сума на всяка група, после я записва на **всеки ред** от тази група. Резултатът има толкова редове, колкото таблицата, в същия ред, затова може да е нова колона."
+
+#. paragraph
+#: site/lectures/13-grouping.md:429
+msgid "On the five loans:"
+msgstr "Върху петте кредита:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:440
+msgid "L1 and L3 both get 12000, the total of the mortgages; L1 is 5000 / 12000 = 0.42 of it. SQL: `SUM(outstanding) OVER (PARTITION BY product)`, a window function. SAS: `PROC SQL` with a `GROUP BY` and a column that is not grouped (SAS \"remerges\" the total to every row), or `PROC MEANS` and then a `MERGE` back."
+msgstr "L1 и L3 получават 12000, сумата на ипотечните кредити; L1 е 5000 / 12000 = 0.42 от нея. SQL: `SUM(outstanding) OVER (PARTITION BY product)`, window функция. SAS: `PROC SQL` с `GROUP BY` и колона, която не е групирана (SAS \"слива обратно\" (remerge) сумата към всеки ред), или `PROC MEANS` и после `MERGE` обратно."
+
+#. paragraph
+#: site/lectures/13-grouping.md:446
+msgid "On the loan portfolio, the share of each loan in its product. The shares of each product add up to 1:"
+msgstr "Върху кредитния портфейл - делът на всеки кредит в неговия продукт. Дяловете на всеки продукт дават общо 1:"
+
+#. heading 3
+#: site/lectures/13-grouping.md:460
+msgid "2.2. The trap: `agg` is not a new column"
+msgstr "2.2. Капанът: `agg` не е нова колона"
+
+#. paragraph
+#: site/lectures/13-grouping.md:462
+msgid "`agg` gives **one row for each group**; `transform` gives **one row for each row**. Only the second can be a new column:"
+msgstr "`agg` дава **по един ред за всяка група**; `transform` дава **по един ред за всеки ред**. Само второто може да е нова колона:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:471
+msgid "If you put the result of `sum` into a column, there is **no error**. pandas matches the rows by their labels ([lecture 9, section 3.2](./09-numpy-pandas-intro.md#a-trap-operations-match-the-labels)): the labels of the sums are the product names, the labels of `loans` are 0 - 399. No label matches, so every value of the new column is empty:"
+msgstr "Ако сложите резултата на `sum` в колона, **няма грешка**. pandas съпоставя редовете по етикетите им ([лекция 9, раздел 3.2](./09-numpy-pandas-intro.md#a-trap-operations-match-the-labels)): етикетите на сумите са имената на продуктите, етикетите на `loans` са 0 - 399. Нито един етикет не съвпада, затова всяка стойност на новата колона е празна:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:482
+msgid "When a new column comes out all `NaN`, look for this mistake first."
+msgstr "Когато нова колона излезе изцяло `NaN`, първо търсете тази грешка."
+
+#. heading 3
+#: site/lectures/13-grouping.md:484
+msgid "2.3. A report table: `pivot_table`"
+msgstr "2.3. Таблица за отчет: `pivot_table`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:486
+msgid "A grouped result with two keys is long: one row for each pair (section 1.3). A report shows it as a **table**: one key down the rows, the other across the columns. [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) makes it in one step. Its four main arguments:"
+msgstr "Групиран резултат с два ключа е дълъг: по един ред за всяка двойка (раздел 1.3). Един отчет го показва като **таблица**: единият ключ надолу по редовете, другият - по колоните. [`pivot_table`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) я прави с една стъпка. Четирите ѝ основни аргумента:"
+
+#. table cell
+#: site/lectures/13-grouping.md:491
+msgid "Argument"
+msgstr "Аргумент"
+
+#. table cell
+#: site/lectures/13-grouping.md:491
+msgid "What it is"
+msgstr "Какво е"
+
+#. table cell
+#: site/lectures/13-grouping.md:491
+msgid "SAS `PROC TABULATE`"
+msgstr "SAS `PROC TABULATE`"
+
+#. table cell
+#: site/lectures/13-grouping.md:493
+msgid "the column whose values become the rows"
+msgstr "колоната, чиито стойности стават редове"
+
+#. table cell
+#: site/lectures/13-grouping.md:493
+msgid "the row dimension of `TABLE`"
+msgstr "измерението на редовете в `TABLE`"
+
+#. table cell
+#: site/lectures/13-grouping.md:494
+msgid "the column whose values become the columns"
+msgstr "колоната, чиито стойности стават колони"
+
+#. table cell
+#: site/lectures/13-grouping.md:494
+msgid "the column dimension"
+msgstr "измерението на колоните"
+
+#. table cell
+#: site/lectures/13-grouping.md:495
+msgid "the column that is calculated in each cell"
+msgstr "колоната, която се изчислява във всяка клетка"
+
+#. table cell
+#: site/lectures/13-grouping.md:496
+msgid "the function: `\"sum\"`, `\"mean\"`, `\"count\"`, ..."
+msgstr "функцията: `\"sum\"`, `\"mean\"`, `\"count\"`, ..."
+
+#. paragraph
+#: site/lectures/13-grouping.md:498
+msgid "On the five loans, the outstanding by product and stage:"
+msgstr "Върху петте кредита - непогасената сума по продукт и етап:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:508
+msgid "Each cell is one group of section 1.3. Overdraft has no loan in stage 2, so its cell is **empty** (`NaN`); because of it, the numbers are shown as `300.0`: a column with a `NaN` is a float column. In a report, an empty cell means \"0\": `fill_value=0` writes 0 there. On the loan portfolio:"
+msgstr "Всяка клетка е една група от раздел 1.3. Overdraft няма кредит в етап 2, затова клетката му е **празна** (`NaN`); заради нея числата се показват като `300.0`: колона с `NaN` е колона от тип float. В отчет празна клетка означава \"0\": `fill_value=0` записва 0 там. Върху кредитния портфейл:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:522
+msgid "Overdraft, stage 3 is 0, not `NaN`. In Excel this is a pivot table; in SQL you would need a `CASE WHEN` for each stage."
+msgstr "Overdraft, етап 3 е 0, а не `NaN`. В Excel това е pivot table; в SQL ще ви трябва `CASE WHEN` за всеки етап."
+
+#. heading 3
+#: site/lectures/13-grouping.md:525
+msgid "2.4. Totals: `margins=True`"
+msgstr "2.4. Общи суми: `margins=True`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:527
+msgid "A report table often has a totals row and a totals column. `margins=True` adds both; `margins_name=\"Total\"` gives them their name (the default name is `All`). On the five loans:"
+msgstr "Таблицата за отчет често има ред и колона с общите суми. `margins=True` добавя и двете; `margins_name=\"Total\"` им дава име (името по подразбиране е `All`). Върху петте кредита:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:540
+msgid "The corner, Total x Total, is 12600: all five loans. On the loan portfolio:"
+msgstr "Ъгълът, Total x Total, е 12600: всичките пет кредита. Върху кредитния портфейл:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:552
+msgid "The corner is 130,704,092.83, the whole portfolio in EUR: the totals row and the totals column check each other. SAS: `ALL` in `PROC TABULATE`."
+msgstr "Ъгълът е 130,704,092.83, целият портфейл в EUR: редът и колоната с общите суми се проверяват взаимно. SAS: `ALL` в `PROC TABULATE`."
+
+#. paragraph
+#: site/lectures/13-grouping.md:555
+msgid "The first line of the block only changes how the numbers are shown: without it, the large totals come out as `1.307041e+08` (the tip of [lecture 11, section 2.4](./11-select-and-calculate.md#totals-on-a-column))."
+msgstr "Първият ред на блока променя само начина, по който се показват числата: без него големите суми излизат като `1.307041e+08` (съветът от [лекция 11, раздел 2.4](./11-select-and-calculate.md#totals-on-a-column))."
+
+#. heading 3
+#: site/lectures/13-grouping.md:559
+msgid "2.5. Counts: `aggfunc=\"count\"`"
+msgstr "2.5. Бройки: `aggfunc=\"count\"`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:561
+msgid "With `aggfunc=\"count\"`, each cell is the number of loans: a two-way `PROC FREQ` (`tables product * stage`). `count` counts the values of the column in `values`, so take a column that is never empty, such as `loan_id` ([section 1.4](#size-or-count)):"
+msgstr "С `aggfunc=\"count\"` всяка клетка е броят на кредитите: двумерен `PROC FREQ` (`tables product * stage`). `count` брои стойностите на колоната от `values`, затова вземете колона, която никога не е празна, например `loan_id` ([раздел 1.4](#size-or-count)):"
+
+#. paragraph
+#: site/lectures/13-grouping.md:572
+msgid "The corner is 400: all the loans. (pandas also has [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html), which makes the same count table. We do not need it: `pivot_table` does it.)"
+msgstr "Ъгълът е 400: всички кредити. (pandas има и [`crosstab`](https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html), който прави същата таблица с бройки. Не ни трябва: `pivot_table` го прави.)"
+
+#. heading 3
+#: site/lectures/13-grouping.md:576
+msgid "2.6. By month: `balances_monthly.csv`"
+msgstr "2.6. По месеци: `balances_monthly.csv`"
+
+#. paragraph
+#: site/lectures/13-grouping.md:578
+msgid "A report over time groups by the date. `data/balances_monthly.csv` has the outstanding and the days past due of each loan at 12 month ends. It has no currency column, so the USD loans come from `loans.csv` with `isin`, as in the homework of session 11. Then one `groupby` on `month_end` gives one row for each month:"
+msgstr "Отчет във времето групира по датата. `data/balances_monthly.csv` съдържа непогасената сума и дните просрочие на всеки кредит към 12 края на месец. В него няма колона за валутата, затова USD кредитите идват от `loans.csv` с `isin`, както в домашното от занятие 11. После един `groupby` по `month_end` дава по един ред за всеки месец:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:595
+msgid "The month ends are text in the form `YYYY-MM-DD`, so the order of the text is the order of the dates. The last month, 2026-09-30, is the date of `loans.csv`: the same 400 loans and the same total, from another file."
+msgstr "Краищата на месеците са текст във формата `YYYY-MM-DD`, затова редът на текста е редът на датите. Последният месец, 2026-09-30, е датата на `loans.csv`: същите 400 кредита и същата сума, от друг файл."
+
+#. heading 3
+#: site/lectures/13-grouping.md:599
+msgid "2.7. The trap: a total over months"
+msgstr "2.7. Капанът: обща сума по месеци"
+
+#. paragraph
+#: site/lectures/13-grouping.md:601
+msgid "A balance is a picture of one day. The balance of September plus the balance of August is not a real amount: the same loans are counted twice. So the totals **row** of a table by month is meaningless. The DPD bands of session 11, by month, with `margins=True`:"
+msgstr "Салдото е снимка на един ден. Салдото от септември плюс салдото от август не е реална сума: едни и същи кредити се броят два пъти. Затова **редът** с общите суми на таблица по месеци няма смисъл. Интервалите на дните просрочие от занятие 11, по месеци, с `margins=True`:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:620
+msgid "The portfolio is about 131 million, not 1.48 billion. The totals **column** is right: in each month it adds up the bands of the same day. So keep the column and remove the row, with `drop` and `index=` (the row labels to remove):"
+msgstr "Портфейлът е около 131 милиона, а не 1.48 милиарда. **Колоната** с общите суми е вярна: във всеки месец тя събира интервалите от един и същи ден. Затова запазете колоната и махнете реда, с `drop` и `index=` (етикетите на редовете, които се махат):"
+
+#. paragraph
+#: site/lectures/13-grouping.md:639
+msgid "The same in another way: no `margins`, and the totals column with `report.sum(axis=1)` ([lecture 11, section 2.5](./11-select-and-calculate.md#across-a-row-axis-1))."
+msgstr "Същото по друг начин: без `margins`, а колоната с общите суми с `report.sum(axis=1)` ([лекция 11, раздел 2.5](./11-select-and-calculate.md#across-a-row-axis-1))."
+
+#. heading 3
+#: site/lectures/13-grouping.md:642
+msgid "2.8. The trap: two levels of column names"
+msgstr "2.8. Капанът: имена на колони на две нива"
+
+#. paragraph
+#: site/lectures/13-grouping.md:644
+msgid "`values` and `aggfunc` can also take a list. Then each column of the result has a name in **two parts**, for example (`sum`, `1`): the function and the stage."
+msgstr "`values` и `aggfunc` могат да получат и list. Тогава всяка колона на резултата има име от **две части**, например (`sum`, `1`): функцията и етапа."
+
+#. paragraph
+#: site/lectures/13-grouping.md:655
+msgid "These names are hard to use: `table[\"sum\"][1]` and not `table[\"sum_1\"]`, and the table is hard to write to Excel. Keep **one value and one function** in each pivot table; for two figures, make two tables (as in case 2)."
+msgstr "С тези имена се работи трудно: `table[\"sum\"][1]`, а не `table[\"sum_1\"]`, и таблицата трудно се записва в Excel. Дръжте **една стойност и една функция** във всяка pivot table; за две числа направете две таблици (както в казус 2)."
+
+#. box title
+#: site/lectures/13-grouping.md:659
+msgid "Advanced: flatten the column names"
+msgstr "За напреднали: едно ниво на имената на колоните"
+
+#. paragraph
+#: site/lectures/13-grouping.md:660
+msgid "If you really need one table, join the two parts of each name into one text:"
+msgstr "Ако наистина ви трябва една таблица, слепете двете части на всяко име в един текст:"
+
+#. paragraph
+#: site/lectures/13-grouping.md:666
+msgid "The columns are then `count_1`, `count_2`, ..., `sum_3`."
+msgstr "Тогава колоните са `count_1`, `count_2`, ..., `sum_3`."
+
+#. heading 2
+#: site/lectures/13-grouping.md:669
+msgid "Practice 2: case 2, the monthly DPD report"
+msgstr "Упражнение 2: казус 2, месечният отчет на дните просрочие"
+
+#. paragraph
+#: site/lectures/13-grouping.md:671
+msgid "**Case 2** - `case2-monthly-dpd-report.ipynb` (in the same folder as case 1), **40 min**: the monthly report of the loans that are paid late. The amounts in EUR and the DPD bands (the code of session 11 is given); the loans and the total of each month; the share of each loan in its month (`transform`); the report table month x DPD band with a total column (`pivot_table`); the same with the number of loans; the 90+ share of each month; and the reconciliation of the report with the totals of the months (7 steps)."
+msgstr "**Казус 2** - `case2-monthly-dpd-report.ipynb` (в същата папка като казус 1), **40 мин**: месечният отчет на кредитите, които се плащат със закъснение. Сумите в EUR и интервалите на дните просрочие (кодът от занятие 11 е даден); кредитите и сумата на всеки месец; делът на всеки кредит в неговия месец (`transform`); таблицата за отчет месец x интервал на дните просрочие с колона за общата сума (`pivot_table`); същото с броя на кредитите; делът на 90+ за всеки месец; и сверката на отчета със сумите на месеците (7 стъпки)."
+
+#. paragraph
+#: site/lectures/13-grouping.md:679
+msgid "Then we discuss the errors and the different solutions (about 7 min)."
+msgstr "После обсъждаме грешките и различните решения (около 7 мин)."
+
+#. heading 2
+#: site/lectures/13-grouping.md:681
+msgid "3. Summary"
+msgstr "3. Обобщение"
+
+#. table cell
+#: site/lectures/13-grouping.md:683
+msgid "Topic"
+msgstr "Тема"
+
+#. table cell
+#: site/lectures/13-grouping.md:683
+msgid "Remember"
+msgstr "Запомнете"
+
+#. table cell
+#: site/lectures/13-grouping.md:685
+msgid "[`df.groupby(\"key\")[\"col\"].sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) = `GROUP BY`; split, apply, combine; the result is sorted by the key"
+msgstr "[`df.groupby(\"key\")[\"col\"].sum()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) = `GROUP BY`; разделяне, изчисляване, събиране; резултатът е сортиран по ключа"
+
+#. table cell
+#: site/lectures/13-grouping.md:686
+msgid "[`agg(n=(\"loan_id\", \"count\"), total=(\"outstanding_eur\", \"sum\"))`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.agg.html) = several aggregates with `AS`"
+msgstr "[`agg(n=(\"loan_id\", \"count\"), total=(\"outstanding_eur\", \"sum\"))`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.agg.html) = няколко агрегатни функции с `AS`"
+
+#. table cell
+#: site/lectures/13-grouping.md:687
+msgid "Several keys"
+msgstr "Няколко ключа"
+
+#. table cell
+#: site/lectures/13-grouping.md:687
+msgid "`groupby([\"product\", \"stage\"])`: only the pairs that are in the data; `as_index=False` (or `reset_index()`) for a flat table"
+msgstr "`groupby([\"product\", \"stage\"])`: само двойките, които ги има в данните; `as_index=False` (или `reset_index()`) за плоска таблица"
+
+#. table cell
+#: site/lectures/13-grouping.md:688
+msgid "Counting"
+msgstr "Броене"
+
+#. table cell
+#: site/lectures/13-grouping.md:688
+msgid "`size()` = `COUNT(*)`, every row; `count()` = `COUNT(col)`, only the values that are not empty"
+msgstr "`size()` = `COUNT(*)`, всеки ред; `count()` = `COUNT(col)`, само стойностите, които не са празни"
+
+#. table cell
+#: site/lectures/13-grouping.md:689
+msgid "Empty key"
+msgstr "Празен ключ"
+
+#. table cell
+#: site/lectures/13-grouping.md:689
+msgid "dropped without a warning; `dropna=False` keeps it (SAS `MISSING`); check the total"
+msgstr "отпада без предупреждение; `dropna=False` го запазва (SAS `MISSING`); проверете общата сума"
+
+#. table cell
+#: site/lectures/13-grouping.md:690
+msgid "a mask on the grouped result: `n[n > 60]`"
+msgstr "маска върху групирания резултат: `n[n > 60]`"
+
+#. table cell
+#: site/lectures/13-grouping.md:691
+msgid "Weighted average"
+msgstr "Претеглена средна"
+
+#. table cell
+#: site/lectures/13-grouping.md:691
+msgid "a helper column `rate x outstanding`, then `sum / sum` in each group"
+msgstr "помощна колона `rate x outstanding`, после `sum / sum` във всяка група"
+
+#. table cell
+#: site/lectures/13-grouping.md:692
+msgid "[`transform(\"sum\")`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.transform.html): the group total on every row = `SUM() OVER (PARTITION BY ...)`; `agg` is one row per group - never a new column"
+msgstr "[`transform(\"sum\")`](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.transform.html): сумата на групата на всеки ред = `SUM() OVER (PARTITION BY ...)`; `agg` е по един ред за група - никога нова колона"
+
+#. table cell
+#: site/lectures/13-grouping.md:693
+msgid "[`pivot_table(index=, columns=, values=, aggfunc=, fill_value=0)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) = `PROC TABULATE`; `aggfunc=\"count\"` = a two-way `PROC FREQ`"
+msgstr "[`pivot_table(index=, columns=, values=, aggfunc=, fill_value=0)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html) = `PROC TABULATE`; `aggfunc=\"count\"` = двумерен `PROC FREQ`"
+
+#. table cell
+#: site/lectures/13-grouping.md:694
+msgid "Totals"
+msgstr "Общи суми"
+
+#. table cell
+#: site/lectures/13-grouping.md:694
+msgid "`margins=True, margins_name=\"Total\"`; over months the totals row is meaningless: `drop(index=\"Total\")`"
+msgstr "`margins=True, margins_name=\"Total\"`; по месеци редът с общите суми няма смисъл: `drop(index=\"Total\")`"
+
+#. table cell
+#: site/lectures/13-grouping.md:695
+msgid "One figure per table"
+msgstr "Едно число на таблица"
+
+#. table cell
+#: site/lectures/13-grouping.md:695
+msgid "a list in `values` or `aggfunc` gives two-level column names"
+msgstr "list във `values` или `aggfunc` дава имена на колони на две нива"
+
+#. heading 2
+#: site/lectures/13-grouping.md:697
+msgid "Homework"
+msgstr "Домашно"
+
+#. paragraph
+#: site/lectures/13-grouping.md:699
+msgid "`13-grouping/homework.ipynb` (in the homework repository): **the ratings by month** - on `data/ratings_history.csv`: the number of clients of each month; the clients by month and rating (`pivot_table`); the average rating of each month; the share of the weak ratings (8 - 10) of each month; and the reconciliation of the last month with `clients.csv`. Every check must print `OK`."
+msgstr "`13-grouping/homework.ipynb` (в Homework repository): **рейтингите по месеци** - върху `data/ratings_history.csv`: броят на клиентите във всеки месец; клиентите по месец и рейтинг (`pivot_table`); средният рейтинг на всеки месец; делът на слабите рейтинги (8 - 10) във всеки месец; и сверката на последния месец с `clients.csv`. Всяка проверка трябва да покаже `OK`."
+
+#. paragraph
+#: site/lectures/13-grouping.md:705
+msgid "The steps of the cases you did not finish in class."
+msgstr "Стъпките на казусите, които не сте завършили в час."
