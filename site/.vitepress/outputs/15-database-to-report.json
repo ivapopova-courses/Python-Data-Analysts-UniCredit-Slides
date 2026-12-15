@@ -1,0 +1,324 @@
+{
+ "54600777": [
+  {
+   "kind": "log",
+   "text": "(400, 16)"
+  },
+  {
+   "kind": "log",
+   "text": "['loan_id', 'client_id', 'product', 'currency', 'start_date', 'maturity_date', 'amount', 'outstanding', 'interest_rate', 'days_past_due', 'stage', 'segment', 'region', 'rating', 'pd_min', 'pd_max']"
+  }
+ ],
+ "78503823": [
+  {
+   "kind": "log",
+   "text": "loan_id            str"
+  },
+  {
+   "kind": "log",
+   "text": "start_date         str"
+  },
+  {
+   "kind": "log",
+   "text": "outstanding    float64"
+  },
+  {
+   "kind": "log",
+   "text": "dtype: object"
+  }
+ ],
+ "a395280b": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>segment</th>\n      <th>loans</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>corporate</td>\n      <td>15</td>\n      <td>13069454.43</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>retail</td>\n      <td>38</td>\n      <td>961693.07</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>sme</td>\n      <td>19</td>\n      <td>6536974.85</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "540f0478": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>name</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>clients</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>rating_scale</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>loans</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>ratings_history</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "731d45ac": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>rating</th>\n      <th>grade</th>\n      <th>pd_min</th>\n      <th>pd_max</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>1</td>\n      <td>AAA</td>\n      <td>0.0000</td>\n      <td>0.0005</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>2</td>\n      <td>AA</td>\n      <td>0.0005</td>\n      <td>0.0010</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>3</td>\n      <td>A</td>\n      <td>0.0010</td>\n      <td>0.0025</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>4</td>\n      <td>BBB</td>\n      <td>0.0025</td>\n      <td>0.0060</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>5</td>\n      <td>BB</td>\n      <td>0.0060</td>\n      <td>0.0150</td>\n    </tr>\n    <tr>\n      <th>5</th>\n      <td>6</td>\n      <td>B</td>\n      <td>0.0150</td>\n      <td>0.0400</td>\n    </tr>\n    <tr>\n      <th>6</th>\n      <td>7</td>\n      <td>CCC</td>\n      <td>0.0400</td>\n      <td>0.1000</td>\n    </tr>\n    <tr>\n      <th>7</th>\n      <td>8</td>\n      <td>CC</td>\n      <td>0.1000</td>\n      <td>0.2500</td>\n    </tr>\n    <tr>\n      <th>8</th>\n      <td>9</td>\n      <td>C</td>\n      <td>0.2500</td>\n      <td>0.9999</td>\n    </tr>\n    <tr>\n      <th>9</th>\n      <td>10</td>\n      <td>D</td>\n      <td>1.0000</td>\n      <td>1.0000</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "e71ed654": [
+  {
+   "kind": "log",
+   "text": "(400, 6)"
+  },
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>client_id</th>\n      <th>product</th>\n      <th>currency</th>\n      <th>outstanding</th>\n      <th>stage</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>C0080</td>\n      <td>investment</td>\n      <td>EUR</td>\n      <td>1044231.30</td>\n      <td>1</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>C0132</td>\n      <td>investment</td>\n      <td>EUR</td>\n      <td>651927.30</td>\n      <td>2</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>C0084</td>\n      <td>credit_card</td>\n      <td>EUR</td>\n      <td>644.25</td>\n      <td>2</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "335ce3d8": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>rating</th>\n      <th>grade</th>\n      <th>description</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>8</td>\n      <td>CC</td>\n      <td>very high risk</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>9</td>\n      <td>C</td>\n      <td>near default</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>10</td>\n      <td>D</td>\n      <td>default</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "f744fcf8": [
+  {
+   "kind": "log",
+   "text": "72 EUR loans, 20568122.35 EUR"
+  },
+  {
+   "kind": "log",
+   "text": "5 USD loans"
+  }
+ ],
+ "e0db1953": [
+  {
+   "kind": "log",
+   "text": "SELECT client_id, segment, region FROM clients WHERE region = 'Sofia'"
+  },
+  {
+   "kind": "log",
+   "text": "16"
+  }
+ ],
+ "90cbb280": [
+  {
+   "kind": "log",
+   "text": "SELECT client_id, segment, region FROM clients WHERE region = 'O'Brien'"
+  },
+  {
+   "kind": "error",
+   "text": "Traceback (most recent call last):"
+  },
+  {
+   "kind": "error",
+   "text": "  File \"/lib/python3.14/site-packages/pandas/io/sql.py\", line 2702, in execute"
+  },
+  {
+   "kind": "error",
+   "text": "    cur.execute(sql, *args)"
+  },
+  {
+   "kind": "error",
+   "text": "    ~~~~~~~~~~~^^^^^^^^^^^^"
+  },
+  {
+   "kind": "error",
+   "text": "sqlite3.OperationalError: near \"Brien\": syntax error"
+  },
+  {
+   "kind": "error",
+   "text": ""
+  },
+  {
+   "kind": "error",
+   "text": "The above exception was the direct cause of the following exception:"
+  },
+  {
+   "kind": "error",
+   "text": ""
+  },
+  {
+   "kind": "error",
+   "text": "Traceback (most recent call last):"
+  },
+  {
+   "kind": "error",
+   "text": "  File \"<example>\", line 7, in <module>"
+  },
+  {
+   "kind": "error",
+   "text": "  File \"/lib/python3.14/site-packages/pandas/io/sql.py\", line 702, in read_sql"
+  },
+  {
+   "kind": "error",
+   "text": "    return pandas_sql.read_query("
+  },
+  {
+   "kind": "error",
+   "text": "           ~~~~~~~~~~~~~~~~~~~~~^"
+  },
+  {
+   "kind": "error",
+   "text": "        sql,"
+  },
+  {
+   "kind": "error",
+   "text": "        ^^^^"
+  },
+  {
+   "kind": "error",
+   "text": "    ...<6 lines>..."
+  },
+  {
+   "kind": "error",
+   "text": "        dtype=dtype,"
+  },
+  {
+   "kind": "error",
+   "text": "        ^^^^^^^^^^^^"
+  },
+  {
+   "kind": "error",
+   "text": "    )"
+  },
+  {
+   "kind": "error",
+   "text": "    ^"
+  },
+  {
+   "kind": "error",
+   "text": "  File \"/lib/python3.14/site-packages/pandas/io/sql.py\", line 2766, in read_query"
+  },
+  {
+   "kind": "error",
+   "text": "    cursor = self.execute(sql, params)"
+  },
+  {
+   "kind": "error",
+   "text": "  File \"/lib/python3.14/site-packages/pandas/io/sql.py\", line 2714, in execute"
+  },
+  {
+   "kind": "error",
+   "text": "    raise ex from exc"
+  },
+  {
+   "kind": "error",
+   "text": "pandas.errors.DatabaseError: Execution failed on sql 'SELECT client_id, segment, region FROM clients WHERE region = 'O'Brien'': near \"Brien\": syntax error"
+  }
+ ],
+ "47bce362": [
+  {
+   "kind": "log",
+   "text": "O'Brien -> 0 clients"
+  },
+  {
+   "kind": "log",
+   "text": "x' OR '1'='1 -> 0 clients"
+  }
+ ],
+ "09b8f149": [
+  {
+   "kind": "log",
+   "text": "datetime64[us]"
+  },
+  {
+   "kind": "log",
+   "text": "111 loans started in 2026"
+  }
+ ],
+ "91ec02d6": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>loan_id</th>\n      <th>client_id</th>\n      <th>segment</th>\n      <th>region</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>L000001</td>\n      <td>C0080</td>\n      <td>corporate</td>\n      <td>Varna</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>L000002</td>\n      <td>C0132</td>\n      <td>corporate</td>\n      <td>Pleven</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>L000003</td>\n      <td>C0084</td>\n      <td>retail</td>\n      <td>Stara Zagora</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "bb2b137d": [
+  {
+   "kind": "log",
+   "text": "216.2"
+  },
+  {
+   "kind": "log",
+   "text": "200.0"
+  }
+ ],
+ "4451f606": [
+  {
+   "kind": "log",
+   "text": "SQL, plain SUM:  131,370,708.60"
+  },
+  {
+   "kind": "log",
+   "text": "SQL, CASE WHEN:  130,704,092.80"
+  },
+  {
+   "kind": "log",
+   "text": "pandas, in EUR:  130,704,092.83"
+  }
+ ],
+ "ac23b6db": [
+  {
+   "kind": "log",
+   "text": "portfolio_2026-09-30.xlsx"
+  },
+  {
+   "kind": "log",
+   "text": "150 ratings at 2026-09-30"
+  }
+ ],
+ "6995920b": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>currency</th>\n      <th>outstanding</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>EUR</td>\n      <td>126,589,180.48</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>USD</td>\n      <td>4,781,528.12</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  },
+  {
+   "kind": "log",
+   "text": "126589180.47999991"
+  }
+ ],
+ "f00c79d6": [
+  {
+   "kind": "log",
+   "text": "6.01"
+  },
+  {
+   "kind": "log",
+   "text": "6.0"
+  }
+ ],
+ "3f5779b7": [
+  {
+   "kind": "log",
+   "text": "1133440.29"
+  },
+  {
+   "kind": "log",
+   "text": "1133440.19"
+  }
+ ],
+ "a90b5310": [
+  {
+   "kind": "html",
+   "text": "<style type=\"text/css\">\n</style>\n<table id=\"T_d23e5\">\n  <thead>\n    <tr>\n      <th class=\"blank level0\" >&nbsp;</th>\n      <th id=\"T_d23e5_level0_col0\" class=\"col_heading level0 col0\" >segment</th>\n      <th id=\"T_d23e5_level0_col1\" class=\"col_heading level0 col1\" >outstanding_eur</th>\n      <th id=\"T_d23e5_level0_col2\" class=\"col_heading level0 col2\" >share</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th id=\"T_d23e5_level0_row0\" class=\"row_heading level0 row0\" >0</th>\n      <td id=\"T_d23e5_row0_col0\" class=\"data row0 col0\" >corporate</td>\n      <td id=\"T_d23e5_row0_col1\" class=\"data row0 col1\" >92,978,742.48</td>\n      <td id=\"T_d23e5_row0_col2\" class=\"data row0 col2\" >71.1%</td>\n    </tr>\n    <tr>\n      <th id=\"T_d23e5_level0_row1\" class=\"row_heading level0 row1\" >1</th>\n      <td id=\"T_d23e5_row1_col0\" class=\"data row1 col0\" >retail</td>\n      <td id=\"T_d23e5_row1_col1\" class=\"data row1 col1\" >6,735,984.82</td>\n      <td id=\"T_d23e5_row1_col2\" class=\"data row1 col2\" >5.2%</td>\n    </tr>\n    <tr>\n      <th id=\"T_d23e5_level0_row2\" class=\"row_heading level0 row2\" >2</th>\n      <td id=\"T_d23e5_row2_col0\" class=\"data row2 col0\" >sme</td>\n      <td id=\"T_d23e5_row2_col1\" class=\"data row2 col1\" >30,989,365.53</td>\n      <td id=\"T_d23e5_row2_col2\" class=\"data row2 col2\" >23.7%</td>\n    </tr>\n  </tbody>\n</table>\n"
+  }
+ ],
+ "d479deb4": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>Unnamed: 0</th>\n      <th>segment</th>\n      <th>loans</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>0</td>\n      <td>corporate</td>\n      <td>54</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>1</td>\n      <td>retail</td>\n      <td>242</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>2</td>\n      <td>sme</td>\n      <td>104</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "18d52b1a": [
+  {
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>segment</th>\n      <th>loans</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>corporate</td>\n      <td>54</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>retail</td>\n      <td>242</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>sme</td>\n      <td>104</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+  }
+ ],
+ "f468d577": [
+  {
+   "kind": "log",
+   "text": "written"
+  }
+ ],
+ "25fdc39d": [
+  {
+   "kind": "log",
+   "text": "['by segment', 'by product']"
+  },
+  {
+   "kind": "log",
+   "text": "by segment 600"
+  },
+  {
+   "kind": "log",
+   "text": "by product 600"
+  }
+ ],
+ "a015a638": [
+  {
+   "kind": "log",
+   "text": "Saved: portfolio_2026-09-30.xlsx"
+  }
+ ]
+}
