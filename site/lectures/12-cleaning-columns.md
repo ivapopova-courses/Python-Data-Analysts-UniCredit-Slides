@@ -177,11 +177,11 @@ The regex grammar: `[ -]` (one of these characters), `\d`, `{n}`, `^`, `|`, and
 :::
 
 [`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html)
-is `re.sub` on every value. Here the pattern is `r"[ -]"`, "a space or a dash",
-and the new text is `""`, the empty text. So every space and every dash in the
-value is replaced by nothing, that is, it is removed: `"810224 2315"` becomes
-`"8102242315"`. It is Oracle `REGEXP_REPLACE`, and SAS `COMPRESS(egn, ' -')` (or
-`PRXCHANGE`).
+is `re.sub` on every value: it replaces each match of `pattern` with the text
+`new`. For the EGN we write `str.replace(r"[ -]", "", regex=True)`: the pattern
+`r"[ -]"` means "a space or a dash", and `new` is `""`, so each space and dash is
+removed. With `"/"` as `new`, `"810224 2315"` would become `"810224/2315"`. It is
+Oracle `REGEXP_REPLACE`, and SAS `COMPRESS(egn, ' -')` (or `PRXCHANGE`).
 
 **The trap: `regex=True`.** Without it, the pattern is **plain text**: pandas
 looks for the 4 characters `[ -]`, finds them nowhere, and changes nothing - with

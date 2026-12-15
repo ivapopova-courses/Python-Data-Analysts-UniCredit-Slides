@@ -210,8 +210,8 @@ msgstr "Граматиката на regex: `[ -]` (един от тези зна
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:179
-msgid "[`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) is `re.sub` on every value. Here the pattern is `r\"[ -]\"`, \"a space or a dash\", and the new text is `\"\"`, the empty text. So every space and every dash in the value is replaced by nothing, that is, it is removed: `\"810224 2315\"` becomes `\"8102242315\"`. It is Oracle `REGEXP_REPLACE`, and SAS `COMPRESS(egn, ' -')` (or `PRXCHANGE`)."
-msgstr "[`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) е `re.sub` върху всяка стойност. Тук pattern-ът е `r\"[ -]\"`, \"интервал или тире\", а новият текст е `\"\"`, празният текст. Така всеки интервал и всяко тире в стойността се заменя с нищо, тоест се маха: `\"810224 2315\"` става `\"8102242315\"`. Това е Oracle `REGEXP_REPLACE` и SAS `COMPRESS(egn, ' -')` (или `PRXCHANGE`)."
+msgid "[`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) is `re.sub` on every value: it replaces each match of `pattern` with the text `new`. For the EGN we write `str.replace(r\"[ -]\", \"\", regex=True)`: the pattern `r\"[ -]\"` means \"a space or a dash\", and `new` is `\"\"`, so each space and dash is removed. With `\"/\"` as `new`, `\"810224 2315\"` would become `\"810224/2315\"`. It is Oracle `REGEXP_REPLACE`, and SAS `COMPRESS(egn, ' -')` (or `PRXCHANGE`)."
+msgstr "[`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) е `re.sub` върху всяка стойност: заменя всяко съвпадение на `pattern` с текста `new`. За ЕГН-то пишем `str.replace(r\"[ -]\", \"\", regex=True)`: pattern-ът `r\"[ -]\"` означава \"интервал или тире\", а `new` е `\"\"`, така че всеки интервал и тире се маха. С `\"/\"` за `new` `\"810224 2315\"` би станало `\"810224/2315\"`. Това е Oracle `REGEXP_REPLACE` и SAS `COMPRESS(egn, ' -')` (или `PRXCHANGE`)."
 
 #. paragraph
 #: site/lectures/12-cleaning-columns.md:186
@@ -957,6 +957,9 @@ msgstr "`12-cleaning-columns/homework.ipynb` (в Homework repository): **рег�
 #: site/lectures/12-cleaning-columns.md:848
 msgid "The steps of the cases you did not finish in class."
 msgstr "Стъпките на казусите, които не сте завършили в час."
+
+#~ msgid "[`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) is `re.sub` on every value. Here the pattern is `r\"[ -]\"`, \"a space or a dash\", and the new text is `\"\"`, the empty text. So every space and every dash in the value is replaced by nothing, that is, it is removed: `\"810224 2315\"` becomes `\"8102242315\"`. It is Oracle `REGEXP_REPLACE`, and SAS `COMPRESS(egn, ' -')` (or `PRXCHANGE`)."
+#~ msgstr "[`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) е `re.sub` върху всяка стойност. Тук pattern-ът е `r\"[ -]\"`, \"интервал или тире\", а новият текст е `\"\"`, празният текст. Така всеки интервал и всяко тире в стойността се заменя с нищо, тоест се маха: `\"810224 2315\"` става `\"8102242315\"`. Това е Oracle `REGEXP_REPLACE` и SAS `COMPRESS(egn, ' -')` (или `PRXCHANGE`)."
 
 #~ msgid "[`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) is `re.sub` on every value: the pattern `r\"[ -]\"` means \"a space or a dash\", and each one is replaced by `\"\"`, that is removed. It is Oracle `REGEXP_REPLACE`, and SAS `COMPRESS(egn, ' -')` (or `PRXCHANGE`)."
 #~ msgstr "[`str.replace(pattern, new, regex=True)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.str.replace.html) е `re.sub` върху всяка стойност: pattern-ът `r\"[ -]\"` означава \"интервал или тире\" и всеки от тях се заменя с `\"\"`, тоест се маха. Това е Oracle `REGEXP_REPLACE` и SAS `COMPRESS(egn, ' -')` (или `PRXCHANGE`)."
