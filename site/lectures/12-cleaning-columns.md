@@ -74,9 +74,6 @@ last line, and it reads its file again because it starts from zero.
 
 ## 1. Demo 1: text columns - the EGN and the phones {#demo-1}
 
-**Part 1 of the session.** A short demo (about 25 min), then you solve
-[case 1](#practice-1) alone.
-
 ### 1.1. Codes are text: `dtype=str` and `zfill` {#codes-are-text}
 
 ::: tip Already done in session 10
