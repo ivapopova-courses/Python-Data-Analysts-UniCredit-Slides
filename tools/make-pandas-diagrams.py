@@ -1,4 +1,4 @@
-"""The pandas diagrams of lectures 9 and 11 (EN + BG), in the style of numpy-array-dimensions.svg.
+"""The pandas diagrams of lectures 9, 11 and 13 (EN + BG), in the style of numpy-array-dimensions.svg.
 
 Run: python tools/make-pandas-diagrams.py
 """
@@ -69,6 +69,10 @@ T = {
         "rows": "rows: a mask (True / False)", "colsl": "columns: a list of names",
         "res": "the result", "keep": "True = keep the row",
         "stay": "the labels stay: 1, 2, 7, ..., 11", "lshape": "shape (77, 3)",
+        "g_title": "groupby in three steps: split, apply, combine",
+        "g_desc": "small.groupby('product')['outstanding'].sum(): the five loans are split into one group for each product (consumer: L2, L4; mortgage: L1, L3; overdraft: L5); sum runs in each group (500, 12000, 100); the results are combined into one Series with the product as the label, sorted by the product. In SQL: SELECT product, SUM(outstanding) FROM small GROUP BY product.",
+        "split": "1. split", "apply": "2. apply: sum", "combine": "3. combine",
+        "gkey": "the key: product", "glabel": "the product is the label",
     },
     "bg": {
         "s_title": "Series в pandas", "s_desc": "NumPy array има само позиции 0, 1, 2. Series има същите стойности, плюс етикет за всяка стойност (index), име и dtype.",
@@ -85,6 +89,10 @@ T = {
         "rows": "редове: маска (True / False)", "colsl": "колони: list от имена",
         "res": "резултатът", "keep": "True = редът остава",
         "stay": "етикетите остават: 1, 2, 7, ..., 11", "lshape": "shape (77, 3)",
+        "g_title": "groupby в три стъпки: разделяне, изчисляване, събиране",
+        "g_desc": "small.groupby('product')['outstanding'].sum(): петте кредита се разделят на по една група за всеки продукт (consumer: L2, L4; mortgage: L1, L3; overdraft: L5); sum се изчислява във всяка група (500, 12000, 100); резултатите се събират в една Series с продукта като етикет, сортирана по продукта. В SQL: SELECT product, SUM(outstanding) FROM small GROUP BY product.",
+        "split": "1. разделяне", "apply": "2. sum в групата", "combine": "3. събиране",
+        "gkey": "ключът: product", "glabel": "продуктът е етикетът",
     },
 }
 
@@ -274,10 +282,75 @@ def loc_isin(t):
     return s + "</svg>\n"
 
 
+def groupby(t):
+    W, H = 820, 420
+    s = HEAD.format(w=W, h=H, title=t["g_title"], desc=t["g_desc"])
+    s += f'  <rect class="panel" x="20" y="20" width="{W - 40}" height="{H - 40}" rx="8"/>\n'
+    s += text("big", W / 2, 54, 'small.groupby("product")["outstanding"].sum()')
+    rows = [("L1", "mortgage", 5000), ("L2", "consumer", 300), ("L3", "mortgage", 7000),
+            ("L4", "consumer", 200), ("L5", "overdraft", 100)]
+    colors = {"consumer": "#534AB7", "mortgage": "#0F6E56", "overdraft": ORANGE}
+    # the table
+    x0, y0, hh, h = 40, 110, 26, 26
+    cols = [("loan_id", 60), ("product", 90), ("outstanding", 90)]
+    s += text("code", x0, y0 - 14, "small", "start")
+    x = x0
+    for name, w in cols:
+        s += box("hdr", x, y0, w, hh, name, "hval")
+        x += w
+    for i, (lid, prod, out) in enumerate(rows):
+        y = y0 + hh + h * i
+        s += box("cell", x0, y, 60, h, lid, "val")
+        s += (f'  <rect class="cell" x="{x0 + 60}" y="{y}" width="90" height="{h}" rx="2"/>'
+              f'<text class="val" x="{x0 + 105}" y="{y + h / 2:g}" style="fill:{colors[prod]};font-weight:600">{prod}</text>\n')
+        s += box("cell", x0 + 150, y, 90, h, str(out), "val")
+    s += text("lbl", x0 + 105, y0 + hh + h * 5 + 22, t["gkey"])
+    # split: three groups
+    gx, gw = 340, 150
+    groups = [("consumer", [("L2", 300), ("L4", 200)], 500), ("mortgage", [("L1", 5000), ("L3", 7000)], 12000),
+              ("overdraft", [("L5", 100)], 100)]
+    s += text("title", gx + gw / 2, 96, t["split"])
+    s += arrow(x0 + 250, y0 + hh + h * 2.5, gx - 10, y0 + hh + h * 2.5, "#888780")
+    gy = 110
+    mids = []
+    for prod, items, total in groups:
+        c = colors[prod]
+        gh = 22 + 24 * len(items) + 6
+        s += (f'  <rect x="{gx}" y="{gy}" width="{gw}" height="{gh}" rx="6" fill="none" '
+              f'stroke="{c}" stroke-width="1.5" stroke-dasharray="5 3"/>\n')
+        s += f'  <text class="code" x="{gx + 8}" y="{gy + 15}" style="fill:{c}">{prod}</text>\n'
+        for j, (lid, out) in enumerate(items):
+            y = gy + 22 + 24 * j
+            s += box("cell", gx + 8, y, 50, 22, lid, "val")
+            s += box("cell", gx + 58, y, 84, 22, str(out), "val")
+        mids.append((gy + gh / 2, prod, items, total, c))
+        gy += gh + 14
+    # apply: the sums
+    ax = 560
+    s += text("title", ax + 30, 96, t["apply"])
+    for my, prod, items, total, c in mids:
+        s += arrow(gx + gw + 6, my, ax - 6, my, c)
+        expr = " + ".join(str(o) for _, o in items)
+        s += text("code", ax, my - 4, expr if len(items) > 1 else str(items[0][1]), "start")
+        s += f'  <text class="code" x="{ax}" y="{my + 14}" text-anchor="start" style="fill:{c};font-weight:600">= {total}</text>\n'
+    # combine: the Series
+    cx = 666
+    s += text("title", cx + 61, 96, t["combine"])
+    ry = 200
+    for i, (my, prod, items, total, c) in enumerate(mids):
+        y = ry + 26 * i
+        s += arrow(ax + 76, my, cx - 6, y + 13, c)
+        s += box("idx", cx, y, 72, 26, prod, "ival")
+        s += box("cell", cx + 72, y, 50, 26, str(total), "val")
+    s += text("lbl", cx + 61, ry + 26 * 3 + 20, t["glabel"])
+    s += text("code", W / 2, H - 38, "SQL:  SELECT product, SUM(outstanding) FROM small GROUP BY product")
+    return s + "</svg>\n"
+
+
 for lang, sub in (("en", ""), ("bg", "bg/")):
     t = T[lang]
     for name, fn in (("pandas-series", series), ("pandas-alignment", alignment), ("pandas-dataframe", dataframe),
-                     ("pandas-loc-isin", loc_isin)):
+                     ("pandas-loc-isin", loc_isin), ("pandas-groupby", groupby)):
         p = OUT / sub / f"{name}.svg"
         p.write_text(fn(t))
         print(p)

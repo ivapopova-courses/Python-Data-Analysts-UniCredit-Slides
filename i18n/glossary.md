@@ -147,3 +147,9 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | reconciliation (of totals) | сверка |
 | case (of a workshop), workshop, demo | казус, практическо занятие (workshop) at first use, демонстрация |
 | trap | капан |
+| key (of `groupby`), group | ключ, група (lecture 13, 2026-12-15) |
+| split, apply, combine (`groupby`) | разделяне, изчисляване, събиране |
+| flat table | плоска таблица |
+| share (of a total) | дял |
+| totals row, totals column | редът с общите суми, колоната с общите суми |
+| helper column | помощна колона |
