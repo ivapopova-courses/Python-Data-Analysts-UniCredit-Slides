@@ -1,0 +1,909 @@
+# Translation of site/lectures/14-joining.md into Български.
+# Edit the msgstr lines only (Poedit or any PO editor). See i18n/README.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Python for Data Analysts\n"
+"Language-Team: \n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-15\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-File: site/lectures/14-joining.md\n"
+
+#. front matter: title
+#: site/lectures/14-joining.md:2 site/lectures/14-joining.md:5
+msgid "14. Joining"
+msgstr "14. Свързване на таблици"
+
+#. html
+#: site/lectures/14-joining.md:8
+msgid "<span>Session 14</span><span>practice: <code>14-joining/</code> in the homework repository</span>"
+msgstr "<span>Занятие 14</span><span>упражнения: <code>14-joining/</code> в Homework repository</span>"
+
+#. html
+#: site/lectures/14-joining.md:9
+msgid "<span><a href=\"../sample-data\">the sample data</a></span>"
+msgstr "<span><a href=\"../sample-data\">примерните данни</a></span>"
+
+#. paragraph
+#: site/lectures/14-joining.md:12
+msgid "**Today you will learn to:**"
+msgstr "**Днес ще се научите да:**"
+
+#. paragraph
+#: site/lectures/14-joining.md:14
+msgid "join two tables on a key with `merge` (SQL `JOIN`, SAS `MERGE ... BY`), and choose which rows stay;"
+msgstr "свързвате две таблици по ключ с `merge` (SQL `JOIN`, SAS `MERGE ... BY`) и да избирате кои редове остават;"
+
+#. paragraph
+#: site/lectures/14-joining.md:15
+msgid "see which rows found a match, as with SAS `IN=`, and find the records without a match;"
+msgstr "виждате кои редове са намерили съответствие, както със SAS `IN=`, и да намирате записите без съответствие;"
+
+#. paragraph
+#: site/lectures/14-joining.md:16
+msgid "join on keys with different names, and keep two columns with the same name apart;"
+msgstr "свързвате по ключове с различни имена и да различавате две колони с едно и също име;"
+
+#. paragraph
+#: site/lectures/14-joining.md:17
+msgid "avoid the trap of a duplicated key, which adds rows and makes every sum too high;"
+msgstr "избягвате капана на дублирания ключ, който добавя редове и прави всяка сума твърде голяма;"
+
+#. paragraph
+#: site/lectures/14-joining.md:18
+msgid "put tables one under the other with `concat` (SQL `UNION ALL`, SAS `SET a b c`);"
+msgstr "слагате таблици една под друга с `concat` (SQL `UNION ALL`, SAS `SET a b c`);"
+
+#. paragraph
+#: site/lectures/14-joining.md:19
+msgid "read an error message, catch an error you expect with `try` / `except`, and stop with your own clear message with `raise`."
+msgstr "четете съобщение за грешка, да прихващате очаквана грешка с `try` / `except` и да спирате със собствено ясно съобщение с `raise`."
+
+#. paragraph
+#: site/lectures/14-joining.md:21
+msgid "Today is a **workshop** in two parts. Each part is a short demo on this page, then a case you solve alone in a notebook, then a discussion:"
+msgstr "Днес е **практическо занятие (workshop)** от две части. Всяка част е кратко демо на тази страница, после казус, който решавате сами в notebook, после обсъждане:"
+
+#. paragraph
+#: site/lectures/14-joining.md:24
+msgid "**Part 1:** [Demo 1](#demo-1) (`merge`), then [Practice 1](#practice-1) (case 1, the expected loss by segment)."
+msgstr "**Част 1:** [Демо 1](#demo-1) (`merge`), после [Упражнение 1](#practice-1) (казус 1, очакваната загуба по сегменти)."
+
+#. paragraph
+#: site/lectures/14-joining.md:26
+msgid "**Part 2:** [Demo 2](#demo-2) (`concat`, `try` / `except`, `raise`), then [Practice 2](#practice-2) (case 2, the September payments)."
+msgstr "**Част 2:** [Демо 2](#demo-2) (`concat`, `try` / `except`, `raise`), после [Упражнение 2](#practice-2) (казус 2, плащанията за септември)."
+
+#. paragraph
+#: site/lectures/14-joining.md:29
+msgid "From SQL and SAS to pandas - each loan with the segment and the rating of its client:"
+msgstr "От SQL и SAS към pandas - всеки кредит със сегмента и рейтинга на клиента си:"
+
+#. paragraph
+#: site/lectures/14-joining.md:48
+msgid "The same in pandas:"
+msgstr "Същото в pandas:"
+
+#. paragraph
+#: site/lectures/14-joining.md:58
+msgid "`merge` is the `JOIN`, `on` is the `ON` (SAS `BY`), `how=\"left\"` is the `LEFT` (SAS `if a;`), and `validate` checks the key, which neither SQL nor SAS does for you. Today we take them one by one."
+msgstr "`merge` е `JOIN`, `on` е `ON` (SAS `BY`), `how=\"left\"` е `LEFT` (SAS `if a;`), а `validate` проверява ключа - нещо, което нито SQL, нито SAS прави вместо вас. Днес ги разглеждаме едно по едно."
+
+#. box title
+#: site/lectures/14-joining.md:62
+msgid "The examples are notebook cells"
+msgstr "Примерите са клетки на notebook"
+
+#. paragraph
+#: site/lectures/14-joining.md:63
+msgid "As in [lecture 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line, and it reads its file again because it starts from zero."
+msgstr "Както в [лекция 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред и чете файла си отново, защото започва от нулата."
+
+#. heading 2
+#: site/lectures/14-joining.md:68
+msgid "1. Demo 1: `merge`"
+msgstr "1. Демо 1: `merge`"
+
+#. paragraph
+#: site/lectures/14-joining.md:70
+msgid "**Part 1 of the session.** A short demo (about 25 min), then you solve [case 1](#practice-1) alone."
+msgstr "**Част 1 от занятието.** Кратко демо (около 25 мин), после решавате сами [казус 1](#practice-1)."
+
+#. heading 3
+#: site/lectures/14-joining.md:73
+msgid "1.1. Two tables, one key: `merge`"
+msgstr "1.1. Две таблици, един ключ: `merge`"
+
+#. paragraph
+#: site/lectures/14-joining.md:75
+msgid "The data of a bank is in many tables: the loans in one, the clients in another. A report needs both on one row: the loan, and the segment of its client. The column that links the two tables is the **key**: here `client_id`, which is in both. In SQL you write a `JOIN`; in pandas it is [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html):"
+msgstr "Данните на една банка са в много таблици: кредитите в една, клиентите в друга. Един отчет има нужда и от двете на един ред: кредита и сегмента на клиента му. Колоната, която свързва двете таблици, е **ключът**: тук `client_id`, който е и в двете. В SQL пишете `JOIN`; в pandas това е [`merge`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html):"
+
+#. paragraph
+#: site/lectures/14-joining.md:85
+msgid "the table before the point is the **left** table, the one in the brackets is the **right** table;"
+msgstr "таблицата преди точката е **лявата** таблица, тази в скобите е **дясната** таблица;"
+
+#. paragraph
+#: site/lectures/14-joining.md:87
+msgid "`on` is the name of the key column;"
+msgstr "`on` е името на ключовата колона;"
+
+#. paragraph
+#: site/lectures/14-joining.md:88
+msgid "`how` says which rows stay (section 1.2); `\"left\"` keeps every row of the left table."
+msgstr "`how` казва кои редове остават (раздел 1.2); `\"left\"` запазва всеки ред на лявата таблица."
+
+#. paragraph
+#: site/lectures/14-joining.md:91
+msgid "A small example first: four loans and three clients."
+msgstr "Първо малък пример: четири кредита и трима клиенти."
+
+#. table cell
+#: site/lectures/14-joining.md:93
+msgid "loan_id"
+msgstr "loan_id"
+
+#. table cell
+#: site/lectures/14-joining.md:93 site/lectures/14-joining.md:100
+msgid "client_id"
+msgstr "client_id"
+
+#. table cell
+#: site/lectures/14-joining.md:93
+msgid "outstanding"
+msgstr "outstanding"
+
+#. table cell
+#: site/lectures/14-joining.md:100
+msgid "segment"
+msgstr "segment"
+
+#. table cell
+#: site/lectures/14-joining.md:102
+msgid "retail"
+msgstr "retail"
+
+#. table cell
+#: site/lectures/14-joining.md:103
+msgid "sme"
+msgstr "sme"
+
+#. table cell
+#: site/lectures/14-joining.md:104
+msgid "corporate"
+msgstr "corporate"
+
+#. paragraph
+#: site/lectures/14-joining.md:106
+msgid "For each loan, `merge` looks for its `client_id` in the clients, and puts the columns of that client next to the loan. L1 and L3 both get C1. L4 has the client C9, which is not in the clients: with `how=\"left\"` the loan stays, and its `segment` is empty (`NaN`)."
+msgstr "За всеки кредит `merge` търси неговия `client_id` сред клиентите и слага колоните на този клиент до кредита. L1 и L3 получават C1. L4 е на клиента C9, който го няма сред клиентите: с `how=\"left\"` кредитът остава, а неговият `segment` е празен (`NaN`)."
+
+#. paragraph
+#: site/lectures/14-joining.md:120
+msgid "Now the same on the loan portfolio: the 400 loans with their clients. A left join keeps one row for each loan, so the result has 400 rows again:"
+msgstr "Сега същото върху кредитния портфейл: 400-те кредита с клиентите им. Left join запазва по един ред за всеки кредит, така че резултатът отново има 400 реда:"
+
+#. paragraph
+#: site/lectures/14-joining.md:132
+msgid "SQL: `SELECT * FROM loans l LEFT JOIN clients c ON l.client_id = c.client_id`. SAS: a `DATA` step with `MERGE loans clients; BY client_id;` - but SAS needs both tables sorted by the key first (`PROC SORT`). `merge` does not: the order of the rows does not matter."
+msgstr "SQL: `SELECT * FROM loans l LEFT JOIN clients c ON l.client_id = c.client_id`. SAS: `DATA` step с `MERGE loans clients; BY client_id;` - но SAS иска първо и двете таблици да са сортирани по ключа (`PROC SORT`). `merge` не иска това: редът на редовете няма значение."
+
+#. heading 3
+#: site/lectures/14-joining.md:137
+msgid "1.2. Which rows stay: `how`"
+msgstr "1.2. Кои редове остават: `how`"
+
+#. paragraph
+#: site/lectures/14-joining.md:139
+msgid "`how` decides what happens to the rows that find no match. There are four kinds, the same as in SQL:"
+msgstr "`how` решава какво става с редовете, които не намират съответствие. Има четири вида, същите като в SQL:"
+
+#. table cell
+#: site/lectures/14-joining.md:142
+msgid "SQL"
+msgstr "SQL"
+
+#. table cell
+#: site/lectures/14-joining.md:142
+msgid "Which rows stay"
+msgstr "Кои редове остават"
+
+#. table cell
+#: site/lectures/14-joining.md:142
+msgid "On the small tables"
+msgstr "Върху малките таблици"
+
+#. table cell
+#: site/lectures/14-joining.md:144
+msgid "`\"inner\"` (the default)"
+msgstr "`\"inner\"` (по подразбиране)"
+
+#. table cell
+#: site/lectures/14-joining.md:144
+msgid "only the rows with a match on both sides"
+msgstr "само редовете със съответствие от двете страни"
+
+#. table cell
+#: site/lectures/14-joining.md:144
+msgid "3 rows: L1, L2, L3"
+msgstr "3 реда: L1, L2, L3"
+
+#. table cell
+#: site/lectures/14-joining.md:145
+msgid "every row of the left table"
+msgstr "всеки ред на лявата таблица"
+
+#. table cell
+#: site/lectures/14-joining.md:145
+msgid "4 rows: L4 without a segment"
+msgstr "4 реда: L4 без сегмент"
+
+#. table cell
+#: site/lectures/14-joining.md:146
+msgid "every row of the right table"
+msgstr "всеки ред на дясната таблица"
+
+#. table cell
+#: site/lectures/14-joining.md:146
+msgid "4 rows: C3 without a loan"
+msgstr "4 реда: C3 без кредит"
+
+#. table cell
+#: site/lectures/14-joining.md:147
+msgid "every row of both tables"
+msgstr "всеки ред на двете таблици"
+
+#. table cell
+#: site/lectures/14-joining.md:147
+msgid "5 rows: L4 and C3 too"
+msgstr "5 реда: и L4, и C3"
+
+#. paragraph
+#: site/lectures/14-joining.md:149
+msgid "Be careful: without `how`, `merge` makes an **inner** join, and the rows without a match are lost without a word. The outer join of the small tables shows all of them:"
+msgstr "Внимание: без `how` `merge` прави **inner** join и редовете без съответствие изчезват без никакво предупреждение. Outer join на малките таблици показва всички:"
+
+#. paragraph
+#: site/lectures/14-joining.md:162
+msgid "The side you start from matters too. Start from the **clients** and join the loans: a left join keeps every client, also the clients without a loan. So the result has 407 rows: 400 loans, plus one row for each of the 7 clients who have no loan."
+msgstr "Страната, от която започвате, също има значение. Започнете от **клиентите** и свържете кредитите: left join запазва всеки клиент, също и клиентите без кредит. Затова резултатът има 407 реда: 400 кредита плюс по един ред за всеки от 7-те клиенти, които нямат кредит."
+
+#. heading 3
+#: site/lectures/14-joining.md:175
+msgid "1.3. Did the row find a match? `indicator=True`"
+msgstr "1.3. Намери ли редът съответствие? `indicator=True`"
+
+#. paragraph
+#: site/lectures/14-joining.md:177
+msgid "In SAS you write `merge loans(in=a) clients(in=b);` and then `if a and not b;`: the variables `a` and `b` say from which table each row comes. In pandas, `indicator=True` adds a column `_merge` with the same information:"
+msgstr "В SAS пишете `merge loans(in=a) clients(in=b);` и после `if a and not b;`: променливите `a` и `b` казват от коя таблица идва всеки ред. В pandas `indicator=True` добавя колона `_merge` със същата информация:"
+
+#. table cell
+#: site/lectures/14-joining.md:181
+msgid "The row comes from"
+msgstr "Редът идва от"
+
+#. table cell
+#: site/lectures/14-joining.md:181
+msgid "SAS"
+msgstr "SAS"
+
+#. table cell
+#: site/lectures/14-joining.md:183
+msgid "both tables: the key was found"
+msgstr "двете таблици: ключът е намерен"
+
+#. table cell
+#: site/lectures/14-joining.md:184
+msgid "only the left table"
+msgstr "само лявата таблица"
+
+#. table cell
+#: site/lectures/14-joining.md:185
+msgid "only the right table"
+msgstr "само дясната таблица"
+
+#. paragraph
+#: site/lectures/14-joining.md:187
+msgid "On the small tables, with an outer join:"
+msgstr "Върху малките таблици, с outer join:"
+
+#. paragraph
+#: site/lectures/14-joining.md:198
+msgid "With `_merge`, a mask finds the rows without a match. \"The clients without a loan\" is a left join from the clients and the rows with `left_only`. This is called an **anti-join**. SQL: `LEFT JOIN ... WHERE l.loan_id IS NULL`; SAS: `if a and not b;`. In our data there are 7:"
+msgstr "С `_merge` една маска намира редовете без съответствие. \"Клиентите без кредит\" са left join от клиентите и редовете с `left_only`. Това се нарича **anti-join**. SQL: `LEFT JOIN ... WHERE l.loan_id IS NULL`; SAS: `if a and not b;`. В нашите данни те са 7:"
+
+#. paragraph
+#: site/lectures/14-joining.md:212
+msgid "Only two columns of `loans` are joined, so the result stays small. Before a report, look at `value_counts()` of `_merge`: it shows at once if rows found no match."
+msgstr "Свързват се само две колони на `loans`, така че резултатът остава малък. Преди отчет погледнете `value_counts()` на `_merge`: веднага показва дали има редове без съответствие."
+
+#. box title
+#: site/lectures/14-joining.md:216
+msgid "Check yourself: inner and outer"
+msgstr "Проверете се: inner и outer"
+
+#. paragraph
+#: site/lectures/14-joining.md:217
+msgid "How many rows does `loans.merge(clients, on=\"client_id\", how=\"inner\")` have? And with `how=\"outer\"`?"
+msgstr "Колко реда има `loans.merge(clients, on=\"client_id\", how=\"inner\")`? А с `how=\"outer\"`?"
+
+#. paragraph
+#: site/lectures/14-joining.md:220
+msgid "Answer: inner 400 - every loan finds its client, and the 7 clients without a loan are dropped. Outer 407 - the 400 loans plus one row for each of the 7 clients without a loan (`right_only`)."
+msgstr "Отговор: inner 400 - всеки кредит намира клиента си, а 7-те клиенти без кредит отпадат. Outer 407 - 400-те кредита плюс по един ред за всеки от 7-те клиенти без кредит (`right_only`)."
+
+#. heading 3
+#: site/lectures/14-joining.md:225
+msgid "1.4. Keys with different names: `left_on`, `right_on`"
+msgstr "1.4. Ключове с различни имена: `left_on`, `right_on`"
+
+#. box title
+#: site/lectures/14-joining.md:227
+msgid "Already done in session 10"
+msgstr "Вече го направихме в занятие 10"
+
+#. paragraph
+#: site/lectures/14-joining.md:228
+msgid "A file in the Cyrillic Windows encoding is read with `encoding=\"cp1251\"`: [lecture 10, section 1.6](./10-reading-and-exploring-data.md#cyrillic-text-the-files-encoding)."
+msgstr "Файл в кирилската кодировка на Windows се чете с `encoding=\"cp1251\"`: [лекция 10, раздел 1.6](./10-reading-and-exploring-data.md#cyrillic-text-the-files-encoding)."
+
+#. paragraph
+#: site/lectures/14-joining.md:232
+msgid "Often the key has another name in each table. `clients.csv` has the city of each client in the column `region` (in Latin letters); the table `regions_bg.csv` has the same cities in the column `name_en`, with their Bulgarian name `name_bg`. `left_on` gives the key of the left table, `right_on` the key of the right table. SQL: `ON c.region = r.name_en`."
+msgstr "Често ключът има различно име във всяка таблица. `clients.csv` има града на всеки клиент в колоната `region` (на латиница); таблицата `regions_bg.csv` има същите градове в колоната `name_en`, с българското им име `name_bg`. `left_on` дава ключа на лявата таблица, `right_on` - ключа на дясната. SQL: `ON c.region = r.name_en`."
+
+#. paragraph
+#: site/lectures/14-joining.md:247
+msgid "Both key columns stay in the result (`region` and `name_en`), with the same values. Drop one with `drop(columns=\"name_en\")` if you do not need it."
+msgstr "И двете ключови колони остават в резултата (`region` и `name_en`), със същите стойности. Махнете едната с `drop(columns=\"name_en\")`, ако не ви трябва."
+
+#. heading 3
+#: site/lectures/14-joining.md:250
+msgid "1.5. The same column on both sides: `suffixes`"
+msgstr "1.5. Една и съща колона от двете страни: `suffixes`"
+
+#. paragraph
+#: site/lectures/14-joining.md:252
+msgid "When both tables have a column with the same name that is **not** the key, pandas keeps both and adds `_x` (from the left) and `_y` (from the right) to the names. A payment has a currency, and its loan has a currency too. `suffixes` gives the two columns clear names:"
+msgstr "Когато двете таблици имат колона с едно и също име, която **не** е ключът, pandas запазва и двете и добавя към имената `_x` (от лявата) и `_y` (от дясната). Едно плащане има валута, и кредитът му също има валута. `suffixes` дава на двете колони ясни имена:"
+
+#. paragraph
+#: site/lectures/14-joining.md:267
+msgid "Now the two currencies can be compared row by row: P3 pays in EUR a loan in USD. Case 2 looks for these payments."
+msgstr "Сега двете валути могат да се сравнят ред по ред: P3 плаща в EUR кредит в USD. Казус 2 търси точно такива плащания."
+
+#. heading 3
+#: site/lectures/14-joining.md:270
+msgid "1.6. The trap: a duplicated key multiplies the rows"
+msgstr "1.6. Капанът: дублиран ключ умножава редовете"
+
+#. paragraph
+#: site/lectures/14-joining.md:272
+msgid "`merge` makes a row for **each pair** of rows with the same key. If a client is twice in the clients table, each of its loans is joined twice: the loan is counted twice, and its amount too. A small example: C1 applied twice, so it is twice in the table of the people."
+msgstr "`merge` прави по един ред за **всяка двойка** редове с един и същ ключ. Ако един клиент е два пъти в таблицата на клиентите, всеки негов кредит се свързва два пъти: кредитът се брои два пъти, и сумата му също. Малък пример: C1 е подал две заявления, затова е два пъти в таблицата с хората."
+
+#. paragraph
+#: site/lectures/14-joining.md:287
+msgid "The same happens on the loan portfolio. `individuals.csv`, the file of the individual clients, has three clients twice (two exact copies, and one second application). Joined to the loans, it gives 405 rows instead of 400, and the outstanding is 13,519.06 EUR too high:"
+msgstr "Същото става и върху кредитния портфейл. `individuals.csv`, файлът с клиентите физически лица, има трима клиенти по два пъти (две точни копия и едно второ заявление). Свързан с кредитите, той дава 405 реда вместо 400, а непогасената сума е с 13,519.06 EUR по-голяма:"
+
+#. paragraph
+#: site/lectures/14-joining.md:303
+msgid "Nothing warns you. SQL gives the extra rows without a word, and SAS `MERGE` writes at most a NOTE in the log. In a report this is a wrong number that looks right."
+msgstr "Нищо не ви предупреждава. SQL дава допълнителните редове без нито дума, а SAS `MERGE` пише най-много един NOTE в log-а. В отчет това е грешно число, което изглежда вярно."
+
+#. heading 3
+#: site/lectures/14-joining.md:307
+msgid "1.7. Check the key: `validate`"
+msgstr "1.7. Проверете ключа: `validate`"
+
+#. paragraph
+#: site/lectures/14-joining.md:309
+msgid "`validate` tells `merge` what the key must look like on each side. If the data does not fit, `merge` **stops with an error** instead of adding rows:"
+msgstr "`validate` казва на `merge` какъв трябва да е ключът от всяка страна. Ако данните не отговарят, `merge` **спира с грешка**, вместо да добави редове:"
+
+#. table cell
+#: site/lectures/14-joining.md:312
+msgid "The left table"
+msgstr "Лявата таблица"
+
+#. table cell
+#: site/lectures/14-joining.md:312
+msgid "The right table"
+msgstr "Дясната таблица"
+
+#. table cell
+#: site/lectures/14-joining.md:312 site/lectures/14-joining.md:518
+msgid "Example"
+msgstr "Пример"
+
+#. table cell
+#: site/lectures/14-joining.md:314 site/lectures/14-joining.md:314 site/lectures/14-joining.md:315 site/lectures/14-joining.md:316
+msgid "each key once"
+msgstr "всеки ключ веднъж"
+
+#. table cell
+#: site/lectures/14-joining.md:314
+msgid "a loan and its total payment"
+msgstr "кредит и общото му плащане"
+
+#. table cell
+#: site/lectures/14-joining.md:315 site/lectures/14-joining.md:316
+msgid "a key may repeat"
+msgstr "ключът може да се повтаря"
+
+#. table cell
+#: site/lectures/14-joining.md:315
+msgid "the loans and their clients"
+msgstr "кредитите и техните клиенти"
+
+#. table cell
+#: site/lectures/14-joining.md:316
+msgid "the clients and their loans"
+msgstr "клиентите и техните кредити"
+
+#. paragraph
+#: site/lectures/14-joining.md:318
+msgid "For the loans and the people, the right side must have each client once, so it is `\"many_to_one\"`. The same join as in section 1.6 now stops with a `MergeError` (this example stops on purpose):"
+msgstr "За кредитите и хората дясната страна трябва да има всеки клиент веднъж, затова е `\"many_to_one\"`. Същото свързване като в раздел 1.6 сега спира с `MergeError` (този пример спира нарочно):"
+
+#. paragraph
+#: site/lectures/14-joining.md:329
+msgid "Read the message from the line `MergeError`: the right table has a key that is not unique. pandas 3 (this site) also lists the first duplicated ids; pandas 2.2 does not. To see all of them, with their rows, use `duplicated` ([lecture 10, section 3.3](./10-reading-and-exploring-data.md#distinct-values-missing-values-duplicates)). With `keep=False` it marks **all** the copies, not only the second one:"
+msgstr "Четете съобщението от реда `MergeError`: дясната таблица има ключ, който не е уникален. pandas 3 (този сайт) изброява и първите дублирани id-та; pandas 2.2 - не. За да видите всички, с техните редове, използвайте `duplicated` ([лекция 10, раздел 3.3](./10-reading-and-exploring-data.md#distinct-values-missing-values-duplicates)). С `keep=False` той маркира **всички** копия, а не само второто:"
+
+#. paragraph
+#: site/lectures/14-joining.md:342
+msgid "C0056 and C0064 are exact copies; C0039 applied twice. Keep one row for each client with `drop_duplicates(subset=\"client_id\", keep=\"last\")` (the last application), and the join gives 400 rows again (case 1, step 6). Write `validate` in every join you put in a report: it costs one argument."
+msgstr "C0056 и C0064 са точни копия; C0039 е подал две заявления. Запазете по един ред за всеки клиент с `drop_duplicates(subset=\"client_id\", keep=\"last\")` (последното заявление) и свързването отново дава 400 реда (казус 1, стъпка 6). Пишете `validate` във всяко свързване, което влиза в отчет: струва един аргумент."
+
+#. heading 3
+#: site/lectures/14-joining.md:347
+msgid "1.8. A chain of joins: the expected loss"
+msgstr "1.8. Верига от свързвания: очакваната загуба"
+
+#. paragraph
+#: site/lectures/14-joining.md:349
+msgid "A report often needs three or more tables. The expected loss (EL) of a loan is `PD x LGD x outstanding`: the PD (the probability of default) comes from the rating of the client, and the LGD (the loss given default) is 45 % here. So the chain is: loans -> clients (the rating) -> the rating scale (the PD)."
+msgstr "Един отчет често има нужда от три или повече таблици. Очакваната загуба (EL, expected loss) на един кредит е `PD x LGD x outstanding`: PD (вероятността за неизпълнение) идва от рейтинга на клиента, а LGD (загубата при неизпълнение) тук е 45 %. Така веригата е: кредити -> клиенти (рейтингът) -> рейтинговата скала (PD)."
+
+#. table cell
+#: site/lectures/14-joining.md:354
+msgid "Step"
+msgstr "Стъпка"
+
+#. table cell
+#: site/lectures/14-joining.md:354
+msgid "What it does"
+msgstr "Какво прави"
+
+#. table cell
+#: site/lectures/14-joining.md:354
+msgid "Rows"
+msgstr "Редове"
+
+#. table cell
+#: site/lectures/14-joining.md:356
+msgid "the PD of each rating: the middle of its band, `(pd_min + pd_max) / 2`"
+msgstr "PD на всеки рейтинг: средата на интервала му, `(pd_min + pd_max) / 2`"
+
+#. table cell
+#: site/lectures/14-joining.md:356
+msgid "10 ratings"
+msgstr "10 рейтинга"
+
+#. table cell
+#: site/lectures/14-joining.md:357
+msgid "the loans + the clients, on `client_id`"
+msgstr "кредитите + клиентите, по `client_id`"
+
+#. table cell
+#: site/lectures/14-joining.md:358
+msgid "+ the rating scale, on `rating`"
+msgstr "+ рейтинговата скала, по `rating`"
+
+#. table cell
+#: site/lectures/14-joining.md:359
+msgid "`el_eur = pd x 0.45 x outstanding_eur` on every row"
+msgstr "`el_eur = pd x 0.45 x outstanding_eur` на всеки ред"
+
+#. table cell
+#: site/lectures/14-joining.md:360
+msgid "the sum of `el_eur` for each segment (`groupby`, session 13)"
+msgstr "сумата на `el_eur` за всеки сегмент (`groupby`, занятие 13)"
+
+#. table cell
+#: site/lectures/14-joining.md:360
+msgid "3 segments"
+msgstr "3 сегмента"
+
+#. paragraph
+#: site/lectures/14-joining.md:362
+msgid "The code, with a comment on each line:"
+msgstr "Кодът, с коментар на всеки ред:"
+
+#. paragraph
+#: site/lectures/14-joining.md:379
+msgid "The `print` line is the habit to keep: count the rows after every join. The same chain in SQL is two `LEFT JOIN`s in one `SELECT`; in SAS, two `DATA` steps with `MERGE`, each with its `PROC SORT` before."
+msgstr "Редът с `print` е навикът, който да запазите: бройте редовете след всяко свързване. Същата верига в SQL са два `LEFT JOIN` в един `SELECT`; в SAS - два `DATA` step-а с `MERGE`, всеки с неговия `PROC SORT` преди него."
+
+#. heading 3
+#: site/lectures/14-joining.md:383
+msgid "1.9. Two other ways: `join` and `map`"
+msgstr "1.9. Два други начина: `join` и `map`"
+
+#. paragraph
+#: site/lectures/14-joining.md:385
+msgid "You may see two other ways in code on the internet. `df.join(other)` is `merge` on the row labels (the index) instead of a column; `merge` does all we need. And `map` with a dictionary ([lecture 6](./06-dictionaries.md)) looks up one column: `clients[\"region\"].map({\"Varna\": \"VAR\", \"Ruse\": \"RSE\"})` - fine for a few values, but a table and `merge` are easier to check."
+msgstr "В код от интернет може да видите два други начина. `df.join(other)` е `merge` по етикетите на редовете (индекса) вместо по колона; `merge` прави всичко, което ни трябва. А `map` с dictionary ([лекция 6](./06-dictionaries.md)) търси стойности за една колона: `clients[\"region\"].map({\"Varna\": \"VAR\", \"Ruse\": \"RSE\"})` - добре е за няколко стойности, но таблица и `merge` се проверяват по-лесно."
+
+#. heading 2
+#: site/lectures/14-joining.md:391
+msgid "Practice 1: case 1, the expected loss by segment"
+msgstr "Упражнение 1: казус 1, очакваната загуба по сегменти"
+
+#. paragraph
+#: site/lectures/14-joining.md:393
+msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). The cases are **Jupyter notebooks** in `14-joining/practice/`. Choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository, and run the **Setup** cell first."
+msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Казусите са **Jupyter notebooks** в `14-joining/practice/`. Изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то, и първо пуснете клетката **Setup**."
+
+#. paragraph
+#: site/lectures/14-joining.md:399
+msgid "**Case 1** - `case1-el-by-segment.ipynb`, **40 min**: the expected loss of the portfolio by client segment. The amounts in EUR (the code of session 11 is given); the loans with their clients (`validate`, `indicator`); the PD and the expected loss of each loan; the EL by segment; the clients without a loan (the anti-join); the retail loans with the phone and the city of the client, first with the trap of the duplicated clients, then without it; and the reconciliation of the joins with the portfolio (7 steps)."
+msgstr "**Казус 1** - `case1-el-by-segment.ipynb`, **40 мин**: очакваната загуба на портфейла по сегменти на клиентите. Сумите в EUR (кодът от занятие 11 е даден); кредитите с техните клиенти (`validate`, `indicator`); PD и очакваната загуба на всеки кредит; EL по сегменти; клиентите без кредит (anti-join); кредитите на физически лица с телефона и града на клиента, първо с капана на дублираните клиенти, после без него; и сверката на свързванията с портфейла (7 стъпки)."
+
+#. paragraph
+#: site/lectures/14-joining.md:407
+msgid "Then we discuss the errors and the different solutions (about 7 min)."
+msgstr "После обсъждаме грешките и различните решения (около 7 мин)."
+
+#. heading 2
+#: site/lectures/14-joining.md:409
+msgid "2. Demo 2: `concat`, `try` / `except`, `raise`"
+msgstr "2. Демо 2: `concat`, `try` / `except`, `raise`"
+
+#. paragraph
+#: site/lectures/14-joining.md:411
+msgid "**Part 2 of the session.** A short demo (about 28 min), then you solve [case 2](#practice-2) alone."
+msgstr "**Част 2 от занятието.** Кратко демо (около 28 мин), после решавате сами [казус 2](#practice-2)."
+
+#. heading 3
+#: site/lectures/14-joining.md:414
+msgid "2.1. One table under the other: `concat`"
+msgstr "2.1. Една таблица под друга: `concat`"
+
+#. paragraph
+#: site/lectures/14-joining.md:416
+msgid "`merge` puts tables **side by side**: it adds columns. Monthly files need the other way: the same columns, and the rows of each month **under** the rows of the month before. In SQL this is `UNION ALL`; in SAS, `SET a b c;` in a `DATA` step. In pandas it is [`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html), which takes a **list** of tables. Two small months of payments:"
+msgstr "`merge` слага таблиците **една до друга**: добавя колони. Месечните файлове искат другото: същите колони, а редовете на всеки месец **под** редовете на предишния. В SQL това е `UNION ALL`; в SAS - `SET a b c;` в `DATA` step. В pandas това е [`pd.concat`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html), който приема **list** от таблици. Два малки месеца с плащания:"
+
+#. paragraph
+#: site/lectures/14-joining.md:430
+msgid "Each table keeps its own row labels, so without `ignore_index=True` the labels would be `0, 1, 0, 1`. With it, the rows are numbered again: `0, 1, 2, 3`. On the course data: `fx_rates.xlsx` has one sheet for each month, with the exchange rates of the working days. Three `read_excel` and one `concat`:"
+msgstr "Всяка таблица запазва своите етикети на редовете, така че без `ignore_index=True` етикетите биха били `0, 1, 0, 1`. С него редовете се номерират наново: `0, 1, 2, 3`. Върху данните на курса: `fx_rates.xlsx` има по един лист (sheet) за всеки месец, с валутните курсове на работните дни. Три `read_excel` и един `concat`:"
+
+#. heading 3
+#: site/lectures/14-joining.md:445
+msgid "2.2. A list of names and a loop"
+msgstr "2.2. Списък с имена и цикъл"
+
+#. box title
+#: site/lectures/14-joining.md:447
+msgid "Already done"
+msgstr "Вече го направихме"
+
+#. paragraph
+#: site/lectures/14-joining.md:448
+msgid "The `for` loop: [lecture 2, section 12](./02-conditions-and-loops.md#syntax-3). `append` adds an element to a list: [lecture 3, section 5.3](./03-lists-tuples-sets.md#collect-values-in-a-loop-append). `sheet_name=None` reads all the sheets into a dictionary: [lecture 10, section 2.1](./10-reading-and-exploring-data.md#read-excel)."
+msgstr "Цикълът `for`: [лекция 2, раздел 12](./02-conditions-and-loops.md#syntax-3). `append` добавя елемент към list: [лекция 3, раздел 5.3](./03-lists-tuples-sets.md#collect-values-in-a-loop-append). `sheet_name=None` чете всички листове в dictionary: [лекция 10, раздел 2.1](./10-reading-and-exploring-data.md#read-excel)."
+
+#. paragraph
+#: site/lectures/14-joining.md:455
+msgid "With a new month every month, one variable for each month is too much work. Put the names of the sheets into a list, read them in a loop, and collect the tables in another list. After the loop, you can no longer see from which sheet a row comes: so give each table a column `month` first. [`assign(month=name)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html) returns a copy of the table with a new column `month`, with the same value `name` on every row. In SAS, the option `INDSNAME=` of `SET` does this."
+msgstr "С нов месец всеки месец една променлива за всеки месец е твърде много работа. Сложете имената на листовете в list, прочетете ги в цикъл и съберете таблиците в друг list. След цикъла вече не се вижда от кой лист идва даден ред: затова първо дайте на всяка таблица колона `month`. [`assign(month=name)`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.assign.html) връща копие на таблицата с нова колона `month`, със същата стойност `name` на всеки ред. В SAS това прави опцията `INDSNAME=` на `SET`."
+
+#. paragraph
+#: site/lectures/14-joining.md:475
+msgid "For a new month you change only the list, not the code."
+msgstr "За нов месец променяте само списъка, не кода."
+
+#. heading 3
+#: site/lectures/14-joining.md:477
+msgid "2.3. The trap: `concat` matches the columns by name"
+msgstr "2.3. Капанът: `concat` съпоставя колоните по име"
+
+#. paragraph
+#: site/lectures/14-joining.md:479
+msgid "`concat` puts the values of a column under the column with the **same name**. If one month writes `Amount` and the other `amount`, there is no error: the result has both columns, and each is empty where the other month has the values."
+msgstr "`concat` слага стойностите на една колона под колоната със **същото име**. Ако единият месец пише `Amount`, а другият `amount`, няма грешка: резултатът има и двете колони и всяка е празна там, където другият месец има стойностите."
+
+#. paragraph
+#: site/lectures/14-joining.md:493
+msgid "So after a `concat`, check the columns (`columns.tolist()`) and the empty values (`isna().sum()`). And `concat` keeps every row, also two rows that are the same - it is `UNION ALL`. For SQL `UNION` (without the copies), add `drop_duplicates()` after it."
+msgstr "Затова след `concat` проверете колоните (`columns.tolist()`) и празните стойности (`isna().sum()`). И `concat` запазва всеки ред, също и два еднакви реда - това е `UNION ALL`. За SQL `UNION` (без копията) добавете след него `drop_duplicates()`."
+
+#. box title
+#: site/lectures/14-joining.md:498
+msgid "Check yourself: how many empty values?"
+msgstr "Проверете се: колко празни стойности?"
+
+#. paragraph
+#: site/lectures/14-joining.md:499
+msgid "In the block above, how many values of `both` are empty (`NaN`)?"
+msgstr "В блока по-горе колко стойности на `both` са празни (`NaN`)?"
+
+#. paragraph
+#: site/lectures/14-joining.md:501
+msgid "Answer: 4. The column `amount` is empty in the 2 rows of August, and the column `Amount` is empty in the 2 rows of July."
+msgstr "Отговор: 4. Колоната `amount` е празна в 2-та реда на август, а колоната `Amount` - в 2-та реда на юли."
+
+#. heading 3
+#: site/lectures/14-joining.md:505
+msgid "2.4. An error stops the program"
+msgstr "2.4. Грешката спира програмата"
+
+#. paragraph
+#: site/lectures/14-joining.md:507
+msgid "You have seen many errors since lecture 1. Now a closer look, because today we catch them and make our own. When Python cannot do what a line asks - the file is not there, the column does not exist - it cannot go on: it **stops** and prints a message, the **traceback**. The lines after the error do not run. In SAS, an `ERROR` in the log stops the step; Python stops the whole cell or script."
+msgstr "Виждали сте много грешки от лекция 1 насам. Сега по-отблизо, защото днес ги прихващаме и правим свои. Когато Python не може да направи това, което иска един ред - файлът го няма, колоната не съществува - той не може да продължи: **спира** и отпечатва съобщение, **traceback**. Редовете след грешката не се изпълняват. В SAS `ERROR` в log-а спира стъпката; Python спира цялата клетка или скрипт."
+
+#. paragraph
+#: site/lectures/14-joining.md:514
+msgid "The traceback lists the lines that led to the error, from the first call to the last. Read it **from the bottom**: the last line has the **type** of the error, a colon, and the **message**. The types you meet most often:"
+msgstr "Traceback-ът изброява редовете, които са довели до грешката, от първото извикване до последното. Четете го **отдолу**: последният ред съдържа **типа** на грешката, двоеточие и **съобщението**. Типовете, които срещате най-често:"
+
+#. table cell
+#: site/lectures/14-joining.md:518
+msgid "Type"
+msgstr "Тип"
+
+#. table cell
+#: site/lectures/14-joining.md:518
+msgid "When"
+msgstr "Кога"
+
+#. table cell
+#: site/lectures/14-joining.md:520
+msgid "the file is not there (a wrong name or folder)"
+msgstr "файлът го няма (грешно име или папка)"
+
+#. table cell
+#: site/lectures/14-joining.md:521
+msgid "a column or a key that does not exist"
+msgstr "колона или ключ, които не съществуват"
+
+#. table cell
+#: site/lectures/14-joining.md:522
+msgid "a value that is wrong for the function"
+msgstr "стойност, която е грешна за функцията"
+
+#. paragraph
+#: site/lectures/14-joining.md:524
+msgid "A file that does not exist yet - the payments of October (this example stops on purpose):"
+msgstr "Файл, който още не съществува - плащанията за октомври (този пример спира нарочно):"
+
+#. paragraph
+#: site/lectures/14-joining.md:532
+msgid "The last line says `FileNotFoundError` and names the file. The `print` did not run: the error stopped the block."
+msgstr "Последният ред казва `FileNotFoundError` и назовава файла. `print` не се изпълни: грешката спря блока."
+
+#. heading 3
+#: site/lectures/14-joining.md:535
+msgid "2.5. Catch an error you expect: `try` / `except`"
+msgstr "2.5. Прихванете грешка, която очаквате: `try` / `except`"
+
+#. paragraph
+#: site/lectures/14-joining.md:537
+msgid "Sometimes you **expect** an error and know what to do: if the file of a month is missing, say which one and go on with the others. `try` / `except` does this:"
+msgstr "Понякога **очаквате** грешка и знаете какво да правите: ако файлът на някой месец липсва, кажете кой е и продължете с другите. `try` / `except` прави точно това:"
+
+#. paragraph
+#: site/lectures/14-joining.md:548
+msgid "Python runs the lines under `try`. If one of them fails with a `FileNotFoundError`, it does not stop: it jumps to the lines under `except`, and then goes on after the whole block. If nothing fails, the `except` lines are skipped. `as error` gives the error a name, so you can print its message:"
+msgstr "Python изпълнява редовете под `try`. Ако някой от тях спре с `FileNotFoundError`, програмата не спира: преминава към редовете под `except` и после продължава след целия блок. Ако нищо не спре, редовете под `except` се пропускат. `as error` дава име на грешката, за да можете да отпечатате съобщението ѝ:"
+
+#. paragraph
+#: site/lectures/14-joining.md:563
+msgid "On the course data: a list of the files to read, where one name is wrong (the file of the rating history is `ratings_history.csv`, not `ratings.csv`). The loop reports the missing file and reads the others:"
+msgstr "Върху данните на курса: list с файловете за четене, в който едно име е грешно (файлът с историята на рейтингите е `ratings_history.csv`, а не `ratings.csv`). Цикълът съобщава за липсващия файл и чете другите:"
+
+#. paragraph
+#: site/lectures/14-joining.md:580
+msgid "Catch **only the type you expect**. An `except:` without a type catches every error, also your own mistakes: a typo in a variable name (`NameError`) would look like \"the file is missing\", and you would look for the problem in the wrong place."
+msgstr "Прихващайте **само типа, който очаквате**. `except:` без тип прихваща всяка грешка, също и вашите собствени: правописна грешка в името на променлива (`NameError`) би изглеждала като \"файлът липсва\" и бихте търсили проблема на грешното място."
+
+#. heading 3
+#: site/lectures/14-joining.md:585
+msgid "2.6. A bad line in a file: `ParserError`"
+msgstr "2.6. Лош ред във файл: `ParserError`"
+
+#. paragraph
+#: site/lectures/14-joining.md:587
+msgid "`read_csv` stops with a `ParserError` when a line of the file has more fields than the header. The payment file of September has one such line. The type of this error belongs to pandas, so it is written `pd.errors.ParserError`:"
+msgstr "`read_csv` спира с `ParserError`, когато един ред на файла има повече полета от заглавния ред. Файлът с плащанията за септември има един такъв ред. Типът на тази грешка е на pandas, затова се пише `pd.errors.ParserError`:"
+
+#. paragraph
+#: site/lectures/14-joining.md:598
+msgid "The message names the line: 152 (the header is line 1). One bad line should not stop a monthly job. `on_bad_lines=\"warn\"` reads the file, skips the bad lines, and prints a warning for each one, so you know what was skipped (`\"skip\"` skips them without a word - not a good idea):"
+msgstr "Съобщението назовава реда: 152 (заглавният ред е ред 1). Един лош ред не трябва да спира месечна обработка. `on_bad_lines=\"warn\"` чете файла, пропуска лошите редове и отпечатва предупреждение за всеки, така че знаете какво е пропуснато (`\"skip\"` ги пропуска без нито дума - не е добра идея):"
+
+#. paragraph
+#: site/lectures/14-joining.md:608
+msgid "The warning is printed like an error, but the block goes on: 278 rows."
+msgstr "Предупреждението се отпечатва като грешка, но блокът продължава: 278 реда."
+
+#. heading 3
+#: site/lectures/14-joining.md:610
+msgid "2.7. Your own check: `raise`"
+msgstr "2.7. Собствена проверка: `raise`"
+
+#. paragraph
+#: site/lectures/14-joining.md:612
+msgid "Section 1.6 showed a join that adds rows without any error. You can make the error yourself: check the result, and if it is wrong, **stop** with a clear message. `raise ValueError(\"...\")` stops the program exactly like an error of Python, with your type and your message. In SAS you write `PUT \"ERROR: ...\"` and then `ABORT`."
+msgstr "Раздел 1.6 показа свързване, което добавя редове без никаква грешка. Можете сами да направите грешката: проверете резултата и ако е грешен, **спрете** с ясно съобщение. `raise ValueError(\"...\")` спира програмата точно както грешка на Python, с вашия тип и вашето съобщение. В SAS пишете `PUT \"ERROR: ...\"` и после `ABORT`."
+
+#. paragraph
+#: site/lectures/14-joining.md:618
+msgid "A small example: an amount must not be negative (this example stops on purpose):"
+msgstr "Малък пример: една сума не трябва да е отрицателна (този пример спира нарочно):"
+
+#. paragraph
+#: site/lectures/14-joining.md:628
+msgid "With `amount = 50.0` the `if` is false, nothing is raised, and the `print` runs. On the loan portfolio, a check after the join of section 1.6 (this example stops on purpose):"
+msgstr "С `amount = 50.0` условието на `if` е невярно, нищо не се предизвиква (raise) и `print` се изпълнява. Върху кредитния портфейл - проверка след свързването от раздел 1.6 (този пример спира нарочно):"
+
+#. paragraph
+#: site/lectures/14-joining.md:642
+msgid "In your own work, put such a check after each join and before each total you send: two lines that stop a wrong report."
+msgstr "В своята работа слагайте такава проверка след всяко свързване и преди всяка сума, която изпращате: два реда, които спират един грешен отчет."
+
+#. heading 3
+#: site/lectures/14-joining.md:645
+msgid "2.8. `validate` with `try` / `except`: say which keys"
+msgstr "2.8. `validate` с `try` / `except`: кажете кои ключове"
+
+#. paragraph
+#: site/lectures/14-joining.md:647
+msgid "The `MergeError` of `validate` (section 1.7) says that a key repeats. In pandas 2.2 it does not say which one; pandas 3 lists only the first ones. With `try` / `except` you can print all the duplicated ids, in your own words, before the program stops. `raise` alone, without anything after it, inside an `except` block, raises the same error again: the program still stops (this example stops on purpose):"
+msgstr "`MergeError` на `validate` (раздел 1.7) казва, че някой ключ се повтаря. В pandas 2.2 не казва кой; pandas 3 изброява само първите. С `try` / `except` можете да отпечатате всички дублирани id-та, със свои думи, преди програмата да спре. `raise` само, без нищо след него, в блок `except` предизвиква същата грешка отново: програмата пак спира (този пример спира нарочно):"
+
+#. paragraph
+#: site/lectures/14-joining.md:666
+msgid "The output first shows the three ids, then the `MergeError`. Whoever reads the log sees at once what to fix in the file."
+msgstr "Изходът показва първо трите id-та, после `MergeError`. Който чете log-а, веднага вижда какво да поправи във файла."
+
+#. heading 2
+#: site/lectures/14-joining.md:669
+msgid "Practice 2: case 2, the September payments"
+msgstr "Упражнение 2: казус 2, плащанията за септември"
+
+#. paragraph
+#: site/lectures/14-joining.md:671
+msgid "**Case 2** - `case2-september-payments.ipynb` (in the same folder as case 1), **40 min**: which payments of September can be booked, which go back, and which loans did not pay. The file with its bad line (`try` / `except`, `on_bad_lines`); the amounts and the dates (`errors=\"coerce\"`, session 12); the payments with their loans (`suffixes`, `indicator`, `validate`); the reason of each bad payment (`np.select`); the good payments in EUR; the loans without a payment (the anti-join); and the payments back onto the loans, with checks that stop with `raise` (7 steps)."
+msgstr "**Казус 2** - `case2-september-payments.ipynb` (в същата папка като казус 1), **40 мин**: кои плащания за септември могат да се осчетоводят, кои се връщат и кои кредити не са платили. Файлът с неговия лош ред (`try` / `except`, `on_bad_lines`); сумите и датите (`errors=\"coerce\"`, занятие 12); плащанията с техните кредити (`suffixes`, `indicator`, `validate`); причината за всяко лошо плащане (`np.select`); добрите плащания в EUR; кредитите без плащане (anti-join); и плащанията обратно към кредитите, с проверки, които спират с `raise` (7 стъпки)."
+
+#. paragraph
+#: site/lectures/14-joining.md:680
+msgid "Then we discuss the errors and the different solutions (about 5 min)."
+msgstr "После обсъждаме грешките и различните решения (около 5 мин)."
+
+#. heading 2
+#: site/lectures/14-joining.md:682
+msgid "3. Summary"
+msgstr "3. Обобщение"
+
+#. table cell
+#: site/lectures/14-joining.md:684
+msgid "Topic"
+msgstr "Тема"
+
+#. table cell
+#: site/lectures/14-joining.md:684
+msgid "Remember"
+msgstr "Запомнете"
+
+#. table cell
+#: site/lectures/14-joining.md:686
+msgid "[`left.merge(right, on=\"key\", how=\"left\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) = `LEFT JOIN ... ON`; SAS `MERGE ... BY` without `PROC SORT`"
+msgstr "[`left.merge(right, on=\"key\", how=\"left\")`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html) = `LEFT JOIN ... ON`; SAS `MERGE ... BY` без `PROC SORT`"
+
+#. table cell
+#: site/lectures/14-joining.md:687
+msgid "`\"inner\"` (the default: the rows without a match are lost), `\"left\"`, `\"right\"`, `\"outer\"`"
+msgstr "`\"inner\"` (по подразбиране: редовете без съответствие изчезват), `\"left\"`, `\"right\"`, `\"outer\"`"
+
+#. table cell
+#: site/lectures/14-joining.md:688
+msgid "the column `_merge`: `both`, `left_only`, `right_only` = SAS `IN=`; the anti-join: `left_only`"
+msgstr "колоната `_merge`: `both`, `left_only`, `right_only` = SAS `IN=`; anti-join: `left_only`"
+
+#. table cell
+#: site/lectures/14-joining.md:689
+msgid "Other key names"
+msgstr "Други имена на ключа"
+
+#. table cell
+#: site/lectures/14-joining.md:689
+msgid "`left_on=\"region\", right_on=\"name_en\"`; both columns stay"
+msgstr "`left_on=\"region\", right_on=\"name_en\"`; и двете колони остават"
+
+#. table cell
+#: site/lectures/14-joining.md:690
+msgid "Same column name"
+msgstr "Едно и също име на колона"
+
+#. table cell
+#: site/lectures/14-joining.md:690
+msgid "`_x` / `_y`, or `suffixes=(\"_pay\", \"_loan\")`"
+msgstr "`_x` / `_y` или `suffixes=(\"_pay\", \"_loan\")`"
+
+#. table cell
+#: site/lectures/14-joining.md:691
+msgid "Duplicated key"
+msgstr "Дублиран ключ"
+
+#. table cell
+#: site/lectures/14-joining.md:691
+msgid "multiplies the rows and the sums, without a warning; count the rows after every join"
+msgstr "умножава редовете и сумите, без предупреждение; бройте редовете след всяко свързване"
+
+#. table cell
+#: site/lectures/14-joining.md:692
+msgid "`\"many_to_one\"`, `\"one_to_one\"`, `\"one_to_many\"`: stops with a `MergeError` if the key repeats"
+msgstr "`\"many_to_one\"`, `\"one_to_one\"`, `\"one_to_many\"`: спира с `MergeError`, ако ключът се повтаря"
+
+#. table cell
+#: site/lectures/14-joining.md:693
+msgid "[`pd.concat([a, b, c], ignore_index=True)`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) = `UNION ALL`, SAS `SET a b c`; the columns are matched by name; `assign(month=name)` = `INDSNAME=`"
+msgstr "[`pd.concat([a, b, c], ignore_index=True)`](https://pandas.pydata.org/docs/reference/api/pandas.concat.html) = `UNION ALL`, SAS `SET a b c`; колоните се съпоставят по име; `assign(month=name)` = `INDSNAME=`"
+
+#. table cell
+#: site/lectures/14-joining.md:694
+msgid "Errors"
+msgstr "Грешки"
+
+#. table cell
+#: site/lectures/14-joining.md:694
+msgid "read the last line of the traceback: the type and the message"
+msgstr "четете последния ред на traceback-а: типа и съобщението"
+
+#. table cell
+#: site/lectures/14-joining.md:695
+msgid "`except FileNotFoundError as error:` - only the type you expect, never a bare `except:`"
+msgstr "`except FileNotFoundError as error:` - само типа, който очаквате, никога `except:` без тип"
+
+#. table cell
+#: site/lectures/14-joining.md:696
+msgid "Bad lines"
+msgstr "Лоши редове"
+
+#. table cell
+#: site/lectures/14-joining.md:696
+msgid "`pd.errors.ParserError`; `on_bad_lines=\"warn\"` skips them and says which"
+msgstr "`pd.errors.ParserError`; `on_bad_lines=\"warn\"` ги пропуска и казва кои"
+
+#. table cell
+#: site/lectures/14-joining.md:697
+msgid "`raise ValueError(\"message\")`: your own check stops the program (SAS `ABORT`); `raise` alone in `except` raises the same error again"
+msgstr "`raise ValueError(\"message\")`: собствена проверка спира програмата (SAS `ABORT`); `raise` само в `except` предизвиква същата грешка отново"
+
+#. heading 2
+#: site/lectures/14-joining.md:699
+msgid "Homework"
+msgstr "Домашно"
+
+#. paragraph
+#: site/lectures/14-joining.md:701
+msgid "`14-joining/homework.ipynb` (in the homework repository): **the exchange rates by month, and the cities in Latin** - the sheets of `fx_rates.xlsx` from a list of names, one of them missing (`try` / `except`, `concat`); the average USD rate of each month; the USD payments of case 2 with the average rate of their month (`merge` on the month), against the fixed rate; why a join on the date does not work; and the cities of homework 12 in Latin, with a join to `regions_bg.csv`. Every check must print `OK`."
+msgstr "`14-joining/homework.ipynb` (в Homework repository): **валутните курсове по месеци и градовете на латиница** - листовете на `fx_rates.xlsx` от list с имена, едно от които липсва (`try` / `except`, `concat`); средният курс на USD за всеки месец; USD плащанията от казус 2 със средния курс на техния месец (`merge` по месеца), срещу фиксирания курс; защо свързване по датата не работи; и градовете от домашно 12 на латиница, със свързване към `regions_bg.csv`. Всяка проверка трябва да покаже `OK`."
+
+#. paragraph
+#: site/lectures/14-joining.md:708
+msgid "The steps of the cases you did not finish in class."
+msgstr "Стъпките на казусите, които не сте завършили в час."

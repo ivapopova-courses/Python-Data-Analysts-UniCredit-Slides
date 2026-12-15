@@ -153,3 +153,8 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | share (of a total) | дял |
 | totals row, totals column | редът с общите суми, колоната с общите суми |
 | helper column | помощна колона |
+| join (the verb, the result) | свързвам, свързване; the SQL kinds stay in English: inner / left / outer join, anti-join (lecture 14, 2026-12-15) |
+| expected loss (EL), probability of default (PD), loss given default (LGD) | очаквана загуба (EL); вероятност за неизпълнение (PD); загуба при неизпълнение (LGD) |
+| to catch (an exception) | прихващам |
+| bad line (of a CSV file) | лош ред |
+| to book (a payment) | осчетоводявам |
