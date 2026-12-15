@@ -1,0 +1,847 @@
+# Translation of site/lectures/15-database-to-report.md into Български.
+# Edit the msgstr lines only (Poedit or any PO editor). See i18n/README.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Python for Data Analysts\n"
+"Language-Team: \n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-15\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-File: site/lectures/15-database-to-report.md\n"
+
+#. front matter: title
+#: site/lectures/15-database-to-report.md:2 site/lectures/15-database-to-report.md:5
+msgid "15. From the database to the report"
+msgstr "15. От базата данни до отчета"
+
+#. html
+#: site/lectures/15-database-to-report.md:8
+msgid "<span>Session 15</span><span>practice: <code>15-database-to-report/</code> in the homework repository</span>"
+msgstr "<span>Занятие 15</span><span>упражнения: <code>15-database-to-report/</code> в Homework repository</span>"
+
+#. html
+#: site/lectures/15-database-to-report.md:9
+msgid "<span><a href=\"../sample-data\">the sample data</a></span>"
+msgstr "<span><a href=\"../sample-data\">примерните данни</a></span>"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:12
+msgid "**Today you will learn to:**"
+msgstr "**Днес ще се научите да:**"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:14
+msgid "connect to a database from Python and get the answer of an SQL query as a DataFrame;"
+msgstr "се свързвате с база данни от Python и да получавате отговора на SQL заявка като DataFrame;"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:15
+msgid "give the values of a query as parameters (`:name`, as in Oracle), never written into the SQL;"
+msgstr "подавате стойностите на заявката като параметри (`:name`, както в Oracle), а не да ги пишете в самия SQL;"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:16
+msgid "decide what to do in SQL and what in pandas, and not add up EUR and USD;"
+msgstr "решавате какво да се прави в SQL и какво в pandas, и да не събирате EUR и USD;"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:17
+msgid "keep the values that change every month in one parameters cell (SAS `%LET`);"
+msgstr "държите стойностите, които се сменят всеки месец, в една клетка с параметрите (SAS `%LET`);"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:18
+msgid "round in the right place, and show numbers in a format without changing them;"
+msgstr "закръглявате на правилното място и да показвате числата във формат, без да ги променяте;"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:19
+msgid "write one or several tables to an Excel file, and read the file back to check it."
+msgstr "записвате една или няколко таблици в Excel файл и да прочитате файла обратно, за да го проверите."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:21
+msgid "Today is a **workshop** in two parts. Each part is a short demo on this page, then a case you solve alone in a notebook, then a discussion:"
+msgstr "Днес е **практическо занятие (workshop)** от две части. Всяка част е кратко демо на тази страница, после казус, който решавате сами в notebook, после обсъждане:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:24
+msgid "**Part 1:** [Demo 1](#demo-1) (SQL from Python), then [Practice 1](#practice-1) (case 1, from the database)."
+msgstr "**Част 1:** [Демо 1](#demo-1) (SQL от Python), после [Упражнение 1](#practice-1) (казус 1, от базата данни)."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:26
+msgid "**Part 2:** [Demo 2](#demo-2) (numbers and Excel), then [Practice 2](#practice-2) (case 2, the monthly report in Excel)."
+msgstr "**Част 2:** [Демо 2](#demo-2) (числа и Excel), после [Упражнение 2](#practice-2) (казус 2, месечният отчет в Excel)."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:29
+msgid "Your real process at work is: a query -> a table -> some processing -> an Excel file. From SQL and SAS to pandas - the loans to watch (stage 2 or 3) in EUR, by segment, into Excel:"
+msgstr "Истинският ви процес в работата е: заявка -> таблица -> обработка -> Excel файл. От SQL и SAS към pandas - кредитите за наблюдение (етап 2 или 3) в EUR, по сегменти, в Excel:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:46
+msgid "The same in Python:"
+msgstr "Същото в Python:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:63
+msgid "The SQL is the one you know. Python only opens the connection (`connect`), sends the query and gets the answer as a DataFrame (`read_sql`), and writes the Excel file (`to_excel`). Today we take these steps one by one."
+msgstr "SQL-ът е този, който познавате. Python само отваря връзката (`connect`), изпраща заявката и получава отговора като DataFrame (`read_sql`), и записва Excel файла (`to_excel`). Днес разглеждаме тези стъпки една по една."
+
+#. box title
+#: site/lectures/15-database-to-report.md:67
+msgid "The examples are notebook cells"
+msgstr "Примерите са клетки на notebook"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:68
+msgid "As in [lecture 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), each example is written like a cell of a Jupyter notebook: it shows the value of its last line. Each one starts from zero, so it opens its own connection to the database."
+msgstr "Както в [лекция 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), всеки пример е написан като клетка на Jupyter notebook: показва стойността на последния си ред. Всеки започва от нулата, затова отваря своя собствена връзка към базата данни."
+
+#. heading 2
+#: site/lectures/15-database-to-report.md:73
+msgid "1. Demo 1: SQL from Python"
+msgstr "1. Демо 1: SQL от Python"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:75
+msgid "**Part 1 of the session.** A short demo (about 27 min), then you solve [case 1](#practice-1) alone."
+msgstr "**Част 1 от занятието.** Кратко демо (около 27 мин), после решавате сами [казус 1](#practice-1)."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:78
+msgid "1.1. Python, a driver, the database"
+msgstr "1.1. Python, драйвер, базата данни"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:80
+msgid "Until now the data came from CSV and Excel files. At the bank it is in a database, and you get it with SQL. Python does not talk to a database by itself: it needs a **driver**, a module that knows the language of one kind of database. Each kind of database has its own driver:"
+msgstr "Досега данните идваха от CSV и Excel файлове. В банката те са в база данни и ги вземате със SQL. Python не говори с база данни сам: трябва му **драйвер (driver)** - модул, който знае езика на един вид база данни. Всеки вид база данни има свой драйвер:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:91
+msgid "**SQLite** is a small database that is a single file. Its driver, `sqlite3`, comes with Python: nothing to install. We use it in class: `data/portfolio.db` has the same loans, clients and rating scale as the CSV files, and one more table, `ratings_history` (the rating of each client at the end of each month)."
+msgstr "**SQLite** е малка база данни, която е един-единствен файл. Нейният драйвер, `sqlite3`, идва с Python: няма нищо за инсталиране. Ползваме я в час: `data/portfolio.db` има същите кредити, клиенти и рейтингова скала като CSV файловете, и още една таблица, `ratings_history` (рейтингът на всеки клиент в края на всеки месец)."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:96
+msgid "**Oracle**, the database of the bank, has the driver `oracledb`. The SQL is almost the same; only the connection is different ([section 1.9](#oracle))."
+msgstr "**Oracle**, базата данни на банката, има драйвера `oracledb`. SQL-ът е почти същият; различна е само връзката ([раздел 1.9](#oracle))."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:100
+msgid "A **connection** is your session with the database: what you get when you log in with SQL Developer, or with a SAS `LIBNAME risk ORACLE ...;`. You open it once, send many queries through it, and close it at the end."
+msgstr "**Връзката (connection)** е вашата сесия с базата данни: това, което получавате, когато влезете със SQL Developer, или със SAS `LIBNAME risk ORACLE ...;`. Отваряте я веднъж, изпращате много заявки през нея и я затваряте накрая."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:104
+msgid "1.2. Connect: `sqlite3.connect`"
+msgstr "1.2. Свързване: `sqlite3.connect`"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:106
+msgid "`import sqlite3` loads the driver. `sqlite3.connect(file)` opens a connection to the database in that file, and gives an object that stands for the connection: we call it `con`. Every query goes through `con`."
+msgstr "`import sqlite3` зарежда драйвера. `sqlite3.connect(file)` отваря връзка към базата данни в този файл и дава обект, който представя връзката: наричаме го `con`. Всяка заявка минава през `con`."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:110
+msgid "The first question is: which tables does the database have? SQLite keeps the list of its tables in a table of its own, `sqlite_master` (in Oracle: the view `USER_TABLES`). Working with a database is always the same three steps:"
+msgstr "Първият въпрос е: какви таблици има базата данни? SQLite пази списъка на таблиците си в своя собствена таблица, `sqlite_master` (в Oracle: изгледът `USER_TABLES`). Работата с база данни е винаги едни и същи три стъпки:"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:114
+msgid "Step"
+msgstr "Стъпка"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:114
+msgid "What it does"
+msgstr "Какво прави"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:114
+msgid "In SQL Developer"
+msgstr "В SQL Developer"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:116
+msgid "opens the connection: `con`"
+msgstr "отваря връзката: `con`"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:116
+msgid "you log in"
+msgstr "влизате (log in)"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:117
+msgid "sends the query, gets the answer as a DataFrame"
+msgstr "изпраща заявката, получава отговора като DataFrame"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:117
+msgid "you run a query, the grid shows the answer"
+msgstr "пускате заявка, таблицата показва отговора"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:118
+msgid "closes the connection"
+msgstr "затваря връзката"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:118
+msgid "you log out"
+msgstr "излизате (log out)"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:120
+msgid "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) is the function of pandas that runs a query (more in section 1.3). The three steps in code:"
+msgstr "[`pd.read_sql`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) е функцията на pandas, която изпълнява заявка (повече в раздел 1.3). Трите стъпки в код:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:133
+msgid "Four tables. `con.close()` closes the connection: after it, a query on `con` stops with an error. In a notebook you open the connection at the start, run all your queries, and close it when you have no more."
+msgstr "Четири таблици. `con.close()` затваря връзката: след това заявка през `con` спира с грешка. В notebook отваряте връзката в началото, пускате всичките си заявки и я затваряте, когато нямате повече."
+
+#. box title
+#: site/lectures/15-database-to-report.md:137
+msgid "A wrong file name gives an empty database"
+msgstr "Грешно име на файл дава празна база данни"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:138
+msgid "If the file does not exist, `sqlite3.connect` does not stop: it makes a new, empty database with that name. The error comes only with the first query: `no such table: loans`. Then check the name and the folder of the file."
+msgstr "Ако файлът не съществува, `sqlite3.connect` не спира: създава нова, празна база данни с това име. Грешката идва чак при първата заявка: `no such table: loans`. Тогава проверете името и папката на файла."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:143
+msgid "1.3. A query into a DataFrame: `pd.read_sql`"
+msgstr "1.3. Заявка в DataFrame: `pd.read_sql`"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:145
+msgid "`pd.read_sql(query, con)` takes two things: the SQL as a string, and the connection. It sends the query, waits for the answer, and puts it into a DataFrame, with the names of the columns of the `SELECT`. A small table first, the rating scale (10 rows):"
+msgstr "`pd.read_sql(query, con)` взема две неща: SQL-а като string и връзката. Изпраща заявката, изчаква отговора и го слага в DataFrame, с имената на колоните от `SELECT`. Първо малка таблица, рейтинговата скала (10 реда):"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:159
+msgid "The same for the whole table `loans`. A query of several lines goes into a string with three quotes, `\"\"\"...\"\"\"`: you can write it as you write it in SQL Developer."
+msgstr "Същото за цялата таблица `loans`. Заявка на няколко реда се пише в string с три кавички, `\"\"\"...\"\"\"`: можете да я напишете така, както я пишете в SQL Developer."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:176
+msgid "SAS: `PROC SQL` with `CREATE TABLE loans AS SELECT ...`. There is no cursor and no loop over the rows: the whole answer comes at once, as a table."
+msgstr "SAS: `PROC SQL` с `CREATE TABLE loans AS SELECT ...`. Няма cursor и няма цикъл по редовете: целият отговор идва наведнъж, като таблица."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:179
+msgid "1.4. Values as parameters: `:name`"
+msgstr "1.4. Стойностите като параметри: `:name`"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:181
+msgid "The values in a query change from one report to the next: the stage, the currency, the month. You do not write them into the SQL. You write a **parameter**: a name with a colon in front, such as `:cur`. The values come in `params=`, a dictionary ([lecture 6](./06-dictionaries.md#a-key-and-a-value)): its keys are the names without the colon. The database puts each value in its place."
+msgstr "Стойностите в една заявка се сменят от отчет на отчет: етапът, валутата, месецът. Не ги пишете в SQL-а. Пишете **параметър**: име с двоеточие отпред, например `:cur`. Стойностите идват в `params=`, dictionary ([лекция 6](./06-dictionaries.md#a-key-and-a-value)): ключовете му са имената без двоеточието. Базата данни слага всяка стойност на мястото ѝ."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:188
+msgid "A small example first: the ratings from 8 on."
+msgstr "Първо малък пример: рейтингите от 8 нагоре."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:200
+msgid "Now the loans the risk team watches: stage 2 or 3, in EUR. The query has two parameters:"
+msgstr "Сега кредитите, които екипът по риска наблюдава: етап 2 или 3, в EUR. Заявката има два параметъра:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:219
+msgid "The query is written once; only the dictionary changes: 72 EUR loans (20,568,122.35 EUR) and 5 USD loans. This is the macro variable of SAS: `%let cur = EUR;` and `where currency = \"&cur\"` in `PROC SQL`. The names with a colon, `:cur`, work the same way in Oracle (SQL Developer asks you for their values when you run such a query)."
+msgstr "Заявката е написана веднъж; сменя се само dictionary-то: 72 кредита в EUR (20,568,122.35 EUR) и 5 кредита в USD. Това е макро променливата на SAS: `%let cur = EUR;` и `where currency = \"&cur\"` в `PROC SQL`. Имената с двоеточие, `:cur`, работят по същия начин в Oracle (SQL Developer ви пита за стойностите им, когато пуснете такава заявка)."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:225
+msgid "1.5. The trap: a value in an f-string"
+msgstr "1.5. Капанът: стойност в f-string"
+
+#. box title
+#: site/lectures/15-database-to-report.md:227
+msgid "Already done in lecture 1"
+msgstr "Вече взето в лекция 1"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:228
+msgid "An f-string puts values into a text: `f\"Hello, {name}\"` ([lecture 1, section 13.1](./01-intro-syntax-types.md#joining-is-hard-to-read))."
+msgstr "f-string слага стойности в текст: `f\"Hello, {name}\"` ([лекция 1, раздел 13.1](./01-intro-syntax-types.md#joining-is-hard-to-read))."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:232
+msgid "It looks easier to put the value into the SQL with an f-string. It even works for a simple value:"
+msgstr "Изглежда по-лесно стойността да се сложи в SQL-а с f-string. Дори работи за проста стойност:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:247
+msgid "But a value can have a quote in it: a name like O'Brien, a text from a file. It is not a region here: the point is the quote. The quote closes the text of the SQL too early, and the query breaks:"
+msgstr "Но една стойност може да съдържа кавичка: име като O'Brien, текст от файл. Тук това не е регион: важна е кавичката. Кавичката затваря текста в SQL-а твърде рано и заявката се чупи:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:261
+msgid "The error of the database comes first, `sqlite3.OperationalError: near \"Brien\": syntax error`: it read `'O'` as the text, and then did not know what `Brien'` is. pandas then stops with its own `DatabaseError`, with the same message and the SQL that failed."
+msgstr "Първо идва грешката на базата данни, `sqlite3.OperationalError: near \"Brien\": syntax error`: тя е прочела `'O'` като текста и после не е знаела какво е `Brien'`. След това pandas спира със своя `DatabaseError`, със същото съобщение и SQL-а, който не е минал."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:266
+msgid "Worse, a value can change the query itself. With the value `x' OR '1'='1` the SQL becomes:"
+msgstr "По-лошо: стойност може да промени самата заявка. Със стойността `x' OR '1'='1` SQL-ът става:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:273
+msgid "`'1'='1'` is always true, so this query gives all 150 clients. This is **SQL injection**: a value that is read as SQL. With a value from a user or a file, someone could read data they must not see."
+msgstr "`'1'='1'` е винаги вярно, така че тази заявка дава всички 150 клиента. Това е **SQL injection**: стойност, която се чете като SQL. Със стойност от потребител или от файл някой би могъл да прочете данни, които не бива да вижда."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:277
+msgid "A parameter is never read as SQL: the database gets the text of the query and the value apart. The same two values, as parameters:"
+msgstr "Параметърът никога не се чете като SQL: базата данни получава текста на заявката и стойността поотделно. Същите две стойности, като параметри:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:291
+msgid "So: **values always as parameters.** The f-string stays for what is not a value of the query: a file name, a title. One limit: a parameter can only be a value. The name of a table or of a column cannot be one (`SELECT * FROM :table` does not work)."
+msgstr "Значи: **стойностите винаги като параметри.** f-string остава за това, което не е стойност в заявката: име на файл, заглавие. Едно ограничение: параметърът може да бъде само стойност. Името на таблица или на колона не може да е параметър (`SELECT * FROM :table` не работи)."
+
+#. box title
+#: site/lectures/15-database-to-report.md:296
+msgid "Check yourself: what can be a parameter?"
+msgstr "Проверете се: какво може да бъде параметър?"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:297
+msgid "In which of these places can you write a parameter such as `:x`? `WHERE month_end = ...`, `FROM ...`, `WHERE stage IN (2, ...)`, `ORDER BY ...`."
+msgstr "На кое от тези места можете да напишете параметър като `:x`? `WHERE month_end = ...`, `FROM ...`, `WHERE stage IN (2, ...)`, `ORDER BY ...`."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:301
+msgid "**Answer:** only where a value goes: the month end and the stage in the `IN` list. `FROM` needs a table name and `ORDER BY` a column name; these must be in the text of the query."
+msgstr "**Отговор:** само там, където отива стойност: краят на месеца и етапът в списъка на `IN`. `FROM` иска име на таблица, а `ORDER BY` - име на колона; те трябва да са в текста на заявката."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:306
+msgid "1.6. The types: dates come as text: `parse_dates`"
+msgstr "1.6. Типовете: датите идват като текст: `parse_dates`"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:308
+msgid "A CSV file has no types, and `read_csv` guesses them. A database has types, but SQLite has no type for a date: it keeps the dates as text, such as `'2026-03-15'`. So the dates come into pandas as text too:"
+msgstr "CSV файлът няма типове и `read_csv` ги отгатва. Базата данни има типове, но SQLite няма тип за дата: пази датите като текст, например `'2026-03-15'`. Затова датите идват в pandas също като текст:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:321
+msgid "`parse_dates=[\"start_date\"]` turns the listed columns into dates, as [`pd.to_datetime`](./12-cleaning-columns.md#text-to-a-date-to-datetime-with-a-format) does (session 12). Then `dt.year` works, and so do the comparisons of dates:"
+msgstr "`parse_dates=[\"start_date\"]` превръща изброените колони в дати, както прави [`pd.to_datetime`](./12-cleaning-columns.md#text-to-a-date-to-datetime-with-a-format) (занятие 12). Тогава `dt.year` работи, както и сравненията на дати:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:336
+msgid "111 loans started in 2026. Oracle has a `DATE` type: such a column comes into pandas as a date already. Look at `dtypes` after every new query anyway. A number kept as text in the database comes as text too: `pd.to_numeric` ([lecture 10, section 4.3](./10-reading-and-exploring-data.md#text-to-numbers-to-numeric))."
+msgstr "111 кредита са започнали през 2026. Oracle има тип `DATE`: такава колона идва в pandas вече като дата. Все пак поглеждайте `dtypes` след всяка нова заявка. Число, пазено като текст в базата данни, също идва като текст: `pd.to_numeric` ([лекция 10, раздел 4.3](./10-reading-and-exploring-data.md#text-to-numbers-to-numeric))."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:341
+msgid "1.7. A `JOIN` in SQL"
+msgstr "1.7. `JOIN` в SQL"
+
+#. box title
+#: site/lectures/15-database-to-report.md:343
+msgid "Already done in session 14"
+msgstr "Вече взето в занятие 14"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:344
+msgid "`merge` joins two DataFrames, `validate` checks the key, and a duplicated key multiplies the rows: [lecture 14, section 1.8](./14-joining.md#a-chain-of-joins)."
+msgstr "`merge` свързва два DataFrame-а, `validate` проверява ключа, а дублиран ключ умножава редовете: [лекция 14, раздел 1.8](./14-joining.md#a-chain-of-joins)."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:349
+msgid "When the tables are in the database, the database can do the join, and only the result comes to Python. A small example first: three loans with the segment and the region of their client."
+msgstr "Когато таблиците са в базата данни, свързването може да го направи базата, и в Python идва само резултатът. Първо малък пример: три кредита със сегмента и региона на техния клиент."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:367
+msgid "Now the table of session 14, in one query: every loan with the segment, the region and the rating of its client, and the PD band of the rating:"
+msgstr "Сега таблицата от занятие 14, с една заявка: всеки кредит със сегмента, региона и рейтинга на неговия клиент и PD интервала на рейтинга:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:385
+msgid "400 rows: as many as loans. SQL has no `validate`: count the rows after every join, in SQL as in pandas. `l.*` means all the columns of `loans`."
+msgstr "400 реда: колкото са кредитите. SQL няма `validate`: бройте редовете след всяко свързване, в SQL както в pandas. `l.*` означава всички колони на `loans`."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:388
+msgid "1.8. What in SQL, what in pandas"
+msgstr "1.8. Какво в SQL, какво в pandas"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:390
+msgid "You can do much of the work in either place. A simple rule:"
+msgstr "Голяма част от работата можете да направите и на двете места. Едно просто правило:"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:392
+msgid "In SQL (the database)"
+msgstr "В SQL (базата данни)"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:392
+msgid "In pandas (your notebook)"
+msgstr "В pandas (вашият notebook)"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:394
+msgid "filter the rows (`WHERE`)"
+msgstr "филтрирате редовете (`WHERE`)"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:394
+msgid "clean the columns: EGN, phones, dates (session 12)"
+msgstr "почиствате колоните: ЕГН, телефони, дати (занятие 12)"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:395
+msgid "join the big tables (`JOIN`)"
+msgstr "свързвате големите таблици (`JOIN`)"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:395
+msgid "the checks, the bands, `np.where` / `np.select`"
+msgstr "проверките, интервалите, `np.where` / `np.select`"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:396
+msgid "add up the big tables (`GROUP BY`)"
+msgstr "сумирате големите таблици (`GROUP BY`)"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:396
+msgid "the cross tables (`pivot_table`)"
+msgstr "кръстосаните таблици (`pivot_table`)"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:397
+msgid "the Excel file"
+msgstr "Excel файлът"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:399
+msgid "The reason: a bank table can have millions of rows. When the database filters and adds up, only the small result goes over the network to your computer. What SQL does badly, or what you check step by step, you do in pandas."
+msgstr "Причината: една таблица в банката може да има милиони редове. Когато базата данни филтрира и сумира, по мрежата до вашия компютър идва само малкият резултат. Това, което SQL прави трудно, или това, което проверявате стъпка по стъпка, правите в pandas."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:404
+msgid "**The trap, in both:** the outstanding is in EUR and in USD. A small example: two loans, 100 EUR and 116.20 USD:"
+msgstr "**Капанът, и на двете места:** непогасената сума е в EUR и в USD. Малък пример: два кредита, 100 EUR и 116.20 USD:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:414
+msgid "A plain `SUM(outstanding)` in SQL makes the same mistake. `CASE WHEN` converts the USD loans first, with the rate as a parameter (`:rate`):"
+msgstr "Обикновен `SUM(outstanding)` в SQL прави същата грешка. `CASE WHEN` първо преобразува кредитите в USD, с курса като параметър (`:rate`):"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:436
+msgid "The plain sum, 131,370,708.60, adds EUR and USD. With `CASE WHEN` it is 130,704,092.80, and pandas gives 130,704,092.83: 3 cents more, because pandas rounded each loan to 2 decimals first (the rounding: section 2.3)."
+msgstr "Обикновената сума, 131,370,708.60, събира EUR и USD. С `CASE WHEN` тя е 130,704,092.80, а pandas дава 130,704,092.83: 3 цента повече, защото pandas първо е закръглил всеки кредит до 2 знака (закръглянето: раздел 2.3)."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:440
+msgid "1.9. Oracle: the connection at the bank"
+msgstr "1.9. Oracle: връзката в банката"
+
+#. box title
+#: site/lectures/15-database-to-report.md:442
+msgid "Oracle: only to read, not in class"
+msgstr "Oracle: само за четене, не в час"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:443
+msgid "At the bank the data is in Oracle. **Ask your IT first whether you may connect to it from Python**, and with which account (one that may only read). The connection needs two packages: `oracledb` (the driver; not in the `requirements.txt` of the course) and SQLAlchemy (it makes one object, the **engine**, that pandas uses for all the connections). The rest is what you learned today: the same `read_sql`, the same `:name` parameters."
+msgstr "В банката данните са в Oracle. **Първо попитайте вашия IT отдел дали може да се свързвате с нея от Python** и с какъв потребител (такъв, който може само да чете). Връзката иска два пакета: `oracledb` (драйверът; не е в `requirements.txt` на курса) и SQLAlchemy (той създава един обект, **engine**, който pandas ползва за всички връзки). Останалото е това, което научихте днес: същият `read_sql`, същите параметри `:name`."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:467
+msgid "**The password is never in the code.** A notebook is copied, sent and saved in Git, and a password in it goes with it. An **environment variable** is a value that your computer keeps outside the code: you set it once (Windows: \"Edit environment variables for your account\"), and `os.environ[\"NAME\"]` reads it."
+msgstr "**Паролата никога не е в кода.** Един notebook се копира, изпраща и записва в Git, и паролата в него отива заедно с него. **Променливата на средата (environment variable)** е стойност, която компютърът ви пази извън кода: задавате я веднъж (Windows: \"Edit environment variables for your account\"), а `os.environ[\"NAME\"]` я чете."
+
+#. heading 2
+#: site/lectures/15-database-to-report.md:474
+msgid "Practice 1: case 1, from the database"
+msgstr "Упражнение 1: казус 1, от базата данни"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:476
+msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). The cases are **Jupyter notebooks** in `15-database-to-report/practice/`. Choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository, and run the **Setup** cell first."
+msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Казусите са **Jupyter notebooks** в `15-database-to-report/practice/`. Изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то, и първо пуснете клетката **Setup**."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:482
+msgid "**Case 1** - `case1-from-the-database.ipynb`, **40 min**: your daily SQL, from Python. Connect to `portfolio.db` and list its tables; the loans to watch in EUR and in USD, with parameters; the loans with their client and rating, joined in SQL; the totals by product, once with `GROUP BY` and once with `groupby`; the ratings of one month, with the month as a parameter; and the reconciliation of the DataFrame with the database, before you close the connection (6 steps)."
+msgstr "**Казус 1** - `case1-from-the-database.ipynb`, **40 мин**: ежедневният ви SQL, от Python. Свържете се с `portfolio.db` и изведете таблиците ѝ; кредитите за наблюдение в EUR и в USD, с параметри; кредитите с техния клиент и рейтинг, свързани в SQL; сумите по продукти, веднъж с `GROUP BY` и веднъж с `groupby`; рейтингите за един месец, с месеца като параметър; и сверката на DataFrame-а с базата данни, преди да затворите връзката (6 стъпки)."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:490
+msgid "Then we discuss the errors and the different solutions (about 5 min)."
+msgstr "После обсъждаме грешките и различните решения (около 5 мин)."
+
+#. heading 2
+#: site/lectures/15-database-to-report.md:492
+msgid "2. Demo 2: numbers and Excel"
+msgstr "2. Демо 2: числа и Excel"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:494
+msgid "**Part 2 of the session.** A short demo (about 25 min), then you solve [case 2](#practice-2) alone."
+msgstr "**Част 2 от занятието.** Кратко демо (около 25 мин), после решавате сами [казус 2](#practice-2)."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:497
+msgid "2.1. The parameters cell"
+msgstr "2.1. Клетката с параметрите"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:499
+msgid "A monthly report is the same code every month, with a few other values: the date, the exchange rate, the LGD. Put these values into one cell at the top of the notebook, the **parameters cell**. Next month you change only this cell and run the notebook again. It is the `%LET` of SAS: `%let report_date = 2026-09-30;`."
+msgstr "Месечният отчет е един и същ код всеки месец, с няколко други стойности: датата, валутният курс, LGD. Сложете тези стойности в една клетка в началото на notebook-а, **клетката с параметрите**. Следващия месец сменяте само тази клетка и пускате notebook-а отново. Това е `%LET` на SAS: `%let report_date = 2026-09-30;`."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:505
+msgid "The names are in capital letters: in Python this says \"a value that is set once and does not change in the code\". The values of the course report are in `data/report_config.json` (a settings file): you type them in."
+msgstr "Имената са с главни букви: в Python това казва \"стойност, която се задава веднъж и не се променя в кода\". Стойностите на отчета от курса са в `data/report_config.json` (файл с настройки): въвеждате ги на ръка."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:526
+msgid "The same `REPORT_DATE` is used twice: in an f-string for the name of the file, and as a parameter in the SQL. Never the other way around."
+msgstr "Същият `REPORT_DATE` се ползва два пъти: в f-string за името на файла и като параметър в SQL-а. Никога обратното."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:529
+msgid "2.2. How numbers are shown: `float_format`"
+msgstr "2.2. Как се показват числата: `float_format`"
+
+#. box title
+#: site/lectures/15-database-to-report.md:531
+msgid "Already done in session 11"
+msgstr "Вече взето в занятие 11"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:532
+msgid "`pd.options.display.float_format = \"{:,.2f}\".format` shows all floats with a thousands separator and 2 decimals, without `1.3e+08` ([lecture 11, section 2.4](./11-select-and-calculate.md#totals-on-a-column))."
+msgstr "`pd.options.display.float_format = \"{:,.2f}\".format` показва всички floats с разделител за хилядите и 2 знака след десетичната точка, без `1.3e+08` ([лекция 11, раздел 2.4](./11-select-and-calculate.md#totals-on-a-column))."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:537
+msgid "It changes only how the numbers are **shown**. The numbers themselves keep all their decimals:"
+msgstr "Той променя само как числата **се показват**. Самите числа пазят всичките си знаци след десетичната точка:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:551
+msgid "`display(x)` shows a table in the middle of a cell, the way the last line of a cell is shown (Jupyter has it without an import). The value itself ends in `...47999991`: this is how a computer keeps 126,589,180.48, with a tiny error far after the cent ([lecture 1, section 14.1](./01-intro-syntax-types.md#why-0-1-0-2-is-not-0-3))."
+msgstr "`display(x)` показва таблица в средата на клетка, така както се показва последният ред на клетката (в Jupyter го има без import). Самата стойност завършва на `...47999991`: така компютърът пази 126,589,180.48, с малка грешка далеч след цента ([лекция 1, раздел 14.1](./01-intro-syntax-types.md#why-0-1-0-2-is-not-0-3))."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:557
+msgid "2.3. `round` changes the data; where to round"
+msgstr "2.3. `round` променя данните; къде да закръглите"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:559
+msgid "`round(2)` is different: it changes the values. A number rounded to 2 decimals has lost its other decimals for good. This matters for the totals: **the sum of rounded values is not the rounded sum.** A small example: three amounts."
+msgstr "`round(2)` е различно: то променя стойностите. Число, закръглено до 2 знака, е загубило другите си знаци завинаги. Това е важно за сумите: **сумата на закръглените стойности не е закръглената сума.** Малък пример: три суми."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:570
+msgid "Each rounding lost 0.004; together, more than a cent. On the portfolio, the expected loss (EL) of each loan is `PD x LGD x outstanding_eur` ([lecture 14, section 1.8](./14-joining.md#a-chain-of-joins)):"
+msgstr "Всяко закръгляне е загубило 0.004; заедно - повече от цент. Върху портфейла очакваната загуба (EL) на всеки кредит е `PD x LGD x outstanding_eur` ([лекция 14, раздел 1.8](./14-joining.md#a-chain-of-joins)):"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:593
+msgid "10 cents apart, from the same data. Neither is wrong: you must decide where to round, and do it the same way every month. If your Python report replaces a SAS report, round where the SAS program rounds, or the two reports will not match. In the cases: the amount in EUR of each loan is rounded (the bank keeps the amounts in cents); the EL is rounded only in the totals."
+msgstr "10 цента разлика, от едни и същи данни. Нито едното не е грешно: трябва да решите къде да закръгляте и да го правите по един и същ начин всеки месец. Ако отчетът ви на Python заменя отчет на SAS, закръглявайте там, където закръглява програмата на SAS, иначе двата отчета няма да съвпаднат. В казусите: сумата в EUR на всеки кредит се закръглява (банката пази сумите в центове); EL се закръглява само в сумите."
+
+#. box title
+#: site/lectures/15-database-to-report.md:599
+msgid "Check yourself: one cent too much"
+msgstr "Проверете се: един цент повече"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:600
+msgid "A report shows the EL by segment, each rounded to 2: 592,052.74, 80,108.29 and 461,279.26. Their sum is 1,133,440.29, the same as the total. The same report by product, rounded the same way, may add up to one cent more or less than the total. Why?"
+msgstr "Един отчет показва EL по сегменти, всяка закръглена до 2 знака: 592,052.74, 80,108.29 и 461,279.26. Сборът им е 1,133,440.29, колкото е и общата сума. Същият отчет по продукти, закръглен по същия начин, може да даде сбор с един цент повече или по-малко от общата сума. Защо?"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:605
+msgid "**Answer:** each segment or product total is rounded on its own, so each one may lose or gain up to half a cent. With 3 segments the errors happen to cancel out; with 7 products they may not. Round the total from the data, not from the rounded parts."
+msgstr "**Отговор:** сумата на всеки сегмент или продукт се закръглява поотделно, така че всяка може да загуби или да спечели до половин цент. При 3 сегмента грешките случайно се компенсират; при 7 продукта може и да не се компенсират. Закръглявайте общата сума от данните, а не от закръглените части."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:611
+msgid "2.4. Format a table in the notebook: `style.format`"
+msgstr "2.4. Формат на таблица в notebook: `style.format`"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:613
+msgid "`float_format` is one format for all the floats. A report table often needs a format for each column: the amounts with 2 decimals, the shares as percents. [`df.style.format`](https://pandas.pydata.org/docs/reference/api/pandas.io.formats.style.Styler.format.html) takes a dictionary: a column name -> its format. `\"{:,.2f}\"` is the format of an f-string: a thousands separator, 2 decimals; `\"{:.1%}\"` shows `0.711` as `71.1%`."
+msgstr "`float_format` е един формат за всички floats. Таблицата в отчет често иска формат за всяка колона: сумите с 2 знака, дяловете като проценти. [`df.style.format`](https://pandas.pydata.org/docs/reference/api/pandas.io.formats.style.Styler.format.html) взема dictionary: име на колона -> нейния формат. `\"{:,.2f}\"` е форматът от f-string: разделител за хилядите, 2 знака; `\"{:.1%}\"` показва `0.711` като `71.1%`."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:636
+msgid "This is SAS `FORMAT` with `PROC REPORT`. The format is only for the notebook: `by_segment` keeps its numbers, and an Excel file gets the numbers, not the format."
+msgstr "Това е SAS `FORMAT` с `PROC REPORT`. Форматът е само за notebook-а: `by_segment` пази числата си, а Excel файлът получава числата, не формата."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:640
+msgid "2.5. A table to Excel: `to_excel`"
+msgstr "2.5. Таблица в Excel: `to_excel`"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:642
+msgid "[`to_excel`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html) writes a DataFrame to an Excel file (SAS `PROC EXPORT ... DBMS=XLSX`). Excel files need the package `openpyxl`; it is in the `requirements.txt` of the course. A small table first, written and read back:"
+msgstr "[`to_excel`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html) записва DataFrame в Excel файл (SAS `PROC EXPORT ... DBMS=XLSX`). Excel файловете искат пакета `openpyxl`; той е в `requirements.txt` на курса. Първо малка таблица, записана и прочетена обратно:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:653
+msgid "**The trap:** the file has one more column, `Unnamed: 0`, with `0, 1, 2`. By default `to_excel` writes the row labels (the index) too, as column A. For a table whose row labels are only `0, 1, 2`, write `index=False`:"
+msgstr "**Капанът:** файлът има една колона повече, `Unnamed: 0`, с `0, 1, 2`. По подразбиране `to_excel` записва и етикетите на редовете (index), като колона A. За таблица, чиито етикети на редовете са само `0, 1, 2`, пишете `index=False`:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:663
+msgid "Keep the index only when it has meaning: the product names of a pivot table (case 2, step 6)."
+msgstr "Пазете index само когато има смисъл: имената на продуктите в pivot table (казус 2, стъпка 6)."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:666
+msgid "2.6. Several sheets: `pd.ExcelWriter`"
+msgstr "2.6. Няколко листа: `pd.ExcelWriter`"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:668
+msgid "A report has several tables, one sheet each. `to_excel(\"file.xlsx\")` would write a new file each time, with only the last table. To write several sheets into one file, open the file once with `pd.ExcelWriter`, and give each `to_excel` the open file (`writer`) and its own sheet name. SAS: `ODS EXCEL` with `OPTIONS(SHEET_NAME=...)` before each table."
+msgstr "Отчетът има няколко таблици, всяка на свой лист. `to_excel(\"file.xlsx\")` би записал всеки път нов файл, само с последната таблица. За да запишете няколко листа в един файл, отворете файла веднъж с `pd.ExcelWriter` и дайте на всеки `to_excel` отворения файл (`writer`) и собствено име на лист. SAS: `ODS EXCEL` с `OPTIONS(SHEET_NAME=...)` преди всяка таблица."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:694
+msgid "`with ... as writer:` opens the file and calls it `writer`; the indented lines write into it; at the end of the `with` block the file is saved and closed."
+msgstr "`with ... as writer:` отваря файла и го нарича `writer`; отместените навътре редове пишат в него; в края на блока `with` файлът се записва и затваря."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:697
+msgid "2.7. Read the file back: the check"
+msgstr "2.7. Прочетете файла обратно: проверката"
+
+#. box title
+#: site/lectures/15-database-to-report.md:699
+msgid "Already done in session 10"
+msgstr "Вече взето в занятие 10"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:700
+msgid "`pd.read_excel(file, sheet_name=None)` reads all the sheets into a dictionary: the name of a sheet -> its table ([lecture 10, section 2.1](./10-reading-and-exploring-data.md#read-excel))."
+msgstr "`pd.read_excel(file, sheet_name=None)` чете всички листове в dictionary: името на листа -> неговата таблица ([лекция 10, раздел 2.1](./10-reading-and-exploring-data.md#read-excel))."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:705
+msgid "Never send a file you have not opened. Read it back with Python: are all the sheets there, and does each one add up to the total of the data? A small file with two sheets of the same 600 EUR, written and read back:"
+msgstr "Никога не изпращайте файл, който не сте отворили. Прочетете го обратно с Python: всички ли листове са там и дава ли всеки от тях общата сума на данните? Малък файл с два листа със същите 600 EUR, записан и прочетен обратно:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:722
+msgid "Both sheets add up to 600, the total of the data. In case 2 the same check must give 130,704,092.83 for every sheet. If a sheet gives another number, a table lost or doubled some loans."
+msgstr "И двата листа дават 600, общата сума на данните. В казус 2 същата проверка трябва да даде 130,704,092.83 за всеки лист. Ако лист даде друго число, някоя таблица е загубила или удвоила кредити."
+
+#. heading 3
+#: site/lectures/15-database-to-report.md:726
+msgid "2.8. The trap: the file is open in Excel"
+msgstr "2.8. Капанът: файлът е отворен в Excel"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:728
+msgid "You look at the report in Excel, find a mistake, fix the code and run it again. On Windows, Python cannot write a file that is open in Excel:"
+msgstr "Гледате отчета в Excel, намирате грешка, поправяте кода и го пускате отново. В Windows Python не може да запише файл, който е отворен в Excel:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:735
+msgid "Close the file in Excel and run the cell again. In a report that others run, catch the error with `try` / `except` ([lecture 14, section 2.5](./14-joining.md#try-except)) and say what to do:"
+msgstr "Затворете файла в Excel и пуснете клетката отново. В отчет, който пускат и други, прихванете грешката с `try` / `except` ([лекция 14, раздел 2.5](./14-joining.md#try-except)) и кажете какво да се направи:"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:749
+msgid "Here the file is not open, so it is saved. On the site there is no Excel; on your computer, try it: open the file in Excel and run the cell."
+msgstr "Тук файлът не е отворен, затова се записва. На сайта няма Excel; на вашия компютър опитайте: отворете файла в Excel и пуснете клетката."
+
+#. heading 2
+#: site/lectures/15-database-to-report.md:752
+msgid "Practice 2: case 2, the monthly report in Excel"
+msgstr "Упражнение 2: казус 2, месечният отчет в Excel"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:754
+msgid "**Case 2** - `case2-report-in-excel.ipynb` (in the same folder as case 1), **40 min**: the monthly report of the portfolio, from the database to the Excel file. The parameters cell; the loans from the database, in EUR, with the EL; the tables by segment and by region; the cross table of product and stage with totals (`pivot_table`, session 13); the Excel file with three sheets; and the reconciliation: the file read back, each sheet against the total (7 steps)."
+msgstr "**Казус 2** - `case2-report-in-excel.ipynb` (в същата папка като казус 1), **40 мин**: месечният отчет на портфейла, от базата данни до Excel файла. Клетката с параметрите; кредитите от базата данни, в EUR, с EL; таблиците по сегменти и по региони; кръстосаната таблица на продукт и етап с общите суми (`pivot_table`, занятие 13); Excel файлът с три листа; и сверката: файлът, прочетен обратно, всеки лист срещу общата сума (7 стъпки)."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:762
+msgid "Then we discuss the errors and the different solutions (about 8 min)."
+msgstr "После обсъждаме грешките и различните решения (около 8 мин)."
+
+#. heading 2
+#: site/lectures/15-database-to-report.md:764
+msgid "3. Summary"
+msgstr "3. Обобщение"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:766
+msgid "Topic"
+msgstr "Тема"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:766
+msgid "Remember"
+msgstr "Запомнете"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:768
+msgid "Driver"
+msgstr "Драйвер"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:768
+msgid "`sqlite3` (in Python) for SQLite, `oracledb` for Oracle"
+msgstr "`sqlite3` (в Python) за SQLite, `oracledb` за Oracle"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:769
+msgid "Connection"
+msgstr "Връзка"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:769
+msgid "`con = sqlite3.connect(\"data/portfolio.db\")`; many queries; `con.close()` at the end"
+msgstr "`con = sqlite3.connect(\"data/portfolio.db\")`; много заявки; `con.close()` накрая"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:770
+msgid "A query"
+msgstr "Заявка"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:770
+msgid "[`pd.read_sql(query, con)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) gives a DataFrame; `\"\"\"...\"\"\"` for SQL of several lines"
+msgstr "[`pd.read_sql(query, con)`](https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html) дава DataFrame; `\"\"\"...\"\"\"` за SQL на няколко реда"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:771
+msgid "Parameters"
+msgstr "Параметри"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:771
+msgid "`WHERE currency = :cur`, `params={\"cur\": \"EUR\"}` - the same `:name` as in Oracle; SAS `&cur`"
+msgstr "`WHERE currency = :cur`, `params={\"cur\": \"EUR\"}` - същото `:name` като в Oracle; SAS `&cur`"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:772
+msgid "f-string in SQL"
+msgstr "f-string в SQL"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:772
+msgid "never for a value: a quote breaks it, SQL injection; only values can be parameters, not table or column names"
+msgstr "никога за стойност: кавичка го чупи, SQL injection; параметри могат да бъдат само стойности, не имена на таблици или колони"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:773
+msgid "Dates from SQLite"
+msgstr "Дати от SQLite"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:773
+msgid "text; `parse_dates=[\"start_date\"]`; check `dtypes`"
+msgstr "текст; `parse_dates=[\"start_date\"]`; проверете `dtypes`"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:774
+msgid "SQL or pandas"
+msgstr "SQL или pandas"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:774
+msgid "filter, join and add up the big tables in SQL; clean, check, pivot and write Excel in pandas; never `SUM` EUR and USD together"
+msgstr "филтрирайте, свързвайте и сумирайте големите таблици в SQL; почиствайте, проверявайте, правете pivot и пишете Excel в pandas; никога `SUM` на EUR и USD заедно"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:775
+msgid "Oracle"
+msgstr "Oracle"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:775
+msgid "`oracledb` + SQLAlchemy `create_engine`; the password in an environment variable, never in the code; ask your IT"
+msgstr "`oracledb` + SQLAlchemy `create_engine`; паролата в променлива на средата, никога в кода; питайте вашия IT отдел"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:776
+msgid "Parameters cell"
+msgstr "Клетка с параметрите"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:776
+msgid "the values of the month at the top, in capitals (SAS `%LET`); an f-string for a file name"
+msgstr "стойностите на месеца в началото, с главни букви (SAS `%LET`); f-string за име на файл"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:777
+msgid "Format or round"
+msgstr "Формат или закръгляне"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:777
+msgid "`float_format`, `style.format` change only the display; `round` changes the data; the sum of rounded values is not the rounded sum"
+msgstr "`float_format`, `style.format` променят само показването; `round` променя данните; сумата на закръглените стойности не е закръглената сума"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:778
+msgid "Excel"
+msgstr "Excel"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:778
+msgid "`to_excel(file, sheet_name=..., index=False)`; several sheets: `with pd.ExcelWriter(file) as writer:`; read it back with `sheet_name=None`"
+msgstr "`to_excel(file, sheet_name=..., index=False)`; няколко листа: `with pd.ExcelWriter(file) as writer:`; прочетете го обратно със `sheet_name=None`"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:779
+msgid "File open in Excel"
+msgstr "Файлът е отворен в Excel"
+
+#. table cell
+#: site/lectures/15-database-to-report.md:779
+msgid "`PermissionError` on Windows: close it, or catch it with `try` / `except`"
+msgstr "`PermissionError` в Windows: затворете го или прихванете грешката с `try` / `except`"
+
+#. heading 2
+#: site/lectures/15-database-to-report.md:781
+msgid "Homework"
+msgstr "Домашно"
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:783
+msgid "`15-database-to-report/homework.ipynb` (in the homework repository): **the report of one region** - the region is a parameter of the query (`:region`); the loans of Sofia in EUR, with the EL; the tables by segment and by product; an Excel file with two sheets, its name with the region and the date, read back to check it; then the same report for Varna, by changing only the parameters cell. Every check must print `OK`."
+msgstr "`15-database-to-report/homework.ipynb` (в Homework repository): **отчетът за един регион** - регионът е параметър на заявката (`:region`); кредитите в София в EUR, с EL; таблиците по сегменти и по продукти; Excel файл с два листа, с името на региона и датата в името си, прочетен обратно за проверка; после същият отчет за Варна, като смените само клетката с параметрите. Всяка проверка трябва да покаже `OK`."
+
+#. paragraph
+#: site/lectures/15-database-to-report.md:789
+msgid "The steps of the cases you did not finish in class."
+msgstr "Стъпките на казусите, които не сте завършили в час."
+
+#~ msgid "Each rounding lost 0.004; together, more than a cent. On the portfolio, the expected loss (EL) of each loan is `PD x LGD x outstanding in EUR` ([lecture 14, section 1.8](./14-joining.md#a-chain-of-joins)):"
+#~ msgstr "Всяко закръгляне е загубило 0.004; заедно - повече от цент. Върху портфейла очакваната загуба (EL) на всеки кредит е `PD x LGD x непогасената сума в EUR` ([лекция 14, раздел 1.8](./14-joining.md#a-chain-of-joins)):"

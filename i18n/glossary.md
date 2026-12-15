@@ -68,6 +68,7 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | greedy, lazy | lecture 7: greedy ("лакоми"), lazy ("мързелив") at first use |
 | named group, locale, BOM, mojibake | lecture 7: "именувана group" |
 | loader, log, handler | lecture 8 (2026-11-16): "програма за зареждане (loader)" at first use, then "loader-ът"; "log-ът" |
+| SQL injection, engine (SQLAlchemy), cursor | lecture 15 (2026-12-15): "engine" for the object of SQLAlchemy |
 
 ## Translated
 
@@ -158,3 +159,7 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | to catch (an exception) | прихващам |
 | bad line (of a CSV file) | лош ред |
 | to book (a payment) | осчетоводявам |
+| database, query, connection | база данни, заявка, връзка (connection) at first use (lecture 15, 2026-12-15) |
+| driver (of a database) | драйвер (driver) at first use |
+| parameters cell | клетката с параметрите |
+| environment variable | променлива на средата (environment variable) at first use |

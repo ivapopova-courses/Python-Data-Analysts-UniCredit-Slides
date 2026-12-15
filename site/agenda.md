@@ -36,7 +36,7 @@ The dates are planned and may change.
 | 12 | Wed 16.12 | [Cleaning columns](/lectures/12-cleaning-columns) |
 | 13 | Mon 11.01 | [Grouping](/lectures/13-grouping) |
 | 14 | Wed 13.01 | [Joining](/lectures/14-joining) |
-| 15 | Mon 18.01 | From the database to the report |
+| 15 | Mon 18.01 | [From the database to the report](/lectures/15-database-to-report) |
 | 16 | Wed 20.01 | Final case |
 
 From session 9 on, the course is about pandas, as the group asked. Each session has
