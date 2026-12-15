@@ -162,11 +162,15 @@ empty values too:
 
 ```python run
 people = pd.read_csv("data/individuals.csv", dtype={"egn": str, "phone": str})
-people["egn"].str.len().value_counts(dropna=False)
+people["egn"].str.len().astype("Int8").value_counts(dropna=False)
 ```
 
+`Int8` is a small whole-number type that allows missing values, like `Int64`
+from [lecture 10, 4.5](./10-reading-and-exploring-data.md#whole-numbers-with-missing-values-int64),
+but for numbers from -128 to 127. Without it, the lengths are shown as `10.0`.
+
 Only 10 is right. 9 is a lost zero. 11 and 13 are EGNs with a space or a dash
-inside (`810224 2315`, `810224-2315`), and `NaN` is an empty EGN.
+inside (`810224 2315`, `810224-2315`), and `<NA>` is an empty EGN.
 
 ### 1.3. `str.replace` with a regex {#str-replace-with-a-regex}
 
@@ -286,9 +290,8 @@ print("empty:", egn_ok(None))
 
 [`apply(func)`](https://pandas.pydata.org/docs/reference/api/pandas.Series.apply.html)
 calls the function **once for each value** of the column and gives a new column
-with the results. Note: `apply(egn_ok)`, without `()` - we give the function
-itself, pandas calls it. In SAS this is the same `IF`s in a DATA step, which
-also runs once per row.
+with the results. Note: `apply(egn_ok)`, not `apply(egn_ok())` - we give the function
+itself, pandas calls it.
 
 ```python run
 WEIGHTS = [2, 4, 8, 5, 10, 9, 7, 3, 6]
@@ -310,27 +313,25 @@ people["egn_valid"] = people["egn_clean"].apply(egn_ok)
 people["egn_valid"].value_counts()
 ```
 
-`apply` is a Python loop: fine for thousands of rows, slow for millions. Use it
+`apply(func)` calls `func` once per row in Python. That per-row handoff between pandas and Python adds overhead on every single item. It is fine for thousands of rows, but slow for millions. Use it
 only when no `.str` method, `np.where` or `np.select` does the job.
 
 ### 1.6. The sex from the EGN {#the-sex-from-the-egn}
 
-The 9th digit of an EGN tells the sex: **even** for a man, odd for a woman. The
-9th digit is at position 8 (Python counts from 0); `astype(int)` makes it a
-number, and `% 2` is `0` for an even number. Then
+The 9th digit of an EGN tells the sex: **even** for a man, odd for a woman.
+`astype(int)` makes it a number, and `% 2` is `0` for an even number. Then
 [`np.where`](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
 chooses the text (tip: [lecture 9, section 2.8](./09-numpy-pandas-intro.md#np-where-case-when-with-two-branches)):
 
 ```python run
 import numpy as np
 
-egns = pd.Series(["8102242315", "8909181289", "0449072094"])
-digit9 = egns.str[8].astype(int)              # the 9th digit
-print("the 9th digit:")
-print(digit9)
-print()
-print("the sex:")
-print(np.where(digit9 % 2 == 0, "male", "female"))
+egns = pd.DataFrame(["8102242315", "8909181289", "0449072094"], columns=["EGN"])
+
+egns["digit9"] = egns["EGN"].str[8].astype(int)  # the 9th digit
+egns["sex"] = np.where(egns["digit9"] % 2 == 0, "male", "female")
+
+egns
 ```
 
 Only a **valid** EGN gives a sure answer. In case 1 you calculate the sex only on

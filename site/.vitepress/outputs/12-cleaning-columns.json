@@ -133,34 +133,34 @@
    "text": "dtype: str"
   }
  ],
- "9fcf2e4b": [
+ "1fa2ae04": [
   {
    "kind": "log",
    "text": "egn"
   },
   {
    "kind": "log",
-   "text": "10.0    95"
+   "text": "10      95"
   },
   {
    "kind": "log",
-   "text": "9.0      3"
+   "text": "9        3"
   },
   {
    "kind": "log",
-   "text": "NaN      3"
+   "text": "<NA>     3"
   },
   {
    "kind": "log",
-   "text": "11.0     2"
+   "text": "11       2"
   },
   {
    "kind": "log",
-   "text": "13.0     1"
+   "text": "13       1"
   },
   {
    "kind": "log",
-   "text": "Name: count, dtype: int64"
+   "text": "Name: count, dtype: Int64"
   }
  ],
  "1cf3712c": [
@@ -315,38 +315,10 @@
    "text": "Name: count, dtype: int64"
   }
  ],
- "3902f053": [
+ "92e85f5c": [
   {
-   "kind": "log",
-   "text": "the 9th digit:"
-  },
-  {
-   "kind": "log",
-   "text": "0    1"
-  },
-  {
-   "kind": "log",
-   "text": "1    8"
-  },
-  {
-   "kind": "log",
-   "text": "2    9"
-  },
-  {
-   "kind": "log",
-   "text": "dtype: int32"
-  },
-  {
-   "kind": "log",
-   "text": ""
-  },
-  {
-   "kind": "log",
-   "text": "the sex:"
-  },
-  {
-   "kind": "log",
-   "text": "['female' 'male' 'female']"
+   "kind": "html",
+   "text": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>EGN</th>\n      <th>digit9</th>\n      <th>sex</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>8102242315</td>\n      <td>1</td>\n      <td>female</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>8909181289</td>\n      <td>8</td>\n      <td>male</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>0449072094</td>\n      <td>9</td>\n      <td>female</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
   }
  ],
  "bd596e0c": [
