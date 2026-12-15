@@ -31,7 +31,8 @@ const lectures = [
   { text: '12. Cleaning columns', link: '/lectures/12-cleaning-columns' },
   { text: '13. Grouping', link: '/lectures/13-grouping' },
   { text: '14. Joining', link: '/lectures/14-joining' },
-  { text: '15. From the database to the report', link: '/lectures/15-database-to-report' }
+  { text: '15. From the database to the report', link: '/lectures/15-database-to-report' },
+  { text: '16. Final case', link: '/lectures/16-final-case' }
 ].map(it => (isReleased(it.link) ? it : { text: it.text })) // no link: grey text (theme/sidebar.css)
 
 const course = defineCourse({
