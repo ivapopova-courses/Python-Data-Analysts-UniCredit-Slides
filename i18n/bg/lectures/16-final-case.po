@@ -1,0 +1,524 @@
+# Translation of site/lectures/16-final-case.md into Български.
+# Edit the msgstr lines only (Poedit or any PO editor). See i18n/README.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Python for Data Analysts\n"
+"Language-Team: \n"
+"Last-Translator: Claude Opus 5.5 (machine translation - to review)\n"
+"PO-Revision-Date: 2026-12-15\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-File: site/lectures/16-final-case.md\n"
+
+#. front matter: title
+#: site/lectures/16-final-case.md:2 site/lectures/16-final-case.md:5
+msgid "16. Final case"
+msgstr "16. Финален казус"
+
+#. html
+#: site/lectures/16-final-case.md:8
+msgid "<span>Session 16</span><span>practice: <code>16-final-case/</code> in the homework repository</span>"
+msgstr "<span>Занятие 16</span><span>упражнения: <code>16-final-case/</code> в Homework repository</span>"
+
+#. html
+#: site/lectures/16-final-case.md:9
+msgid "<span><a href=\"../sample-data\">the sample data</a></span>"
+msgstr "<span><a href=\"../sample-data\">примерните данни</a></span>"
+
+#. paragraph
+#: site/lectures/16-final-case.md:12
+msgid "**Today you will learn to:**"
+msgstr "**Днес ще се научите да:**"
+
+#. paragraph
+#: site/lectures/16-final-case.md:14
+msgid "go through a whole monthly process alone: from the database and two messy files to a report in Excel;"
+msgstr "минавате сами през цял месечен процес: от базата данни и два файла с грешки до отчет в Excel;"
+
+#. paragraph
+#: site/lectures/16-final-case.md:16
+msgid "choose the tool for each step - SQL or pandas, a function with `apply` or a `.str` method - and say why;"
+msgstr "избирате инструмента за всяка стъпка - SQL или pandas, функция с `apply` или метод `.str` - и да казвате защо;"
+
+#. paragraph
+#: site/lectures/16-final-case.md:18
+msgid "check your own work at each step, so that no loan and no euro is lost on the way;"
+msgstr "проверявате собствената си работа на всяка стъпка, така че по пътя да не се загуби нито един кредит и нито едно евро;"
+
+#. paragraph
+#: site/lectures/16-final-case.md:20
+msgid "write the process so that it runs again next month with only a new parameters cell."
+msgstr "пишете процеса така, че следващия месец да се пусне отново само с нова клетка с параметрите."
+
+#. paragraph
+#: site/lectures/16-final-case.md:23
+msgid "Today there is **no demo**: everything was taught in sessions 11 - 15. You do the whole process alone, in two notebooks, and after each one we compare the different solutions:"
+msgstr "Днес **няма демонстрация**: всичко е взето в занятия 11 - 15. Минавате сами през целия процес, в два notebooks, и след всеки от тях сравняваме различните решения:"
+
+#. paragraph
+#: site/lectures/16-final-case.md:27
+msgid "**Part 1:** [Practice 1](#practice-1) (case 1, from the sources to one table), then a discussion."
+msgstr "**Част 1:** [Упражнение 1](#practice-1) (казус 1, от източниците до една таблица), после обсъждане."
+
+#. paragraph
+#: site/lectures/16-final-case.md:29
+msgid "**Part 2:** [Practice 2](#practice-2) (case 2, from the table to the report), then a discussion."
+msgstr "**Част 2:** [Упражнение 2](#practice-2) (казус 2, от таблицата до отчета), после обсъждане."
+
+#. paragraph
+#: site/lectures/16-final-case.md:32
+msgid "This is the end of the road from SQL and SAS. The first sheet of today's report - the portfolio by segment in EUR, with the expected loss (EL) - in SAS:"
+msgstr "Това е краят на пътя от SQL и SAS. Първият лист на днешния отчет - портфейлът по сегменти в EUR, с очакваната загуба (EL) - в SAS:"
+
+#. paragraph
+#: site/lectures/16-final-case.md:58
+msgid "The same in Python, with the tools of sessions 11 - 15:"
+msgstr "Същото в Python, с инструментите от занятия 11 - 15:"
+
+#. paragraph
+#: site/lectures/16-final-case.md:86
+msgid "This is one sheet of five. Today you make all five, and before that you bring in the individual clients and the payments of the month, which are not in the database and are not clean."
+msgstr "Това е един лист от пет. Днес правите и петте, а преди това добавяте физическите лица и плащанията за месеца, които не са в базата данни и не са чисти."
+
+#. box title
+#: site/lectures/16-final-case.md:90
+msgid "The example is a notebook cell"
+msgstr "Примерът е клетка на notebook"
+
+#. paragraph
+#: site/lectures/16-final-case.md:91
+msgid "As in [lecture 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), the example is written like a cell of a Jupyter notebook: it shows the value of its last line."
+msgstr "Както в [лекция 9](./09-numpy-pandas-intro.md#work-with-pandas-in-a-jupyter-notebook), примерът е написан като клетка на Jupyter notebook: показва стойността на последния си ред."
+
+#. heading 2
+#: site/lectures/16-final-case.md:96
+msgid "1. The task: the report of the month"
+msgstr "1. Задачата: отчетът за месеца"
+
+#. paragraph
+#: site/lectures/16-final-case.md:98
+msgid "It is the end of September 2026. The risk committee gets the report of the portfolio on 30.09.2026: one Excel file, `portfolio_2026-09-30.xlsx`, with five sheets. Each sheet is for someone who needs it:"
+msgstr "Краят на септември 2026 е. Рисковият комитет получава отчета за портфейла към 30.09.2026: един файл на Excel, `portfolio_2026-09-30.xlsx`, с пет листа. Всеки лист е за някого, който има нужда от него:"
+
+#. table cell
+#: site/lectures/16-final-case.md:102
+msgid "Sheet"
+msgstr "Лист"
+
+#. table cell
+#: site/lectures/16-final-case.md:102 site/lectures/16-final-case.md:117
+msgid "What is in it"
+msgstr "Какво има в него"
+
+#. table cell
+#: site/lectures/16-final-case.md:102
+msgid "Who needs it"
+msgstr "Кой има нужда от него"
+
+#. table cell
+#: site/lectures/16-final-case.md:104
+msgid "for each segment: the loans, the outstanding in EUR, the EL, the amount paid in September"
+msgstr "за всеки сегмент: кредитите, непогасената сума в EUR, EL, платеното през септември"
+
+#. table cell
+#: site/lectures/16-final-case.md:104 site/lectures/16-final-case.md:105
+msgid "the risk committee"
+msgstr "рисковият комитет"
+
+#. table cell
+#: site/lectures/16-final-case.md:105
+msgid "segment x days past due (`0`, `1-30`, `31-90`, `90+`), the outstanding in EUR, with totals"
+msgstr "сегмент x дни просрочие (`0`, `1-30`, `31-90`, `90+`), непогасената сума в EUR, с общите суми"
+
+#. table cell
+#: site/lectures/16-final-case.md:106
+msgid "the retail loans by the age of the client (under 30, 30 - 49, 50+, unknown), and how many clients have a mobile phone"
+msgstr "кредитите на физически лица по възраст на клиента (под 30, 30 - 49, 50+, неизвестна) и колко клиенти имат мобилен телефон"
+
+#. table cell
+#: site/lectures/16-final-case.md:106
+msgid "the retail team"
+msgstr "екипът за физически лица"
+
+#. table cell
+#: site/lectures/16-final-case.md:107
+msgid "the loans in stage 2 or 3 that paid nothing in September, the largest first, the EGN masked"
+msgstr "кредитите в етап 2 или 3, които не са платили нищо през септември, първо най-големите, с маскирано ЕГН"
+
+#. table cell
+#: site/lectures/16-final-case.md:107
+msgid "the collection team"
+msgstr "екипът по събиране на вземания"
+
+#. table cell
+#: site/lectures/16-final-case.md:108
+msgid "the payments of September that could not be booked, with the reason"
+msgstr "плащанията от септември, които не могат да се осчетоводят, с причината"
+
+#. table cell
+#: site/lectures/16-final-case.md:108
+msgid "the back office"
+msgstr "бек офисът"
+
+#. paragraph
+#: site/lectures/16-final-case.md:110
+msgid "The parameters of the report are the date `2026-09-30`, the exchange rate `1.1620` USD for one EUR, and the LGD `0.45`."
+msgstr "Параметрите на отчета са датата `2026-09-30`, курсът `1.1620` USD за едно EUR и LGD `0.45`."
+
+#. heading 2
+#: site/lectures/16-final-case.md:113
+msgid "2. The process: from the sources to the report"
+msgstr "2. Процесът: от източниците до отчета"
+
+#. paragraph
+#: site/lectures/16-final-case.md:115
+msgid "The data comes from three sources, and two of them are messy, as at the bank:"
+msgstr "Данните идват от три източника и два от тях имат грешки, както в банката:"
+
+#. table cell
+#: site/lectures/16-final-case.md:117
+msgid "Source"
+msgstr "Източник"
+
+#. table cell
+#: site/lectures/16-final-case.md:117
+msgid "What is wrong with it"
+msgstr "Какво не е наред с него"
+
+#. table cell
+#: site/lectures/16-final-case.md:119
+msgid "`data/portfolio.db` (the database)"
+msgstr "`data/portfolio.db` (базата данни)"
+
+#. table cell
+#: site/lectures/16-final-case.md:119
+msgid "the tables `loans`, `clients`, `rating_scale`"
+msgstr "таблиците `loans`, `clients`, `rating_scale`"
+
+#. table cell
+#: site/lectures/16-final-case.md:119
+msgid "nothing: the database checks its own data"
+msgstr "нищо: базата данни сама проверява данните си"
+
+#. table cell
+#: site/lectures/16-final-case.md:120
+msgid "the individual clients: EGN, phone, application date"
+msgstr "физическите лица: ЕГН, телефон, дата на заявлението"
+
+#. table cell
+#: site/lectures/16-final-case.md:120
+msgid "copies, a client who applied twice, EGNs and phones in several formats"
+msgstr "копия, клиент с две заявления, ЕГН-та и телефони в няколко формата"
+
+#. table cell
+#: site/lectures/16-final-case.md:121
+msgid "the payments of September"
+msgstr "плащанията от септември"
+
+#. table cell
+#: site/lectures/16-final-case.md:121
+msgid "a bad line, amounts and dates that are not numbers or dates, payments that cannot be booked"
+msgstr "лош ред, суми и дати, които не са числа или дати, плащания, които не могат да се осчетоводят"
+
+#. paragraph
+#: site/lectures/16-final-case.md:123
+msgid "The whole process is a chain of steps, the same chain as in your daily work: read -> clean -> join -> check -> calculate -> group -> report. Today it is split into two notebooks. Case 1 ends with one table, one row per loan, with everything the report needs. Case 2 starts from that table and ends with the Excel file."
+msgstr "Целият процес е верига от стъпки, същата като в ежедневната ви работа: четене -> почистване -> свързване -> проверка -> изчисление -> групиране -> отчет. Днес тя е разделена на два notebooks. Казус 1 завършва с една таблица, по един ред за кредит, с всичко, което е нужно за отчета. Казус 2 започва от тази таблица и завършва с файла на Excel."
+
+#. paragraph
+#: site/lectures/16-final-case.md:135
+msgid "The steps, and where each one was taught:"
+msgstr "Стъпките и къде е взета всяка от тях:"
+
+#. table cell
+#: site/lectures/16-final-case.md:137
+msgid "Case"
+msgstr "Казус"
+
+#. table cell
+#: site/lectures/16-final-case.md:137 site/lectures/16-final-case.md:224
+msgid "Step"
+msgstr "Стъпка"
+
+#. table cell
+#: site/lectures/16-final-case.md:137
+msgid "What you do"
+msgstr "Какво правите"
+
+#. table cell
+#: site/lectures/16-final-case.md:137 site/lectures/16-final-case.md:224
+msgid "Session"
+msgstr "Занятие"
+
+#. table cell
+#: site/lectures/16-final-case.md:139
+msgid "the parameters cell; the loans with their client and rating, in one SQL `JOIN`"
+msgstr "клетката с параметрите; кредитите с техния клиент и рейтинг, в един SQL `JOIN`"
+
+#. table cell
+#: site/lectures/16-final-case.md:140
+msgid "the individuals: copies out, the EGN clean and checked, the age, the mobile phone, one row per client"
+msgstr "физическите лица: без копията, ЕГН почистено и проверено, възрастта, мобилният телефон, по един ред за клиент"
+
+#. table cell
+#: site/lectures/16-final-case.md:141
+msgid "the payments: the bad line, the amounts and dates, the reason of each rejected payment, the paid amount of each loan in EUR"
+msgstr "плащанията: лошият ред, сумите и датите, причината за всяко отхвърлено плащане, платената сума на всеки кредит в EUR"
+
+#. table cell
+#: site/lectures/16-final-case.md:142
+msgid "the paid amounts on the loans (`merge` with `validate`)"
+msgstr "платените суми към кредитите (`merge` с `validate`)"
+
+#. table cell
+#: site/lectures/16-final-case.md:143
+msgid "the individuals on the loans (`indicator`): which loans found their client"
+msgstr "физическите лица към кредитите (`indicator`): кои кредити са намерили клиента си"
+
+#. table cell
+#: site/lectures/16-final-case.md:144
+msgid "the checks that stop (`raise`); save the table"
+msgstr "проверките, които спират (`raise`); записване на таблицата"
+
+#. table cell
+#: site/lectures/16-final-case.md:145
+msgid "the amounts in EUR, the EL, the DPD band"
+msgstr "сумите в EUR, EL, групата по дни просрочие (DPD)"
+
+#. table cell
+#: site/lectures/16-final-case.md:146
+msgid "the table by segment"
+msgstr "таблицата по сегменти"
+
+#. table cell
+#: site/lectures/16-final-case.md:147
+msgid "segment x DPD band, with totals and counts (`pivot_table`)"
+msgstr "сегмент x група по DPD, с общите суми и броя (`pivot_table`)"
+
+#. table cell
+#: site/lectures/16-final-case.md:148
+msgid "the retail loans by age band (`np.select`)"
+msgstr "кредитите на физически лица по възрастова група (`np.select`)"
+
+#. table cell
+#: site/lectures/16-final-case.md:149
+msgid "the watch list, sorted, the EGN masked"
+msgstr "списъкът за наблюдение, сортиран, с маскирано ЕГН"
+
+#. table cell
+#: site/lectures/16-final-case.md:150
+msgid "the Excel file with five sheets; read it back, every table adds up"
+msgstr "файлът на Excel с пет листа; прочитате го обратно, всяка таблица се сверява"
+
+#. box title
+#: site/lectures/16-final-case.md:152
+msgid "Already taught - the links are in each step"
+msgstr "Вече взето - линковете са във всяка стъпка"
+
+#. paragraph
+#: site/lectures/16-final-case.md:153
+msgid "Each step of the notebooks names the section where its tools were taught, with a link: `read_sql` with parameters, the `JOIN` in SQL, `to_excel` with several sheets ([lecture 15](./15-database-to-report.md)); `merge`, `validate`, `indicator`, `try` / `except`, `raise` ([lecture 14](./14-joining.md)); `groupby`, `pivot_table` ([lecture 13](./13-grouping.md)); the EGN, the phones, the dates, `errors=\"coerce\"` ([lecture 12](./12-cleaning-columns.md)); `np.where`, `np.select`, `sort_values` ([lecture 11](./11-select-and-calculate.md))."
+msgstr "Всяка стъпка в notebooks назовава раздела, в който са взети нейните инструменти, с линк: `read_sql` с параметри, `JOIN` в SQL, `to_excel` с няколко листа ([лекция 15](./15-database-to-report.md)); `merge`, `validate`, `indicator`, `try` / `except`, `raise` ([лекция 14](./14-joining.md)); `groupby`, `pivot_table` ([лекция 13](./13-grouping.md)); ЕГН, телефоните, датите, `errors=\"coerce\"` ([лекция 12](./12-cleaning-columns.md)); `np.where`, `np.select`, `sort_values` ([лекция 11](./11-select-and-calculate.md))."
+
+#. heading 2
+#: site/lectures/16-final-case.md:162
+msgid "3. How to work today"
+msgstr "3. Как работим днес"
+
+#. paragraph
+#: site/lectures/16-final-case.md:164
+msgid "You work alone, as you will at work after the course. A few rules make it easier:"
+msgstr "Работите сами, както ще работите след курса. Няколко правила помагат:"
+
+#. paragraph
+#: site/lectures/16-final-case.md:167
+msgid "**Read the whole step first,** then write the code. The description says which variables to make; the check cell after it finds the rest itself."
+msgstr "**Първо прочетете цялата стъпка,** после пишете кода. Описанието казва кои променливи да направите; клетката с проверките след него намира останалото сама."
+
+#. paragraph
+#: site/lectures/16-final-case.md:169
+msgid "**Look at the result after every line you are not sure of:** the shape, the first rows, a sum. The checks tell you only *that* something is wrong; a look at the data tells you *what*."
+msgstr "**Поглеждайте резултата след всеки ред, в който не сте сигурни:** формата, първите редове, сума. Проверките ви казват само *че* нещо не е наред; погледът в данните ви казва *какво*."
+
+#. paragraph
+#: site/lectures/16-final-case.md:172
+msgid "**Stuck for more than 5 minutes?** Open the link of the step, or ask. It is better to finish the chain than to make one step perfect."
+msgstr "**Заседнали сте повече от 5 минути?** Отворете линка на стъпката или питайте. По-добре е да завършите веригата, отколкото да направите една стъпка перфектна."
+
+#. paragraph
+#: site/lectures/16-final-case.md:174
+msgid "**Write each value once.** The date, the rate and the LGD are in the parameters cell; everything else is calculated from them or from the data. A number typed twice is a number you forget to change next month."
+msgstr "**Пишете всяка стойност веднъж.** Датата, курсът и LGD са в клетката с параметрите; всичко останало се изчислява от тях или от данните. Число, написано два пъти, е число, което ще забравите да смените следващия месец."
+
+#. paragraph
+#: site/lectures/16-final-case.md:177
+msgid "**At the end of each case, Restart and Run All.** A notebook that runs only in the order you clicked is not a process."
+msgstr "**В края на всеки казус - Restart и Run All.** Notebook, който работи само в реда, в който сте натискали, не е процес."
+
+#. paragraph
+#: site/lectures/16-final-case.md:180
+msgid "While you work, think about the questions below. After each case we compare the answers of the group: there is often more than one right solution."
+msgstr "Докато работите, помислете за въпросите по-долу. След всеки казус сравняваме отговорите на групата: често има повече от едно правилно решение."
+
+#. paragraph
+#: site/lectures/16-final-case.md:183
+msgid "**Case 1:** do you join and filter in SQL or in pandas, and why? Do you check the EGN with a function and `apply`, or with `.str` and `np.where`? Which application of the client C0039 do you keep? A payment dated `30.09.2026` is a real date in the wrong format: do you reject it or repair it - and who should decide?"
+msgstr "**Казус 1:** свързвате и филтрирате в SQL или в pandas, и защо? Проверявате ЕГН с функция и `apply`, или с `.str` и `np.where`? Кое заявление на клиента C0039 запазвате? Плащане с дата `30.09.2026` е истинска дата в грешен формат: отхвърляте ли го, или го поправяте - и кой трябва да реши?"
+
+#. paragraph
+#: site/lectures/16-final-case.md:188
+msgid "**Case 2:** where do you round, and does the EL rounded for each loan add up to the EL of the total? What do you change to make the report of October?"
+msgstr "**Казус 2:** къде закръгляте и дали EL, закръглена за всеки кредит, дава като сума EL на общото? Какво променяте, за да направите отчета за октомври?"
+
+#. heading 2
+#: site/lectures/16-final-case.md:191
+msgid "Practice 1: case 1, from the sources to one table"
+msgstr "Упражнение 1: казус 1, от източниците до една таблица"
+
+#. paragraph
+#: site/lectures/16-final-case.md:193
+msgid "Open your copy of the [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) in VS Code (before the session: [get the new tasks](/how-to#get-the-new-tasks)). The cases are **Jupyter notebooks** in `16-final-case/practice/`. Choose the kernel: **Select Kernel** (top right) > **Python Environments** > the `.venv` of the repository, and run the **Setup** cell first."
+msgstr "Отворете своето копие на [Homework repository](https://github.com/ivapopova-courses/Python-Data-Analysts-UniCredit-Homework) във VS Code (преди занятието: [вземете новите задачи](/how-to#get-the-new-tasks)). Казусите са **Jupyter notebooks** в `16-final-case/practice/`. Изберете kernel: **Select Kernel** (горе вдясно) > **Python Environments** > `.venv` на repository-то, и първо пуснете клетката **Setup**."
+
+#. paragraph
+#: site/lectures/16-final-case.md:199
+msgid "**Case 1** - `case1-sources-to-table.ipynb`, **65 min**: the parameters cell and the loans from the database, in one SQL `JOIN`; the individual clients, clean, with the age and the mobile phone, one row per client; the payments of September, the rejected ones with their reason and the paid amount of each loan; the two joins to the loans, with `validate`; and the checks that stop the notebook if a join lost or doubled anything, before you save the table (6 steps)."
+msgstr "**Казус 1** - `case1-sources-to-table.ipynb`, **65 мин**: клетката с параметрите и кредитите от базата данни, в един SQL `JOIN`; физическите лица, почистени, с възрастта и мобилния телефон, по един ред за клиент; плащанията от септември, отхвърлените с причината им и платената сума на всеки кредит; двете свързвания към кредитите, с `validate`; и проверките, които спират notebook-а, ако някое свързване е загубило или удвоило нещо, преди да запишете таблицата (6 стъпки)."
+
+#. paragraph
+#: site/lectures/16-final-case.md:207
+msgid "Then we compare the different solutions (about 8 min)."
+msgstr "После сравняваме различните решения (около 8 мин)."
+
+#. heading 2
+#: site/lectures/16-final-case.md:209
+msgid "Practice 2: case 2, from the table to the report"
+msgstr "Упражнение 2: казус 2, от таблицата до отчета"
+
+#. paragraph
+#: site/lectures/16-final-case.md:211
+msgid "**Case 2** - `case2-table-to-report.ipynb` (in the same folder as case 1), **65 min**: it starts from the table of case 1 (a file in `16-final-case/practice/steps/`, the same for everyone). The amounts in EUR, the EL and the DPD band; the tables by segment, by segment and DPD band, and the retail loans by age; the watch list; and the Excel file with five sheets, read back to check that every table adds up (6 steps)."
+msgstr "**Казус 2** - `case2-table-to-report.ipynb` (в същата папка като казус 1), **65 мин**: започва от таблицата на казус 1 (файл в `16-final-case/practice/steps/`, еднакъв за всички). Сумите в EUR, EL и групата по DPD; таблиците по сегменти, по сегменти и групи по DPD и кредитите на физически лица по възраст; списъкът за наблюдение; и файлът на Excel с пет листа, прочетен обратно, за да проверите, че всяка таблица се сверява (6 стъпки)."
+
+#. paragraph
+#: site/lectures/16-final-case.md:218
+msgid "Then we compare the solutions, and talk about what comes next (about 7 min)."
+msgstr "После сравняваме решенията и говорим какво следва (около 7 мин)."
+
+#. heading 2
+#: site/lectures/16-final-case.md:220
+msgid "4. Summary"
+msgstr "4. Обобщение"
+
+#. paragraph
+#: site/lectures/16-final-case.md:222
+msgid "The process of today, and the tools of each step:"
+msgstr "Днешният процес и инструментите на всяка стъпка:"
+
+#. table cell
+#: site/lectures/16-final-case.md:224
+msgid "Tools"
+msgstr "Инструменти"
+
+#. table cell
+#: site/lectures/16-final-case.md:226
+msgid "Parameters"
+msgstr "Параметри"
+
+#. table cell
+#: site/lectures/16-final-case.md:226
+msgid "one cell at the top, names in capitals (SAS `%LET`); an f-string for a file name, `params` for a value in SQL"
+msgstr "една клетка най-горе, имената с главни букви (SAS `%LET`); f-string за името на файл, `params` за стойност в SQL"
+
+#. table cell
+#: site/lectures/16-final-case.md:227
+msgid "Read"
+msgstr "Четене"
+
+#. table cell
+#: site/lectures/16-final-case.md:227
+msgid "`pd.read_sql` with a `JOIN`; `read_csv` with `dtype=str` for codes, `on_bad_lines=\"skip\"` or `try` / `except`"
+msgstr "`pd.read_sql` с `JOIN`; `read_csv` с `dtype=str` за кодове, `on_bad_lines=\"skip\"` или `try` / `except`"
+
+#. table cell
+#: site/lectures/16-final-case.md:228
+msgid "Clean"
+msgstr "Почистване"
+
+#. table cell
+#: site/lectures/16-final-case.md:228
+msgid "`.str.replace`, `zfill`, `str.fullmatch`, `apply` with your own function; `to_numeric` / `to_datetime` with `errors=\"coerce\"`"
+msgstr "`.str.replace`, `zfill`, `str.fullmatch`, `apply` с ваша функция; `to_numeric` / `to_datetime` с `errors=\"coerce\"`"
+
+#. table cell
+#: site/lectures/16-final-case.md:229
+msgid "Deduplicate"
+msgstr "Без дубликати"
+
+#. table cell
+#: site/lectures/16-final-case.md:230
+msgid "Join"
+msgstr "Свързване"
+
+#. table cell
+#: site/lectures/16-final-case.md:230
+msgid "`merge` with `how`, `validate`, `indicator`, `suffixes`"
+msgstr "`merge` с `how`, `validate`, `indicator`, `suffixes`"
+
+#. table cell
+#: site/lectures/16-final-case.md:231
+msgid "Check"
+msgstr "Проверка"
+
+#. table cell
+#: site/lectures/16-final-case.md:231
+msgid "`if ...: raise ValueError(...)`: the rows and the totals before and after"
+msgstr "`if ...: raise ValueError(...)`: редовете и сумите преди и след"
+
+#. table cell
+#: site/lectures/16-final-case.md:232
+msgid "Calculate"
+msgstr "Изчисление"
+
+#. table cell
+#: site/lectures/16-final-case.md:232
+msgid "`np.where`, `np.select`, columns from columns; round each loan, sum, round the total"
+msgstr "`np.where`, `np.select`, колони от колони; закръгляте всеки кредит, сумирате, закръгляте общото"
+
+#. table cell
+#: site/lectures/16-final-case.md:233
+msgid "Group"
+msgstr "Групиране"
+
+#. table cell
+#: site/lectures/16-final-case.md:234
+msgid "Report"
+msgstr "Отчет"
+
+#. table cell
+#: site/lectures/16-final-case.md:234
+msgid "`sort_values`, a masked EGN; `pd.ExcelWriter` + `to_excel`; read the file back"
+msgstr "`sort_values`, маскирано ЕГН; `pd.ExcelWriter` + `to_excel`; прочитате файла обратно"
+
+#. paragraph
+#: site/lectures/16-final-case.md:236
+msgid "**After the course.** Take one report you make every month with SQL, SAS or Excel, and write it as a notebook in the same steps: a parameters cell, the query, the cleaning, the checks that stop, the tables, the Excel file. Run it next to the old process for a month or two, until the numbers are the same. The [pandas user guide](https://pandas.pydata.org/docs/user_guide/index.html) and the pages of this course stay online."
+msgstr "**След курса.** Вземете един отчет, който правите всеки месец със SQL, SAS или Excel, и го напишете като notebook в същите стъпки: клетка с параметрите, заявката, почистването, проверките, които спират, таблиците, файлът на Excel. Пускайте го един-два месеца заедно със стария процес, докато числата станат еднакви. [Ръководството на pandas (user guide)](https://pandas.pydata.org/docs/user_guide/index.html) и страниците на този курс остават онлайн."
+
+#. heading 2
+#: site/lectures/16-final-case.md:243
+msgid "Homework"
+msgstr "Домашно"
+
+#. paragraph
+#: site/lectures/16-final-case.md:245
+msgid "`16-final-case/homework.ipynb` (in the homework repository), **optional**: **the report of one segment** - the segment is a parameter of the query (`:segment`); the SME loans with their payments of September, in EUR, with the EL and the DPD band; the table by DPD band and the watch list; an Excel file with two sheets, its name with the segment and the date, read back to check it; then the same report for the corporate segment, by changing only the parameters cell. Every check must print `OK`."
+msgstr "`16-final-case/homework.ipynb` (в Homework repository), **по желание**: **отчетът за един сегмент** - сегментът е параметър на заявката (`:segment`); кредитите на МСП с плащанията им от септември, в EUR, с EL и групата по DPD; таблицата по групи по DPD и списъкът за наблюдение; файл на Excel с два листа, с името на сегмента и датата в името си, прочетен обратно за проверка; после същият отчет за корпоративния сегмент, като промените само клетката с параметрите. Всяка проверка трябва да покаже `OK`."
+
+#. paragraph
+#: site/lectures/16-final-case.md:252
+msgid "The steps of the two cases you did not finish in class."
+msgstr "Стъпките от двата казуса, които не сте завършили в час."

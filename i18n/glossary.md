@@ -163,3 +163,4 @@ Written in Latin letters, without quotes or backticks. Plural in English
 | driver (of a database) | драйвер (driver) at first use |
 | parameters cell | клетката с параметрите |
 | environment variable | променлива на средата (environment variable) at first use |
+| collection team, back office, SME (the segment) | екипът по събиране на вземания, бек офис, МСП (lecture 16, 2026-12-15) |
